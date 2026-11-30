@@ -25,7 +25,7 @@ th {
     background: transparent;
     border-bottom: 2px solid var(--color-divider-strong);
     text-align: left;
-    padding: 10px 12px;
+    padding: var(--density-th-pad-y) var(--density-row-pad-x);
     font-weight: var(--font-weight-semibold);
     color: var(--color-text-secondary);
     text-transform: uppercase;
@@ -37,7 +37,7 @@ th {
 }
 
 td {
-    padding: 8px 12px;
+    padding: var(--density-row-pad-y) var(--density-row-pad-x);
     border-bottom: 1px solid var(--color-divider);
     color: var(--color-text-primary);
 }

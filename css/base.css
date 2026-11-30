@@ -24,6 +24,17 @@ body {
     overflow: hidden;
 }
 
+/* ── Numerais tabulares ──
+   Dígitos de largura fixa para alinhamento vertical em valores monetários,
+   quantidades, datas, códigos (SKU/EAN/CFOP/NCM) e documentos. */
+table,
+input,
+select,
+textarea,
+.kpi-grid {
+    font-variant-numeric: tabular-nums;
+}
+
 /* Scrollbars */
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: var(--neutral-100); }

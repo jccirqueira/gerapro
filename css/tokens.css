@@ -108,8 +108,8 @@
 
     --color-text-primary: #21232c;
     --color-text-main: #1e293b;
-    --color-text-secondary: #65686f;
-    --color-text-muted: #6b7280;
+    --color-text-secondary: #565961;   /* alto contraste: 1 nível mais escuro (≈6,4:1) */
+    --color-text-muted: #65686f;       /* alto contraste: 1 nível mais escuro (≈5,4:1) */
     --color-text-inverse: #f8fafc;
     --color-text-link: #0d68c5;
 
@@ -159,7 +159,7 @@
     --font-weight-bold: 700;
 
     --line-height-tight: 1.25;
-    --line-height-normal: 1.5;
+    --line-height-normal: 1.42;   /* tipografia compacta (era 1.5) */
 
     /* ── Spacing Scale ── */
     --spacing-2xs: 2px;
@@ -173,12 +173,20 @@
     --header-height: 50px;
     --sidebar-width: 194px;
 
-    /* ── Border Radius ── */
+    /* ── Border Radius (clássico: levemente arredondado) ── */
     --radius-xs: 2px;
     --radius-sm: 4px;
-    --radius-md: 8px;
-    --radius-lg: 12px;
+    --radius-md: 6px;
+    --radius-lg: 8px;
     --radius-full: 9999px;
+
+    /* ── Density (alta densidade) ── */
+    --density-card-pad: 12px;
+    --density-row-pad-y: 5px;
+    --density-row-pad-x: 10px;
+    --density-th-pad-y: 6px;
+    --density-form-gap: 6px;
+    --density-input-pad-y: 6px;
 
     /* ── Shadows (Pipedrive-style) ── */
     --shadow-xs: 0 1px 2px rgba(33,35,44,.04);
