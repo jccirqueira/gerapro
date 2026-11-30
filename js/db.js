@@ -2442,6 +2442,7 @@ async function getFullSync(empresaId = 'default') {
             nome: emp?.nome || '',
             empresaId,
             folderName: emp?.folder_name || empresaId,
+            plano: emp?.plano || 'trial',
             address: s?.company_address || '',
             logradouro: s?.company_logradouro || '',
             numero: s?.company_numero || '',

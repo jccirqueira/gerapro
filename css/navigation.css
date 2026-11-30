@@ -30,6 +30,23 @@
     border-left-color: white;
 }
 
+/* ── Módulo bloqueado pelo plano do tenant (js/modulos.js) ── */
+.nav-item-bloqueado {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.nav-item-bloqueado:hover {
+    background-color: transparent;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.nav-lock {
+    margin-left: auto;
+    font-size: 12px;
+    opacity: 0.8;
+}
+
 /* ── Notification Badge ── */
 .nav-badge {
     display: none;

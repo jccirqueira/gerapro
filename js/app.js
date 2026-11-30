@@ -791,6 +791,8 @@ const App = {
     },
 
     navigateTo(viewName) {
+        // Gate por plano do tenant (registry: js/modulos.js)
+        if (viewName && window.app.modulos && !app.modulos.permitido(viewName)) return;
         console.log(`Navigating to: ${viewName}`);
 
         // Close sidebar on mobile

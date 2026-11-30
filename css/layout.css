@@ -20,7 +20,9 @@
 .app-container {
     display: grid;
     grid-template-columns: var(--sidebar-width) 1fr;
-    grid-template-rows: var(--header-height) 1fr;
+    /* 3 linhas: header + faixa de ações rápidas (auto) + conteúdo (1fr) —
+       a sidebar usa grid-row: 1/-1 e precisa cobrir todas */
+    grid-template-rows: var(--header-height) auto 1fr;
     height: 100vh;
 }
 
@@ -142,6 +144,68 @@
     padding: var(--spacing-md);
     overflow-y: auto;
     flex: 1;
+}
+
+/* ── Faixa de ações rápidas (js/acoes-rapidas.js) ── */
+.acoes-rapidas {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px var(--spacing-md);
+    background: var(--color-bg-header);
+    border-bottom: 1px solid var(--color-divider);
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+.acoes-rapidas::-webkit-scrollbar { height: 0; }
+
+.acoes-grupo {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.acoes-grupo-label {
+    font-size: 10px;
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: var(--color-text-muted);
+    margin-right: 2px;
+}
+
+.acoes-sep {
+    width: 1px;
+    height: 20px;
+    background: var(--color-divider);
+    flex-shrink: 0;
+}
+
+.acoes-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-family: var(--font-family);
+    padding: 4px 9px;
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-sm);
+    background: var(--color-bg-panel);
+    color: var(--color-text-main);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.acoes-btn:hover {
+    background: var(--color-bg-hover);
+    border-color: var(--color-border-strong);
+}
+
+.acoes-btn i {
+    font-size: 14px;
+    color: var(--color-accent);
 }
 .module-fullview-header .btn-ghost {
     color: white;
