@@ -225,7 +225,7 @@
 }
 .ls-excess {
     background: #fef2f2;
-    border: 1px solid #ef4444;
+    border: 1px solid var(--color-danger);
     border-radius: 8px;
     padding: 10px 14px;
     margin-bottom: 12px;
@@ -245,7 +245,7 @@
     display: flex;
     align-items: center;
     gap: 6px;
-    background: #f8fafc;
+    background: var(--color-bg-app);
     border: 1px solid var(--color-border);
     border-radius: 8px;
     padding: 6px 10px;
@@ -256,7 +256,7 @@
     color: var(--color-section-navy);
 }
 .ls-cab-sep {
-    color: #94a3b8;
+    color: var(--color-text-muted);
 }
 .ls-cab-label {
     color: var(--color-text-muted);
@@ -264,7 +264,7 @@
 .ls-cab-select {
     font-size: 11px;
     padding: 2px 4px;
-    border: 1px solid #cbd5e1;
+    border: 1px solid var(--color-border-strong);
     border-radius: 4px;
 }
 .ls-cab-gaveta {
@@ -288,7 +288,7 @@
     align-items: center;
     gap: 8px;
     padding: 12px 16px;
-    background: #f8fafc;
+    background: var(--color-bg-app);
     border-bottom: 1px solid var(--color-border);
     font-size: 13px;
     color: var(--color-section-navy);
@@ -325,7 +325,7 @@
     color: var(--color-text-muted);
 }
 .ls-alc-arrow {
-    color: #94a3b8;
+    color: var(--color-text-muted);
     font-size: 13px;
 }
 
@@ -343,7 +343,7 @@
     align-items: center;
     padding: 12px 16px;
     cursor: pointer;
-    background: #f8fafc;
+    background: var(--color-bg-app);
     border-bottom: 1px solid var(--color-border);
     user-select: none;
 }
@@ -365,7 +365,7 @@
 }
 .ls-empty-desc {
     font-size: 13px;
-    color: #94a3b8;
+    color: var(--color-text-muted);
     max-width: 420px;
     margin: 16px auto 0;
     line-height: 1.6;
