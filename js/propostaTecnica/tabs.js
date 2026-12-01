@@ -18,10 +18,10 @@ export const tabs = {
 
             <div style="padding: 40px; max-width: 1200px; margin: 0 auto;">
 
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; border-bottom: 1px solid #f1f5f9; padding-bottom: 15px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;border-bottom: 1px solid var(--color-border); padding-bottom: 15px;">
                     <div>
                         <h3 style="margin: 0; color: #1e3a8a; font-size: 18px;">Dados Gerais da Proposta</h3>
-                        <div style="font-size: 12px; color: #64748b; margin-top: 4px;">Informações do cliente e detalhes do projeto</div>
+                        <div style="font-size: 12px;color: var(--color-text-muted); margin-top: 4px;">Informações do cliente e detalhes do projeto</div>
                     </div>
                 </div>
 
@@ -60,7 +60,7 @@ export const tabs = {
 
                     </select>
 
-                    <div style="margin-top: 5px; font-size: 12px; color: #94a3b8;">
+                    <div style="margin-top: 5px; font-size: 12px;color: var(--color-text-muted);">
                         Unidade cadastrada no cliente &mdash; selecione o cliente primeiro se a lista estiver vazia
                     </div>
 
@@ -81,7 +81,7 @@ export const tabs = {
                                 const oldMatch = ptcFolder.match(/PTC-\d{4}-\d+/i);
                                 const basePtc = newMatch ? newMatch[1] : (oldMatch ? oldMatch[0].toUpperCase() : (window.app.currentPtcInfo?.ptcNumber || 'PTC-0000-0000'));
                                 return `${basePtc}-PT${data.customCodigoSuffix || '_R00'}`;
-                            })()}" readonly style="background-color: #f1f5f9; font-weight: 500;">
+                            })()}" readonly style="background-color: var(--color-bg-hover); font-weight: 500;">
 
                             <button type="button" class="btn btn-secondary" title="Editar Código" onclick="const el = document.getElementById('pt-prop-codigo'); el.removeAttribute('readonly'); el.style.backgroundColor = 'white'; el.focus();">
 
@@ -129,7 +129,7 @@ export const tabs = {
 
                         <label class="form-label">E-mail</label>
 
-                        <input type="email" name="email" id="pt_email" class="form-control" value="${data.email || ''}" placeholder="email@exemplo.com" readonly style="background: #f1f5f9; cursor: not-allowed;">
+                        <input type="email" name="email" id="pt_email" class="form-control" value="${data.email || ''}" placeholder="email@exemplo.com" readonly style="background: var(--color-bg-hover); cursor: not-allowed;">
 
                     </div>
 
@@ -137,7 +137,7 @@ export const tabs = {
 
                         <label class="form-label">Telefone Fixo</label>
 
-                        <input type="text" name="telefone" id="pt_telefone" class="form-control" value="${data.telefone || ''}" placeholder="(00) 00000-0000" readonly style="background: #f1f5f9; cursor: not-allowed;">
+                        <input type="text" name="telefone" id="pt_telefone" class="form-control" value="${data.telefone || ''}" placeholder="(00) 00000-0000" readonly style="background: var(--color-bg-hover); cursor: not-allowed;">
 
                     </div>
 
@@ -145,7 +145,7 @@ export const tabs = {
 
                         <label class="form-label">Celular</label>
 
-                        <input type="text" name="celular" id="pt_celular" class="form-control" value="${data.celular || ''}" placeholder="(00) 00000-0000" readonly style="background: #f1f5f9; cursor: not-allowed;">
+                        <input type="text" name="celular" id="pt_celular" class="form-control" value="${data.celular || ''}" placeholder="(00) 00000-0000" readonly style="background: var(--color-bg-hover); cursor: not-allowed;">
 
                     </div>
 
@@ -184,12 +184,12 @@ export const tabs = {
                     </div>
 
                     <div id="client-docs-section" class="form-group" style="margin-top:12px;${!data.clientDocuments?.length ? 'display:none' : ''}">
-                        <label style="font-weight:600;font-size:13px;color:#1e293b;display:block;margin-bottom:6px;">
+                        <label style="font-weight:600;font-size:13px;color: var(--color-text-main);display:block;margin-bottom:6px;">
                             <i class="ph ph-files"></i> Documentos Recebidos do Cliente
                         </label>
                         <div style="display:flex;flex-wrap:wrap;gap:6px;">
                             ${(data.clientDocuments || []).map(d =>
-                                `<span style="display:inline-flex;align-items:center;gap:4px;background:#f1f5f9;border:1px solid #e2e8f0;padding:4px 10px;border-radius:6px;font-size:12px;color:#334155;">
+                                `<span style="display:inline-flex;align-items:center;gap:4px;background: var(--color-bg-hover);border: 1px solid var(--color-border);padding:4px 10px;border-radius:6px;font-size:12px;color: var(--color-text-secondary);">
                                     <i class="ph ph-file"></i>
                                     ${d.nome}
                                 </span>`
@@ -245,7 +245,7 @@ export const tabs = {
 
                 <!-- Image Uploads Row -->
 
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 30px; padding-top: 20px; border-top: 1px dashed #e2e8f0;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 30px; padding-top: 20px;border-top: 1px dashed var(--color-border);">
 
                     <!-- Company Header Logo -->
 
@@ -265,7 +265,7 @@ export const tabs = {
 
                             <div id="pt_logo_preview_container" style="display: ${data.logo_base64 ? 'block' : 'none'}; text-align: center;">
 
-                                <img id="pt_logo_preview" src="${data.logo_base64 || ''}" style="max-height: 60px; max-width: 100%; border: 1px solid #e2e8f0; padding: 4px; border-radius: 4px;">
+                                <img id="pt_logo_preview" src="${data.logo_base64 || ''}" style="max-height: 60px; max-width: 100%;border: 1px solid var(--color-border); padding: 4px; border-radius: 4px;">
 
                                 <input type="hidden" id="pt_logo_base64" name="logo_base64" value="${data.logo_base64 || ''}">
 
@@ -295,7 +295,7 @@ export const tabs = {
 
                             <div id="pt_client_logo_preview_container" style="display: ${data.client_logo_base64 ? 'block' : 'none'}; text-align: center;">
 
-                                <img id="pt_client_logo_preview" src="${data.client_logo_base64 || ''}" style="max-height: 60px; max-width: 100%; border: 1px solid #e2e8f0; padding: 4px; border-radius: 4px;">
+                                <img id="pt_client_logo_preview" src="${data.client_logo_base64 || ''}" style="max-height: 60px; max-width: 100%;border: 1px solid var(--color-border); padding: 4px; border-radius: 4px;">
 
                                 <input type="hidden" id="pt_client_logo_base64" name="client_logo_base64" value="${data.client_logo_base64 || ''}">
                                 <div style="margin-top: 8px;">
@@ -332,7 +332,7 @@ export const tabs = {
 
                             <div id="pt_watermark_preview_container" style="display: ${data.watermark_base64 ? 'block' : 'none'}; text-align: center;">
 
-                                <img id="pt_watermark_preview" src="${data.watermark_base64 || ''}" style="max-height: 60px; max-width: 100%; border: 1px solid #e2e8f0; padding: 4px; border-radius: 4px; opacity: 0.5;">
+                                <img id="pt_watermark_preview" src="${data.watermark_base64 || ''}" style="max-height: 60px; max-width: 100%;border: 1px solid var(--color-border); padding: 4px; border-radius: 4px; opacity: 0.5;">
 
                                 <input type="hidden" id="pt_watermark_base64" name="watermark_base64" value="${data.watermark_base64 || ''}">
 
@@ -354,10 +354,10 @@ export const tabs = {
         return `
             <div style="padding: 40px; max-width: 1200px; margin: 0 auto; animation: fadeIn 0.3s ease;">
 
-                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 25px; border-bottom: 1px solid #f1f5f9; padding-bottom: 15px;">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 25px;border-bottom: 1px solid var(--color-border); padding-bottom: 15px;">
                     <div>
                         <h4 style="margin: 0; color: #1e3a8a; font-size: 18px;">Escopo do Fornecimento</h4>
-                        <div style="font-size: 12px; color: #64748b; margin-top: 4px;">
+                        <div style="font-size: 12px;color: var(--color-text-muted); margin-top: 4px;">
                             Itens que compõem o escopo técnico-comercial da proposta
                             <span style="display: inline-flex; align-items: center; gap: 6px; margin-left: 12px;">
                                 <span style="display: inline-block; width: 10px; height: 10px; background: #f0f9ff; border: 1px solid #93c5fd; border-radius: 3px;"></span> PTC
@@ -377,25 +377,25 @@ export const tabs = {
 
                 ${equipItems.length > 0 ? `
                     <div style="margin-bottom: 20px;">
-                        <h5 style="font-size: 13px; color: #475569; font-weight: 800; margin: 0 0 12px 0; display: flex; align-items: center; gap: 8px;">
+                        <h5 style="font-size: 13px;color: var(--color-text-secondary); font-weight: 800; margin: 0 0 12px 0; display: flex; align-items: center; gap: 8px;">
                             <i class="ph ph-cpu" style="font-size: 16px;"></i> Itens do Equipamento
                         </h5>
                         ${equipItems.map((item, i) => `
                             <div class="scope-row" data-auto="1" data-equip-tag="${item.equipTag || ''}" ${item.isSeu ? 'data-is-seu="1"' : ''} ${item.isSeuComp ? 'data-is-seu-comp="1" data-parent-seu="' + (item.parentSeu || '') + '"' : ''}
-                                 style="display: flex; align-items: center; gap: 12px; padding: ${item.isSeuComp ? '10px 12px 10px 36px' : '12px'}; background: ${item.isSeu ? '#fffbeb' : (item.isSeuComp ? '#f8fafc' : '#f8fafc')}; border: 1px solid ${item.isSeu ? '#fde68a' : '#e2e8f0'}; border-left: 4px solid ${item.isSeu ? '#f59e0b' : (item.isSeuComp ? '#fde68a' : 'transparent')}; border-radius: 8px; margin-bottom: 4px;">
-                                <i class="ph ${item.isSeu ? 'ph-lightning-slash' : (item.isSeuComp ? 'ph-dot' : 'ph-cpu')}" style="color: ${item.isSeu ? '#92400e' : '#94a3b8'}; font-size: 16px; flex-shrink: 0;"></i>
+                                 style="display: flex; align-items: center; gap: 12px; padding: ${item.isSeuComp ? '10px 12px 10px 36px' : '12px'};background: ${item.isSeu ? '#fffbeb' : (item.isSeuComp ? 'var(--color-bg-app)' : 'var(--color-bg-app)')};border: 1px solid ${item.isSeu ? '#fde68a' : 'var(--color-border)'}; border-left: 4px solid ${item.isSeu ? '#f59e0b' : (item.isSeuComp ? '#fde68a' : 'transparent')}; border-radius: 8px; margin-bottom: 4px;">
+                                <i class="ph ${item.isSeu ? 'ph-lightning-slash' : (item.isSeuComp ? 'ph-dot' : 'ph-cpu')}" style="color: ${item.isSeu ? '#92400e' : 'var(--color-text-muted)'}; font-size: 16px; flex-shrink: 0;"></i>
                                 <div style="flex: 1;">
-                                    <input type="text" name="scope_desc" class="form-control" value="${item.desc}" style="background: #f1f5f9; cursor: default;${item.isSeu ? ' font-weight:700;color:#92400e;' : ''}" readonly>
+                                    <input type="text" name="scope_desc" class="form-control" value="${item.desc}" style="background: var(--color-bg-hover); cursor: default;${item.isSeu ? ' font-weight:700;color:#92400e;' : ''}" readonly>
                                 </div>
-                                <label style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #475569; cursor: pointer; white-space: nowrap;">
+                                <label style="display: flex; align-items: center; gap: 6px; font-size: 12px;color: var(--color-text-secondary); cursor: pointer; white-space: nowrap;">
                                     <input type="checkbox" name="scope_empresa" ${item.minhaEmpresa ? 'checked' : ''} style="width: 16px; height: 16px; accent-color: #3b82f6;">
                                     PTC
                                 </label>
-                                <label style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #475569; cursor: pointer; white-space: nowrap;">
+                                <label style="display: flex; align-items: center; gap: 6px; font-size: 12px;color: var(--color-text-secondary); cursor: pointer; white-space: nowrap;">
                                     <input type="checkbox" name="scope_cli" ${item.cli ? 'checked' : ''} style="width: 16px; height: 16px; accent-color: #f59e0b;">
                                     Cliente
                                 </label>
-                                <span style="font-size: 10px; background: ${item.isSeu ? '#fef3c7' : '#e2e8f0'}; color: ${item.isSeu ? '#92400e' : '#64748b'}; padding: 2px 8px; border-radius: 10px; white-space: nowrap;">${item.equipTag || ''}</span>
+                                <span style="font-size: 10px;background: ${item.isSeu ? '#fef3c7' : 'var(--color-border)'};color: ${item.isSeu ? '#92400e' : 'var(--color-text-muted)'}; padding: 2px 8px; border-radius: 10px; white-space: nowrap;">${item.equipTag || ''}</span>
                             </div>
                         `).join('')}
                     </div>
@@ -403,7 +403,7 @@ export const tabs = {
 
                 ${infraItems.length > 0 ? `
                     <div style="margin-bottom: 20px;">
-                        <h5 style="font-size: 13px; color: #475569; font-weight: 800; margin: 0 0 12px 0; display: flex; align-items: center; gap: 8px;">
+                        <h5 style="font-size: 13px;color: var(--color-text-secondary); font-weight: 800; margin: 0 0 12px 0; display: flex; align-items: center; gap: 8px;">
                             <i class="ph ph-toolbox" style="font-size: 16px;"></i> Itens da Infraestrutura
                         </h5>
                         ${infraItems.map(item => `
@@ -413,11 +413,11 @@ export const tabs = {
                                 <div style="flex: 1;">
                                     <input type="text" name="scope_desc" class="form-control" value="${item.desc}" style="background: #f0fdf4; cursor: default; font-weight:700;color:#166534;" readonly>
                                 </div>
-                                <label style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #475569; cursor: pointer; white-space: nowrap;">
+                                <label style="display: flex; align-items: center; gap: 6px; font-size: 12px;color: var(--color-text-secondary); cursor: pointer; white-space: nowrap;">
                                     <input type="checkbox" name="scope_empresa" ${item.minhaEmpresa ? 'checked' : ''} style="width: 16px; height: 16px; accent-color: #3b82f6;">
                                     PTC
                                 </label>
-                                <label style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #475569; cursor: pointer; white-space: nowrap;">
+                                <label style="display: flex; align-items: center; gap: 6px; font-size: 12px;color: var(--color-text-secondary); cursor: pointer; white-space: nowrap;">
                                     <input type="checkbox" name="scope_cli" ${item.cli ? 'checked' : ''} style="width: 16px; height: 16px; accent-color: #f59e0b;">
                                     Cliente
                                 </label>
@@ -428,31 +428,31 @@ export const tabs = {
                 ` : ''}
 
                 <div>
-                    <h5 style="font-size: 13px; color: #475569; font-weight: 800; margin: 0 0 12px 0; display: flex; align-items: center; gap: 8px;">
+                    <h5 style="font-size: 13px;color: var(--color-text-secondary); font-weight: 800; margin: 0 0 12px 0; display: flex; align-items: center; gap: 8px;">
                         <i class="ph ph-pencil-simple" style="font-size: 16px;"></i> Itens Adicionais
                     </h5>
                     ${manualItems.length === 0 && autoItems.length === 0 ? `
-                        <div style="padding: 40px; text-align: center; color: #94a3b8; border: 1px dashed #e2e8f0; border-radius: 12px;">
+                        <div style="padding: 40px; text-align: center;color: var(--color-text-muted);border: 1px dashed var(--color-border); border-radius: 12px;">
                             <i class="ph ph-list-dashes" style="font-size: 48px; opacity: 0.2; margin-bottom: 10px;"></i>
                             <br>Nenhum item de escopo cadastrado.
                             <br>Clique em "Sincronizar Proposta" ou "Adicionar Item".
                         </div>
                     ` : manualItems.length === 0 ? `
-                        <div style="padding: 20px; text-align: center; color: #94a3b8; border: 1px dashed #e2e8f0; border-radius: 8px;">
+                        <div style="padding: 20px; text-align: center;color: var(--color-text-muted);border: 1px dashed var(--color-border); border-radius: 8px;">
                             Clique em "Adicionar Item" para incluir itens manuais.
                         </div>
                     ` : `
                         ${manualItems.map((item, i) => `
-                            <div class="scope-row" style="display: flex; align-items: center; gap: 12px; padding: 12px; background: white; border: 1px solid #e2e8f0; border-radius: 8px; margin-bottom: 8px;">
-                                <i class="ph ph-list-bullets" style="color: #94a3b8; font-size: 16px; flex-shrink: 0;"></i>
+                            <div class="scope-row" style="display: flex; align-items: center; gap: 12px; padding: 12px;background: var(--color-bg-panel);border: 1px solid var(--color-border); border-radius: 8px; margin-bottom: 8px;">
+                                <i class="ph ph-list-bullets" style="color: var(--color-text-muted); font-size: 16px; flex-shrink: 0;"></i>
                                 <div style="flex: 1;">
                                     <input type="text" name="scope_desc" class="form-control" value="${item.desc}" placeholder="Descreva o item do escopo...">
                                 </div>
-                                <label style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #475569; cursor: pointer; white-space: nowrap;">
+                                <label style="display: flex; align-items: center; gap: 6px; font-size: 12px;color: var(--color-text-secondary); cursor: pointer; white-space: nowrap;">
                                     <input type="checkbox" name="scope_empresa" ${item.minhaEmpresa ? 'checked' : ''} style="width: 16px; height: 16px; accent-color: #3b82f6;">
                                     PTC
                                 </label>
-                                <label style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #475569; cursor: pointer; white-space: nowrap;">
+                                <label style="display: flex; align-items: center; gap: 6px; font-size: 12px;color: var(--color-text-secondary); cursor: pointer; white-space: nowrap;">
                                     <input type="checkbox" name="scope_cli" ${item.cli ? 'checked' : ''} style="width: 16px; height: 16px; accent-color: #f59e0b;">
                                     Cliente
                                 </label>
@@ -501,9 +501,9 @@ export const tabs = {
                 if (!sub) return '';
                 return `
                     <label class="autpro-row" data-autpro-id="${sub.id}"
-                           style="display: flex; align-items: center; gap: 10px; padding: 6px 12px 6px 44px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; cursor: pointer; transition: all 0.15s; margin-left: 0px;">
+                           style="display: flex; align-items: center; gap: 10px; padding: 6px 12px 6px 44px;background: var(--color-bg-app);border: 1px solid var(--color-border); border-radius: 6px; cursor: pointer; transition: all 0.15s; margin-left: 0px;">
                         <input type="checkbox" ${sub.incluso ? 'checked' : ''} style="width: 16px; height: 16px; accent-color: #3b82f6; flex-shrink: 0;">
-                        <span style="font-size: 13px; color: #334155; line-height: 1.3;">${DOCUMENTACAO_LABELS[sub.id] || sub.desc}</span>
+                        <span style="font-size: 13px;color: var(--color-text-secondary); line-height: 1.3;">${DOCUMENTACAO_LABELS[sub.id] || sub.desc}</span>
                     </label>
                 `;
             }).join('');
@@ -516,12 +516,12 @@ export const tabs = {
             return `
                 <div style="margin-bottom: 4px;">
                     <label class="autpro-row documentacao-sub-master" data-autpro-id="${sectionId}"
-                           style="display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 6px; cursor: pointer; font-weight: 600;">
+                           style="display: flex; align-items: center; gap: 10px; padding: 8px 12px;background: var(--color-bg-hover);border: 1px solid var(--color-border-strong); border-radius: 6px; cursor: pointer; font-weight: 600;">
                         <input type="checkbox" ${items.find(i => i.id === sectionId)?.incluso ? 'checked' : ''}
                                onchange="app.propostaTecnica.toggleDocumentacaoSub('${sectionId}', this.checked)"
                                style="width: 16px; height: 16px; accent-color: #3b82f6; flex-shrink: 0;">
-                        <span style="font-size: 13px; color: #1e293b; flex: 1;">${label}</span>
-                        <span style="font-size: 11px; background: #e2e8f0; color: #475569; padding: 2px 8px; border-radius: 10px;">${subChecked}/${subIds.length}</span>
+                        <span style="font-size: 13px;color: var(--color-text-main); flex: 1;">${label}</span>
+                        <span style="font-size: 11px;background: var(--color-border);color: var(--color-text-secondary); padding: 2px 8px; border-radius: 10px;">${subChecked}/${subIds.length}</span>
                     </label>
                     ${renderSubItems(sectionId)}
                 </div>
@@ -533,9 +533,9 @@ export const tabs = {
             if (!item) return '';
             return `
                 <label class="autpro-row" data-autpro-id="${item.id}"
-                       style="display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; cursor: pointer; transition: all 0.15s;">
+                       style="display: flex; align-items: center; gap: 10px; padding: 8px 12px;background: var(--color-bg-app);border: 1px solid var(--color-border); border-radius: 6px; cursor: pointer; transition: all 0.15s;">
                     <input type="checkbox" ${item.incluso ? 'checked' : ''} style="width: 16px; height: 16px; accent-color: #3b82f6; flex-shrink: 0;">
-                    <span style="font-size: 13px; color: #334155; line-height: 1.3;">${DOCUMENTACAO_LABELS[item.id] || item.desc}</span>
+                    <span style="font-size: 13px;color: var(--color-text-secondary); line-height: 1.3;">${DOCUMENTACAO_LABELS[item.id] || item.desc}</span>
                 </label>
             `;
         }
@@ -543,10 +543,10 @@ export const tabs = {
         return `
             <div style="padding: 40px; max-width: 1200px; margin: 0 auto; animation: fadeIn 0.3s ease;">
 
-                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 25px; border-bottom: 1px solid #f1f5f9; padding-bottom: 15px;">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 25px;border-bottom: 1px solid var(--color-border); padding-bottom: 15px;">
                     <div>
                         <h4 style="margin: 0; color: #1e3a8a; font-size: 18px;">Escopo AUTPRO</h4>
-                        <div style="font-size: 12px; color: #64748b; margin-top: 4px;">
+                        <div style="font-size: 12px;color: var(--color-text-muted); margin-top: 4px;">
                             Itens do escopo de fornecimento AUTPRO &mdash; marque os itens aplicáveis
                             <span style="margin-left: 12px; background: #eff6ff; color: #1e3a8a; padding: 2px 10px; border-radius: 10px; font-weight: 600;">
                                 ${checkedCount}/${allCount} selecionados
@@ -556,11 +556,11 @@ export const tabs = {
                 </div>
 
                 <!-- Seção 5: PREMISSAS DA PROPOSTA -->
-                <div class="premissas-container" style="margin-bottom: 24px; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; background: #fafafa;">
-                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid #e2e8f0;">
+                <div class="premissas-container" style="margin-bottom: 24px;border: 1px solid var(--color-border); border-radius: 8px; padding: 16px;background: var(--color-bg-app);">
+                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px; padding-bottom: 8px;border-bottom: 1px solid var(--color-border);">
                         <h5 style="margin: 0; font-size: 14px; color: #1e3a8a; font-weight: 700; flex: 1;">5. PREMISSAS DA PROPOSTA</h5>
-                        <span style="font-size: 11px; background: #e2e8f0; color: #475569; padding: 2px 10px; border-radius: 10px;">${premissasChecked}/${premissasItems.length}</span>
-                        <label style="font-size: 12px; display: flex; align-items: center; gap: 4px; cursor: pointer; color: #475569;">
+                        <span style="font-size: 11px;background: var(--color-border);color: var(--color-text-secondary); padding: 2px 10px; border-radius: 10px;">${premissasChecked}/${premissasItems.length}</span>
+                        <label style="font-size: 12px; display: flex; align-items: center; gap: 4px; cursor: pointer;color: var(--color-text-secondary);">
                             <input type="checkbox" ${premissasChecked === premissasItems.length ? 'checked' : ''}
                                    onchange="app.propostaTecnica.togglePremissas(this.checked)" style="width: 14px; height: 14px;">
                             Marcar/Desmarcar Todos
@@ -568,19 +568,19 @@ export const tabs = {
                     </div>
                     ${premissasItems.map(item => `
                         <label class="autpro-row" data-autpro-id="${item.id}"
-                               style="display: flex; align-items: center; gap: 10px; padding: 6px 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 4px; cursor: pointer; transition: all 0.15s; margin-bottom: 3px;">
+                               style="display: flex; align-items: center; gap: 10px; padding: 6px 12px;background: var(--color-bg-app);border: 1px solid var(--color-border); border-radius: 4px; cursor: pointer; transition: all 0.15s; margin-bottom: 3px;">
                             <input type="checkbox" ${item.incluso ? 'checked' : ''} style="width: 16px; height: 16px; accent-color: #3b82f6; flex-shrink: 0;">
-                            <span style="font-size: 13px; color: #334155; line-height: 1.3;">${PREMISSAS_LABELS[item.id] || item.desc}</span>
+                            <span style="font-size: 13px;color: var(--color-text-secondary); line-height: 1.3;">${PREMISSAS_LABELS[item.id] || item.desc}</span>
                         </label>
                     `).join('')}
                 </div>
 
                 <!-- Seção 7: DOCUMENTAÇÃO DE ENGENHARIA -->
-                <div class="documentacao-container" style="margin-bottom: 24px; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; background: #fafafa;">
-                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid #e2e8f0;">
+                <div class="documentacao-container" style="margin-bottom: 24px;border: 1px solid var(--color-border); border-radius: 8px; padding: 16px;background: var(--color-bg-app);">
+                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px; padding-bottom: 8px;border-bottom: 1px solid var(--color-border);">
                         <h5 style="margin: 0; font-size: 14px; color: #1e3a8a; font-weight: 700; flex: 1;">7. DOCUMENTAÇÃO DE ENGENHARIA</h5>
-                        <span style="font-size: 11px; background: #e2e8f0; color: #475569; padding: 2px 10px; border-radius: 10px;">${docChecked}/${docItems.filter(i => i.id !== 'autpro_71').length}</span>
-                        <label style="font-size: 12px; display: flex; align-items: center; gap: 4px; cursor: pointer; color: #475569;">
+                        <span style="font-size: 11px;background: var(--color-border);color: var(--color-text-secondary); padding: 2px 10px; border-radius: 10px;">${docChecked}/${docItems.filter(i => i.id !== 'autpro_71').length}</span>
+                        <label style="font-size: 12px; display: flex; align-items: center; gap: 4px; cursor: pointer;color: var(--color-text-secondary);">
                             <input type="checkbox" ${docItems.filter(i => i.id !== 'autpro_71').every(i => i.incluso) ? 'checked' : ''}
                                    onchange="app.propostaTecnica.toggleDocumentacao(this.checked)" style="width: 14px; height: 14px;">
                             Marcar/Desmarcar Todos
@@ -596,13 +596,13 @@ export const tabs = {
 
                 <!-- Outros Itens -->
                 <div style="margin-bottom: 24px;">
-                    <h5 style="margin: 0 0 12px 0; font-size: 14px; color: #475569; font-weight: 700;">Outros Itens</h5>
+                    <h5 style="margin: 0 0 12px 0; font-size: 14px;color: var(--color-text-secondary); font-weight: 700;">Outros Itens</h5>
                     <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 4px;">
                         ${otherItems.map(item => `
                             <label class="autpro-row" data-autpro-id="${item.id}"
-                                   style="display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; cursor: pointer; transition: all 0.15s;">
+                                   style="display: flex; align-items: center; gap: 10px; padding: 8px 12px;background: var(--color-bg-app);border: 1px solid var(--color-border); border-radius: 6px; cursor: pointer; transition: all 0.15s;">
                                 <input type="checkbox" ${item.incluso ? 'checked' : ''} style="width: 16px; height: 16px; accent-color: #3b82f6; flex-shrink: 0;">
-                                <span style="font-size: 13px; color: #334155; line-height: 1.3;">${item.desc}</span>
+                                <span style="font-size: 13px;color: var(--color-text-secondary); line-height: 1.3;">${item.desc}</span>
                             </label>
                         `).join('')}
                     </div>

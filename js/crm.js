@@ -244,7 +244,7 @@ const CRM = {
                         <button class="crm-tab" data-view="tarefas"><i class="ph ph-check-square"></i> Tarefas</button>
                         <button class="crm-tab" data-view="calendario"><i class="ph ph-calendar"></i> Calendário</button>
                         <button class="crm-tab" data-view="relatorios"><i class="ph ph-presentation-chart"></i> Relatórios</button>
-                        <button class="crm-tab" data-view="lixeira" title="Leads excluídos podem ser restaurados"><i class="ph ph-trash"></i> Lixeira <span id="crm-lixeira-count" style="display:none;background:#ef4444;color:#fff;font-size:10px;padding:1px 6px;border-radius:8px;margin-left:2px"></span></button>
+                        <button class="crm-tab" data-view="lixeira" title="Leads excluídos podem ser restaurados"><i class="ph ph-trash"></i> Lixeira <span id="crm-lixeira-count" style="display:none;background:#ef4444;color: var(--color-text-inverse);font-size:10px;padding:1px 6px;border-radius:8px;margin-left:2px"></span></button>
                     </div>
                 </div>
                 <div class="crm-toolbar" id="crm-toolbar">
@@ -515,7 +515,7 @@ const CRM = {
                                         ${tarefasHoje > 0 ? `<div class="crm-alert-item alert-danger"><span class="crm-alert-icon" style="color:#ef4444"><i class="ph ph-warning-circle"></i></span> <span><strong>${tarefasHoje}</strong> tarefa(s) pendente(s) para hoje</span></div>` : ''}
                                         ${leadsComFollowup > 0 ? `<div class="crm-alert-item alert-warning"><span class="crm-alert-icon" style="color:#f59e0b"><i class="ph ph-bell-ringing"></i></span> <span><strong>${leadsComFollowup}</strong> lead(s) com follow-up atrasado</span></div>` : ''}
                                     </div>
-                                ` : '<div class="crm-alert-item" style="color:#9ca3af;padding:12px"><i class="ph ph-check-circle" style="font-size:18px;color:#10b981"></i> Nenhum alerta pendente</div>'}
+                                ` : '<div class="crm-alert-item" style="color: var(--color-text-muted);padding:12px"><i class="ph ph-check-circle" style="font-size:18px;color:#10b981"></i> Nenhum alerta pendente</div>'}
                                 <button class="btn btn-sm" style="margin-top:8px" onclick="window.crm._currentView='tarefas';window.crm._renderView();document.querySelectorAll('.crm-tab').forEach(t=>t.classList.remove('active'));document.querySelector('.crm-tab[data-view=tarefas]')?.classList.add('active')">Ver Tarefas</button>
                             </div>
                         </div>
@@ -602,7 +602,7 @@ const CRM = {
                     <div class="crm-kanban-col-header" style="border-bottom-color:${s.color}">
                         <span class="crm-kanban-col-title">${s.label}</span>
                         <span style="display:flex;align-items:center;gap:6px">
-                            ${soma > 0 ? `<span class="crm-kanban-col-sum" title="Soma das estimativas" style="font-size:11px;color:#64748b">${this.formatCurrency(soma)}</span>` : ''}
+                            ${soma > 0 ? `<span class="crm-kanban-col-sum" title="Soma das estimativas" style="font-size:11px;color: var(--color-text-muted)">${this.formatCurrency(soma)}</span>` : ''}
                             <span class="crm-kanban-col-count">${leads.length}</span>
                             <button class="btn btn-sm btn-ghost" title="Novo lead neste estágio" style="padding:0 5px;line-height:1" onclick="event.stopPropagation();window.crm.abrirModalNovoLead('${s.id}')"><i class="ph ph-plus"></i></button>
                         </span>
@@ -643,7 +643,7 @@ const CRM = {
                     </span>
                 </div>
                 ${lead.empresa ? `<div class="crm-lead-card-empresa">${this._esc(lead.empresa)}</div>` : ''}
-                ${tags.length ? `<div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:3px">${tags.slice(0, 3).map(t => `<span style="font-size:10px;background:#eef2ff;color:#4f46e5;padding:1px 6px;border-radius:10px">${this._esc(t)}</span>`).join('')}${tags.length > 3 ? `<span style="font-size:10px;background:#e5e7eb;color:#4b5563;padding:1px 6px;border-radius:10px">+${tags.length - 3}</span>` : ''}</div>` : ''}
+                ${tags.length ? `<div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:3px">${tags.slice(0, 3).map(t => `<span style="font-size:10px;background:#eef2ff;color:#4f46e5;padding:1px 6px;border-radius:10px">${this._esc(t)}</span>`).join('')}${tags.length > 3 ? `<span style="font-size:10px;background: var(--color-border);color: var(--color-text-secondary);padding:1px 6px;border-radius:10px">+${tags.length - 3}</span>` : ''}</div>` : ''}
                 <div class="crm-lead-card-info">
                     ${wa ? `<a href="${wa}" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="Abrir conversa no WhatsApp" style="color:#16a34a;text-decoration:none"><i class="ph ph-whatsapp-logo"></i> ${this._esc(waNum)}</a>` : ''}
                     ${tel ? `<a href="${tel}" onclick="event.stopPropagation()" title="Ligar" style="color:inherit;text-decoration:none"><i class="ph ph-phone"></i></a>` : ''}
@@ -1187,7 +1187,7 @@ const CRM = {
                                     <div class="crm-interacao-body">
                                         <div style="font-size:11px;color:var(--color-text-muted);word-break:break-all">${this._esc(wh.url)}</div>
                                         <div style="margin-top:4px;display:flex;flex-wrap:wrap;gap:4px">
-                                            ${eventos.map(e => `<span style="font-size:10px;background:#e2e8f0;padding:1px 6px;border-radius:4px">${eventosDisponiveis.find(ed => ed.id === e)?.label || e}</span>`).join('')}
+                                            ${eventos.map(e => `<span style="font-size:10px;background: var(--color-border);padding:1px 6px;border-radius:4px">${eventosDisponiveis.find(ed => ed.id === e)?.label || e}</span>`).join('')}
                                         </div>
                                     </div>
                                     <div class="crm-interacao-footer">
@@ -1400,7 +1400,7 @@ const CRM = {
                                         </label>
                                     </div>
                                     <div class="crm-interacao-body" style="font-size:12px">
-                                        <span style="background:#e2e8f0;padding:1px 6px;border-radius:4px">${this._esc(stageLabel)}</span>
+                                        <span style="background: var(--color-border);padding:1px 6px;border-radius:4px">${this._esc(stageLabel)}</span>
                                         → ${this._esc(seq.task_titulo)}
                                         ${parseInt(seq.delay_days) > 0 ? ` (${seq.delay_days} dia(s) após)` : ' (imediato)'}
                                     </div>
@@ -1601,7 +1601,7 @@ const CRM = {
                 <td>${data.qualificados}</td>
                 <td>${this.formatCurrency(realizado)}</td>
                 <td>${this.formatCurrency(forecast)}</td>
-                <td>${vid === 'sem_vendedor' ? '—' : `<div style="display:flex;align-items:center;gap:4px"><input type="number" data-vid="${vid}" value="${meta}" min="0" step="100" onchange="window.crm._onMetaEdit(this)" style="width:100px;font-size:12px;padding:3px 6px;border:1px solid #d1d5db;border-radius:4px" title="Meta do mês — edite e clique fora para salvar"></div>`}</td>
+                <td>${vid === 'sem_vendedor' ? '—' : `<div style="display:flex;align-items:center;gap:4px"><input type="number" data-vid="${vid}" value="${meta}" min="0" step="100" onchange="window.crm._onMetaEdit(this)" style="width:100px;font-size:12px;padding:3px 6px;border: 1px solid var(--color-border-strong);border-radius:4px" title="Meta do mês — edite e clique fora para salvar"></div>`}</td>
                 <td>${meta > 0 ? `<div style="display:flex;align-items:center;gap:6px"><div class="crm-bar-bg" style="flex:1;max-width:80px"><div class="crm-bar-fill" style="width:${Math.min(atingido, 100)}%;background:${atingido >= 100 ? '#16a34a' : atingido >= 50 ? '#f59e0b' : '#ef4444'}"></div></div><span style="font-size:11px;font-weight:600">${atingido.toFixed(0)}%</span></div>` : '—'}</td>
             </tr>
         `}).join('');
@@ -2336,7 +2336,7 @@ const CRM = {
                             tags.map(t => `<span style="display:inline-flex;align-items:center;gap:4px;font-size:11px;background:#eef2ff;color:#4338ca;padding:2px 8px;border-radius:12px">${this._esc(t)}<a href="#" onclick="event.preventDefault();event.stopPropagation();window.crm._removeTag('${lead.id}','${encodeURIComponent(t)}')" title="Remover tag" style="color:#4338ca;text-decoration:none;font-weight:700"><i class="ph ph-x" style="font-size:10px"></i></a></span>`).join('')}
                     </div>
                     <div style="display:flex;gap:6px">
-                        <input type="text" id="crm-tag-input" list="crm-tags-datalist" placeholder="Adicionar tag..." style="flex:1;font-size:12px;padding:4px 8px;border:1px solid #d1d5db;border-radius:4px" onkeydown="if(event.key==='Enter'){event.preventDefault();window.crm._addTagFromInput('${lead.id}')}">
+                        <input type="text" id="crm-tag-input" list="crm-tags-datalist" placeholder="Adicionar tag..." style="flex:1;font-size:12px;padding:4px 8px;border: 1px solid var(--color-border-strong);border-radius:4px" onkeydown="if(event.key==='Enter'){event.preventDefault();window.crm._addTagFromInput('${lead.id}')}">
                         <button class="btn btn-sm" onclick="window.crm._addTagFromInput('${lead.id}')" title="Adicionar tag"><i class="ph ph-plus"></i></button>
                     </div>
                 </div>
@@ -2357,11 +2357,11 @@ const CRM = {
         return `
             <div class="crm-modal-tab-content">
                 <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;align-items:center">
-                    ${filtros.map(f => `<button class="btn btn-sm" style="${this._tlFilter === f[0] ? 'background:#4f46e5;color:#fff;border-color:#4f46e5' : ''}" onclick="window.crm._setTlFilter('${f[0]}')">${f[1]}</button>`).join('')}
+                    ${filtros.map(f => `<button class="btn btn-sm" style="${this._tlFilter === f[0] ? 'background:#4f46e5;color: var(--color-text-inverse);border-color:#4f46e5' : ''}" onclick="window.crm._setTlFilter('${f[0]}')">${f[1]}</button>`).join('')}
                     <span style="flex:1"></span>
                     <button class="btn btn-sm btn-add" onclick="window.crm.abrirModalInteracao('${lead.id}')"><i class="ph ph-plus"></i> Nova Interação</button>
                 </div>
-                <div style="margin-bottom:14px;padding:10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px">
+                <div style="margin-bottom:14px;padding:10px;background: var(--color-bg-app);border: 1px solid var(--color-border);border-radius:6px">
                     <textarea id="crm-nota-conteudo" rows="2" class="form-control" placeholder="Escreva uma nota... Use @ para mencionar alguém da equipe" style="width:100%;resize:vertical" oninput="window.crm._onNotaInput(event)" onkeydown="if(event.ctrlKey&&event.key==='Enter'){event.preventDefault();window.crm._addNota('${lead.id}')}"></textarea>
                     <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px">
                         <span class="crm-text-muted" style="font-size:11px">Ctrl+Enter para salvar</span>
@@ -2369,7 +2369,7 @@ const CRM = {
                     </div>
                 </div>
                 ${filtrados.length === 0 ? '<div class="crm-empty"><p>Nenhum evento na timeline</p></div>' : `
-                <div style="border-left:2px solid #e2e8f0;margin-left:12px;padding-left:18px">
+                <div style="border-left: 2px solid var(--color-border);margin-left:12px;padding-left:18px">
                     ${filtrados.map(e => this._renderTlItem(e, lead.id)).join('')}
                 </div>`}
             </div>
@@ -2469,17 +2469,17 @@ const CRM = {
                 : '';
         return `
             <div style="display:flex;gap:10px;margin-bottom:12px" data-tipo="${e.categoria}">
-                <div style="width:26px;height:26px;border-radius:50%;background:#fff;border:2px solid ${cor};color:${cor};display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-left:-32px">
+                <div style="width:26px;height:26px;border-radius:50%;background: var(--color-bg-panel);border:2px solid ${cor};color:${cor};display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-left:-32px">
                     <i class="ph ${icon}" style="font-size:13px"></i>
                 </div>
-                <div style="flex:1;min-width:0;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:8px 10px">
+                <div style="flex:1;min-width:0;background: var(--color-bg-app);border: 1px solid var(--color-border);border-radius:6px;padding:8px 10px">
                     <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline">
-                        <strong style="font-size:12px;color:#1f2937">${this._esc(e.titulo)}</strong>
-                        <span style="font-size:11px;color:#94a3b8;white-space:nowrap">${data}</span>
+                        <strong style="font-size:12px;color: var(--color-text-primary)">${this._esc(e.titulo)}</strong>
+                        <span style="font-size:11px;color: var(--color-text-muted);white-space:nowrap">${data}</span>
                     </div>
-                    <div style="font-size:12px;color:#374151;white-space:pre-wrap;margin-top:2px">${e.textoHtml || this._esc(e.texto)}</div>
+                    <div style="font-size:12px;color: var(--color-text-secondary);white-space:pre-wrap;margin-top:2px">${e.textoHtml || this._esc(e.texto)}</div>
                     ${e.extra || ''}
-                    ${(e.rodape || acao) ? `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:3px"><span style="font-size:11px;color:#94a3b8">${this._esc(e.rodape || '')}</span>${acao}</div>` : ''}
+                    ${(e.rodape || acao) ? `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:3px"><span style="font-size:11px;color: var(--color-text-muted)">${this._esc(e.rodape || '')}</span>${acao}</div>` : ''}
                 </div>
             </div>
         `;
@@ -2511,8 +2511,8 @@ const CRM = {
                 <div style="display:flex;justify-content:space-between;margin-bottom:12px">
                     <span class="crm-text-muted">${todas.length} nota(s)</span>
                     <span style="display:flex;gap:4px">
-                        <button class="btn btn-sm" style="${filtro === 'todas' ? 'background:#4f46e5;color:#fff;border-color:#4f46e5' : ''}" onclick="window.crm._setNotasFiltro('${lead.id}','todas')"><i class="ph ph-notes"></i> Todas</button>
-                        <button class="btn btn-sm" style="${filtro === 'mencoes' ? 'background:#4f46e5;color:#fff;border-color:#4f46e5' : ''}" onclick="window.crm._setNotasFiltro('${lead.id}','mencoes')"><i class="ph ph-at"></i> Menções</button>
+                        <button class="btn btn-sm" style="${filtro === 'todas' ? 'background:#4f46e5;color: var(--color-text-inverse);border-color:#4f46e5' : ''}" onclick="window.crm._setNotasFiltro('${lead.id}','todas')"><i class="ph ph-notes"></i> Todas</button>
+                        <button class="btn btn-sm" style="${filtro === 'mencoes' ? 'background:#4f46e5;color: var(--color-text-inverse);border-color:#4f46e5' : ''}" onclick="window.crm._setNotasFiltro('${lead.id}','mencoes')"><i class="ph ph-at"></i> Menções</button>
                     </span>
                 </div>
                 <div style="margin-bottom:12px;position:relative">
@@ -2660,20 +2660,20 @@ const CRM = {
                 ${podeSolicitar ? `
                     <div style="margin-bottom:16px;padding:12px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:4px">
                         <h4 style="font-size:13px;margin:0 0 8px;color:#16a34a"><i class="ph ph-file-arrow-up"></i> Solicitar Proposta</h4>
-                        <p style="font-size:12px;margin:0 0 8px;color:#374151">Quando o lead estiver pronto, solicite a criação de uma proposta. O engenheiro responsável avaliará e criará na Gestão de Propostas.</p>
+                        <p style="font-size:12px;margin:0 0 8px;color: var(--color-text-secondary)">Quando o lead estiver pronto, solicite a criação de uma proposta. O engenheiro responsável avaliará e criará na Gestão de Propostas.</p>
                         <button class="btn btn-add" onclick="window.crm._solicitarProposta('${lead.id}')"><i class="ph ph-paper-plane-tilt"></i> Solicitar Proposta</button>
                     </div>
                 ` : ''}
                 ${!leadStage?.is_loss && !leadStage?.is_terminal ? `
                     <div style="margin-bottom:16px;padding:12px;background:#fef2f2;border:1px solid #fecaca;border-radius:4px">
                         <h4 style="font-size:13px;margin:0 0 8px;color:#dc2626"><i class="ph ph-x-circle"></i> Desqualificar Lead</h4>
-                        <p style="font-size:12px;margin:0 0 8px;color:#374151">Marque este lead como desqualificado informando o motivo.</p>
+                        <p style="font-size:12px;margin:0 0 8px;color: var(--color-text-secondary)">Marque este lead como desqualificado informando o motivo.</p>
                         <button class="btn btn-sm btn-danger" onclick="window.crm.abrirModalDesqualificar('${lead.id}')">Desqualificar</button>
                     </div>
                 ` : ''}
                 <div style="padding:12px;background:#fefce8;border:1px solid #fef08a;border-radius:4px">
                     <h4 style="font-size:13px;margin:0 0 8px;color:#a16207"><i class="ph ph-trash"></i> Excluir Lead</h4>
-                    <p style="font-size:12px;margin:0 0 8px;color:#374151">Remove permanentemente este lead e todas as interações vinculadas.</p>
+                    <p style="font-size:12px;margin:0 0 8px;color: var(--color-text-secondary)">Remove permanentemente este lead e todas as interações vinculadas.</p>
                     <button class="btn btn-sm btn-danger" onclick="window.crm._excluirLead('${lead.id}')">Excluir Lead</button>
                 </div>
             </div>
@@ -2860,7 +2860,7 @@ const CRM = {
         const leads = this.getLeadsLixeira()
             .sort((a, b) => new Date(b.deleted_at || 0) - new Date(a.deleted_at || 0));
         if (leads.length === 0) {
-            content.innerHTML = '<div class="crm-empty"><i class="ph ph-trash"></i><p>Lixeira vazia</p><span style="font-size:12px;color:#94a3b8">Leads excluídos aparecem aqui e podem ser restaurados.</span></div>';
+            content.innerHTML = '<div class="crm-empty"><i class="ph ph-trash"></i><p>Lixeira vazia</p><span style="font-size:12px;color: var(--color-text-muted)">Leads excluídos aparecem aqui e podem ser restaurados.</span></div>';
             return;
         }
         const rows = leads.map(l => `
@@ -2878,13 +2878,13 @@ const CRM = {
         `).join('');
         content.innerHTML = `
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-                <div><strong>Lixeira</strong><span style="font-size:12px;color:#64748b;margin-left:8px">${leads.length} lead(s) excluído(s)</span></div>
+                <div><strong>Lixeira</strong><span style="font-size:12px;color: var(--color-text-muted);margin-left:8px">${leads.length} lead(s) excluído(s)</span></div>
                 <button class="btn btn-sm btn-danger" onclick="window.crm._esvaziarLixeira()"><i class="ph ph-fire"></i> Esvaziar Lixeira</button>
             </div>
             <div style="overflow-x:auto">
                 <table style="width:100%;border-collapse:collapse;font-size:13px">
                     <thead>
-                        <tr style="text-align:left;border-bottom:2px solid #e2e8f0;color:#64748b;font-size:11px;text-transform:uppercase">
+                        <tr style="text-align:left;border-bottom: 2px solid var(--color-border);color: var(--color-text-muted);font-size:11px;text-transform:uppercase">
                             <th style="padding:8px">Nome</th>
                             <th style="padding:8px">Empresa</th>
                             <th style="padding:8px">Status</th>
@@ -2949,14 +2949,14 @@ const CRM = {
             : grupos.map((g, gi) => {
                 const ordenados = [...g].sort((a, b) => (b.score ?? 0) - (a.score ?? 0));
                 return `
-                    <div style="border:1px solid #e2e8f0;border-radius:8px;padding:12px;margin-bottom:12px">
-                        <div style="font-size:12px;color:#6b7280;margin-bottom:8px"><i class="ph ph-merge"></i> ${g.length} leads com ${this._dupMotivo(g)}</div>
+                    <div style="border: 1px solid var(--color-border);border-radius:8px;padding:12px;margin-bottom:12px">
+                        <div style="font-size:12px;color: var(--color-text-muted);margin-bottom:8px"><i class="ph ph-merge"></i> ${g.length} leads com ${this._dupMotivo(g)}</div>
                         ${ordenados.map((l, li) => `
                             <label style="display:flex;align-items:flex-start;gap:8px;padding:6px 8px;border-radius:6px;cursor:pointer;${li === 0 ? 'background:#f0fdf4;border:1px solid #bbf7d0;' : 'border:1px solid transparent;'}">
                                 <input type="radio" name="merge-primary-${gi}" value="${l.id}" ${li === 0 ? 'checked' : ''} style="margin-top:3px">
                                 <span style="flex:1;min-width:0;font-size:13px">
-                                    <strong>${this._esc(l.nome)}</strong>${l.empresa ? ` <span style="color:#64748b">— ${this._esc(l.empresa)}</span>` : ''}
-                                    <span style="display:block;color:#94a3b8;font-size:11px">${this._esc(l.email || 'sem e-mail')} · ${this.getStatusLabel(l.status)} · score ${l.score ?? 0} · ${this.getNotas(l.id).length} nota(s), ${this.getInteracoes(l.id).length} interação(ões), ${this.getTarefas(l.id).length} tarefa(s)</span>
+                                    <strong>${this._esc(l.nome)}</strong>${l.empresa ? ` <span style="color: var(--color-text-muted)">— ${this._esc(l.empresa)}</span>` : ''}
+                                    <span style="display:block;color: var(--color-text-muted);font-size:11px">${this._esc(l.email || 'sem e-mail')} · ${this.getStatusLabel(l.status)} · score ${l.score ?? 0} · ${this.getNotas(l.id).length} nota(s), ${this.getInteracoes(l.id).length} interação(ões), ${this.getTarefas(l.id).length} tarefa(s)</span>
                                 </span>
                                 ${li === 0 ? '<span style="color:#16a34a;font-size:11px;white-space:nowrap"><i class="ph ph-star"></i> manter</span>' : ''}
                             </label>
@@ -2974,7 +2974,7 @@ const CRM = {
                     <button class="crm-modal-close" onclick="this.closest('.crm-modal-overlay').remove()"><i class="ph ph-x"></i></button>
                 </div>
                 <div class="crm-modal-body" style="max-height:70vh;overflow-y:auto">
-                    <p style="font-size:12px;color:#64748b;margin-bottom:12px">Selecione o lead principal (será mantido). Os demais serão mesclados: campos vazios preenchidos, tags unidas e todo o histórico (notas, tarefas, interações, propostas) migrado para o principal.</p>
+                    <p style="font-size:12px;color: var(--color-text-muted);margin-bottom:12px">Selecione o lead principal (será mantido). Os demais serão mesclados: campos vazios preenchidos, tags unidas e todo o histórico (notas, tarefas, interações, propostas) migrado para o principal.</p>
                     ${corpo}
                 </div>
             </div>
@@ -3110,7 +3110,7 @@ const CRM = {
             <div style="display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:6px;cursor:pointer;font-size:13px" onmousedown="event.preventDefault();window.crm._inserirMention(${JSON.stringify(p.nome).replace(/"/g, '&quot;')})" onmouseover="this.style.background='#f1f5f9'" onmouseout="this.style.background=''">
                 <span style="width:22px;height:22px;border-radius:50%;background:#eef2ff;color:#4338ca;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700">${this._esc((p.nome || '?').charAt(0).toUpperCase())}</span>
                 <span style="flex:1">${this._esc(p.nome)}</span>
-                <span style="font-size:10px;color:#94a3b8">${this._esc(p.papel)}</span>
+                <span style="font-size:10px;color: var(--color-text-muted)">${this._esc(p.papel)}</span>
             </div>
         `).join('');
     },
@@ -3164,12 +3164,12 @@ const CRM = {
                     <div id="crm-automacoes-list">
                         ${automacoes.length === 0 ? '<div class="crm-empty"><p>Nenhuma automação configurada</p></div>' :
                             automacoes.map(a => `
-                                <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #e2e8f0;border-radius:8px;margin-bottom:8px;${a.ativo === 0 ? 'opacity:0.55;' : ''}">
+                                <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;border: 1px solid var(--color-border);border-radius:8px;margin-bottom:8px;${a.ativo === 0 ? 'opacity:0.55;' : ''}">
                                     <div style="flex:1;min-width:0">
                                         <div style="font-weight:600;font-size:13px">${this._esc(a.nome)} <span style="font-size:10px;background:#f5f3ff;color:#7c3aed;padding:1px 8px;border-radius:10px;margin-left:6px">${this._autoTriggerLabel(a)}</span></div>
-                                        <div style="font-size:11px;color:#64748b;margin-top:2px">${this._autoCondLabel(a.condicao)} → ${this._parseAcoes(a.acoes).length} ação(ões): ${this._parseAcoes(a.acoes).map(ac => this._autoAcaoLabel(ac)).join(', ') || '—'}</div>
+                                        <div style="font-size:11px;color: var(--color-text-muted);margin-top:2px">${this._autoCondLabel(a.condicao)} → ${this._parseAcoes(a.acoes).length} ação(ões): ${this._parseAcoes(a.acoes).map(ac => this._autoAcaoLabel(ac)).join(', ') || '—'}</div>
                                     </div>
-                                    <label style="display:flex;align-items:center;gap:4px;font-size:11px;color:#64748b;white-space:nowrap"><input type="checkbox" ${a.ativo !== 0 ? 'checked' : ''} onchange="window.crm._toggleAutomacao('${a.id}', this.checked)"> ativa</label>
+                                    <label style="display:flex;align-items:center;gap:4px;font-size:11px;color: var(--color-text-muted);white-space:nowrap"><input type="checkbox" ${a.ativo !== 0 ? 'checked' : ''} onchange="window.crm._toggleAutomacao('${a.id}', this.checked)"> ativa</label>
                                     <button class="btn btn-sm btn-danger" onclick="window.crm._deleteAutomacao('${a.id}')" title="Excluir"><i class="ph ph-trash"></i></button>
                                 </div>
                             `).join('')}
@@ -3225,7 +3225,7 @@ const CRM = {
                         </div>
                         <div class="crm-field" id="auto-trigger-extra"></div>
                     </div>
-                    <div style="border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin-bottom:12px">
+                    <div style="border: 1px solid var(--color-border);border-radius:8px;padding:10px 12px;margin-bottom:12px">
                         <label style="font-size:12px;font-weight:600">Condição (opcional)</label>
                         <div style="display:grid;grid-template-columns:1fr 90px 1fr;gap:8px;margin-top:6px">
                             <select id="auto-cond-campo" onchange="window.crm._autoCondChange()">
@@ -3246,7 +3246,7 @@ const CRM = {
                             <div id="auto-cond-valor-wrap"><input type="text" id="auto-cond-valor" placeholder="valor" disabled></div>
                         </div>
                     </div>
-                    <div style="border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin-bottom:12px">
+                    <div style="border: 1px solid var(--color-border);border-radius:8px;padding:10px 12px;margin-bottom:12px">
                         <label style="font-size:12px;font-weight:600">Ações *</label>
                         <div style="display:flex;gap:8px;margin:6px 0 10px">
                             <select id="auto-acao-tipo" style="flex:1">
@@ -3321,7 +3321,7 @@ const CRM = {
         else if (tipo === 'add_note') campos = `<input type="text" data-k="conteudo" placeholder="conteúdo da nota" style="flex:1;font-size:12px">`;
         else if (tipo === 'send_email') campos = templates.length === 0 ? '<span style="font-size:11px;color:#dc2626;flex:1">Nenhum template de e-mail cadastrado</span>' : `<select data-k="template_id" style="flex:1;font-size:12px">${templates.map(t => `<option value="${t.id}">${this._esc(t.nome)}</option>`).join('')}</select>`;
         else if (tipo === 'webhook') campos = `<input type="text" data-k="url" placeholder="https://..." style="flex:1;font-size:12px">`;
-        row.innerHTML = `<span style="font-size:11px;font-weight:600;color:#475569;white-space:nowrap">${labels[tipo] || tipo}:</span>${campos}<button class="btn btn-sm btn-danger" onclick="this.parentElement.remove()" style="padding:2px 6px"><i class="ph ph-x"></i></button>`;
+        row.innerHTML = `<span style="font-size:11px;font-weight:600;color: var(--color-text-secondary);white-space:nowrap">${labels[tipo] || tipo}:</span>${campos}<button class="btn btn-sm btn-danger" onclick="this.parentElement.remove()" style="padding:2px 6px"><i class="ph ph-x"></i></button>`;
         list.appendChild(row);
     },
 
@@ -3618,52 +3618,52 @@ const CRM = {
                     <i class="ph ph-warning-circle"></i> E-mail não configurado. Ajuste SMTP ou SendGrid em <strong>Configurações → E-mail CRM</strong> antes de enviar.
                 </div>
                 <div style="margin-bottom:12px">
-                    <label style="font-size:12px;font-weight:600;color:#374151">Template</label>
+                    <label style="font-size:12px;font-weight:600;color: var(--color-text-secondary)">Template</label>
                     <select id="email-template-select" class="form-control" style="width:100%;font-size:13px" onchange="window.crm._onTemplateChange('${lead.id}')">
                         <option value="">[Sem template]</option>
                         ${templates.map(t => `<option value="${t.id}">${this._esc(t.nome)}${t.categoria ? ` (${t.categoria})` : ''}</option>`).join('')}
                     </select>
                 </div>
                 <div style="margin-bottom:12px">
-                    <label style="font-size:12px;font-weight:600;color:#374151">Para <span style="color:#dc2626">*</span></label>
+                    <label style="font-size:12px;font-weight:600;color: var(--color-text-secondary)">Para <span style="color:#dc2626">*</span></label>
                     <input type="text" id="email-para" class="form-control" style="width:100%;font-size:13px"
                         value="${this._esc(lead.email || '')}" placeholder="email@exemplo.com, email2@exemplo.com">
                 </div>
                 <div style="margin-bottom:12px">
-                    <label style="font-size:12px;font-weight:600;color:#374151">Cc</label>
+                    <label style="font-size:12px;font-weight:600;color: var(--color-text-secondary)">Cc</label>
                     <input type="text" id="email-cc" class="form-control" style="width:100%;font-size:13px"
                         placeholder="cc@exemplo.com (opcional)">
                 </div>
                 <div style="margin-bottom:12px">
-                    <label style="font-size:12px;font-weight:600;color:#374151">Assunto <span style="color:#dc2626">*</span></label>
+                    <label style="font-size:12px;font-weight:600;color: var(--color-text-secondary)">Assunto <span style="color:#dc2626">*</span></label>
                     <input type="text" id="email-assunto" class="form-control" style="width:100%;font-size:13px"
                         placeholder="Assunto do e-mail" oninput="window.crm._updateEmailPreview()">
                 </div>
                 <div style="margin-bottom:12px">
-                    <label style="font-size:12px;font-weight:600;color:#374151">Corpo</label>
+                    <label style="font-size:12px;font-weight:600;color: var(--color-text-secondary)">Corpo</label>
                     <textarea id="email-corpo" class="form-control" style="width:100%;min-height:180px;font-size:13px;font-family:monospace"
                         placeholder="Escreva o corpo do e-mail ou selecione um template..."
                         oninput="window.crm._updateEmailPreview()"></textarea>
                 </div>
                 <div style="margin-bottom:12px">
-                    <label style="font-size:12px;font-weight:600;color:#374151">Anexos</label>
+                    <label style="font-size:12px;font-weight:600;color: var(--color-text-secondary)">Anexos</label>
                     <input type="file" id="email-attachments" class="form-control" style="font-size:13px" multiple onchange="window.crm._updateAttachmentsList()">
-                    <div id="email-attachments-list" style="font-size:12px;color:#6b7280;margin-top:4px"></div>
+                    <div id="email-attachments-list" style="font-size:12px;color: var(--color-text-muted);margin-top:4px"></div>
                 </div>
                 <div style="margin-bottom:12px;padding:8px 10px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:6px;font-size:12px;color:#166534">
                     <strong>Placeholders disponíveis:</strong>
-                    <code style="background:#e2e8f0;padding:1px 4px;border-radius:3px;font-size:11px">{{nome}}</code>
-                    <code style="background:#e2e8f0;padding:1px 4px;border-radius:3px;font-size:11px">{{empresa}}</code>
-                    <code style="background:#e2e8f0;padding:1px 4px;border-radius:3px;font-size:11px">{{cargo}}</code>
-                    <code style="background:#e2e8f0;padding:1px 4px;border-radius:3px;font-size:11px">{{email}}</code>
-                    <code style="background:#e2e8f0;padding:1px 4px;border-radius:3px;font-size:11px">{{telefone}}</code>
-                    <code style="background:#e2e8f0;padding:1px 4px;border-radius:3px;font-size:11px">{{celular}}</code>
-                    <code style="background:#e2e8f0;padding:1px 4px;border-radius:3px;font-size:11px">{{cidade}}</code>
-                    <code style="background:#e2e8f0;padding:1px 4px;border-radius:3px;font-size:11px">{{estado}}</code>
-                    <code style="background:#e2e8f0;padding:1px 4px;border-radius:3px;font-size:11px">{{vendedor}}</code>
-                    <code style="background:#e2e8f0;padding:1px 4px;border-radius:3px;font-size:11px">{{valor_estimado}}</code>
+                    <code style="background: var(--color-border);padding:1px 4px;border-radius:3px;font-size:11px">{{nome}}</code>
+                    <code style="background: var(--color-border);padding:1px 4px;border-radius:3px;font-size:11px">{{empresa}}</code>
+                    <code style="background: var(--color-border);padding:1px 4px;border-radius:3px;font-size:11px">{{cargo}}</code>
+                    <code style="background: var(--color-border);padding:1px 4px;border-radius:3px;font-size:11px">{{email}}</code>
+                    <code style="background: var(--color-border);padding:1px 4px;border-radius:3px;font-size:11px">{{telefone}}</code>
+                    <code style="background: var(--color-border);padding:1px 4px;border-radius:3px;font-size:11px">{{celular}}</code>
+                    <code style="background: var(--color-border);padding:1px 4px;border-radius:3px;font-size:11px">{{cidade}}</code>
+                    <code style="background: var(--color-border);padding:1px 4px;border-radius:3px;font-size:11px">{{estado}}</code>
+                    <code style="background: var(--color-border);padding:1px 4px;border-radius:3px;font-size:11px">{{vendedor}}</code>
+                    <code style="background: var(--color-border);padding:1px 4px;border-radius:3px;font-size:11px">{{valor_estimado}}</code>
                 </div>
-                <div id="email-preview" style="display:none;margin-bottom:12px;padding:10px;background:#fff;border:1px solid #e2e8f0;border-radius:6px;font-size:12px;max-height:150px;overflow-y:auto"></div>
+                <div id="email-preview" style="display:none;margin-bottom:12px;padding:10px;background: var(--color-bg-panel);border: 1px solid var(--color-border);border-radius:6px;font-size:12px;max-height:150px;overflow-y:auto"></div>
                 <div style="display:flex;gap:8px;align-items:center">
                     <button class="btn btn-primary" onclick="window.crm._enviarEmail('${lead.id}')">
                         <i class="ph ph-paper-plane-tilt"></i> Enviar
@@ -3671,14 +3671,14 @@ const CRM = {
                     <button class="btn btn-secondary" onclick="window.crm.abrirGerenciadorTemplates()">
                         <i class="ph ph-pencil"></i> Gerenciar Templates
                     </button>
-                    <span id="email-status" style="font-size:12px;color:#6b7280"></span>
+                    <span id="email-status" style="font-size:12px;color: var(--color-text-muted)"></span>
                 </div>
-                <div style="margin-top:24px;padding-top:16px;border-top:2px solid #e2e8f0">
+                <div style="margin-top:24px;padding-top:16px;border-top: 2px solid var(--color-border)">
                     <h4 style="margin:0 0 12px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px;">
                         <i class="ph ph-clock-counter-clockwise"></i> Histórico de E-mails
                     </h4>
                     <div id="crm-email-log-container" style="font-size:13px">
-                        <div style="text-align:center;padding:16px;color:#94a3b8">
+                        <div style="text-align:center;padding:16px;color: var(--color-text-muted)">
                             <i class="ph ph-spinner ph-spin" style="font-size:18px"></i>
                             <p style="font-size:12px;margin-top:6px">Carregando...</p>
                         </div>
@@ -3744,7 +3744,7 @@ const CRM = {
         const corpo = document.getElementById('email-corpo')?.value || '';
         if (corpo.trim()) {
             preview.style.display = 'block';
-            preview.innerHTML = '<strong style="font-size:11px;color:#6b7280">Prévia:</strong><br>' + corpo.replace(/\n/g, '<br>');
+            preview.innerHTML = '<strong style="font-size:11px;color: var(--color-text-muted)">Prévia:</strong><br>' + corpo.replace(/\n/g, '<br>');
         } else {
             preview.style.display = 'none';
         }
@@ -3857,7 +3857,7 @@ const CRM = {
             });
             const data = await res.json();
             if (!data.success || !data.data || data.data.length === 0) {
-                container.innerHTML = '<div style="text-align:center;padding:16px;color:#94a3b8;font-size:12px"><i class="ph ph-envelope-open"></i><p style="margin-top:6px">Nenhum e-mail enviado para este lead.</p></div>';
+                container.innerHTML = '<div style="text-align:center;padding:16px;color: var(--color-text-muted);font-size:12px"><i class="ph ph-envelope-open"></i><p style="margin-top:6px">Nenhum e-mail enviado para este lead.</p></div>';
                 return;
             }
             container.innerHTML = data.data.map(log => {
@@ -3866,31 +3866,31 @@ const CRM = {
                 const date = log.created_at ? new Date(log.created_at).toLocaleString('pt-BR') : '';
                 const preview = (log.body_preview || '').substring(0, 150);
                 return `
-                    <div style="padding:10px 12px;border:1px solid #e2e8f0;border-radius:6px;margin-bottom:6px;background:#fff">
+                    <div style="padding:10px 12px;border: 1px solid var(--color-border);border-radius:6px;margin-bottom:6px;background: var(--color-bg-panel)">
                         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
                             <div style="display:flex;align-items:center;gap:6px;font-weight:600;font-size:13px">
                                 <i class="ph ${statusIcon}" style="color:${statusColor};font-size:14px"></i>
                                 ${this._esc(log.subject || '(sem assunto)')}
                             </div>
-                            <span style="font-size:11px;color:#94a3b8">${date}</span>
+                            <span style="font-size:11px;color: var(--color-text-muted)">${date}</span>
                         </div>
-                        <div style="font-size:12px;color:#64748b">
+                        <div style="font-size:12px;color: var(--color-text-muted)">
                             Para: ${this._esc(log.to_email || '')}
                             ${log.cc ? ` | Cc: ${this._esc(log.cc)}` : ''}
-                            ${log.provider ? ` | <span style="font-size:10px;color:#94a3b8">via ${this._esc(log.provider)}</span>` : ''}
+                            ${log.provider ? ` | <span style="font-size:10px;color: var(--color-text-muted)">via ${this._esc(log.provider)}</span>` : ''}
                         </div>
                         <div style="font-size:11px;margin-top:3px">
                             ${log.opened_at
                                 ? `<span style="color:#16a34a"><i class="ph ph-eye"></i> Aberto em ${new Date(log.opened_at).toLocaleString('pt-BR')}${log.open_count > 1 ? ` (${log.open_count}x)` : ''}</span>`
                                 : log.status === 'sent'
-                                    ? `<span style="color:#94a3b8"><i class="ph ph-eye-slash"></i> Não aberto</span>`
+                                    ? `<span style="color: var(--color-text-muted)"><i class="ph ph-eye-slash"></i> Não aberto</span>`
                                     : ''}
                         </div>
                         ${preview ? `
-                        <div style="margin-top:4px;font-size:11px;color:#94a3b8;cursor:pointer" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='none'?'block':'none'">
+                        <div style="margin-top:4px;font-size:11px;color: var(--color-text-muted);cursor:pointer" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='none'?'block':'none'">
                             <i class="ph ph-caret-down"></i> Ver prévia
                         </div>
-                        <div style="display:none;margin-top:4px;padding:6px 8px;background:#f8fafc;border-radius:4px;font-size:11px;color:#475569;border:1px solid #e2e8f0;max-height:80px;overflow-y:auto">
+                        <div style="display:none;margin-top:4px;padding:6px 8px;background: var(--color-bg-app);border-radius:4px;font-size:11px;color: var(--color-text-secondary);border: 1px solid var(--color-border);max-height:80px;overflow-y:auto">
                             ${this._esc(preview)}
                         </div>` : ''}
                         ${log.status === 'failed' && log.error_message ? `<div style="margin-top:4px;font-size:11px;color:#dc2626"><i class="ph ph-warning"></i> ${this._esc(log.error_message)}</div>` : ''}
@@ -3932,12 +3932,12 @@ const CRM = {
     _renderTemplateList() {
         const templates = store.getState().crmEmailTemplates || [];
         if (templates.length === 0) {
-            return '<p style="font-size:13px;color:#6b7280;padding:16px 0">Nenhum template cadastrado. Clique em "Novo Template" para criar.</p>';
+            return '<p style="font-size:13px;color: var(--color-text-muted);padding:16px 0">Nenhum template cadastrado. Clique em "Novo Template" para criar.</p>';
         }
         return `
             <table style="width:100%;border-collapse:collapse;font-size:13px">
                 <thead>
-                    <tr style="background:#f8fafc;border-bottom:2px solid #e2e8f0">
+                    <tr style="background: var(--color-bg-app);border-bottom: 2px solid var(--color-border)">
                         <th style="padding:8px 12px;text-align:left">Nome</th>
                         <th style="padding:8px 12px;text-align:left">Assunto</th>
                         <th style="padding:8px 12px;text-align:left">Categoria</th>
@@ -3946,10 +3946,10 @@ const CRM = {
                 </thead>
                 <tbody>
                     ${templates.map(t => `
-                        <tr style="border-bottom:1px solid #e2e8f0">
+                        <tr style="border-bottom: 1px solid var(--color-border)">
                             <td style="padding:8px 12px;font-weight:600">${this._esc(t.nome)}</td>
-                            <td style="padding:8px 12px;color:#6b7280">${this._esc(t.assunto)}</td>
-                            <td style="padding:8px 12px"><span style="background:#e2e8f0;padding:2px 8px;border-radius:10px;font-size:11px">${this._esc(t.categoria || 'geral')}</span></td>
+                            <td style="padding:8px 12px;color: var(--color-text-muted)">${this._esc(t.assunto)}</td>
+                            <td style="padding:8px 12px"><span style="background: var(--color-border);padding:2px 8px;border-radius:10px;font-size:11px">${this._esc(t.categoria || 'geral')}</span></td>
                             <td style="padding:8px 12px;text-align:center">
                                 <button class="btn btn-sm btn-ghost" onclick="window.crm.abrirModalTemplateEditar('${t.id}')" title="Editar"><i class="ph ph-pencil"></i></button>
                                 <button class="btn btn-sm btn-ghost" onclick="window.crm._excluirTemplate('${t.id}')" title="Excluir" style="color:#dc2626"><i class="ph ph-trash"></i></button>
@@ -3985,11 +3985,11 @@ const CRM = {
                 </div>
                 <div class="crm-modal-body">
                     <div style="margin-bottom:12px">
-                        <label style="font-size:12px;font-weight:600;color:#374151">Nome <span style="color:#dc2626">*</span></label>
+                        <label style="font-size:12px;font-weight:600;color: var(--color-text-secondary)">Nome <span style="color:#dc2626">*</span></label>
                         <input type="text" id="tpl-nome" class="form-control" value="${this._esc(t.nome)}" placeholder="Ex: Follow-up Inicial">
                     </div>
                     <div style="margin-bottom:12px">
-                        <label style="font-size:12px;font-weight:600;color:#374151">Categoria</label>
+                        <label style="font-size:12px;font-weight:600;color: var(--color-text-secondary)">Categoria</label>
                         <select id="tpl-categoria" class="form-control">
                             <option value="geral" ${t.categoria === 'geral' ? 'selected' : ''}>Geral</option>
                             <option value="followup" ${t.categoria === 'followup' ? 'selected' : ''}>Follow-up</option>
@@ -3999,26 +3999,26 @@ const CRM = {
                         </select>
                     </div>
                     <div style="margin-bottom:12px">
-                        <label style="font-size:12px;font-weight:600;color:#374151">Assunto <span style="color:#dc2626">*</span></label>
+                        <label style="font-size:12px;font-weight:600;color: var(--color-text-secondary)">Assunto <span style="color:#dc2626">*</span></label>
                         <input type="text" id="tpl-assunto" class="form-control" value="${this._esc(t.assunto)}" placeholder="Assunto do e-mail">
                     </div>
                     <div style="margin-bottom:12px">
-                        <label style="font-size:12px;font-weight:600;color:#374151">Corpo (HTML)</label>
+                        <label style="font-size:12px;font-weight:600;color: var(--color-text-secondary)">Corpo (HTML)</label>
                         <textarea id="tpl-corpo" class="form-control" style="width:100%;min-height:200px;font-size:13px;font-family:monospace"
                             placeholder="Corpo do e-mail com suporte a HTML e placeholders...">${this._esc(t.corpo)}</textarea>
                     </div>
                     <div style="margin-bottom:12px;padding:8px 10px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:6px;font-size:12px;color:#166534">
                         <strong>Placeholders disponíveis:</strong>
-                        <code style="background:#e2e8f0;padding:1px 4px;border-radius:3px;font-size:11px">{{nome}}</code>
-                        <code style="background:#e2e8f0;padding:1px 4px;border-radius:3px;font-size:11px">{{empresa}}</code>
-                        <code style="background:#e2e8f0;padding:1px 4px;border-radius:3px;font-size:11px">{{cargo}}</code>
-                        <code style="background:#e2e8f0;padding:1px 4px;border-radius:3px;font-size:11px">{{email}}</code>
-                        <code style="background:#e2e8f0;padding:1px 4px;border-radius:3px;font-size:11px">{{telefone}}</code>
-                        <code style="background:#e2e8f0;padding:1px 4px;border-radius:3px;font-size:11px">{{celular}}</code>
-                        <code style="background:#e2e8f0;padding:1px 4px;border-radius:3px;font-size:11px">{{cidade}}</code>
-                        <code style="background:#e2e8f0;padding:1px 4px;border-radius:3px;font-size:11px">{{estado}}</code>
-                        <code style="background:#e2e8f0;padding:1px 4px;border-radius:3px;font-size:11px">{{vendedor}}</code>
-                        <code style="background:#e2e8f0;padding:1px 4px;border-radius:3px;font-size:11px">{{valor_estimado}}</code>
+                        <code style="background: var(--color-border);padding:1px 4px;border-radius:3px;font-size:11px">{{nome}}</code>
+                        <code style="background: var(--color-border);padding:1px 4px;border-radius:3px;font-size:11px">{{empresa}}</code>
+                        <code style="background: var(--color-border);padding:1px 4px;border-radius:3px;font-size:11px">{{cargo}}</code>
+                        <code style="background: var(--color-border);padding:1px 4px;border-radius:3px;font-size:11px">{{email}}</code>
+                        <code style="background: var(--color-border);padding:1px 4px;border-radius:3px;font-size:11px">{{telefone}}</code>
+                        <code style="background: var(--color-border);padding:1px 4px;border-radius:3px;font-size:11px">{{celular}}</code>
+                        <code style="background: var(--color-border);padding:1px 4px;border-radius:3px;font-size:11px">{{cidade}}</code>
+                        <code style="background: var(--color-border);padding:1px 4px;border-radius:3px;font-size:11px">{{estado}}</code>
+                        <code style="background: var(--color-border);padding:1px 4px;border-radius:3px;font-size:11px">{{vendedor}}</code>
+                        <code style="background: var(--color-border);padding:1px 4px;border-radius:3px;font-size:11px">{{valor_estimado}}</code>
                     </div>
                     <div style="display:flex;gap:8px;justify-content:flex-end">
                         <button class="btn btn-secondary" onclick="this.closest('.crm-modal-overlay').remove()">Cancelar</button>
@@ -4463,24 +4463,24 @@ const CRM = {
         return `
             <div id="crm-import-passo" data-passo="1">
                 <div style="margin-bottom:16px">
-                    <h4 style="font-size:14px;margin:0 0 4px;color:#374151">Passo 1 de 2 — Selecionar Arquivo</h4>
-                    <p style="font-size:12px;color:#6b7280;margin:0">Formatos aceitos: .csv (recomendado), .xlsx, .xls</p>
+                    <h4 style="font-size:14px;margin:0 0 4px;color: var(--color-text-secondary)">Passo 1 de 2 — Selecionar Arquivo</h4>
+                    <p style="font-size:12px;color: var(--color-text-muted);margin:0">Formatos aceitos: .csv (recomendado), .xlsx, .xls</p>
                 </div>
-                <div style="background:#f8fafc;border:2px dashed #cbd5e1;border-radius:8px;padding:40px;text-align:center;margin-bottom:16px">
-                    <i class="ph ph-file-csv" style="font-size:40px;color:#94a3b8;margin-bottom:12px"></i>
-                    <p style="font-size:14px;color:#374151;margin:0 0 4px">Arraste o arquivo aqui ou clique para selecionar</p>
-                    <p style="font-size:11px;color:#94a3b8;margin:0 0 16px">.csv, .xlsx, .xls — Máx 10MB</p>
-                    <label class="btn btn-secondary" style="background:#2563eb;color:#fff;border:none;cursor:pointer;padding:8px 20px">
+                <div style="background: var(--color-bg-app);border: 2px dashed var(--color-border-strong);border-radius:8px;padding:40px;text-align:center;margin-bottom:16px">
+                    <i class="ph ph-file-csv" style="font-size:40px;color: var(--color-text-muted);margin-bottom:12px"></i>
+                    <p style="font-size:14px;color: var(--color-text-secondary);margin:0 0 4px">Arraste o arquivo aqui ou clique para selecionar</p>
+                    <p style="font-size:11px;color: var(--color-text-muted);margin:0 0 16px">.csv, .xlsx, .xls — Máx 10MB</p>
+                    <label class="btn btn-secondary" style="background:#2563eb;color: var(--color-text-inverse);border:none;cursor:pointer;padding:8px 20px">
                         <i class="ph ph-folder-open"></i> Escolher Arquivo
                         <input type="file" id="crm-import-file" accept=".csv,.xlsx,.xls" style="display:none" onchange="window.crm._onImportFileSelected(this)">
                     </label>
                 </div>
                 <div id="crm-import-preview" style="display:none">
-                    <h5 style="font-size:13px;margin:0 0 8px;color:#374151">Pré-visualização (primeiras 5 linhas)</h5>
-                    <div style="overflow-x:auto;border:1px solid #e2e8f0;border-radius:6px">
+                    <h5 style="font-size:13px;margin:0 0 8px;color: var(--color-text-secondary)">Pré-visualização (primeiras 5 linhas)</h5>
+                    <div style="overflow-x:auto;border: 1px solid var(--color-border);border-radius:6px">
                         <table id="crm-import-table" style="width:100%;border-collapse:collapse;font-size:12px"></table>
                     </div>
-                    <p id="crm-import-count" style="font-size:12px;color:#6b7280;margin-top:8px"></p>
+                    <p id="crm-import-count" style="font-size:12px;color: var(--color-text-muted);margin-top:8px"></p>
                     <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px">
                         <button class="btn btn-primary" onclick="window.crm._proximoPassoMapping()">
                             Próximo <i class="ph ph-arrow-right"></i>
@@ -4504,8 +4504,8 @@ const CRM = {
             const table = document.getElementById('crm-import-table');
             if (table) {
                 table.innerHTML = `
-                    <thead><tr style="background:#f1f5f9">${headers.map(h => `<th style="padding:6px 10px;text-align:left;white-space:nowrap;font-weight:600;border-bottom:1px solid #e2e8f0">${this._esc(h)}</th>`).join('')}</tr></thead>
-                    <tbody>${preview.map(row => `<tr>${headers.map(h => `<td style="padding:6px 10px;border-bottom:1px solid #f1f5f9;white-space:nowrap">${this._esc(row[h] || '')}</td>`).join('')}</tr>`).join('')}</tbody>
+                    <thead><tr style="background: var(--color-bg-hover)">${headers.map(h => `<th style="padding:6px 10px;text-align:left;white-space:nowrap;font-weight:600;border-bottom: 1px solid var(--color-border)">${this._esc(h)}</th>`).join('')}</tr></thead>
+                    <tbody>${preview.map(row => `<tr>${headers.map(h => `<td style="padding:6px 10px;border-bottom: 1px solid var(--color-border);white-space:nowrap">${this._esc(row[h] || '')}</td>`).join('')}</tr>`).join('')}</tbody>
                 `;
             }
             const count = document.getElementById('crm-import-count');
@@ -4582,15 +4582,15 @@ const CRM = {
         return `
             <div id="crm-import-passo" data-passo="2">
                 <div style="margin-bottom:16px">
-                    <h4 style="font-size:14px;margin:0 0 4px;color:#374151">Passo 2 de 2 — Mapeamento de Colunas</h4>
-                    <p style="font-size:12px;color:#6b7280;margin:0">Associe as colunas do arquivo aos campos do CRM. <span style="color:#dc2626">*</span> = obrigatório</p>
+                    <h4 style="font-size:14px;margin:0 0 4px;color: var(--color-text-secondary)">Passo 2 de 2 — Mapeamento de Colunas</h4>
+                    <p style="font-size:12px;color: var(--color-text-muted);margin:0">Associe as colunas do arquivo aos campos do CRM. <span style="color:#dc2626">*</span> = obrigatório</p>
                 </div>
-                <div style="overflow-x:auto;border:1px solid #e2e8f0;border-radius:6px;margin-bottom:16px">
+                <div style="overflow-x:auto;border: 1px solid var(--color-border);border-radius:6px;margin-bottom:16px">
                     <table style="width:100%;border-collapse:collapse;font-size:13px">
-                        <thead><tr style="background:#f1f5f9"><th style="padding:8px 12px;text-align:left;border-bottom:1px solid #e2e8f0">Campo do CRM</th><th style="padding:8px 12px;text-align:left;border-bottom:1px solid #e2e8f0">Coluna do Arquivo</th></tr></thead>
+                        <thead><tr style="background: var(--color-bg-hover)"><th style="padding:8px 12px;text-align:left;border-bottom: 1px solid var(--color-border)">Campo do CRM</th><th style="padding:8px 12px;text-align:left;border-bottom: 1px solid var(--color-border)">Coluna do Arquivo</th></tr></thead>
                         <tbody>
                             ${this._getCamposImportaveis().map(c => `
-                                <tr style="border-bottom:1px solid #f1f5f9">
+                                <tr style="border-bottom: 1px solid var(--color-border)">
                                     <td style="padding:8px 12px;font-weight:${c.obrigatorio ? '700' : '400'}">${c.label}${c.obrigatorio ? ' <span style="color:#dc2626">*</span>' : ''}</td>
                                     <td style="padding:8px 12px">
                                         <select class="form-control" style="width:100%;font-size:12px" data-campo="${c.chave}" onchange="window.crm._onMappingChange(this)">
@@ -4677,8 +4677,8 @@ const CRM = {
             const table = document.getElementById('crm-import-table');
             if (table) {
                 table.innerHTML = `
-                    <thead><tr style="background:#f1f5f9">${headers.map(h => `<th style="padding:6px 10px;text-align:left;white-space:nowrap;font-weight:600;border-bottom:1px solid #e2e8f0">${this._esc(h)}</th>`).join('')}</tr></thead>
-                    <tbody>${preview.map(row => `<tr>${headers.map(h => `<td style="padding:6px 10px;border-bottom:1px solid #f1f5f9;white-space:nowrap">${this._esc(row[h] || '')}</td>`).join('')}</tr>`).join('')}</tbody>
+                    <thead><tr style="background: var(--color-bg-hover)">${headers.map(h => `<th style="padding:6px 10px;text-align:left;white-space:nowrap;font-weight:600;border-bottom: 1px solid var(--color-border)">${this._esc(h)}</th>`).join('')}</tr></thead>
+                    <tbody>${preview.map(row => `<tr>${headers.map(h => `<td style="padding:6px 10px;border-bottom: 1px solid var(--color-border);white-space:nowrap">${this._esc(row[h] || '')}</td>`).join('')}</tr>`).join('')}</tbody>
                 `;
             }
             document.getElementById('crm-import-preview').style.display = 'block';
@@ -4732,7 +4732,7 @@ const CRM = {
                 list.innerHTML = pendentes.map(nome => `
                     <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px">
                         <span style="font-size:12px;min-width:140px;font-weight:600">${this._esc(nome)}</span>
-                        <span style="font-size:11px;color:#6b7280">→</span>
+                        <span style="font-size:11px;color: var(--color-text-muted)">→</span>
                         <select class="form-control" style="font-size:12px;flex:1" data-vendedor-orig="${this._esc(nome)}">
                             <option value="">[Atribuir ao usuário logado]</option>
                             ${vendedores.map(v => `<option value="${v.id}">${this._esc(v.nome)}</option>`).join('')}
@@ -4745,7 +4745,7 @@ const CRM = {
 
         // Show loading
         const body = document.getElementById('crm-import-body');
-        if (body) body.innerHTML = '<div style="text-align:center;padding:40px"><i class="ph ph-spinner ph-spin" style="font-size:32px;color:#2563eb"></i><p style="margin-top:12px;color:#6b7280">Importando leads...</p></div>';
+        if (body) body.innerHTML = '<div style="text-align:center;padding:40px"><i class="ph ph-spinner ph-spin" style="font-size:32px;color:#2563eb"></i><p style="margin-top:12px;color: var(--color-text-muted)">Importando leads...</p></div>';
 
         const leadsExistentes = store.getState().crmLeads || [];
 
@@ -4835,7 +4835,7 @@ const CRM = {
             <div id="crm-import-passo" data-passo="3">
                 <div style="text-align:center;margin-bottom:24px">
                     <i class="ph ph-check-circle" style="font-size:48px;color:#16a34a;margin-bottom:12px"></i>
-                    <h4 style="font-size:16px;margin:0;color:#374151">Importação Concluída</h4>
+                    <h4 style="font-size:16px;margin:0;color: var(--color-text-secondary)">Importação Concluída</h4>
                 </div>
                 <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px">
                     <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:16px;text-align:center">
@@ -4846,9 +4846,9 @@ const CRM = {
                         <div style="font-size:28px;font-weight:700;color:#a16207">${stats.atualizados}</div>
                         <div style="font-size:12px;color:#854d0e">Atualizados</div>
                     </div>
-                    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:16px;text-align:center">
-                        <div style="font-size:28px;font-weight:700;color:#64748b">${stats.pulados}</div>
-                        <div style="font-size:12px;color:#64748b">Pulados</div>
+                    <div style="background: var(--color-bg-app);border: 1px solid var(--color-border);border-radius:8px;padding:16px;text-align:center">
+                        <div style="font-size:28px;font-weight:700;color: var(--color-text-muted)">${stats.pulados}</div>
+                        <div style="font-size:12px;color: var(--color-text-muted)">Pulados</div>
                     </div>
                     <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:16px;text-align:center">
                         <div style="font-size:28px;font-weight:700;color:#dc2626">${stats.erros.length}</div>
@@ -4857,7 +4857,7 @@ const CRM = {
                 </div>
                 ${stats.erros.length > 0 ? `
                     <div style="margin-bottom:16px">
-                        <button class="btn btn-sm" style="background:#dc2626;color:#fff;border:none" onclick="window.crm._baixarRelatorioErros()">
+                        <button class="btn btn-sm" style="background:#dc2626;color: var(--color-text-inverse);border:none" onclick="window.crm._baixarRelatorioErros()">
                             <i class="ph ph-download"></i> Baixar relatório de erros (.csv)
                         </button>
                     </div>

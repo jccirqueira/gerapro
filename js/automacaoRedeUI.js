@@ -50,7 +50,7 @@ const ArquiteturaRedeUI = {
     const hasControllers = controllers.length > 0;
 
     container.innerHTML = `
-      <div style="height: 100%; display: flex; flex-direction: column; background: rgb(250, 250, 250); border-radius: 8px; overflow: hidden;">
+      <div style="height: 100%; display: flex; flex-direction: column;background: var(--color-bg-app); border-radius: 8px; overflow: hidden;">
         <div class="module-header-sticky">
           <div>
             <h2>
@@ -72,11 +72,11 @@ const ArquiteturaRedeUI = {
   _renderNoControllers() {
     return `
       <div class="card" style="padding: 40px; text-align: center;">
-        <div style="font-size: 48px; color: #94a3b8; margin-bottom: 16px;">
+        <div style="font-size: 48px;color: var(--color-text-muted); margin-bottom: 16px;">
           <i class="ph ph-network-slash"></i>
         </div>
-        <h3 style="color: #475569; margin-bottom: 8px;">Nenhum Controlador Encontrado</h3>
-        <p style="color: #94a3b8; max-width: 500px; margin: 0 auto;">
+        <h3 style="color: var(--color-text-secondary); margin-bottom: 8px;">Nenhum Controlador Encontrado</h3>
+        <p style="color: var(--color-text-muted); max-width: 500px; margin: 0 auto;">
           Para gerar a arquitetura de rede, adicione equipamentos do tipo <strong>PLC</strong> ou <strong>REM</strong>
           à Proposta Técnica ativa, configure a Lista de I/O de cada um, e então retorne a este módulo.
         </p>
@@ -109,16 +109,16 @@ const ArquiteturaRedeUI = {
     return `
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
         <div class="card" style="padding: 20px;">
-          <h4 style="margin: 0 0 16px; font-size: 14px; font-weight: 700; color: #334155;">
+          <h4 style="margin: 0 0 16px; font-size: 14px; font-weight: 700;color: var(--color-text-secondary);">
             <i class="ph ph-info" style="margin-right: 6px;"></i> Controladores Detectados
           </h4>
           <div style="margin-bottom: 12px;">${ctrlList}</div>
-          <div style="font-size: 13px; color: #64748b;">
-            <div style="display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid #f1f5f9;">
+          <div style="font-size: 13px;color: var(--color-text-muted);">
+            <div style="display: flex; justify-content: space-between; padding: 4px 0;border-bottom: 1px solid var(--color-border);">
               <span>Total de Controladores:</span>
               <strong>${controllers.length}</strong>
             </div>
-            <div style="display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid #f1f5f9;">
+            <div style="display: flex; justify-content: space-between; padding: 4px 0;border-bottom: 1px solid var(--color-border);">
               <span>Total de Pontos I/O:</span>
               <strong>${totalIO}</strong>
             </div>
@@ -126,7 +126,7 @@ const ArquiteturaRedeUI = {
         </div>
 
         <div class="card" style="padding: 20px;">
-          <h4 style="margin: 0 0 16px; font-size: 14px; font-weight: 700; color: #334155;">
+          <h4 style="margin: 0 0 16px; font-size: 14px; font-weight: 700;color: var(--color-text-secondary);">
             <i class="ph ph-sliders" style="margin-right: 6px;"></i> Parâmetros da Rede
           </h4>
           <form id="form-rede-params">
@@ -195,15 +195,15 @@ const ArquiteturaRedeUI = {
               </div>
             </div>
 
-            <div style="margin-top: 16px; padding-top: 12px; border-top: 1px solid #e2e8f0;">
-              <h5 style="margin: 0 0 12px; font-size: 13px; font-weight: 700; color: #334155;">
+            <div style="margin-top: 16px; padding-top: 12px;border-top: 1px solid var(--color-border);">
+              <h5 style="margin: 0 0 12px; font-size: 13px; font-weight: 700;color: var(--color-text-secondary);">
                 <i class="ph ph-gear" style="margin-right: 6px;"></i> Opções Avançadas PROFINET
-                <span style="font-weight: 400; font-size: 11px; color: #94a3b8;"> (visível apenas com PROFINET)</span>
+                <span style="font-weight: 400; font-size: 11px;color: var(--color-text-muted);"> (visível apenas com PROFINET)</span>
               </h5>
               <div id="profinet-advanced-opts" style="display: none; grid-template-columns: 1fr 1fr 1fr; gap: 12px;">
                 <div class="form-group">
                   <label class="form-label" title="Define o conjunto de funcionalidades do dispositivo PROFINET. CC-A: básico, CC-B: com diagnóstico SNMP, CC-C: IRT para motion control, CC-D: TSN Gigabit.">
-                    Classe de Conformidade <i class="ph ph-question" style="font-size: 11px; color: #94a3b8;"></i>
+                    Classe de Conformidade <i class="ph ph-question" style="font-size: 11px;color: var(--color-text-muted);"></i>
                   </label>
                   <select id="rp-cc" class="form-control">
                     <option value="">—— Selecione ——</option>
@@ -215,7 +215,7 @@ const ArquiteturaRedeUI = {
                 </div>
                 <div class="form-group">
                   <label class="form-label" title="RT: tempo real padrão 1-10ms. IRT: isócrono com jitter &lt;1μs, requer CC-C.">
-                    Tempo Real <i class="ph ph-question" style="font-size: 11px; color: #94a3b8;"></i>
+                    Tempo Real <i class="ph ph-question" style="font-size: 11px;color: var(--color-text-muted);"></i>
                   </label>
                   <select id="rp-rt" class="form-control">
                     <option value="">—— Selecione ——</option>
@@ -225,7 +225,7 @@ const ArquiteturaRedeUI = {
                 </div>
                 <div class="form-group">
                   <label class="form-label" title="MRP: recuperação &lt;200ms em anel. MRPD: duplicação de frames, 0ms de perda.">
-                    Redundância <i class="ph ph-question" style="font-size: 11px; color: #94a3b8;"></i>
+                    Redundância <i class="ph ph-question" style="font-size: 11px;color: var(--color-text-muted);"></i>
                   </label>
                   <select id="rp-redundancy" class="form-control">
                     <option value="">—— Selecione ——</option>
@@ -235,7 +235,7 @@ const ArquiteturaRedeUI = {
                 </div>
                 <div class="form-group">
                   <label class="form-label" title="Tipo de cabo industrial PROFINET (A: fixo, B: flexível, C: altamente flexível, R: robótica).">
-                    Tipo de Cabo Industrial <i class="ph ph-question" style="font-size: 11px; color: #94a3b8;"></i>
+                    Tipo de Cabo Industrial <i class="ph ph-question" style="font-size: 11px;color: var(--color-text-muted);"></i>
                   </label>
                   <select id="rp-cable-type" class="form-control">
                     <option value="">—— Selecione ——</option>
@@ -247,7 +247,7 @@ const ArquiteturaRedeUI = {
                 </div>
                 <div class="form-group">
                   <label class="form-label" title="Conector para dispositivos de campo. M12 para ambiente IP65/67, RJ45 para painel.">
-                    Conector de Campo <i class="ph ph-question" style="font-size: 11px; color: #94a3b8;"></i>
+                    Conector de Campo <i class="ph ph-question" style="font-size: 11px;color: var(--color-text-muted);"></i>
                   </label>
                   <select id="rp-connector" class="form-control">
                     <option value="">—— Selecione ——</option>
@@ -260,11 +260,11 @@ const ArquiteturaRedeUI = {
                 <div style="display: flex; align-items: flex-end; padding-bottom: 6px;">
                   <label style="display: flex; align-items: center; gap: 6px; font-size: 13px; cursor: pointer;" title="Inclui SIMOCODE pro V PN, SIRIUS 3RW55, SINAMICS G120/S120, ET 200SP como dispositivos de campo no barramento.">
                     <input type="checkbox" id="rp-siemens-devices"> Dispositivos Siemens
-                    <i class="ph ph-question" style="font-size: 11px; color: #94a3b8;"></i>
+                    <i class="ph ph-question" style="font-size: 11px;color: var(--color-text-muted);"></i>
                   </label>
                   <label style="display: flex; align-items: center; gap: 6px; font-size: 13px; cursor: pointer; margin-left: 16px;" title="Perfil PROFIsafe para segurança funcional (SIL 3) sobre o mesmo cabo PROFINET.">
                     <input type="checkbox" id="rp-profisafe"> PROFIsafe (Segurança)
-                    <i class="ph ph-question" style="font-size: 11px; color: #94a3b8;"></i>
+                    <i class="ph ph-question" style="font-size: 11px;color: var(--color-text-muted);"></i>
                   </label>
                 </div>
               </div>
@@ -377,7 +377,7 @@ const ArquiteturaRedeUI = {
 
     try {
       container.innerHTML = `
-      <div style="height: 100%; display: flex; flex-direction: column; background: rgb(250, 250, 250); border-radius: 8px; overflow: hidden;">
+      <div style="height: 100%; display: flex; flex-direction: column;background: var(--color-bg-app); border-radius: 8px; overflow: hidden;">
         <div class="module-header-sticky">
           <div>
             <h2>
@@ -413,7 +413,7 @@ const ArquiteturaRedeUI = {
 
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
             <div class="card" style="padding: 0; overflow: hidden;">
-              <div style="padding: 12px 16px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 6px;">
+              <div style="padding: 12px 16px;background: var(--color-bg-app);border-bottom: 1px solid var(--color-border); font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 6px;">
                 <i class="ph ph-sitemap"></i> Topologia — Nível de Campo
               </div>
               <div style="padding: 16px;">
@@ -421,7 +421,7 @@ const ArquiteturaRedeUI = {
               </div>
             </div>
             <div class="card" style="padding: 0; overflow: hidden;">
-              <div style="padding: 12px 16px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 6px;">
+              <div style="padding: 12px 16px;background: var(--color-bg-app);border-bottom: 1px solid var(--color-border); font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 6px;">
                 <i class="ph ph-cpu"></i> Topologia — Nível de Célula
               </div>
               <div style="padding: 16px;">
@@ -432,26 +432,26 @@ const ArquiteturaRedeUI = {
           ${nivelGestao ? this._renderGestaoLevel(nivelGestao) : ''}
 
           <div class="card" style="padding: 0; overflow: hidden;">
-            <div style="padding: 12px 16px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 6px;">
+            <div style="padding: 12px 16px;background: var(--color-bg-app);border-bottom: 1px solid var(--color-border); font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 6px;">
               <i class="ph ph-git-branch"></i> Diagrama de Topologia
               <div style="margin-left: auto; display: flex; gap: 6px;">
-                <button class="btn btn-sm btn-ghost" onclick="app.automacaoRede.exportTopologySVG()" style="border: 1px solid #cbd5e1;">
+                <button class="btn btn-sm btn-ghost" onclick="app.automacaoRede.exportTopologySVG()" style="border: 1px solid var(--color-border-strong);">
                   <i class="ph ph-download"></i> SVG
                 </button>
-                <button class="btn btn-sm btn-ghost" onclick="app.automacaoRede.exportTopologyDXF()" style="border: 1px solid #cbd5e1;">
+                <button class="btn btn-sm btn-ghost" onclick="app.automacaoRede.exportTopologyDXF()" style="border: 1px solid var(--color-border-strong);">
                   <i class="ph ph-download"></i> DXF
                 </button>
               </div>
             </div>
-            <div id="topology-diagram-container" style="padding: 16px; background: white; overflow-x: auto;">
+            <div id="topology-diagram-container" style="padding: 16px;background: var(--color-bg-panel); overflow-x: auto;">
               ${topologySVG}
             </div>
           </div>
 
           <div class="card" style="padding: 0; overflow: hidden;">
-            <div style="padding: 12px 16px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 6px;">
+            <div style="padding: 12px 16px;background: var(--color-bg-app);border-bottom: 1px solid var(--color-border); font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 6px;">
               <i class="ph ph-package"></i> Lista de Materiais de Rede
-              <span style="margin-left: auto; font-weight: 400; font-size: 12px; color: #64748b;">
+              <span style="margin-left: auto; font-weight: 400; font-size: 12px;color: var(--color-text-muted);">
                 Custo Estimado: <strong style="color: var(--color-primary);">R$ ${(bom.custoEstimadoTotal || 0).toLocaleString()}</strong>
               </span>
             </div>
@@ -467,13 +467,13 @@ const ArquiteturaRedeUI = {
           ${bom.fichasTecnicas && bom.fichasTecnicas.length > 0 ? this._renderFichasTecnicas(bom.fichasTecnicas) : ''}
 
           <div class="card" style="padding: 0; overflow: hidden;">
-            <div style="padding: 12px 16px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 6px;">
+            <div style="padding: 12px 16px;background: var(--color-bg-app);border-bottom: 1px solid var(--color-border); font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 6px;">
               <i class="ph ph-file-text"></i> Memorial Descritivo Técnico
               <button class="btn btn-sm btn-ghost" onclick="app.automacaoRede.copyMemorial()" style="margin-left: auto;">
                 <i class="ph ph-copy"></i> Copiar
               </button>
             </div>
-            <div style="padding: 20px; font-size: 13px; line-height: 1.6; font-family: 'Courier New', monospace; white-space: pre-wrap; background: #fafafa; max-height: 500px; overflow-y: auto;">
+            <div style="padding: 20px; font-size: 13px; line-height: 1.6; font-family: 'Courier New', monospace; white-space: pre-wrap;background: var(--color-bg-app); max-height: 500px; overflow-y: auto;">
               ${memorial}
             </div>
           </div>
@@ -488,18 +488,18 @@ const ArquiteturaRedeUI = {
 
   _renderFieldbus(nivelCampo) {
     if (!nivelCampo || !nivelCampo.barramentos || nivelCampo.barramentos.length === 0) {
-      return '<div style="color: #94a3b8;">Nenhum barramento de campo configurado.</div>';
+      return '<div style="color: var(--color-text-muted);">Nenhum barramento de campo configurado.</div>';
     }
 
     return nivelCampo.barramentos.map(fb => `
-      <div style="margin-bottom: 16px; padding: 12px; background: #f1f5f9; border-radius: 6px;">
+      <div style="margin-bottom: 16px; padding: 12px;background: var(--color-bg-hover); border-radius: 6px;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
           <strong style="font-size: 14px;">${fb.mestre}</strong>
-          <span style="font-size: 11px; background: #e2e8f0; padding: 2px 8px; border-radius: 10px;">
+          <span style="font-size: 11px;background: var(--color-border); padding: 2px 8px; border-radius: 10px;">
             ${fb.protocolo}
           </span>
         </div>
-        <div style="font-size: 12px; color: #64748b; display: grid; grid-template-columns: 1fr 1fr; gap: 4px;">
+        <div style="font-size: 12px;color: var(--color-text-muted); display: grid; grid-template-columns: 1fr 1fr; gap: 4px;">
           <span>Nós: <strong>${fb.nos}</strong> / ${fb.maximoPermitido} máx</span>
           <span>Dist. máx: ${fb.distanciaMaxima}m</span>
         </div>
@@ -511,12 +511,12 @@ const ArquiteturaRedeUI = {
           <div style="margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px;">
             ${fb.dispositivosCampo.slice(0, 10).map(d => {
               const isSiemens = d.fabricante === 'Siemens' || d.siemensImage;
-              return `<span style="background: white; border: 1px solid #e2e8f0; padding: 2px 8px; border-radius: 4px; font-size: 11px; display: inline-flex; align-items: center; gap: 4px;">
+              return `<span style="background: var(--color-bg-panel);border: 1px solid var(--color-border); padding: 2px 8px; border-radius: 4px; font-size: 11px; display: inline-flex; align-items: center; gap: 4px;">
                 ${isSiemens ? '<span style="color:#009999;font-weight:700;font-size:9px;">◈</span>' : ''}
                 ${d.tag}
               </span>`;
             }).join('')}
-            ${fb.dispositivosCampo.length > 10 ? `<span style="font-size: 11px; color: #64748b;">...+${fb.dispositivosCampo.length - 10} mais</span>` : ''}
+            ${fb.dispositivosCampo.length > 10 ? `<span style="font-size: 11px;color: var(--color-text-muted);">...+${fb.dispositivosCampo.length - 10} mais</span>` : ''}
           </div>
           ${fb.dispositivosCampo.some(d => d.fabricante === 'Siemens' || d.siemensImage)
             ? `<div style="margin-top: 6px; font-size: 10px; color: #009999; font-weight: 600;">◈ Marcados com ◈ são dispositivos Siemens com PROFINET nativo</div>`
@@ -530,7 +530,7 @@ const ArquiteturaRedeUI = {
   },
 
 _renderCellLevel(nivelCelula) {
-    if (!nivelCelula) return '<div style="color: #94a3b8;">Nível de célula não configurado.</div>';
+    if (!nivelCelula) return '<div style="color: var(--color-text-muted);">Nível de célula não configurado.</div>';
 
     const topoLabel = nivelCelula.topologia === 'ring' ? 'Anel MRP' :
       nivelCelula.topologia === 'star' ? 'Estrela' :
@@ -539,48 +539,48 @@ _renderCellLevel(nivelCelula) {
       nivelCelula.topologia === 'mesh' ? 'Malha Parcial' : nivelCelula.topologia;
 
     const badges = [];
-    if (nivelCelula.conformanceClass) badges.push(`<span style="background:#7c3aed;color:white;padding:1px 6px;border-radius:8px;font-size:10px;font-weight:600;">${nivelCelula.conformanceClass}</span>`);
-    if (nivelCelula.profinetRealTime) badges.push(`<span style="background:#0d9488;color:white;padding:1px 6px;border-radius:8px;font-size:10px;font-weight:600;">${nivelCelula.profinetRealTime}</span>`);
-    if (nivelCelula.profinetRedundancy) badges.push(`<span style="background:#059669;color:white;padding:1px 6px;border-radius:8px;font-size:10px;font-weight:600;">${nivelCelula.profinetRedundancy}</span>`);
-    if (nivelCelula.hasPROFIsafe) badges.push(`<span style="background:#dc2626;color:white;padding:1px 6px;border-radius:8px;font-size:10px;font-weight:600;">PROFIsafe</span>`);
+    if (nivelCelula.conformanceClass) badges.push(`<span style="background:#7c3aed;color: var(--color-text-inverse);padding:1px 6px;border-radius:8px;font-size:10px;font-weight:600;">${nivelCelula.conformanceClass}</span>`);
+    if (nivelCelula.profinetRealTime) badges.push(`<span style="background:#0d9488;color: var(--color-text-inverse);padding:1px 6px;border-radius:8px;font-size:10px;font-weight:600;">${nivelCelula.profinetRealTime}</span>`);
+    if (nivelCelula.profinetRedundancy) badges.push(`<span style="background:#059669;color: var(--color-text-inverse);padding:1px 6px;border-radius:8px;font-size:10px;font-weight:600;">${nivelCelula.profinetRedundancy}</span>`);
+    if (nivelCelula.hasPROFIsafe) badges.push(`<span style="background:#dc2626;color: var(--color-text-inverse);padding:1px 6px;border-radius:8px;font-size:10px;font-weight:600;">PROFIsafe</span>`);
     const badgesHTML = badges.length > 0 ? `<div style="margin-bottom: 6px;">${badges.join(' ')}</div>` : '';
 
     return `
       <div style="margin-bottom: 12px;">
-        <div style="font-size: 12px; color: #64748b; margin-bottom: 8px;">
+        <div style="font-size: 12px;color: var(--color-text-muted); margin-bottom: 8px;">
           <span style="background: #dbeafe; padding: 2px 8px; border-radius: 10px; font-weight: 600;">${nivelCelula.protocolo || 'PROFINET'}</span>
           <span style="margin-left: 6px;">${nivelCelula.velocidade || '100 Mbps'}</span>
         </div>
         ${badgesHTML}
-        <div style="font-size: 12px; color: #64748b;">
+        <div style="font-size: 12px;color: var(--color-text-muted);">
           Topologia: <strong>${topoLabel}</strong>
           &nbsp;|&nbsp; Meio: <strong>${nivelCelula.meioFisico || 'STP CAT6'}</strong>
         </div>
       </div>
 
-      <div style="font-weight: 600; font-size: 13px; margin-bottom: 8px; color: #334155;">
+      <div style="font-weight: 600; font-size: 13px; margin-bottom: 8px;color: var(--color-text-secondary);">
         Controladores (${nivelCelula.controladores.length})
       </div>
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 12px;">
         ${nivelCelula.controladores.map(c => `
           <div style="background: #ede9fe; padding: 8px 12px; border-radius: 6px; font-size: 12px;">
             <strong>${c.tag}</strong>
-            <span style="color: #64748b;"> (${c.tipo})</span>
-            <div style="color: #475569; margin-top: 2px;">
+            <span style="color: var(--color-text-muted);"> (${c.tipo})</span>
+            <div style="color: var(--color-text-secondary); margin-top: 2px;">
               DI:${c.io.DI} DO:${c.io.DO} AI:${c.io.AI} AO:${c.io.AO}
             </div>
           </div>
         `).join('')}
       </div>
 
-      <div style="font-weight: 600; font-size: 13px; margin-bottom: 6px; color: #334155;">
+      <div style="font-weight: 600; font-size: 13px; margin-bottom: 6px;color: var(--color-text-secondary);">
         Switches Industriais
       </div>
       ${nivelCelula.switches.map(s => {
-        const nivelTag = s.nivel === 'core' ? '<span style="background:#7c3aed;color:white;padding:1px 6px;border-radius:8px;font-size:10px;">CORE</span>' :
-          s.nivel === 'access' ? '<span style="background:#059669;color:white;padding:1px 6px;border-radius:8px;font-size:10px;">ACCESS</span>' : '';
+        const nivelTag = s.nivel === 'core' ? '<span style="background:#7c3aed;color: var(--color-text-inverse);padding:1px 6px;border-radius:8px;font-size:10px;">CORE</span>' :
+          s.nivel === 'access' ? '<span style="background:#059669;color: var(--color-text-inverse);padding:1px 6px;border-radius:8px;font-size:10px;">ACCESS</span>' : '';
         return `
-        <div style="background: #f1f5f9; padding: 8px 12px; border-radius: 6px; font-size: 12px; margin-bottom: 4px; display:flex;align-items:center;gap:8px;">
+        <div style="background: var(--color-bg-hover); padding: 8px 12px; border-radius: 6px; font-size: 12px; margin-bottom: 4px; display:flex;align-items:center;gap:8px;">
           <strong>${s.quantidade}x</strong>
           <span>${s.descricao}</span>
           ${nivelTag}
@@ -595,7 +595,7 @@ _renderCellLevel(nivelCelula) {
     if (!nivelGestao || !nivelGestao.habilitado) {
       return `
         <div class="card" style="padding: 16px; margin-top: -8px;">
-          <div style="font-size:13px;color:#94a3b8;"><i class="ph ph-cloud-slash"></i> Nível de Gestão / IIoT não habilitado</div>
+          <div style="font-size:13px;color: var(--color-text-muted);"><i class="ph ph-cloud-slash"></i> Nível de Gestão / IIoT não habilitado</div>
         </div>
       `;
     }
@@ -603,20 +603,20 @@ _renderCellLevel(nivelCelula) {
     const dispositivos = nivelGestao.dispositivos || [];
     return `
       <div class="card" style="padding: 0; overflow: hidden; margin-top: -8px;">
-        <div style="padding: 12px 16px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 6px;">
+        <div style="padding: 12px 16px;background: var(--color-bg-app);border-bottom: 1px solid var(--color-border); font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 6px;">
           <i class="ph ph-cloud"></i> Topologia — Nível de Gestão / IIoT
-          <span style="margin-left:auto;font-weight:400;font-size:12px;color:#64748b;">${protocolos.join(' | ')}</span>
+          <span style="margin-left:auto;font-weight:400;font-size:12px;color: var(--color-text-muted);">${protocolos.join(' | ')}</span>
         </div>
         <div style="padding: 16px;">
           ${dispositivos.map(d => `
-            <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #f1f5f9;">
-              <div style="width:32px;height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;color:white;font-size:14px;
+            <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom: 1px solid var(--color-border);">
+              <div style="width:32px;height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;color: var(--color-text-inverse);font-size:14px;
                 ${d.tipo === 'firewall' ? 'background:#dc2626;' : d.tipo === 'roteador' ? 'background:#7c3aed;' : d.tipo === 'access-point' ? 'background:#0d9488;' : d.tipo === 'gateway' ? 'background:#d97706;' : 'background:#4f46e5;'}">
                 <i class="ph ${d.tipo === 'firewall' ? 'ph-shield-check' : d.tipo === 'roteador' ? 'ph-wifi-high' : d.tipo === 'access-point' ? 'ph-wifi' : 'ph-arrows-left-right'}"></i>
               </div>
               <div>
-                <div style="font-weight:600;font-size:13px;color:#334155;">${d.label || d.tipo}</div>
-                <div style="font-size:11px;color:#64748b;">${d.tag}${d.descricao ? ' — ' + d.descricao : ''}${d.protocolo ? ' (' + d.protocolo + ')' : ''}</div>
+                <div style="font-weight:600;font-size:13px;color: var(--color-text-secondary);">${d.label || d.tipo}</div>
+                <div style="font-size:11px;color: var(--color-text-muted);">${d.tag}${d.descricao ? ' — ' + d.descricao : ''}${d.protocolo ? ' (' + d.protocolo + ')' : ''}</div>
               </div>
             </div>
           `).join('')}
@@ -634,16 +634,16 @@ _renderCellLevel(nivelCelula) {
     };
     return `
       <div class="card" style="padding: 0; overflow: hidden;">
-        <div style="padding: 12px 16px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 6px;">
+        <div style="padding: 12px 16px;background: var(--color-bg-app);border-bottom: 1px solid var(--color-border); font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 6px;">
           <i class="ph ph-check-circle"></i> Conformidade Normativa
         </div>
         <div style="padding: 16px;">
           ${conformidade.map(c => `
-            <div style="display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid #f1f5f9;">
+            <div style="display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom: 1px solid var(--color-border);">
               <div style="flex-shrink:0;">${badgeMap[c.status] || badgeMap.info}</div>
               <div>
-                <div style="font-weight:600;font-size:13px;color:#334155;">${c.norma}</div>
-                <div style="font-size:12px;color:#64748b;margin-top:2px;">${c.mensagem}</div>
+                <div style="font-weight:600;font-size:13px;color: var(--color-text-secondary);">${c.norma}</div>
+                <div style="font-size:12px;color: var(--color-text-muted);margin-top:2px;">${c.mensagem}</div>
               </div>
             </div>
           `).join('')}
@@ -657,25 +657,25 @@ _renderCellLevel(nivelCelula) {
     const { vlans, dispositivos } = enderecamentoIP;
     return `
       <div class="card" style="padding: 0; overflow: hidden;">
-        <div style="padding: 12px 16px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 6px;">
+        <div style="padding: 12px 16px;background: var(--color-bg-app);border-bottom: 1px solid var(--color-border); font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 6px;">
           <i class="ph ph-globe"></i> Plano de Endereçamento IP
         </div>
         <div style="padding: 16px;">
           ${vlans && vlans.length > 0 ? `
-          <div style="font-weight:600;font-size:12px;color:#334155;margin-bottom:8px;">VLANs</div>
+          <div style="font-weight:600;font-size:12px;color: var(--color-text-secondary);margin-bottom:8px;">VLANs</div>
           <div class="table-container" style="margin-bottom:16px;">
             <table style="width:100%;font-size:12px;border-collapse:collapse;">
               <thead>
-                <tr style="background:#f1f5f9;">
-                  <th style="padding:6px 8px;text-align:left;border-bottom:2px solid #e2e8f0;">Nome</th>
-                  <th style="padding:6px 8px;text-align:center;border-bottom:2px solid #e2e8f0;">VLAN ID</th>
-                  <th style="padding:6px 8px;text-align:left;border-bottom:2px solid #e2e8f0;">Sub-rede</th>
-                  <th style="padding:6px 8px;text-align:left;border-bottom:2px solid #e2e8f0;">Gateway</th>
+                <tr style="background: var(--color-bg-hover);">
+                  <th style="padding:6px 8px;text-align:left;border-bottom: 2px solid var(--color-border);">Nome</th>
+                  <th style="padding:6px 8px;text-align:center;border-bottom: 2px solid var(--color-border);">VLAN ID</th>
+                  <th style="padding:6px 8px;text-align:left;border-bottom: 2px solid var(--color-border);">Sub-rede</th>
+                  <th style="padding:6px 8px;text-align:left;border-bottom: 2px solid var(--color-border);">Gateway</th>
                 </tr>
               </thead>
               <tbody>
                 ${vlans.map(v => `
-                  <tr style="border-bottom:1px solid #f1f5f9;">
+                  <tr style="border-bottom: 1px solid var(--color-border);">
                     <td style="padding:4px 8px;font-weight:600;">${v.nome}</td>
                     <td style="padding:4px 8px;text-align:center;">${v.vlanId}</td>
                     <td style="padding:4px 8px;font-family:monospace;">${v.subnet}</td>
@@ -687,21 +687,21 @@ _renderCellLevel(nivelCelula) {
           </div>
           ` : ''}
           ${dispositivos && dispositivos.length > 0 ? `
-          <div style="font-weight:600;font-size:12px;color:#334155;margin-bottom:8px;">Dispositivos</div>
+          <div style="font-weight:600;font-size:12px;color: var(--color-text-secondary);margin-bottom:8px;">Dispositivos</div>
           <div class="table-container">
             <table style="width:100%;font-size:12px;border-collapse:collapse;">
               <thead>
-                <tr style="background:#f1f5f9;">
-                  <th style="padding:6px 8px;text-align:left;border-bottom:2px solid #e2e8f0;">Tag</th>
-                  <th style="padding:6px 8px;text-align:left;border-bottom:2px solid #e2e8f0;">Tipo</th>
-                  <th style="padding:6px 8px;text-align:left;border-bottom:2px solid #e2e8f0;">IP</th>
-                  <th style="padding:6px 8px;text-align:left;border-bottom:2px solid #e2e8f0;">VLAN</th>
-                  <th style="padding:6px 8px;text-align:left;border-bottom:2px solid #e2e8f0;">Station Name</th>
+                <tr style="background: var(--color-bg-hover);">
+                  <th style="padding:6px 8px;text-align:left;border-bottom: 2px solid var(--color-border);">Tag</th>
+                  <th style="padding:6px 8px;text-align:left;border-bottom: 2px solid var(--color-border);">Tipo</th>
+                  <th style="padding:6px 8px;text-align:left;border-bottom: 2px solid var(--color-border);">IP</th>
+                  <th style="padding:6px 8px;text-align:left;border-bottom: 2px solid var(--color-border);">VLAN</th>
+                  <th style="padding:6px 8px;text-align:left;border-bottom: 2px solid var(--color-border);">Station Name</th>
                 </tr>
               </thead>
               <tbody>
                 ${dispositivos.map(d => `
-                  <tr style="border-bottom:1px solid #f1f5f9;">
+                  <tr style="border-bottom: 1px solid var(--color-border);">
                     <td style="padding:4px 8px;font-weight:600;">${d.tag}</td>
                     <td style="padding:4px 8px;">${d.tipo}</td>
                     <td style="padding:4px 8px;font-family:monospace;">${d.ip}</td>
@@ -722,19 +722,19 @@ _renderCellLevel(nivelCelula) {
     if (!fichas || fichas.length === 0) return '';
     return `
       <div class="card" style="padding: 0; overflow: hidden;">
-        <div style="padding: 12px 16px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 6px;">
+        <div style="padding: 12px 16px;background: var(--color-bg-app);border-bottom: 1px solid var(--color-border); font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 6px;">
           <i class="ph ph-file-doc"></i> Fichas Técnicas dos Equipamentos
         </div>
         <div style="padding: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
           ${fichas.map(f => `
-            <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:12px;">
-              <div style="font-weight:700;font-size:13px;color:#334155;margin-bottom:4px;">${f.equipamento}</div>
-              <div style="font-size:11px;color:#64748b;margin-bottom:8px;">Fabricante: ${f.fabricanteSugerido}</div>
+            <div style="background: var(--color-bg-app);border: 1px solid var(--color-border);border-radius:6px;padding:12px;">
+              <div style="font-weight:700;font-size:13px;color: var(--color-text-secondary);margin-bottom:4px;">${f.equipamento}</div>
+              <div style="font-size:11px;color: var(--color-text-muted);margin-bottom:8px;">Fabricante: ${f.fabricanteSugerido}</div>
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;font-size:11px;">
 ${Object.entries(f.especificacoes || {}).map(([k, v]) => `
                   <div style="padding:2px 0;">
-                    <span style="color:#94a3b8;">${k}:</span>
-                    <span style="color:#334155;font-weight:500;"> ${v}</span>
+                    <span style="color: var(--color-text-muted);">${k}:</span>
+                    <span style="color: var(--color-text-secondary);font-weight:500;"> ${v}</span>
                   </div>
                 `).join('')}
               </div>
@@ -782,26 +782,26 @@ ${Object.entries(f.especificacoes || {}).map(([k, v]) => `
     }
 
     if (allItems.length === 0) {
-      return '<div style="color: #94a3b8;">Nenhum material dimensionado.</div>';
+      return '<div style="color: var(--color-text-muted);">Nenhum material dimensionado.</div>';
     }
 
     return `
       <div class="table-container">
         <table style="width: 100%; font-size: 13px; border-collapse: collapse;">
           <thead>
-            <tr style="background: #f1f5f9;">
-              <th style="padding: 8px; text-align: left; border-bottom: 2px solid #e2e8f0;">Categoria</th>
-              <th style="padding: 8px; text-align: left; border-bottom: 2px solid #e2e8f0;">Descrição</th>
-              <th style="padding: 8px; text-align: center; border-bottom: 2px solid #e2e8f0;">Qtd</th>
-              <th style="padding: 8px; text-align: center; border-bottom: 2px solid #e2e8f0;">Un</th>
-              <th style="padding: 8px; text-align: right; border-bottom: 2px solid #e2e8f0;">Custo Unit.</th>
-              <th style="padding: 8px; text-align: right; border-bottom: 2px solid #e2e8f0;">Custo Total</th>
+            <tr style="background: var(--color-bg-hover);">
+              <th style="padding: 8px; text-align: left;border-bottom: 2px solid var(--color-border);">Categoria</th>
+              <th style="padding: 8px; text-align: left;border-bottom: 2px solid var(--color-border);">Descrição</th>
+              <th style="padding: 8px; text-align: center;border-bottom: 2px solid var(--color-border);">Qtd</th>
+              <th style="padding: 8px; text-align: center;border-bottom: 2px solid var(--color-border);">Un</th>
+              <th style="padding: 8px; text-align: right;border-bottom: 2px solid var(--color-border);">Custo Unit.</th>
+              <th style="padding: 8px; text-align: right;border-bottom: 2px solid var(--color-border);">Custo Total</th>
             </tr>
           </thead>
           <tbody>
             ${allItems.map(item => `
-              <tr style="border-bottom: 1px solid #f1f5f9;">
-                <td style="padding: 6px 8px; font-size: 11px; color: #64748b;">${item.categoria}</td>
+              <tr style="border-bottom: 1px solid var(--color-border);">
+                <td style="padding: 6px 8px; font-size: 11px;color: var(--color-text-muted);">${item.categoria}</td>
                 <td style="padding: 6px 8px; font-weight: 500;">${item.descricao}</td>
                 <td style="padding: 6px 8px; text-align: center;">${item.qtd}</td>
                 <td style="padding: 6px 8px; text-align: center;">${item.un}</td>
@@ -811,7 +811,7 @@ ${Object.entries(f.especificacoes || {}).map(([k, v]) => `
             `).join('')}
           </tbody>
           <tfoot>
-            <tr style="background: #f8fafc;">
+            <tr style="background: var(--color-bg-app);">
               <td colspan="5" style="padding: 8px; text-align: right; font-weight: 700; font-size: 13px;">Total Estimado</td>
               <td style="padding: 8px; text-align: right; font-weight: 700; font-size: 13px; color: var(--color-primary);">
                 R$ ${(bom.custoEstimadoTotal || 0).toLocaleString()}
@@ -988,13 +988,13 @@ ${Object.entries(f.especificacoes || {}).map(([k, v]) => `
     }
 
     const bomRows = bomItems.map((item, i) => `
-      <tr${i % 2 === 0 ? '' : ' style="background:#f1f5f9;"'}>
-        <td style="padding:4px 8px;font-size:9px;color:#64748b;border-bottom:1px solid #e2e8f0;">${item.cat}</td>
-        <td style="padding:4px 8px;font-size:9px;border-bottom:1px solid #e2e8f0;">${item.desc}</td>
-        <td style="padding:4px 8px;font-size:9px;text-align:center;border-bottom:1px solid #e2e8f0;">${item.qtd}</td>
-        <td style="padding:4px 8px;font-size:9px;text-align:center;border-bottom:1px solid #e2e8f0;">${item.un}</td>
-        <td style="padding:4px 8px;font-size:9px;text-align:right;border-bottom:1px solid #e2e8f0;">R$ ${(item.custoUnit).toLocaleString('pt-BR')}</td>
-        <td style="padding:4px 8px;font-size:9px;text-align:right;border-bottom:1px solid #e2e8f0;font-weight:600;">R$ ${(item.custoTotal).toLocaleString('pt-BR')}</td>
+      <tr${i % 2 === 0 ? '' : ' style="background: var(--color-bg-hover);"'}>
+        <td style="padding:4px 8px;font-size:9px;color: var(--color-text-muted);border-bottom: 1px solid var(--color-border);">${item.cat}</td>
+        <td style="padding:4px 8px;font-size:9px;border-bottom: 1px solid var(--color-border);">${item.desc}</td>
+        <td style="padding:4px 8px;font-size:9px;text-align:center;border-bottom: 1px solid var(--color-border);">${item.qtd}</td>
+        <td style="padding:4px 8px;font-size:9px;text-align:center;border-bottom: 1px solid var(--color-border);">${item.un}</td>
+        <td style="padding:4px 8px;font-size:9px;text-align:right;border-bottom: 1px solid var(--color-border);">R$ ${(item.custoUnit).toLocaleString('pt-BR')}</td>
+        <td style="padding:4px 8px;font-size:9px;text-align:right;border-bottom: 1px solid var(--color-border);font-weight:600;">R$ ${(item.custoTotal).toLocaleString('pt-BR')}</td>
       </tr>
     `).join('');
 
@@ -1090,9 +1090,9 @@ ${Object.entries(f.especificacoes || {}).map(([k, v]) => `
           <span>Dist\u00e2ncia m\u00e1x: ${fb.distanciaMaxima}m</span>
         </div>
         ${fb.precisaRepetidor ? '<div style="margin-top:4px;padding:2px 6px;background:#fef3c7;color:#92400e;border-radius:3px;font-size:8px;font-weight:600;">\u26A0\uFE0F Requer repetidor (limite de n\u00f3s excedido)</div>' : '<div style="margin-top:4px;"><span class="tag tag-ok">\u2705 OK</span></div>'}
-        <div style="margin-top:4px;font-size:8px;color:#64748b;display:flex;flex-wrap:wrap;gap:2px;">
-          ${fb.dispositivosCampo.slice(0, 8).map(d => `<span style="background:white;border:1px solid #e2e8f0;padding:1px 5px;border-radius:3px;">${d.tag}</span>`).join('')}
-          ${fb.dispositivosCampo.length > 8 ? `<span style="color:#94a3b8;">...+${fb.dispositivosCampo.length - 8} mais</span>` : ''}
+        <div style="margin-top:4px;font-size:8px;color: var(--color-text-muted);display:flex;flex-wrap:wrap;gap:2px;">
+          ${fb.dispositivosCampo.slice(0, 8).map(d => `<span style="background: var(--color-bg-panel);border: 1px solid var(--color-border);padding:1px 5px;border-radius:3px;">${d.tag}</span>`).join('')}
+          ${fb.dispositivosCampo.length > 8 ? `<span style="color: var(--color-text-muted);">...+${fb.dispositivosCampo.length - 8} mais</span>` : ''}
         </div>
       </div>
       `).join('')}
@@ -1107,7 +1107,7 @@ ${Object.entries(f.especificacoes || {}).map(([k, v]) => `
       <div class="ctrl-grid">
         ${(nivelCelula?.controladores || []).map(c => `
         <div class="ctrl-card">
-          <strong>${this.escapeHtml(c.tag)}</strong> <span style="color:#64748b;">(${c.tipo})</span>
+          <strong>${this.escapeHtml(c.tag)}</strong> <span style="color: var(--color-text-muted);">(${c.tipo})</span>
           <div class="io-info">DI:${c.io.DI} | DO:${c.io.DO} | AI:${c.io.AI} | AO:${c.io.AO}</div>
         </div>
         `).join('')}
@@ -1132,7 +1132,7 @@ ${Object.entries(f.especificacoes || {}).map(([k, v]) => `
     <div class="section" style="page-break-inside:avoid;">
       <h2>\uD83C\uDFD7\uFE0F 3. DIAGRAMA DE TOPOLOGIA</h2>
       <p>Diagrama esquem\u00e1tico da topologia de rede industrial proposta, organizado nos tr\u00eas n\u00edveis hier\u00e1rquicos (Gest\u00e3o/IIoT, C\u00e9lula/Controle e Campo):</p>
-      <div style="margin-top:10px;text-align:center;background:#ffffff;border:1px solid #e2e8f0;border-radius:6px;padding:8px;overflow-x:auto;">
+      <div style="margin-top:10px;text-align:center;background: var(--color-bg-panel);border: 1px solid var(--color-border);border-radius:6px;padding:8px;overflow-x:auto;">
         ${topologySVG}
       </div>
     </div>
@@ -1157,21 +1157,21 @@ ${Object.entries(f.especificacoes || {}).map(([k, v]) => `
           ${bomRows}
         </tbody>
         <tfoot>
-          <tr style="background:#f8fafc;font-weight:700;">
+          <tr style="background: var(--color-bg-app);font-weight:700;">
             <td colspan="5" style="padding:4px 8px;text-align:right;border-top:2px solid #1e3a8a;">Total Estimado</td>
             <td style="padding:4px 8px;text-align:right;border-top:2px solid #1e3a8a;color:#1e3a8a;">R$ ${(bom.custoEstimadoTotal || 0).toLocaleString('pt-BR')}</td>
           </tr>
         </tfoot>
       </table>
-      ` : '<p style="color:#94a3b8;">Nenhum material dimensionado.</p>'}
+      ` : '<p style="color: var(--color-text-muted);">Nenhum material dimensionado.</p>'}
       ${fichasTecnicas.length > 0 ? `
-      <h3 style="font-size:10pt;font-weight:700;color:#334155;margin-top:12px;">Fichas T\u00e9cnicas dos Equipamentos</h3>
+      <h3 style="font-size:10pt;font-weight:700;color: var(--color-text-secondary);margin-top:12px;">Fichas T\u00e9cnicas dos Equipamentos</h3>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px;">
         ${fichasTecnicas.map(f => `
-        <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:4px;padding:8px;font-size:8.5px;">
+        <div style="background: var(--color-bg-app);border: 1px solid var(--color-border);border-radius:4px;padding:8px;font-size:8.5px;">
           <div style="font-weight:700;margin-bottom:4px;">${f.equipamento}</div>
-          <div style="color:#64748b;margin-bottom:4px;">Fabricante: ${f.fabricanteSugerido}</div>
-          ${Object.entries(f.especificacoes).map(([k, v]) => `<div style="display:flex;gap:4px;"><span style="color:#94a3b8;min-width:70px;">${k}:</span><span>${v}</span></div>`).join('')}
+          <div style="color: var(--color-text-muted);margin-bottom:4px;">Fabricante: ${f.fabricanteSugerido}</div>
+          ${Object.entries(f.especificacoes).map(([k, v]) => `<div style="display:flex;gap:4px;"><span style="color: var(--color-text-muted);min-width:70px;">${k}:</span><span>${v}</span></div>`).join('')}
         </div>
         `).join('')}
       </div>
@@ -1186,10 +1186,10 @@ ${Object.entries(f.especificacoes || {}).map(([k, v]) => `
         const badge = c.status === 'ok' ? '<span style="background:#dcfce7;color:#166534;padding:1px 8px;border-radius:8px;font-size:8px;font-weight:600;">OK</span>' :
           c.status === 'warn' ? '<span style="background:#fef3c7;color:#92400e;padding:1px 8px;border-radius:8px;font-size:8px;font-weight:600;">ALERTA</span>' :
           '<span style="background:#dbeafe;color:#1e40af;padding:1px 8px;border-radius:8px;font-size:8px;font-weight:600;">INFO</span>';
-        return '<div style="display:flex;align-items:flex-start;gap:8px;padding:4px 0;border-bottom:1px solid #f1f5f9;font-size:9px;">' +
+        return '<div style="display:flex;align-items:flex-start;gap:8px;padding:4px 0;border-bottom: 1px solid var(--color-border);font-size:9px;">' +
           '<div style="flex-shrink:0;margin-top:1px;">' + badge + '</div>' +
-          '<div><strong>' + c.norma + '</strong><br><span style="color:#475569;">' + c.mensagem + '</span></div></div>';
-      }).join('') : '<p style="color:#94a3b8;">Nenhuma verifica\u00e7\u00e3o normativa realizada.</p>'}
+          '<div><strong>' + c.norma + '</strong><br><span style="color: var(--color-text-secondary);">' + c.mensagem + '</span></div></div>';
+      }).join('') : '<p style="color: var(--color-text-muted);">Nenhuma verifica\u00e7\u00e3o normativa realizada.</p>'}
     </div>
 
     <!-- SECTION 6 - PLANO DE IP -->
@@ -1200,7 +1200,7 @@ ${Object.entries(f.especificacoes || {}).map(([k, v]) => `
       <table class="bom">
         <thead><tr><th>VLAN</th><th>ID</th><th>Sub-rede</th><th>Gateway</th></tr></thead>
         <tbody>
-          ${enderecamentoIP.vlans.map(v => '<tr><td style="padding:4px 8px;border-bottom:1px solid #e2e8f0;">' + v.nome + '</td><td style="padding:4px 8px;border-bottom:1px solid #e2e8f0;text-align:center;">' + v.vlanId + '</td><td style="padding:4px 8px;border-bottom:1px solid #e2e8f0;font-family:monospace;">' + v.subnet + '</td><td style="padding:4px 8px;border-bottom:1px solid #e2e8f0;font-family:monospace;">' + v.gateway + '</td></tr>').join('')}
+          ${enderecamentoIP.vlans.map(v => '<tr><td style="padding:4px 8px;border-bottom: 1px solid var(--color-border);">' + v.nome + '</td><td style="padding:4px 8px;border-bottom: 1px solid var(--color-border);text-align:center;">' + v.vlanId + '</td><td style="padding:4px 8px;border-bottom: 1px solid var(--color-border);font-family:monospace;">' + v.subnet + '</td><td style="padding:4px 8px;border-bottom: 1px solid var(--color-border);font-family:monospace;">' + v.gateway + '</td></tr>').join('')}
         </tbody>
       </table>
       ${enderecamentoIP.dispositivos.length > 0 ? `
@@ -1208,7 +1208,7 @@ ${Object.entries(f.especificacoes || {}).map(([k, v]) => `
       <table class="bom">
         <thead><tr><th>Tag</th><th>Tipo</th><th>IP</th><th>VLAN</th></tr></thead>
         <tbody>
-          ${enderecamentoIP.dispositivos.map(d => '<tr><td style="padding:4px 8px;border-bottom:1px solid #e2e8f0;font-weight:600;">' + d.tag + '</td><td style="padding:4px 8px;border-bottom:1px solid #e2e8f0;">' + d.tipo + '</td><td style="padding:4px 8px;border-bottom:1px solid #e2e8f0;font-family:monospace;">' + d.ip + '</td><td style="padding:4px 8px;border-bottom:1px solid #e2e8f0;">' + d.vlan + '</td></tr>').join('')}
+          ${enderecamentoIP.dispositivos.map(d => '<tr><td style="padding:4px 8px;border-bottom: 1px solid var(--color-border);font-weight:600;">' + d.tag + '</td><td style="padding:4px 8px;border-bottom: 1px solid var(--color-border);">' + d.tipo + '</td><td style="padding:4px 8px;border-bottom: 1px solid var(--color-border);font-family:monospace;">' + d.ip + '</td><td style="padding:4px 8px;border-bottom: 1px solid var(--color-border);">' + d.vlan + '</td></tr>').join('')}
         </tbody>
       </table>
       ` : ''}

@@ -36,7 +36,7 @@ const ComposicoesModule = {
     getBaseHTML() {
         const grupos = ['Estrutura', 'Elétrica', 'Montagem', 'Testes', 'Projeto', 'Automação', 'Pintura', 'Expedição'];
         return `
-            <div style="height: calc(100vh - 120px); display: flex; flex-direction: column; background: rgb(250, 250, 250); margin: calc(-1 * var(--spacing-md)); position: relative;">
+            <div style="height: calc(100vh - 120px); display: flex; flex-direction: column;background: var(--color-bg-app); margin: calc(-1 * var(--spacing-md)); position: relative;">
                 <div class="module-header-sticky">
                     <div>
                         <h2>
@@ -59,7 +59,7 @@ const ComposicoesModule = {
                 <div style="padding: 24px; overflow-y: auto; flex: 1;">
                     <div style="display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;">
                         <div style="position: relative; flex: 1; min-width: 250px;">
-                            <i class="ph ph-magnifying-glass" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #94a3b8;"></i>
+                            <i class="ph ph-magnifying-glass" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%);color: var(--color-text-muted);"></i>
                             <input type="text" class="form-control" placeholder="Buscar por atividade, código ou profissional..." style="padding-left: 38px;" oninput="app.composicoes.filtrar()">
                         </div>
                         <select class="form-control" style="width: 180px;" onchange="app.composicoes.filtrar()" id="comp-filtro-grupo">
@@ -111,7 +111,7 @@ const ComposicoesModule = {
         if (!tbody) return;
 
         if (!composicoes || composicoes.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; padding: 20px; color: #64748b;">Nenhuma composição cadastrada. Clique em "Nova Composição" para começar.</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; padding: 20px;color: var(--color-text-muted);">Nenhuma composição cadastrada. Clique em "Nova Composição" para começar.</td></tr>`;
             return;
         }
 
@@ -127,7 +127,7 @@ const ComposicoesModule = {
         });
 
         if (filtered.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; padding: 20px; color: #64748b;">Nenhuma composição encontrada com os filtros atuais.</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; padding: 20px;color: var(--color-text-muted);">Nenhuma composição encontrada com os filtros atuais.</td></tr>`;
             return;
         }
 
@@ -196,9 +196,9 @@ const ComposicoesModule = {
         const unidades = ['un', 'm', 'kg', 'h', 'ponto', 'conjunto', 'metro'];
 
         const html = `
-            <div id="form-composicao-container" class="fade-in" style="background: white; min-height: 100%; display: flex; flex-direction: column;">
+            <div id="form-composicao-container" class="fade-in" style="background: var(--color-bg-panel); min-height: 100%; display: flex; flex-direction: column;">
                 <div style="flex: 1; display: flex; flex-direction: column;">
-                    <div style="padding: 20px; border-bottom: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: center; background: #f8fafc;">
+                    <div style="padding: 20px; border-bottom: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: center;background: var(--color-bg-app);">
                         <div>
                             <button class="btn btn-ghost" onclick="app.composicoes.closeModal()" style="margin-right: 10px; padding: 4px 8px;">
                                 <i class="ph ph-arrow-left"></i> Voltar
@@ -264,8 +264,8 @@ const ComposicoesModule = {
                                 </div>
                             </div>
 
-                            <div style="margin-top: 24px; padding: 16px; background: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0;">
-                                <h4 style="margin: 0 0 12px; font-size: 13px; color: #475569; font-weight: 700;">Fatores de Complexidade</h4>
+                            <div style="margin-top: 24px; padding: 16px;background: var(--color-bg-app); border-radius: 8px;border: 1px solid var(--color-border);">
+                                <h4 style="margin: 0 0 12px; font-size: 13px;color: var(--color-text-secondary); font-weight: 700;">Fatores de Complexidade</h4>
                                 <div class="row" style="display: flex; gap: 16px;">
                                     <div class="form-group" style="flex: 1;">
                                         <label class="form-label">Simples (fator)</label>
@@ -353,10 +353,10 @@ const ComposicoesModule = {
         if (!container) return;
 
         container.innerHTML = `
-            <div style="height: calc(100vh - 120px); display: flex; flex-direction: column; background: rgb(250, 250, 250); margin: calc(-1 * var(--spacing-md));">
+            <div style="height: calc(100vh - 120px); display: flex; flex-direction: column;background: var(--color-bg-app); margin: calc(-1 * var(--spacing-md));">
                 <div class="module-header-sticky">
                     <div>
-                        <button class="btn btn-ghost" onclick="app.composicoes.render()" style="margin-right: 10px; color: white; border: 1px solid rgba(255,255,255,0.3); padding: 4px 12px;">
+                        <button class="btn btn-ghost" onclick="app.composicoes.render()" style="margin-right: 10px;color: var(--color-text-inverse); border: 1px solid rgba(255,255,255,0.3); padding: 4px 12px;">
                             <i class="ph ph-arrow-left"></i> Voltar
                         </button>
                         <span style="font-size: 20px; font-weight: 800;">Importar Composições</span>
@@ -364,12 +364,12 @@ const ComposicoesModule = {
                 </div>
 
                 <div style="padding: 24px; overflow-y: auto; flex: 1;">
-                    <div style="background: #f8fafc; border: 2px dashed #cbd5e1; border-radius: 8px; padding: 40px; text-align: center; margin-bottom: 24px;">
-                        <i class="ph ph-file-csv" style="font-size: 48px; color: #94a3b8; margin-bottom: 16px;"></i>
+                    <div style="background: var(--color-bg-app);border: 2px dashed var(--color-border-strong); border-radius: 8px; padding: 40px; text-align: center; margin-bottom: 24px;">
+                        <i class="ph ph-file-csv" style="font-size: 48px;color: var(--color-text-muted); margin-bottom: 16px;"></i>
                         <h4 style="margin: 0; color: var(--color-accent); font-weight: 700;">Importar Planilha de Composições</h4>
                         <p class="text-xs text-muted" style="margin: 8px 0 16px;">Formatos: .csv, .xlsx, .xls</p>
                         <p class="text-xs text-muted" style="margin-bottom: 16px;">Colunas esperadas: <b>codigo</b>, <b>atividade</b>, <b>unidade</b>, <b>grupo</b>, <b>categoria_profissional</b>, <b>coeficiente_hh</b>, <b>area_alocacao</b></p>
-                        <label class="btn btn-secondary" style="background: var(--color-accent); color: white; border: none; padding: 10px 24px; cursor: pointer;">
+                        <label class="btn btn-secondary" style="background: var(--color-accent);color: var(--color-text-inverse); border: none; padding: 10px 24px; cursor: pointer;">
                             Escolher Arquivo
                             <input type="file" id="comp-file-import" accept=".csv, .xlsx, .xls" style="display: none;" onchange="app.composicoes.handleImportFile(event)">
                         </label>
@@ -473,9 +473,9 @@ const ComposicoesModule = {
                         </button>
                     </div>
                 </div>
-                <div class="table-container" style="max-height: 400px; overflow-y: auto; border: 1px solid #e2e8f0; border-radius: 6px;">
+                <div class="table-container" style="max-height: 400px; overflow-y: auto;border: 1px solid var(--color-border); border-radius: 6px;">
                     <table style="font-size: 12px;">
-                        <thead style="background: #f1f5f9; position: sticky; top: 0;">
+                        <thead style="background: var(--color-bg-hover); position: sticky; top: 0;">
                             <tr>
                                 <th style="padding: 8px;">Código</th>
                                 <th style="padding: 8px;">Atividade</th>
@@ -488,7 +488,7 @@ const ComposicoesModule = {
                         </thead>
                         <tbody>
                             ${rows.map(r => `
-                                <tr style="border-bottom: 1px solid #f1f5f9;">
+                                <tr style="border-bottom: 1px solid var(--color-border);">
                                     <td style="padding: 6px; font-family: monospace;">${r.codigo || '-'}</td>
                                     <td style="padding: 6px;">${r.atividade || '-'}</td>
                                     <td style="padding: 6px;">${r.unidade || '-'}</td>

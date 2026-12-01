@@ -11,10 +11,10 @@ const app = window.app;
 export const equipments = {
     renderTabEquipments(data, activeEq) {
         if (!activeEq) {
-            return `<div style="padding:60px;text-align:center;color:#94a3b8;font-size:13px;">
+            return `<div style="padding:60px;text-align:center;color: var(--color-text-muted);font-size:13px;">
                 <i class="ph ph-cpu" style="font-size:40px;display:block;margin-bottom:12px;"></i>
-                <div style="font-size:16px;font-weight:600;color:#475569;margin-bottom:8px;">Nenhum equipamento cadastrado</div>
-                <div style="margin-bottom:16px;color:#64748b;">Adicione um equipamento para come\u00e7ar a especifica\u00e7\u00e3o t\u00e9cnica.</div>
+                <div style="font-size:16px;font-weight:600;color: var(--color-text-secondary);margin-bottom:8px;">Nenhum equipamento cadastrado</div>
+                <div style="margin-bottom:16px;color: var(--color-text-muted);">Adicione um equipamento para come\u00e7ar a especifica\u00e7\u00e3o t\u00e9cnica.</div>
                 <button type="button" class="btn btn-primary" onclick="app.propostaTecnica.addEquipment()" style="display:inline-flex;align-items:center;gap:6px;">
                     <i class="ph ph-plus"></i> Adicionar Equipamento
                 </button>
@@ -78,7 +78,7 @@ export const equipments = {
             const anyCompActive = comps.some(c => data.equipments.indexOf(c.eq) === this.activeEquipmentIndex);
 
             sidebarItemsHtml += `
-                <div style="border-bottom: 1px solid ${anyCompActive ? '#f1f5f9' : 'transparent'};">
+                <div style="border-bottom: 1px solid ${anyCompActive ? 'var(--color-border)' : 'transparent'};">
                     <div class="eq-item ${seuActive ? 'active' : ''}"
                          draggable="true"
                          ondragstart="event.dataTransfer.setData('text/plain',${seuIdx}); event.target.closest('.eq-item').classList.add('dragging')"
@@ -88,14 +88,13 @@ export const equipments = {
                          ondrop="event.preventDefault(); this.classList.remove('drag-over'); window.propostaTecnicaModule.moveEquipment(parseInt(event.dataTransfer.getData('text/plain')),${seuIdx})"
                          onclick="window.propostaTecnicaModule.switchEquipment(${seuIdx})"
                          style="padding: 10px 12px; cursor: grab; display: flex; align-items: center; gap: 6px;
-                                 font-weight: ${seuActive ? '700' : '500'};
-                                 color: ${seuActive ? 'white' : '#475569'};
+                                 font-weight: ${seuActive ? '700' : '500'};color: ${seuActive ? 'var(--color-text-inverse)' : 'var(--color-text-secondary)'};
                                  border-left: 4px solid ${seuActive ? 'rgb(56, 86, 14)' : 'transparent'};
                                  background: ${seuActive ? 'var(--color-accent)' : 'transparent'};
                                 transition: all 0.2s;">
                         <i class="ph ph-list" style="font-size: 14px; opacity: 0.3; cursor: grab; flex-shrink: 0;" title="Arrastar para reordenar"></i>
                         <span onclick="event.stopPropagation(); window.propostaTecnicaModule.toggleSeuExpand(${seu.id})"
-                              style="cursor:pointer;font-size:10px;width:14px;text-align:center;flex-shrink:0;user-select:none;color:#94a3b8;">
+                              style="cursor:pointer;font-size:10px;width:14px;text-align:center;flex-shrink:0;user-select:none;color: var(--color-text-muted);">
                             ${expanded ? '▼' : '▶'}
                         </span>
                         <i class="ph ph-lightning-slash" style="font-size: 18px; opacity: ${seuActive ? '1' : '0.4'}; flex-shrink: 0; color: #92400e;"></i>
@@ -110,7 +109,7 @@ export const equipments = {
                         </div>
                         <div style="display: flex; gap: 2px; flex-shrink: 0;">
                             <button type="button" onclick="event.stopPropagation(); window.propostaTecnicaModule.renameEquipment(${seuIdx})"
-                                    style="border: none; background: transparent; color: #64748b; cursor: pointer; padding: 2px; border-radius: 3px; line-height: 1;"
+                                    style="border: none; background: transparent;color: var(--color-text-muted); cursor: pointer; padding: 2px; border-radius: 3px; line-height: 1;"
                                     title="Editar TAG">
                                 <i class="ph ph-pencil-simple" style="font-size: 14px;"></i>
                             </button>
@@ -134,13 +133,12 @@ export const equipments = {
                                  ondrop="event.preventDefault(); this.classList.remove('drag-over'); window.propostaTecnicaModule.moveEquipment(parseInt(event.dataTransfer.getData('text/plain')),${compIdx})"
                                  onclick="window.propostaTecnicaModule.switchEquipment(${compIdx})"
                                  style="padding: 8px 12px 8px 36px; cursor: grab; display: flex; align-items: center; gap: 6px;
-                                         font-weight: ${compActive ? '700' : '400'};
-                                         color: ${compActive ? 'white' : '#64748b'};
+                                         font-weight: ${compActive ? '700' : '400'};color: ${compActive ? 'var(--color-text-inverse)' : 'var(--color-text-muted)'};
                                          border-left: 4px solid ${compActive ? 'rgb(56, 86, 14)' : 'transparent'};
                                          background: ${compActive ? 'var(--color-accent)' : 'transparent'};
                                         font-size: 12px; transition: all 0.2s;">
                                 <i class="ph ph-list" style="font-size: 12px; opacity: 0.25; cursor: grab; flex-shrink: 0;" title="Arrastar para reordenar"></i>
-                                <i class="ph ph-dot" style="font-size: 14px; flex-shrink: 0; color: #94a3b8;"></i>
+                                <i class="ph ph-dot" style="font-size: 14px; flex-shrink: 0;color: var(--color-text-muted);"></i>
                                 <div style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
                                     ${c.eq.tag || 'Sem TAG'}
                                 </div>
@@ -169,8 +167,7 @@ export const equipments = {
                      ondrop="event.preventDefault(); this.classList.remove('drag-over'); window.propostaTecnicaModule.moveEquipment(parseInt(event.dataTransfer.getData('text/plain')),${idx})"
                      onclick="window.propostaTecnicaModule.switchEquipment(${idx})"
                      style="padding: 10px 12px; cursor: grab; display: flex; align-items: center; gap: 8px;
-                             font-weight: ${active ? '700' : '500'};
-                             color: ${active ? 'white' : '#475569'};
+                             font-weight: ${active ? '700' : '500'};color: ${active ? 'var(--color-text-inverse)' : 'var(--color-text-secondary)'};
                              border-left: 4px solid ${active ? 'rgb(56, 86, 14)' : 'transparent'};
                              background: ${active ? 'var(--color-accent)' : 'transparent'};
                             transition: all 0.2s;">
@@ -187,7 +184,7 @@ export const equipments = {
                     </div>
                     <div style="display: flex; gap: 2px; flex-shrink: 0;">
                         <button type="button" onclick="event.stopPropagation(); window.propostaTecnicaModule.renameEquipment(${idx})"
-                                style="border: none; background: transparent; color: #64748b; cursor: pointer; padding: 2px; border-radius: 3px; line-height: 1;"
+                                style="border: none; background: transparent;color: var(--color-text-muted); cursor: pointer; padding: 2px; border-radius: 3px; line-height: 1;"
                                 title="Editar TAG">
                             <i class="ph ph-pencil-simple" style="font-size: 14px;"></i>
                         </button>
@@ -202,13 +199,13 @@ export const equipments = {
         });
 
         const sidebarHtml = `
-            <div style="width: 260px; background: #f8fafc; border-right: 1px solid #e2e8f0; display: flex; flex-direction: column; flex-shrink: 0;">
-                <div style="padding: 16px 20px; border-bottom: 1px solid #e2e8f0;">
+            <div style="width: 260px;background: var(--color-bg-app);border-right: 1px solid var(--color-border); display: flex; flex-direction: column; flex-shrink: 0;">
+                <div style="padding: 16px 20px;border-bottom: 1px solid var(--color-border);">
                     <h3 style="margin: 0; color: #1e3a8a; font-size: 18px;">
                         <i class="ph ph-cpu" style="margin-right: 6px;"></i> Equipamentos
                     </h3>
                 </div>
-                <div style="padding: 8px 12px; border-bottom: 1px solid #e2e8f0; background: white;">
+                <div style="padding: 8px 12px;border-bottom: 1px solid var(--color-border);background: var(--color-bg-panel);">
                     <button type="button" class="btn btn-primary" id="btn-add-equipment" onclick="app.propostaTecnica.addEquipment()" style="width: 100%; justify-content: center; gap: 6px; font-size: 12px;">
                         <i class="ph ph-plus-circle"></i> Acrescentar Novo Equipamento
                     </button>
@@ -216,9 +213,9 @@ export const equipments = {
                 <div style="flex: 1; overflow-y: auto; padding: 8px 0;">
                     ${sidebarItemsHtml}
                 </div>
-                <div style="padding: 8px 12px; border-top: 1px solid #e2e8f0; background: white; display: flex; flex-direction: column; gap: 6px;">
+                <div style="padding: 8px 12px;border-top: 1px solid var(--color-border);background: var(--color-bg-panel); display: flex; flex-direction: column; gap: 6px;">
                     ${subTab === 'labor' ? `
-                    <button type="button" class="btn btn-sm" onclick="app.propostaTecnica.calcularMaoDeObraTodosEquipamentos()" style="width: 100%; justify-content: center; gap: 6px; font-size: 11px; background: #7c3aed; color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer;">
+                    <button type="button" class="btn btn-sm" onclick="app.propostaTecnica.calcularMaoDeObraTodosEquipamentos()" style="width: 100%; justify-content: center; gap: 6px; font-size: 11px; background: #7c3aed;color: var(--color-text-inverse); border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer;">
                         <i class="ph ph-lightning"></i> Estimar M.O. Todos Equip.
                     </button>
                     ` : ''}
@@ -228,13 +225,12 @@ export const equipments = {
 
         // Sub-tab navigation HTML
         const navHtml = `
-            <div style="display: flex; border-bottom: 1px solid #e2e8f0; background: white; overflow-x: auto; flex-shrink: 0;">
+            <div style="display: flex;border-bottom: 1px solid var(--color-border);background: var(--color-bg-panel); overflow-x: auto; flex-shrink: 0;">
                 ${subTabs.map(t => `
                     <button class="sub-tab-btn ${subTab === t ? 'active' : ''}"
                             onclick="window.propostaTecnicaModule.switchSubTab('${t}')"
-                            style="padding: 12px 12px; font-size: 12px; font-weight: ${subTab === t ? '800' : '600'};
-                                   color: ${subTab === t ? 'var(--color-accent)' : '#64748b'};
-                                   border: none; background: ${subTab === t ? 'white' : 'transparent'};
+                            style="padding: 12px 12px; font-size: 12px; font-weight: ${subTab === t ? '800' : '600'};color: ${subTab === t ? 'var(--color-accent)' : 'var(--color-text-muted)'};
+                                   border: none;background: ${subTab === t ? 'var(--color-bg-panel)' : 'transparent'};
                                    cursor: pointer; white-space: nowrap;
                                    border-bottom: 3px solid ${subTab === t ? 'var(--color-accent)' : 'transparent'};
                                    transition: all 0.2s;">
@@ -276,10 +272,10 @@ export const equipments = {
             const customCharacteristics = eq.customCharacteristics || [];
 
             contentHtml = `
-                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 5px; border-bottom: 1px solid #f1f5f9; padding-bottom: 15px;">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 5px;border-bottom: 1px solid var(--color-border); padding-bottom: 15px;">
                     <div>
                         <h4 style="margin: 0; color: #1e3a8a; font-size: 18px;">Ficha Técnica: ${eq.tag}</h4>
-                        <div style="font-size: 12px; color: #64748b; margin-top: 4px;">Configure as características técnicas do equipamento</div>
+                        <div style="font-size: 12px;color: var(--color-text-muted); margin-top: 4px;">Configure as características técnicas do equipamento</div>
                     </div>
                     <button type="button" class="btn btn-sm btn-secondary" onclick="app.propostaTecnica.addCustomCharacteristic(${eq.id})" style="white-space: nowrap;">+ Inserir Característica</button>
                 </div>
@@ -297,12 +293,12 @@ export const equipments = {
                                         `<option value="${uf}" ${(eq.ufOrigem || store.getState().company?.uf || '') === uf ? 'selected' : ''}>${uf}</option>`
                                     ).join('')}
                                 </select>
-                                <div style="font-size: 11px; color: #64748b; margin-top: 4px;">UF de fabricação/fornecimento do equipamento. Usado para cálculo de ICMS interestadual.</div>
+                                <div style="font-size: 11px;color: var(--color-text-muted); margin-top: 4px;">UF de fabricação/fornecimento do equipamento. Usado para cálculo de ICMS interestadual.</div>
                             </div>
                             <div class="form-group" style="flex: 1;">
                                 <label class="form-label">UF de Destino (Instalação)</label>
-                                <input type="text" class="form-control" value="${data.uf || ''}" readonly style="background: #f1f5f9; color: #64748b;">
-                                <div style="font-size: 11px; color: #64748b; margin-top: 4px;">Preenchido automaticamente dos dados gerais da proposta.</div>
+                                <input type="text" class="form-control" value="${data.uf || ''}" readonly style="background: var(--color-bg-hover);color: var(--color-text-muted);">
+                                <div style="font-size: 11px;color: var(--color-text-muted); margin-top: 4px;">Preenchido automaticamente dos dados gerais da proposta.</div>
                             </div>
                         </div>
 
@@ -323,11 +319,11 @@ export const equipments = {
 
                                 <div style="margin-bottom: 16px;">
                                     <label class="form-label" style="font-weight:700;color:#1e3a8a;">Equipamentos da SEU</label>
-                                    <div style="font-size:12px;color:#64748b;margin-bottom:8px;">${(eq.seu_components || []).length} equipamento(s) vinculado(s)</div>
-                                    <div id="seu-components-container" style="border:1px solid #e2e8f0;border-radius:8px;padding:8px;max-height:260px;overflow-y:auto;">
+                                    <div style="font-size:12px;color: var(--color-text-muted);margin-bottom:8px;">${(eq.seu_components || []).length} equipamento(s) vinculado(s)</div>
+                                    <div id="seu-components-container" style="border: 1px solid var(--color-border);border-radius:8px;padding:8px;max-height:260px;overflow-y:auto;">
                                         ${(() => {
                                             const comps = (eq.seu_components || []).map(id => data.equipments.find(e => String(e.id) === String(id))).filter(Boolean);
-                                            if (comps.length === 0) return '<div style="padding:20px;text-align:center;color:#94a3b8;">Nenhum equipamento vinculado a esta SEU.</div>';
+                                            if (comps.length === 0) return '<div style="padding:20px;text-align:center;color: var(--color-text-muted);">Nenhum equipamento vinculado a esta SEU.</div>';
                                             return comps.map(ce => {
                                                 const badge = (() => {
                                                     const map = {'TR-MT':{bg:'#fef3c7',color:'#92400e',l:'TR-MT'},'CCM-BT':{bg:'#dcfce7',color:'#166534',l:'CCM-BT'},'QGBT':{bg:'#dcfce7',color:'#166534',l:'QGBT'},'CUB-MT':{bg:'#fef3c7',color:'#92400e',l:'CUB-MT'},'ELETROCENTRO':{bg:'#e0f2fe',color:'#075985',l:'ELETROCENTRO'},'QTA':{bg:'#dcfce7',color:'#166534',l:'QTA'},'PLC':{bg:'#ede9fe',color:'#5b21b6',l:'PLC'},'BC':{bg:'#fce7f3',color:'#9d174d',l:'BC'},'REM':{bg:'#ede9fe',color:'#5b21b6',l:'REM'},'PNC':{bg:'#dcfce7',color:'#166534',l:'PNC'},'QDL':{bg:'#dcfce7',color:'#166534',l:'QDL'},'QDF':{bg:'#dcfce7',color:'#166534',l:'QDF'}};
@@ -335,8 +331,8 @@ export const equipments = {
                                                     return '<span style="background:'+m.bg+';color:'+m.color+';padding:2px 8px;border-radius:10px;font-weight:700;font-size:10px;">'+m.l+'</span>';
                                                 })();
                                                 return `
-                                                    <div style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;margin-bottom:4px;background:#f8fafc;">
-                                                        <i class="ph ph-dot" style="font-size:14px;color:#94a3b8;flex-shrink:0;"></i>
+                                                    <div style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;margin-bottom:4px;background: var(--color-bg-app);">
+                                                        <i class="ph ph-dot" style="font-size:14px;color: var(--color-text-muted);flex-shrink:0;"></i>
                                                         <span style="flex:1;font-size:13px;font-weight:600;">${ce.tag}</span>
                                                         ${badge}
                                                         <button type="button" onclick="app.propostaTecnica.removeSeuComponent(${eq.id}, ${ce.id})" style="border:none;background:transparent;color:#ef4444;cursor:pointer;padding:2px;line-height:1;font-size:14px;" title="Remover da SEU"><i class="ph ph-x"></i></button>
@@ -346,7 +342,7 @@ export const equipments = {
                                         })()}
                                     </div>
                                     <button type="button" class="btn btn-sm btn-secondary" onclick="app.propostaTecnica.addSeuComponent(${eq.id})" style="margin-top:10px;"><i class="ph ph-plus"></i> Adicionar Componente</button>
-                                    <button type="button" class="btn btn-sm" style="background:#dc2626;color:white;border:none;border-radius:4px;padding:6px 12px;font-size:11px;margin-top:10px;margin-left:8px;" onclick="app.propostaTecnica.undoSeu(${eq.id})"><i class="ph ph-x-circle"></i> Desfazer SEU</button>
+                                    <button type="button" class="btn btn-sm" style="background:#dc2626;color: var(--color-text-inverse);border:none;border-radius:4px;padding:6px 12px;font-size:11px;margin-top:10px;margin-left:8px;" onclick="app.propostaTecnica.undoSeu(${eq.id})"><i class="ph ph-x-circle"></i> Desfazer SEU</button>
                                 </div>
                             </div>
                         ` : isMT ? `
@@ -570,13 +566,13 @@ export const equipments = {
                         `}
 
                             ${customCharacteristics.length > 0 ? `
-                                <div style="margin-top: 20px; padding-top: 20px; border-top: 2px dashed #e2e8f0;">
+                                <div style="margin-top: 20px; padding-top: 20px;border-top: 2px dashed var(--color-border);">
                                     <h5 style="margin: 0 0 12px 0; color: #1e3a8a; font-size: 14px;">Características Adicionais</h5>
                                     ${customCharacteristics.map((cc, i) => `
-                                        <div style="display: flex; align-items: center; gap: 16px; padding: 12px 16px; border: 1px solid #e2e8f0; border-radius: 12px; background: white; margin-bottom: 8px; transition: all 0.2s;">
+                                        <div style="display: flex; align-items: center; gap: 16px; padding: 12px 16px;border: 1px solid var(--color-border); border-radius: 12px;background: var(--color-bg-panel); margin-bottom: 8px; transition: all 0.2s;">
                                             <div style="flex: 1;">
                                                 <div style="font-weight: 700; color: #1e3a8a; font-size: 13px;">${cc.name}</div>
-                                                <div style="font-size: 12px; color: #64748b; margin-top: 2px;">${cc.value}</div>
+                                                <div style="font-size: 12px;color: var(--color-text-muted); margin-top: 2px;">${cc.value}</div>
                                             </div>
                                             <button type="button" class="btn-icon" style="color: #ef4444; flex-shrink: 0;" onclick="app.propostaTecnica.removeCustomCharacteristic(${eq.id}, ${i})" title="Remover característica"><i class="ph ph-trash"></i></button>
                                         </div>
@@ -600,11 +596,11 @@ export const equipments = {
 
                 <div style="max-width: 800px; animation: fadeIn 0.3s ease;">
 
-                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 5px; border-bottom: 1px solid #f1f5f9; padding-bottom: 15px;">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 5px;border-bottom: 1px solid var(--color-border); padding-bottom: 15px;">
 
                         <div>
                             <h4 style="margin: 0; color: #1e3a8a; font-size: 18px;">Normas Técnicas Aplicáveis: ${eq.tag}${this._hasAiForEq('__norms') ? '<span class="ai-label">IA</span>' : ''}</h4>
-                            <div style="font-size: 12px; color: #64748b; margin-top: 4px;">Selecione as normas que regem o projeto deste equipamento</div>
+                            <div style="font-size: 12px;color: var(--color-text-muted); margin-top: 4px;">Selecione as normas que regem o projeto deste equipamento</div>
                         </div>
 
                         <button type="button" class="btn btn-sm btn-secondary" onclick="app.propostaTecnica.addCustomNorm(${eq.id})" style="white-space: nowrap;">+ Inserir Norma Técnica</button>
@@ -615,13 +611,13 @@ export const equipments = {
 
                         ${(eq.type === 'ELETROCENTRO' ? ELETROCENTRO_NORMS : COMMON_NORMS).map(n => `
 
-                            <label style="display: flex; align-items: center; gap: 16px; padding: 16px; border: 1px solid #e2e8f0; border-radius: 12px; cursor: pointer; transition: all 0.2s; background: ${(eq.norms || []).includes(n.id) ? '#f0f9ff' : 'white'}; border-color: ${(eq.norms || []).includes(n.id) ? '#3b82f6' : '#e2e8f0'};">
+                            <label style="display: flex; align-items: center; gap: 16px; padding: 16px;border: 1px solid var(--color-border); border-radius: 12px; cursor: pointer; transition: all 0.2s;background: ${(eq.norms || []).includes(n.id) ? '#f0f9ff' : 'var(--color-bg-panel)'};border-color: ${(eq.norms || []).includes(n.id) ? '#3b82f6' : 'var(--color-border)'};">
 
                                 <input type="checkbox" name="selectedNorms" value="${n.id}" ${(eq.norms || []).includes(n.id) ? 'checked' : ''} style="width: 20px; height: 20px; accent-color: #3b82f6;" onchange="window.propostaTecnicaModule.clearAiFieldForEq('__norms')">
 
                                 <div>
                                     <div style="font-weight: 800; color: #1e3a8a; font-size: 14px;">${n.label}</div>
-                                    <div style="font-size: 12px; color: #64748b; margin-top: 2px;">${n.description}</div>
+                                    <div style="font-size: 12px;color: var(--color-text-muted); margin-top: 2px;">${n.description}</div>
                                 </div>
 
                             </label>
@@ -630,13 +626,13 @@ export const equipments = {
 
                         ${customNorms.map((cn, i) => `
 
-                            <div style="display: flex; align-items: center; gap: 16px; padding: 16px; border: 1px solid ${(eq.norms || []).includes(cn.id) ? '#3b82f6' : '#e2e8f0'}; border-radius: 12px; background: ${(eq.norms || []).includes(cn.id) ? '#f0f9ff' : 'white'}; transition: all 0.2s;">
+                            <div style="display: flex; align-items: center; gap: 16px; padding: 16px;border: 1px solid ${(eq.norms || []).includes(cn.id) ? '#3b82f6' : 'var(--color-border)'}; border-radius: 12px;background: ${(eq.norms || []).includes(cn.id) ? '#f0f9ff' : 'var(--color-bg-panel)'}; transition: all 0.2s;">
 
                                 <input type="checkbox" name="selectedNorms" value="${cn.id}" ${(eq.norms || []).includes(cn.id) ? 'checked' : ''} style="width: 20px; height: 20px; accent-color: #3b82f6;" onchange="window.propostaTecnicaModule.clearAiFieldForEq('__norms')">
 
                                 <div style="flex: 1;">
                                     <div style="font-weight: 800; color: #1e3a8a; font-size: 14px;">${cn.label}</div>
-                                    <div style="font-size: 12px; color: #64748b; margin-top: 2px;">${cn.description || 'Norma personalizada'}</div>
+                                    <div style="font-size: 12px;color: var(--color-text-muted); margin-top: 2px;">${cn.description || 'Norma personalizada'}</div>
                                 </div>
 
                                 <button type="button" class="btn-icon" style="color: #ef4444; flex-shrink: 0;" onclick="app.propostaTecnica.removeCustomNorm(${eq.id}, ${i})" title="Remover norma"><i class="ph ph-trash"></i></button>
@@ -667,15 +663,15 @@ export const equipments = {
 
                             <h4 style="margin: 0; color: #1e3a8a; font-size: 16px; font-weight: 800;">${isLM ? 'Lista de Materiais' : (eq && eq.type === 'CUB-MT' ? 'Lista de Cubículos' : 'Lista de Cargas')}${!isLM && this._hasAiForEq('__loads') ? '<span class="ai-label">IA</span>' : ''}</h4>
 
-                            <div style="background: #f1f5f9; padding: 4px; border-radius: 8px; display: flex; gap: 4px;">
+                            <div style="background: var(--color-bg-hover); padding: 4px; border-radius: 8px; display: flex; gap: 4px;">
 
-                                <button type="button" class="btn btn-sm" onclick="window.propostaTecnicaModule.switchCargasSubView('edit')" style="font-size: 11px; padding: 6px 12px; border: none; border-radius: 6px; font-weight: 600; transition: all 0.15s; ${!isLM ? 'background: var(--color-accent); color: white; box-shadow: 0 1px 3px rgba(67,101,17,0.3);' : 'background: white; color: #475569; box-shadow: 0 1px 2px rgba(0,0,0,0.06);'}">
+                                <button type="button" class="btn btn-sm" onclick="window.propostaTecnicaModule.switchCargasSubView('edit')" style="font-size: 11px; padding: 6px 12px; border: none; border-radius: 6px; font-weight: 600; transition: all 0.15s; ${!isLM ? 'background: var(--color-accent);color: var(--color-text-inverse); box-shadow: 0 1px 3px rgba(67,101,17,0.3);' : 'background: white;color: var(--color-text-secondary); box-shadow: 0 1px 2px rgba(0,0,0,0.06);'}">
 
                                     <i class="ph ph-pencil-simple" style="margin-right: 4px;"></i> ${eq && eq.type === 'CUB-MT' ? 'Lista de Cubículos (Edição)' : 'Lista de Cargas (Edição)'}
 
                                 </button>
 
-                                <button type="button" class="btn btn-sm" onclick="window.propostaTecnicaModule.switchCargasSubView('lm')" style="font-size: 11px; padding: 6px 12px; border: none; border-radius: 6px; font-weight: 600; transition: all 0.15s; ${isLM ? 'background: var(--color-accent); color: white; box-shadow: 0 1px 3px rgba(67,101,17,0.3);' : 'background: white; color: #475569; box-shadow: 0 1px 2px rgba(0,0,0,0.06);'}">
+                                <button type="button" class="btn btn-sm" onclick="window.propostaTecnicaModule.switchCargasSubView('lm')" style="font-size: 11px; padding: 6px 12px; border: none; border-radius: 6px; font-weight: 600; transition: all 0.15s; ${isLM ? 'background: var(--color-accent);color: var(--color-text-inverse); box-shadow: 0 1px 3px rgba(67,101,17,0.3);' : 'background: white;color: var(--color-text-secondary); box-shadow: 0 1px 2px rgba(0,0,0,0.06);'}">
 
                                     <i class="ph ph-list-bullets" style="margin-right: 4px;"></i> Visualizar LM
 
@@ -689,7 +685,7 @@ export const equipments = {
 
                         <div style="margin-bottom: 20px;">
 
-                            <button type="button" class="btn btn-sm" style="background: #0284c7; color: white; border-radius: 20px; padding: 6px 16px; font-weight: 600; display: flex; align-items: center; gap: 8px;">
+                            <button type="button" class="btn btn-sm" style="background: #0284c7;color: var(--color-text-inverse); border-radius: 20px; padding: 6px 16px; font-weight: 600; display: flex; align-items: center; gap: 8px;">
 
                                 <i class="ph ph-stack" style="font-size: 16px;"></i> ${eq.tag || 'Painel Geral'}
 
@@ -711,11 +707,11 @@ export const equipments = {
                 contentHtml = `
                     <div style="animation: fadeIn 0.3s ease;">
 
-                        <div style="margin-bottom: 25px; border-bottom: 1px solid #f1f5f9; padding-bottom: 15px;">
+                        <div style="margin-bottom: 25px;border-bottom: 1px solid var(--color-border); padding-bottom: 15px;">
 
                             <h4 style="margin: 0; color: #1e3a8a; font-size: 18px;">Barramentos e Conexões: ${eq.tag}</h4>
 
-                            <div style="font-size: 12px; color: #64748b; margin-top: 4px;">Especificações de barramentos de cobre e proteção</div>
+                            <div style="font-size: 12px;color: var(--color-text-muted); margin-top: 4px;">Especificações de barramentos de cobre e proteção</div>
 
                         </div>
 
@@ -723,7 +719,7 @@ export const equipments = {
 
                             <!-- Principal -->
 
-                            <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px;">
+                            <div style="background: var(--color-bg-app);border: 1px solid var(--color-border); border-radius: 12px; padding: 20px;">
 
                                 <h5 style="margin: 0 0 15px 0; color: #1e3a8a; font-weight: 800; font-size: 14px; text-transform: uppercase;">Barramento Principal (Horizontal)</h5>
 
@@ -743,7 +739,7 @@ export const equipments = {
 
                             <!-- Derivação -->
 
-                            <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px;">
+                            <div style="background: var(--color-bg-app);border: 1px solid var(--color-border); border-radius: 12px; padding: 20px;">
 
                                 <h5 style="margin: 0 0 15px 0; color: #1e3a8a; font-weight: 800; font-size: 14px; text-transform: uppercase;">Barramento de Derivação (Vertical)</h5>
 
@@ -763,7 +759,7 @@ export const equipments = {
 
                             <!-- Terra -->
 
-                            <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px;">
+                            <div style="background: var(--color-bg-app);border: 1px solid var(--color-border); border-radius: 12px; padding: 20px;">
 
                                 <h5 style="margin: 0 0 15px 0; color: #1e3a8a; font-weight: 800; font-size: 14px; text-transform: uppercase;">Barramento de Terra / Proteção (PE)</h5>
 
@@ -803,7 +799,7 @@ export const equipments = {
                 contentHtml = this.renderRestrictedTab(eq);
             } else {
                 const html = window.app?.calculosEletricos?.buildHtml(eq.tag);
-                contentHtml = html || `<div style="padding:40px;text-align:center;color:#94a3b8;"><i class="ph ph-lightning" style="font-size:48px;opacity:0.2;"></i><br><br>Módulo de Cálculos Elétricos não disponível.</div>`;
+                contentHtml = html || `<div style="padding:40px;text-align:center;color: var(--color-text-muted);"><i class="ph ph-lightning" style="font-size:48px;opacity:0.2;"></i><br><br>Módulo de Cálculos Elétricos não disponível.</div>`;
             }
 
         } else if (subTab === 'calc_mecanico') {
@@ -811,7 +807,7 @@ export const equipments = {
                 contentHtml = this.renderRestrictedTab(eq);
             } else {
                 const html = window.app?.calculosMecanicos?.buildHtml(eq.tag);
-                contentHtml = html || `<div style="padding:40px;text-align:center;color:#94a3b8;"><i class="ph ph-wrench" style="font-size:48px;opacity:0.2;"></i><br><br>Módulo de Cálculos Mecânicos não disponível.</div>`;
+                contentHtml = html || `<div style="padding:40px;text-align:center;color: var(--color-text-muted);"><i class="ph ph-wrench" style="font-size:48px;opacity:0.2;"></i><br><br>Módulo de Cálculos Mecânicos não disponível.</div>`;
             }
 
         } else if (subTab === 'layout') {
@@ -824,7 +820,7 @@ export const equipments = {
                         <div style="display: flex; justify-content: space-between; align-items: flex-start;">
                             <div>
                                 <h4 style="margin: 0; color: #1e3a8a; font-size: 16px; font-weight: 800;">Lista de I/O: ${eq.tag}</h4>
-                                <div style="font-size: 12px; color: #64748b; margin-top: 4px;">Configure os racks, módulos e canais de entrada/saída.</div>
+                                <div style="font-size: 12px;color: var(--color-text-muted); margin-top: 4px;">Configure os racks, módulos e canais de entrada/saída.</div>
                             </div>
                             <button class="btn btn-sm btn-primary" onclick="app.navigateTo('automacao-rede')" title="Gerar arquitetura de rede industrial com base nas I/Os configuradas">
                                 <i class="ph ph-network"></i> Gerar Arquitetura de Rede
@@ -840,7 +836,7 @@ export const equipments = {
                 <div style="animation: fadeIn 0.3s ease;">
                     <div style="max-width: 800px; margin-bottom: 20px;">
                         <h4 style="margin: 0; color: #1e3a8a; font-size: 16px; font-weight: 800;">Lista de Materiais (Automação): ${eq.tag}</h4>
-                        <div style="font-size: 12px; color: #64748b; margin-top: 4px;">Materiais derivados da configuração de I/O.</div>
+                        <div style="font-size: 12px;color: var(--color-text-muted); margin-top: 4px;">Materiais derivados da configuração de I/O.</div>
                     </div>
                     ${this.renderAutomationBOM(eq)}
                 </div>
@@ -853,7 +849,7 @@ export const equipments = {
             contentHtml = this.renderMateriaisTab(eq);
 
         } else {
-            contentHtml = `<div style="text-align: center; padding: 40px; color: #94a3b8;"><i class="ph ph-hourglass-high" style="font-size: 48px; opacity: 0.2; margin-bottom: 10px;"></i><br>Sub-aba "${this.getSubTabLabel(subTab, eq)}" em desenvolvimento para ${eq.tag}.</div>`;
+            contentHtml = `<div style="text-align: center; padding: 40px;color: var(--color-text-muted);"><i class="ph ph-hourglass-high" style="font-size: 48px; opacity: 0.2; margin-bottom: 10px;"></i><br>Sub-aba "${this.getSubTabLabel(subTab, eq)}" em desenvolvimento para ${eq.tag}.</div>`;
         }
 
         return `
@@ -861,7 +857,7 @@ export const equipments = {
                 ${sidebarHtml}
                 <div style="flex: 1; display: flex; flex-direction: column; overflow: hidden;">
                     ${navHtml}
-                    <div style="flex: 1; overflow-y: auto; padding: 0; background: #f1f5f9; scrollbar-gutter: stable;">
+                    <div style="flex: 1; overflow-y: auto; padding: 0;background: var(--color-bg-hover); scrollbar-gutter: stable;">
                         ${contentHtml}
                     </div>
                 </div>
@@ -870,10 +866,10 @@ export const equipments = {
     },
 
     renderRestrictedTab(eq) {
-        return `<div style="text-align: center; padding: 60px 40px; color: #94a3b8;">
+        return `<div style="text-align: center; padding: 60px 40px;color: var(--color-text-muted);">
             <i class="ph ph-prohibit" style="font-size: 48px; opacity: 0.2; margin-bottom: 10px;"></i>
             <br>
-            <div style="font-weight: 700; font-size: 16px; color: #64748b;">Sub-aba não disponível</div>
+            <div style="font-weight: 700; font-size: 16px;color: var(--color-text-muted);">Sub-aba não disponível</div>
             <div style="font-size: 13px; margin-top: 6px;">Esta seção não se aplica ao equipamento ${eq.tag} (${eq.type}).</div>
         </div>`;
     },

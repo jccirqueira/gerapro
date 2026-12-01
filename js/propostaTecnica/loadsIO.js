@@ -51,7 +51,7 @@ export const loadsIO = {
 
                 <div class="modal" style="width: 800px; max-height: 90vh; display: flex; flex-direction: column;">
 
-                    <div class="modal-header" style="background: #1e3a8a; color: white;">
+                    <div class="modal-header" style="background: #1e3a8a;color: var(--color-text-inverse);">
 
                         <div>
 
@@ -61,7 +61,7 @@ export const loadsIO = {
 
                         </div>
 
-                        <button type="button" class="btn-icon" style="color: white;" onclick="document.getElementById('modal-lm-preview').remove()"><i class="ph ph-x"></i></button>
+                        <button type="button" class="btn-icon" style="color: var(--color-text-inverse);" onclick="document.getElementById('modal-lm-preview').remove()"><i class="ph ph-x"></i></button>
 
                     </div>
 
@@ -71,7 +71,7 @@ export const loadsIO = {
 
                             <thead>
 
-                                <tr style="background: var(--color-accent); text-align: left; color: #fff;">
+                                <tr style="background: var(--color-accent); text-align: left;color: var(--color-text-inverse);">
 
                                     <th style="padding: 8px; width: 60px;">Qtd</th>
 
@@ -93,7 +93,7 @@ export const loadsIO = {
 
                                 ${(typical.items || []).map(item => `
 
-                                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                                    <tr style="border-bottom: 1px solid var(--color-border);">
 
                                         <td style="padding: 8px; text-align: center;">${item.qtd}</td>
 
@@ -117,7 +117,7 @@ export const loadsIO = {
 
                     </div>
 
-                    <div class="modal-footer" style="background: #f8fafc; display: flex; justify-content: space-between;">
+                    <div class="modal-footer" style="background: var(--color-bg-app); display: flex; justify-content: space-between;">
 
                         <div style="font-weight: 700; color: #1e3a8a;">Total: ${app.formatCurrency(typical.custoTotal || 0)}</div>
 
@@ -706,14 +706,14 @@ export const loadsIO = {
         modal.className = 'modal-overlay';
         modal.innerHTML = `
             <div class="modal" style="width: 480px;">
-                <div class="modal-header" style="background: #1e3a8a; color: white;">
+                <div class="modal-header" style="background: #1e3a8a;color: var(--color-text-inverse);">
                     <h3 style="margin: 0; display: flex; align-items: center; gap: 8px;">
                         <i class="ph ph-copy"></i> Salvar como Nova Proposta
                     </h3>
-                    <button class="btn btn-ghost" style="color: white;" onclick="this.closest('.modal-overlay').remove()"><i class="ph ph-x"></i></button>
+                    <button class="btn btn-ghost" style="color: var(--color-text-inverse);" onclick="this.closest('.modal-overlay').remove()"><i class="ph ph-x"></i></button>
                 </div>
                 <div class="modal-body" style="padding: 24px;">
-                    <p style="font-size: 13px; color: #64748b; margin-bottom: 16px;">
+                    <p style="font-size: 13px;color: var(--color-text-muted); margin-bottom: 16px;">
                         Uma cópia da proposta atual será salva em uma nova PTC.
                     </p>
                     <div class="form-group" style="margin-bottom: 16px;">
@@ -723,11 +723,11 @@ export const loadsIO = {
                                 <input type="radio" name="sas-ptc-option" value="new-dual" checked onchange="document.getElementById('sas-ptc-new-fields').style.display='block'; document.getElementById('sas-ptc-existing-fields').style.display='none';">
                                 Criar nova PTC (2 arquivos PT + PC)
                             </label>
-                            <label style="flex: 1; padding: 8px 12px; border: 1px solid #e2e8f0; border-radius: 6px; cursor: pointer; text-align: center; font-size: 13px;">
+                            <label style="flex: 1; padding: 8px 12px;border: 1px solid var(--color-border); border-radius: 6px; cursor: pointer; text-align: center; font-size: 13px;">
                                 <input type="radio" name="sas-ptc-option" value="new-single" onchange="document.getElementById('sas-ptc-new-fields').style.display='block'; document.getElementById('sas-ptc-existing-fields').style.display='none';">
                                 Criar nova PTC (arquivo \u00fanico)
                             </label>
-                            <label style="flex: 1; padding: 8px 12px; border: 1px solid #e2e8f0; border-radius: 6px; cursor: pointer; text-align: center; font-size: 13px;">
+                            <label style="flex: 1; padding: 8px 12px;border: 1px solid var(--color-border); border-radius: 6px; cursor: pointer; text-align: center; font-size: 13px;">
                                 <input type="radio" name="sas-ptc-option" value="existing" onchange="document.getElementById('sas-ptc-new-fields').style.display='none'; document.getElementById('sas-ptc-existing-fields').style.display='block'; (window.propostaTecnicaModule||window.propostaTecnicaModule).loadPtcListSas();">
                                 PTC existente
                             </label>
@@ -754,9 +754,9 @@ export const loadsIO = {
                             <input type="text" id="sas-projeto" class="form-control" value="${this._escapeHtml(sourceData.projeto || '')}">
                         </div>
                     </div>
-                    <div id="sas-status" style="font-size: 13px; color: #64748b; margin-top: 12px;"></div>
+                    <div id="sas-status" style="font-size: 13px;color: var(--color-text-muted); margin-top: 12px;"></div>
                 </div>
-                <div class="modal-footer" style="padding: 16px 24px; background: #f8fafc; border-top: 1px solid #e2e8f0; display: flex; justify-content: flex-end; gap: 8px;">
+                <div class="modal-footer" style="padding: 16px 24px;background: var(--color-bg-app);border-top: 1px solid var(--color-border); display: flex; justify-content: flex-end; gap: 8px;">
                     <button class="btn btn-cancel" onclick="document.getElementById('modal-save-as').remove()">Cancelar</button>
                     <button class="btn btn-primary" id="sas-btn-confirmar" style="background: #1e3a8a; display: flex; align-items: center; gap: 6px;">
                         <i class="ph ph-copy"></i> Salvar como Nova
@@ -1314,7 +1314,7 @@ export const loadsIO = {
                         const listEl = section.querySelector('div');
                         if (listEl) {
                             listEl.innerHTML = data.files.map(d =>
-                                `<span style="display:inline-flex;align-items:center;gap:4px;background:#f1f5f9;border:1px solid #e2e8f0;padding:4px 10px;border-radius:6px;font-size:12px;color:#334155;">
+                                `<span style="display:inline-flex;align-items:center;gap:4px;background: var(--color-bg-hover);border: 1px solid var(--color-border);padding:4px 10px;border-radius:6px;font-size:12px;color: var(--color-text-secondary);">
                                     <i class="ph ph-file"></i> ${d.nome}
                                 </span>`
                             ).join('');
@@ -1348,31 +1348,31 @@ export const loadsIO = {
 
                 <div style="display: flex; gap: 8px; align-items: center;">
 
-                    <button type="button" class="btn btn-sm" onclick="window.propostaTecnicaModule.clearLoads()" style="background: var(--color-accent); color: white; font-size: 11px; border-radius: 4px;">
+                    <button type="button" class="btn btn-sm" onclick="window.propostaTecnicaModule.clearLoads()" style="background: var(--color-accent);color: var(--color-text-inverse); font-size: 11px; border-radius: 4px;">
 
                         <i class="ph ph-trash"></i> Limpar
 
                     </button>
 
-                    <button type="button" class="btn btn-sm" onclick="window.propostaTecnicaModule.importLoads()" style="background: var(--color-accent); color: white; font-size: 11px; border-radius: 4px;">
+                    <button type="button" class="btn btn-sm" onclick="window.propostaTecnicaModule.importLoads()" style="background: var(--color-accent);color: var(--color-text-inverse); font-size: 11px; border-radius: 4px;">
 
                         <i class="ph ph-microsoft-excel-logo"></i> Importar Excel
 
                     </button>
 
-                    <button type="button" class="btn btn-sm" onclick="window.propostaTecnicaModule.loadLoadsModel()" style="background: var(--color-accent); color: white; font-size: 11px; border-radius: 4px;">
+                    <button type="button" class="btn btn-sm" onclick="window.propostaTecnicaModule.loadLoadsModel()" style="background: var(--color-accent);color: var(--color-text-inverse); font-size: 11px; border-radius: 4px;">
 
                         <i class="ph ph-tray-arrow-down"></i> Carregar Modelo
 
                     </button>
 
-                    <button type="button" class="btn btn-sm" onclick="window.propostaTecnicaModule.saveLoadsList()" style="background: var(--color-accent); color: white; font-size: 11px; border-radius: 4px;">
+                    <button type="button" class="btn btn-sm" onclick="window.propostaTecnicaModule.saveLoadsList()" style="background: var(--color-accent);color: var(--color-text-inverse); font-size: 11px; border-radius: 4px;">
 
                         <i class="ph ph-floppy-disk"></i> Salvar Lista
 
                     </button>
 
-                    <button type="button" class="btn btn-sm" onclick="window.propostaTecnicaModule.addLoadRow()" style="background: var(--color-accent); color: white; font-size: 11px; border-radius: 4px; padding: 6px 12px; font-weight: 700;">
+                    <button type="button" class="btn btn-sm" onclick="window.propostaTecnicaModule.addLoadRow()" style="background: var(--color-accent);color: var(--color-text-inverse); font-size: 11px; border-radius: 4px; padding: 6px 12px; font-weight: 700;">
 
                         <i class="ph ph-plus"></i> ${eq && eq.type === 'CUB-MT' ? 'Novo Cubículo' : 'Nova Carga'}
 
@@ -1384,33 +1384,33 @@ export const loadsIO = {
 
 
 
-            <div class="table-container" style="border: 1px solid #e2e8f0; border-radius: 4px; overflow-x: auto; background: white;">
+            <div class="table-container" style="border: 1px solid var(--color-border); border-radius: 4px; overflow-x: auto;background: var(--color-bg-panel);">
 
                 <table class="w-full" style="font-size: 10px; border-collapse: collapse; min-width: 1000px;">
 
                     <thead>
 
-                        <tr style="background: var(--color-accent); border-bottom: 2px solid #e2e8f0; color: #fff; text-transform: uppercase;">
+                        <tr style="background: var(--color-accent);border-bottom: 2px solid var(--color-border);color: var(--color-text-inverse); text-transform: uppercase;">
 
-                            <th style="padding: 10px; text-align: center; width: 30px; color:#fff;"><i class="ph ph-grip-vertical" style="opacity: 0.5;"></i></th>
+                            <th style="padding: 10px; text-align: center; width: 30px;color: var(--color-text-inverse);"><i class="ph ph-grip-vertical" style="opacity: 0.5;"></i></th>
 
-                            <th style="padding: 10px; text-align: left; width: 60px; color:#fff;">TAG</th>
+                            <th style="padding: 10px; text-align: left; width: 60px;color: var(--color-text-inverse);">TAG</th>
 
-                            <th style="padding: 10px; text-align: left; width: 320px; color:#fff;">DESCRIÇÃO</th>
+                            <th style="padding: 10px; text-align: left; width: 320px;color: var(--color-text-inverse);">DESCRIÇÃO</th>
 
-                            <th style="padding: 10px; text-align: center; width: 80px; color:#fff;">${eq && eq.type === 'CUB-MT' ? 'TENSÃO NOMINAL (KV)' : 'POTÊNCIA (CV)'}</th>
+                            <th style="padding: 10px; text-align: center; width: 80px;color: var(--color-text-inverse);">${eq && eq.type === 'CUB-MT' ? 'TENSÃO NOMINAL (KV)' : 'POTÊNCIA (CV)'}</th>
 
-                            <th style="padding: 10px; text-align: center; width: 80px; color:#fff;">${eq && eq.type === 'CUB-MT' ? 'CORRENTE NOMINAL (A)' : 'TENSÃO (V)'}</th>
+                            <th style="padding: 10px; text-align: center; width: 80px;color: var(--color-text-inverse);">${eq && eq.type === 'CUB-MT' ? 'CORRENTE NOMINAL (A)' : 'TENSÃO (V)'}</th>
 
-                            <th style="padding: 10px; text-align: center; width: 80px; color:#fff;">${eq && eq.type === 'CUB-MT' ? 'ICC(KA)(1S)' : 'COR. APROX (A)'}</th>
+                            <th style="padding: 10px; text-align: center; width: 80px;color: var(--color-text-inverse);">${eq && eq.type === 'CUB-MT' ? 'ICC(KA)(1S)' : 'COR. APROX (A)'}</th>
 
-                            <th style="padding: 10px; text-align: center; width: 140px; color:#fff;">${eq && eq.type === 'CUB-MT' ? 'INSTALAÇÃO' : 'REGIME DE TRABALHO'}</th>
+                            <th style="padding: 10px; text-align: center; width: 140px;color: var(--color-text-inverse);">${eq && eq.type === 'CUB-MT' ? 'INSTALAÇÃO' : 'REGIME DE TRABALHO'}</th>
 
-                            <th style="padding: 10px; text-align: center; width: 60px; color:#fff;">TIPO</th>
+                            <th style="padding: 10px; text-align: center; width: 60px;color: var(--color-text-inverse);">TIPO</th>
 
-                            <th style="padding: 10px; text-align: left; color:#fff;">${eq && eq.type === 'CUB-MT' ? 'TÍPICO DE CUBÍCULO (COMPOSIÇÃO)' : 'TÍPICO DE PARTIDA (COMPOSIÇÃO)'}</th>
+                            <th style="padding: 10px; text-align: left;color: var(--color-text-inverse);">${eq && eq.type === 'CUB-MT' ? 'TÍPICO DE CUBÍCULO (COMPOSIÇÃO)' : 'TÍPICO DE PARTIDA (COMPOSIÇÃO)'}</th>
 
-                            <th style="padding: 10px; width: 85px; color:#fff;"></th>
+                            <th style="padding: 10px; width: 85px;color: var(--color-text-inverse);"></th>
 
                         </tr>
 
@@ -1427,7 +1427,7 @@ export const loadsIO = {
                                 ondragover="event.preventDefault(); this.classList.add('drag-over')"
                                 ondragleave="this.classList.remove('drag-over')"
                                 ondrop="event.preventDefault(); this.classList.remove('drag-over'); window.propostaTecnicaModule.moveLoad(parseInt(event.dataTransfer.getData('text/plain')),${idx})"
-                                style="border-bottom: 1px solid #f1f5f9;">
+                                style="border-bottom: 1px solid var(--color-border);">
 
                                 <td style="padding: 4px; width: 30px;"><i class="ph ph-grip-vertical" style="opacity: 0.3; font-size: 14px; cursor: grab;"></i></td>
 
@@ -1440,7 +1440,7 @@ export const loadsIO = {
 
                                 <td style="padding: 4px;"><input type="text" name="dload_tensao_${idx}" class="form-control" value="${load.tensao || ''}" style="text-align: center; font-size: 11px; border-radius: 4px; height: 32px;" oninput="window.propostaTecnicaModule.filterTypicalsByLoad(${idx})"></td>
 
-                                <td style="padding: 4px;"><input type="text" name="dload_current_${idx}" class="form-control" value="${load.current || ''}" style="text-align: center; font-size: 11px; border-radius: 4px; background: #f8fafc; height: 32px;" readonly></td>
+                                <td style="padding: 4px;"><input type="text" name="dload_current_${idx}" class="form-control" value="${load.current || ''}" style="text-align: center; font-size: 11px; border-radius: 4px;background: var(--color-bg-app); height: 32px;" readonly></td>
 
                                 <td style="padding: 4px;">
 
@@ -1481,7 +1481,7 @@ export const loadsIO = {
 
                                 <td style="padding: 4px;"><input type="text" name="dload_tensao_${idx}" class="form-control" value="${load.tensao || '380'}" style="text-align: center; font-size: 11px; border-radius: 4px; height: 32px;" oninput="window.propostaTecnicaModule.calculateApproxCurrent(${idx});window.propostaTecnicaModule.filterTypicalsByLoad(${idx})"></td>
 
-                                <td style="padding: 4px;"><input type="text" name="dload_current_${idx}" class="form-control" value="${load.current || ''}" style="text-align: center; font-size: 11px; border-radius: 4px; background: #f8fafc; height: 32px;" readonly></td>
+                                <td style="padding: 4px;"><input type="text" name="dload_current_${idx}" class="form-control" value="${load.current || ''}" style="text-align: center; font-size: 11px; border-radius: 4px;background: var(--color-bg-app); height: 32px;" readonly></td>
 
                                 <td style="padding: 4px;">
 
@@ -1515,7 +1515,7 @@ export const loadsIO = {
 
                                     <div style="display: flex; gap: 2px; justify-content: center;">
 
-                                        ${store.canEdit() ? `<button type="button" onclick="window.propostaTecnicaModule.duplicateLoad(${idx})" class="btn-icon" style="color: #64748b; background: #f1f5f9; border: 1px solid #e2e8f0; width: 26px; height: 26px; border-radius: 4px;" title="Duplicar"><i class="ph ph-copy"></i></button>` : ''}
+                                        ${store.canEdit() ? `<button type="button" onclick="window.propostaTecnicaModule.duplicateLoad(${idx})" class="btn-icon" style="color: var(--color-text-muted);background: var(--color-bg-hover);border: 1px solid var(--color-border); width: 26px; height: 26px; border-radius: 4px;" title="Duplicar"><i class="ph ph-copy"></i></button>` : ''}
 
                                         ${store.canDelete() ? `<button type="button" onclick="window.propostaTecnicaModule.removeLoad(${idx})" class="btn-icon" style="color: #ef4444; background: #fef2f2; border: 1px solid #fee2e2; width: 26px; height: 26px; border-radius: 4px;" title="Excluir"><i class="ph ph-trash"></i></button>` : ''}
 
@@ -1527,7 +1527,7 @@ export const loadsIO = {
 
                         `).join('')}
 
-                        ${(eq.loads || []).length === 0 ? '<tr><td colspan="10" style="padding: 40px; text-align: center; color: #94a3b8;">Nenhuma carga definida. Clique em "+ Nova Carga" ou importe do Excel.</td></tr>' : ''}
+                        ${(eq.loads || []).length === 0 ? '<tr><td colspan="10" style="padding: 40px; text-align: center;color: var(--color-text-muted);">Nenhuma carga definida. Clique em "+ Nova Carga" ou importe do Excel.</td></tr>' : ''}
 
                     </tbody>
 
@@ -1856,7 +1856,7 @@ export const loadsIO = {
                 </div>
 
                 <div style="margin-bottom: 16px; display: flex; gap: 8px; align-items: center;">
-                    <button type="button" class="btn btn-sm" onclick="window.propostaTecnicaModule.addIORack()" style="background: #0f172a; color: white; font-size: 11px; border-radius: 4px; padding: 6px 12px; font-weight: 700;">
+                    <button type="button" class="btn btn-sm" onclick="window.propostaTecnicaModule.addIORack()" style="background: #0f172a;color: var(--color-text-inverse); font-size: 11px; border-radius: 4px; padding: 6px 12px; font-weight: 700;">
                         <i class="ph ph-plus"></i> Novo Rack
                     </button>
                     <button type="button" class="btn btn-sm btn-outline" onclick="window.propostaTecnicaModule.importIOList()" style="font-size: 11px; border-radius: 4px;">
@@ -1875,11 +1875,11 @@ export const loadsIO = {
                         <button type="button" class="btn btn-sm btn-outline" onclick="window.propostaTecnicaModule.toggleIOExportMenu()" style="font-size: 11px; border-radius: 4px;">
                             <i class="ph ph-download-simple"></i> Exportar ▾
                         </button>
-                        <div id="io-export-menu" style="display:none;position:absolute;top:100%;right:0;margin-top:4px;background:white;border:1px solid #e2e8f0;border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,0.1);z-index:100;min-width:140px;overflow:hidden;">
-                            <a href="#" onclick="event.preventDefault();window.propostaTecnicaModule.exportIOListCSV()" style="display:flex;align-items:center;gap:8px;padding:10px 14px;font-size:12px;color:#1e293b;text-decoration:none;border-bottom:1px solid #f1f5f9;" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background=''">
+                        <div id="io-export-menu" style="display:none;position:absolute;top:100%;right:0;margin-top:4px;background: var(--color-bg-panel);border: 1px solid var(--color-border);border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,0.1);z-index:100;min-width:140px;overflow:hidden;">
+                            <a href="#" onclick="event.preventDefault();window.propostaTecnicaModule.exportIOListCSV()" style="display:flex;align-items:center;gap:8px;padding:10px 14px;font-size:12px;color: var(--color-text-main);text-decoration:none;border-bottom: 1px solid var(--color-border);" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background=''">
                                 <i class="ph ph-file-csv" style="color:var(--color-accent);"></i> CSV
                             </a>
-                            <a href="#" onclick="event.preventDefault();window.propostaTecnicaModule.exportIOListXLSX()" style="display:flex;align-items:center;gap:8px;padding:10px 14px;font-size:12px;color:#1e293b;text-decoration:none;" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background=''">
+                            <a href="#" onclick="event.preventDefault();window.propostaTecnicaModule.exportIOListXLSX()" style="display:flex;align-items:center;gap:8px;padding:10px 14px;font-size:12px;color: var(--color-text-main);text-decoration:none;" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background=''">
                                 <i class="ph ph-file-xls" style="color:#3b82f6;"></i> XLSX (Formatado)
                             </a>
                         </div>
@@ -1887,7 +1887,7 @@ export const loadsIO = {
                 </div>
 
                 ${isEmpty ? `
-                    <div style="padding: 60px; text-align: center; color: #94a3b8; border: 2px dashed #e2e8f0; border-radius: 8px;">
+                    <div style="padding: 60px; text-align: center;color: var(--color-text-muted);border: 2px dashed var(--color-border); border-radius: 8px;">
                         <i class="ph ph-plugs" style="font-size: 48px; opacity: 0.2;"></i>
                         <p style="margin-top: 10px;">Nenhum rack configurado. Clique em "+ Novo Rack" ou importe do Excel.</p>
                     </div>
@@ -1895,12 +1895,12 @@ export const loadsIO = {
         const rackFab = this._getRackFabricante(rack, eq);
         const rackPH = this._getRackPlaceholders(rackFab);
         return `
-                    <div class="io-rack-row" style="border: 1px solid #e2e8f0; border-radius: 8px; margin-bottom: 16px; overflow: hidden; background: white;">
-                        <div style="background: #f1f5f9; padding: 10px 16px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; border-bottom: 1px solid #e2e8f0;">
-                            <span style="font-weight: 700; font-size: 13px; color: #1e293b; min-width: 60px;">Rack ${ri + 1}</span>
-                            <input type="text" name="io_rack_pos_${ri}" value="${rack.position ?? ri + 1}" placeholder="Pos." style="width: 50px; font-size: 11px; border:1px solid #e2e8f0; border-radius: 4px; padding: 4px 6px;">
-                            <span style="font-size: 11px; color: #64748b;">Fabr.:</span>
-                            <select name="io_rack_fabricante_${ri}" style="width: 100px; font-size: 11px; border:1px solid #e2e8f0; border-radius: 4px; padding: 3px 4px;" onchange="window.propostaTecnicaModule.onRackFabricanteChange(${ri})">
+                    <div class="io-rack-row" style="border: 1px solid var(--color-border); border-radius: 8px; margin-bottom: 16px; overflow: hidden;background: var(--color-bg-panel);">
+                        <div style="background: var(--color-bg-hover); padding: 10px 16px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;border-bottom: 1px solid var(--color-border);">
+                            <span style="font-weight: 700; font-size: 13px;color: var(--color-text-main); min-width: 60px;">Rack ${ri + 1}</span>
+                            <input type="text" name="io_rack_pos_${ri}" value="${rack.position ?? ri + 1}" placeholder="Pos." style="width: 50px; font-size: 11px;border: 1px solid var(--color-border); border-radius: 4px; padding: 4px 6px;">
+                            <span style="font-size: 11px;color: var(--color-text-muted);">Fabr.:</span>
+                            <select name="io_rack_fabricante_${ri}" style="width: 100px; font-size: 11px;border: 1px solid var(--color-border); border-radius: 4px; padding: 3px 4px;" onchange="window.propostaTecnicaModule.onRackFabricanteChange(${ri})">
                                 <option value="" ${!rack.fabricante ? 'selected' : ''}>Herdar</option>
                                 <option value="Allen-Bradley" ${rack.fabricante === 'Allen-Bradley' ? 'selected' : ''}>Allen-Bradley</option>
                                 <option value="Siemens" ${rack.fabricante === 'Siemens' ? 'selected' : ''}>Siemens</option>
@@ -1911,32 +1911,32 @@ export const loadsIO = {
                                 <option value="Mitsubishi" ${rack.fabricante === 'Mitsubishi' ? 'selected' : ''}>Mitsubishi</option>
                                 <option value="Omron" ${rack.fabricante === 'Omron' ? 'selected' : ''}>Omron</option>
                             </select>
-                            <label style="font-size: 11px; display: flex; align-items: center; gap: 4px; cursor: pointer; color: #64748b;">
+                            <label style="font-size: 11px; display: flex; align-items: center; gap: 4px; cursor: pointer;color: var(--color-text-muted);">
                                 <input type="checkbox" name="io_rack_compact_${ri}" value="1" ${rack.compactMode ? 'checked' : ''} onchange="window.propostaTecnicaModule.toggleRackCompactMode(${ri})" style="width: 14px; height: 14px; accent-color: #6366f1;">
                                 Compacto
                             </label>
                             ${rack.compactMode ? `
-                            <span style="font-size: 11px; color: #64748b;">Modelo:</span>
-                            <input type="text" name="io_rack_modelo_${ri}" value="${rack.modelo || ''}" placeholder="${rackPH.modelo}" style="width: 180px; font-size: 11px; border:1px solid #e2e8f0; border-radius: 4px; padding: 4px 6px;">
+                            <span style="font-size: 11px;color: var(--color-text-muted);">Modelo:</span>
+                            <input type="text" name="io_rack_modelo_${ri}" value="${rack.modelo || ''}" placeholder="${rackPH.modelo}" style="width: 180px; font-size: 11px;border: 1px solid var(--color-border); border-radius: 4px; padding: 4px 6px;">
                             ` : `
-                            <span style="font-size: 11px; color: #64748b;">BP:</span>
-                            <input type="text" name="io_rack_bp_${ri}" value="${rack.backplane || ''}" placeholder="${rackPH.bp}" style="width: 100px; font-size: 11px; border:1px solid #e2e8f0; border-radius: 4px; padding: 4px 6px;">
-                            <span style="font-size: 11px; color: #64748b;">Fonte:</span>
-                            <input type="text" name="io_rack_ps_${ri}" value="${rack.powerSupply || ''}" placeholder="${rackPH.ps}" style="width: 100px; font-size: 11px; border:1px solid #e2e8f0; border-radius: 4px; padding: 4px 6px;">
-                            <span style="font-size: 11px; color: #64748b;">CPU:</span>
-                            <input type="text" name="io_rack_cpu_${ri}" value="${rack.cpu || ''}" placeholder="${rackPH.cpu}" style="width: 100px; font-size: 11px; border:1px solid #e2e8f0; border-radius: 4px; padding: 4px 6px;">
-                            <span style="font-size: 11px; color: #64748b;">COMM:</span>
-                            <input type="text" name="io_rack_comm_${ri}" value="${rack.comm || ''}" placeholder="${rackPH.comm}" style="width: 100px; font-size: 11px; border:1px solid #e2e8f0; border-radius: 4px; padding: 4px 6px;">
+                            <span style="font-size: 11px;color: var(--color-text-muted);">BP:</span>
+                            <input type="text" name="io_rack_bp_${ri}" value="${rack.backplane || ''}" placeholder="${rackPH.bp}" style="width: 100px; font-size: 11px;border: 1px solid var(--color-border); border-radius: 4px; padding: 4px 6px;">
+                            <span style="font-size: 11px;color: var(--color-text-muted);">Fonte:</span>
+                            <input type="text" name="io_rack_ps_${ri}" value="${rack.powerSupply || ''}" placeholder="${rackPH.ps}" style="width: 100px; font-size: 11px;border: 1px solid var(--color-border); border-radius: 4px; padding: 4px 6px;">
+                            <span style="font-size: 11px;color: var(--color-text-muted);">CPU:</span>
+                            <input type="text" name="io_rack_cpu_${ri}" value="${rack.cpu || ''}" placeholder="${rackPH.cpu}" style="width: 100px; font-size: 11px;border: 1px solid var(--color-border); border-radius: 4px; padding: 4px 6px;">
+                            <span style="font-size: 11px;color: var(--color-text-muted);">COMM:</span>
+                            <input type="text" name="io_rack_comm_${ri}" value="${rack.comm || ''}" placeholder="${rackPH.comm}" style="width: 100px; font-size: 11px;border: 1px solid var(--color-border); border-radius: 4px; padding: 4px 6px;">
                             `}
                             <div style="flex:1;"></div>
-                            <button type="button" onclick="window.propostaTecnicaModule.duplicateIORack(${ri})" class="btn-icon" style="color: #64748b; background: white; border: 1px solid #e2e8f0; width: 26px; height: 26px; border-radius: 4px;" title="Duplicar Rack"><i class="ph ph-copy"></i></button>
+                            <button type="button" onclick="window.propostaTecnicaModule.duplicateIORack(${ri})" class="btn-icon" style="color: var(--color-text-muted);background: var(--color-bg-panel);border: 1px solid var(--color-border); width: 26px; height: 26px; border-radius: 4px;" title="Duplicar Rack"><i class="ph ph-copy"></i></button>
                             <button type="button" onclick="window.propostaTecnicaModule.addIOSlot(${ri})" class="btn-icon" style="color: #15803d; background: #f0fdf4; border: 1px solid #bbf7d0; width: 26px; height: 26px; border-radius: 4px;" title="Adicionar Slot"><i class="ph ph-plus"></i></button>
                             ${store.canDelete() ? `<button type="button" onclick="window.propostaTecnicaModule.removeIORack(${ri})" class="btn-icon" style="color: #ef4444; background: #fef2f2; border: 1px solid #fee2e2; width: 26px; height: 26px; border-radius: 4px;" title="Excluir Rack"><i class="ph ph-trash"></i></button>` : ''}
                         </div>
                         <div style="overflow-x: auto;">
                             <table style="font-size: 10px; border-collapse: collapse; width: 100%;">
                                 <thead>
-                                    <tr style="background: #f8fafc; border-bottom: 1px solid #e2e8f0;">
+                                    <tr style="background: var(--color-bg-app);border-bottom: 1px solid var(--color-border);">
                                         <th style="padding: 6px 6px; text-align: center; width: 36px;">Slot</th>
                                         <th style="padding: 6px 6px; text-align: left; width: 100px;">Módulo (PN)</th>
                                         <th style="padding: 6px 6px; text-align: center; width: 56px;">Tipo</th>
@@ -1955,7 +1955,7 @@ export const loadsIO = {
                                 <tbody>
                                     ${(rack.slots || []).length === 0 ? `
                                         <tr>
-                                            <td colspan="13" style="padding: 20px; text-align: center; color: #94a3b8;">
+                                            <td colspan="13" style="padding: 20px; text-align: center;color: var(--color-text-muted);">
                                                 Nenhum slot. <a href="#" onclick="event.preventDefault();window.propostaTecnicaModule.addIOSlot(${ri})" style="color: #3b82f6;">Adicionar slot</a>
                                             </td>
                                         </tr>
@@ -1967,13 +1967,13 @@ export const loadsIO = {
                                         const statusOptions = ['active','spare','unused','critical'];
                                         if (channels.length === 0) {
                                             return `
-                                                <tr class="io-slot-row" style="border-bottom: 1px solid #f1f5f9;">
-                                                    <td style="padding: 3px 6px;"><input type="text" name="io_slot_pos_${ri}_${si}" value="${slot.position ?? si + 1}" style="width:28px;text-align:center;font-size:10px;font-weight:700;border:1px solid #e2e8f0;border-radius:3px;padding:3px 2px;"></td>
-                                                    <td style="padding: 3px 6px;"><input type="text" name="io_slot_pn_${ri}_${si}" value="${slot.modulePartNumber || ''}" placeholder="PN" style="width:92px;font-size:10px;border:1px solid #e2e8f0;border-radius:3px;padding:3px 4px;"></td>
-                                                    <td style="padding: 3px 6px;"><select name="io_slot_type_${ri}_${si}" style="width:52px;font-size:10px;border:1px solid #e2e8f0;border-radius:3px;padding:3px 2px;">${sel(slot.moduleType, slotTypeOptions)}</select></td>
-                                                    <td style="padding: 3px 6px;"><input type="text" name="io_slot_signal_${ri}_${si}" value="${slot.signalType || ''}" placeholder="Sinal" style="width:58px;font-size:10px;border:1px solid #e2e8f0;border-radius:3px;padding:3px 4px;"></td>
-                                                    <td style="padding: 3px 6px;"><input type="text" name="io_slot_channels_${ri}_${si}" value="${slot.totalChannels ?? ''}" style="width:34px;text-align:center;font-size:10px;border:1px solid #e2e8f0;border-radius:3px;padding:3px 2px;"></td>
-                                                    <td colspan="${store.canDelete() ? 7 : 8}" style="padding: 3px 6px; text-align: center; color: #94a3b8;">
+                                                <tr class="io-slot-row" style="border-bottom: 1px solid var(--color-border);">
+                                                    <td style="padding: 3px 6px;"><input type="text" name="io_slot_pos_${ri}_${si}" value="${slot.position ?? si + 1}" style="width:28px;text-align:center;font-size:10px;font-weight:700;border: 1px solid var(--color-border);border-radius:3px;padding:3px 2px;"></td>
+                                                    <td style="padding: 3px 6px;"><input type="text" name="io_slot_pn_${ri}_${si}" value="${slot.modulePartNumber || ''}" placeholder="PN" style="width:92px;font-size:10px;border: 1px solid var(--color-border);border-radius:3px;padding:3px 4px;"></td>
+                                                    <td style="padding: 3px 6px;"><select name="io_slot_type_${ri}_${si}" style="width:52px;font-size:10px;border: 1px solid var(--color-border);border-radius:3px;padding:3px 2px;">${sel(slot.moduleType, slotTypeOptions)}</select></td>
+                                                    <td style="padding: 3px 6px;"><input type="text" name="io_slot_signal_${ri}_${si}" value="${slot.signalType || ''}" placeholder="Sinal" style="width:58px;font-size:10px;border: 1px solid var(--color-border);border-radius:3px;padding:3px 4px;"></td>
+                                                    <td style="padding: 3px 6px;"><input type="text" name="io_slot_channels_${ri}_${si}" value="${slot.totalChannels ?? ''}" style="width:34px;text-align:center;font-size:10px;border: 1px solid var(--color-border);border-radius:3px;padding:3px 2px;"></td>
+                                                    <td colspan="${store.canDelete() ? 7 : 8}" style="padding: 3px 6px; text-align: center;color: var(--color-text-muted);">
                                                         Sem canais
                                                         <a href="#" onclick="event.preventDefault();window.propostaTecnicaModule.addIOChannel(${ri},${si})" style="color:#3b82f6;margin-left:8px;">+ canal</a>
                                                     </td>
@@ -1982,22 +1982,22 @@ export const loadsIO = {
                                             `;
                                         }
                                         return channels.map((ch, ci) => `
-                                            <tr class="io-channel-row" style="border-bottom: 1px solid #f1f5f9;">
+                                            <tr class="io-channel-row" style="border-bottom: 1px solid var(--color-border);">
                                                 ${ci === 0 ? `
-                                                    <td style="padding: 3px 6px; border-bottom: none;" rowspan="${channels.length}"><input type="text" name="io_slot_pos_${ri}_${si}" value="${slot.position ?? si + 1}" style="width:28px;text-align:center;font-size:10px;font-weight:700;border:1px solid #e2e8f0;border-radius:3px;padding:3px 2px;"></td>
-                                                    <td style="padding: 3px 6px; border-bottom: none;" rowspan="${channels.length}"><input type="text" name="io_slot_pn_${ri}_${si}" value="${slot.modulePartNumber || ''}" placeholder="PN" style="width:92px;font-size:10px;border:1px solid #e2e8f0;border-radius:3px;padding:3px 4px;"></td>
-                                                    <td style="padding: 3px 6px; border-bottom: none;" rowspan="${channels.length}"><select name="io_slot_type_${ri}_${si}" style="width:52px;font-size:10px;border:1px solid #e2e8f0;border-radius:3px;padding:3px 2px;">${sel(slot.moduleType, slotTypeOptions)}</select></td>
-                                                    <td style="padding: 3px 6px; border-bottom: none;" rowspan="${channels.length}"><input type="text" name="io_slot_signal_${ri}_${si}" value="${slot.signalType || ''}" placeholder="Sinal" style="width:58px;font-size:10px;border:1px solid #e2e8f0;border-radius:3px;padding:3px 4px;"></td>
-                                                    <td style="padding: 3px 6px; border-bottom: none;" rowspan="${channels.length}"><input type="text" name="io_slot_channels_${ri}_${si}" value="${slot.totalChannels ?? ''}" style="width:34px;text-align:center;font-size:10px;border:1px solid #e2e8f0;border-radius:3px;padding:3px 2px;"></td>
+                                                    <td style="padding: 3px 6px; border-bottom: none;" rowspan="${channels.length}"><input type="text" name="io_slot_pos_${ri}_${si}" value="${slot.position ?? si + 1}" style="width:28px;text-align:center;font-size:10px;font-weight:700;border: 1px solid var(--color-border);border-radius:3px;padding:3px 2px;"></td>
+                                                    <td style="padding: 3px 6px; border-bottom: none;" rowspan="${channels.length}"><input type="text" name="io_slot_pn_${ri}_${si}" value="${slot.modulePartNumber || ''}" placeholder="PN" style="width:92px;font-size:10px;border: 1px solid var(--color-border);border-radius:3px;padding:3px 4px;"></td>
+                                                    <td style="padding: 3px 6px; border-bottom: none;" rowspan="${channels.length}"><select name="io_slot_type_${ri}_${si}" style="width:52px;font-size:10px;border: 1px solid var(--color-border);border-radius:3px;padding:3px 2px;">${sel(slot.moduleType, slotTypeOptions)}</select></td>
+                                                    <td style="padding: 3px 6px; border-bottom: none;" rowspan="${channels.length}"><input type="text" name="io_slot_signal_${ri}_${si}" value="${slot.signalType || ''}" placeholder="Sinal" style="width:58px;font-size:10px;border: 1px solid var(--color-border);border-radius:3px;padding:3px 4px;"></td>
+                                                    <td style="padding: 3px 6px; border-bottom: none;" rowspan="${channels.length}"><input type="text" name="io_slot_channels_${ri}_${si}" value="${slot.totalChannels ?? ''}" style="width:34px;text-align:center;font-size:10px;border: 1px solid var(--color-border);border-radius:3px;padding:3px 2px;"></td>
                                                 ` : ''}
-                                                <td style="padding: 3px 6px;"><input type="text" name="io_ch_num_${ri}_${si}_${ci}" value="${ch.channelNumber ?? ci}" style="width:32px;text-align:center;font-size:10px;font-weight:600;border:1px solid #e2e8f0;border-radius:3px;padding:3px 2px;"></td>
-                                                <td style="padding: 3px 6px;"><select name="io_ch_type_${ri}_${si}_${ci}" style="width:36px;font-size:9px;border:1px solid #e2e8f0;border-radius:3px;padding:3px 2px;">${sel(ch.channelType || slot.moduleType || 'DI', chTypeOptions)}</select></td>
-                                                <td style="padding: 3px 6px;"><select name="io_ch_signal_${ri}_${si}_${ci}" style="width:44px;font-size:9px;border:1px solid #e2e8f0;border-radius:3px;padding:3px 2px;">${sel(ch.signalLevel || slot.signalType || '24VDC', signalOptions)}</select></td>
-                                                <td style="padding: 3px 6px;"><input type="text" name="io_ch_tag_${ri}_${si}_${ci}" value="${ch.tag || ''}" placeholder="Tag" style="width:84px;font-size:10px;border:1px solid #e2e8f0;border-radius:3px;padding:3px 4px;"></td>
-                                                <td style="padding: 3px 6px;"><input type="text" name="io_ch_device_${ri}_${si}_${ci}" value="${ch.fieldDevice || ''}" placeholder="Dispositivo" style="width:300px;font-size:10px;border:1px solid #e2e8f0;border-radius:3px;padding:3px 4px;"></td>
-                                                <td style="padding: 3px 6px;"><input type="text" name="io_ch_terminal_${ri}_${si}_${ci}" value="${ch.terminalNumber || ''}" placeholder="Borne" style="width:40px;font-size:10px;border:1px solid #e2e8f0;border-radius:3px;padding:3px 4px;"></td>
+                                                <td style="padding: 3px 6px;"><input type="text" name="io_ch_num_${ri}_${si}_${ci}" value="${ch.channelNumber ?? ci}" style="width:32px;text-align:center;font-size:10px;font-weight:600;border: 1px solid var(--color-border);border-radius:3px;padding:3px 2px;"></td>
+                                                <td style="padding: 3px 6px;"><select name="io_ch_type_${ri}_${si}_${ci}" style="width:36px;font-size:9px;border: 1px solid var(--color-border);border-radius:3px;padding:3px 2px;">${sel(ch.channelType || slot.moduleType || 'DI', chTypeOptions)}</select></td>
+                                                <td style="padding: 3px 6px;"><select name="io_ch_signal_${ri}_${si}_${ci}" style="width:44px;font-size:9px;border: 1px solid var(--color-border);border-radius:3px;padding:3px 2px;">${sel(ch.signalLevel || slot.signalType || '24VDC', signalOptions)}</select></td>
+                                                <td style="padding: 3px 6px;"><input type="text" name="io_ch_tag_${ri}_${si}_${ci}" value="${ch.tag || ''}" placeholder="Tag" style="width:84px;font-size:10px;border: 1px solid var(--color-border);border-radius:3px;padding:3px 4px;"></td>
+                                                <td style="padding: 3px 6px;"><input type="text" name="io_ch_device_${ri}_${si}_${ci}" value="${ch.fieldDevice || ''}" placeholder="Dispositivo" style="width:300px;font-size:10px;border: 1px solid var(--color-border);border-radius:3px;padding:3px 4px;"></td>
+                                                <td style="padding: 3px 6px;"><input type="text" name="io_ch_terminal_${ri}_${si}_${ci}" value="${ch.terminalNumber || ''}" placeholder="Borne" style="width:40px;font-size:10px;border: 1px solid var(--color-border);border-radius:3px;padding:3px 4px;"></td>
                                                 <td style="padding: 3px 6px;">
-                                                    <select name="io_ch_status_${ri}_${si}_${ci}" style="width:42px;font-size:9px;border:1px solid #e2e8f0;border-radius:3px;padding:3px 2px;background:${ch.status === 'spare' ? '#fef3c7' : ch.status === 'critical' ? '#fef2f2' : '#fff'};">
+                                                    <select name="io_ch_status_${ri}_${si}_${ci}" style="width:42px;font-size:9px;border: 1px solid var(--color-border);border-radius:3px;padding:3px 2px;background: ${ch.status === 'spare' ? '#fef3c7' : ch.status === 'critical' ? '#fef2f2' : 'var(--color-bg-panel)'};">
                                                         ${sel(ch.status || 'active', statusOptions)}
                                                     </select>
                                                 </td>
@@ -2145,17 +2145,17 @@ export const loadsIO = {
     _showIOTypeTypicalsModal(eq) {
         if (document.getElementById('modal-io-typicals')) return;
         const typ = eq.ioList.ioTypicals;
-        const sel = (id, val, opts) => `<select id="${id}" style="width:100%;font-size:11px;border:1px solid #e2e8f0;border-radius:4px;padding:4px 6px;">${opts.map(o => `<option value="${o}" ${val === o ? 'selected' : ''}>${o}</option>`).join('')}</select>`;
+        const sel = (id, val, opts) => `<select id="${id}" style="width:100%;font-size:11px;border: 1px solid var(--color-border);border-radius:4px;padding:4px 6px;">${opts.map(o => `<option value="${o}" ${val === o ? 'selected' : ''}>${o}</option>`).join('')}</select>`;
         const colors = ['blue','red','green','yellow','white','black','gray','brown','orange','purple'];
         const wirings = ['2-wire','3-wire','4-wire'];
         const cables = ['standard','shielded','shielded-twisted-pair','compensation-TC','compensation-RTD','multi-conductor'];
 
         const card = (type, label, t) => `
-            <div style="background:white;border:1px solid #e2e8f0;border-radius:8px;padding:14px;box-shadow:0 1px 3px rgba(0,0,0,0.04);">
-                <div style="font-weight:700;font-size:13px;color:#1e293b;margin-bottom:10px;">${label}</div>
+            <div style="background: var(--color-bg-panel);border: 1px solid var(--color-border);border-radius:8px;padding:14px;box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+                <div style="font-weight:700;font-size:13px;color: var(--color-text-main);margin-bottom:10px;">${label}</div>
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;font-size:11px;">
                     <label>Bornes</label>
-                    <input type="number" id="iot_${type}_terminalBlocks" value="${t.terminalBlocks}" min="0" style="width:100%;font-size:11px;border:1px solid #e2e8f0;border-radius:4px;padding:4px 6px;">
+                    <input type="number" id="iot_${type}_terminalBlocks" value="${t.terminalBlocks}" min="0" style="width:100%;font-size:11px;border: 1px solid var(--color-border);border-radius:4px;padding:4px 6px;">
                     <label>Fusível</label>
                     <input type="checkbox" id="iot_${type}_fuseTerminal" ${t.fuseTerminal ? 'checked' : ''} style="justify-self:start;">
                     <label>Relé</label>
@@ -2169,7 +2169,7 @@ export const loadsIO = {
                     <label>Tipo cabo</label>
                     ${sel(`iot_${type}_cableType`, t.cableType, cables)}
                     <label style="grid-column:1/-1;">Observação</label>
-                    <textarea id="iot_${type}_notes" style="grid-column:1/-1;width:100%;font-size:11px;border:1px solid #e2e8f0;border-radius:4px;padding:4px 6px;resize:vertical;" rows="2">${t.notes || ''}</textarea>
+                    <textarea id="iot_${type}_notes" style="grid-column:1/-1;width:100%;font-size:11px;border: 1px solid var(--color-border);border-radius:4px;padding:4px 6px;resize:vertical;" rows="2">${t.notes || ''}</textarea>
                 </div>
             </div>
         `;
@@ -2179,10 +2179,10 @@ export const loadsIO = {
         modal.style.cssText = 'position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.4);z-index:1000;display:flex;align-items:center;justify-content:center;';
         modal.onclick = (e) => { if (e.target === modal) modal.remove(); };
         modal.innerHTML = `
-            <div style="background:white;border-radius:12px;width:820px;max-width:95vw;max-height:90vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,0.2);">
-                <div style="padding:16px 20px;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;">
+            <div style="background: var(--color-bg-panel);border-radius:12px;width:820px;max-width:95vw;max-height:90vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,0.2);">
+                <div style="padding:16px 20px;border-bottom: 1px solid var(--color-border);display:flex;align-items:center;justify-content:space-between;">
                     <span style="font-weight:700;font-size:15px;color:#1e3a8a;"><i class="ph ph-gear-six"></i> Típicos I/O — ${eq.tag}</span>
-                    <button onclick="document.getElementById('modal-io-typicals').remove()" style="background:none;border:none;font-size:18px;cursor:pointer;color:#94a3b8;">✕</button>
+                    <button onclick="document.getElementById('modal-io-typicals').remove()" style="background:none;border:none;font-size:18px;cursor:pointer;color: var(--color-text-muted);">✕</button>
                 </div>
                 <div style="padding:16px 20px;overflow-y:auto;flex:1;display:grid;grid-template-columns:1fr 1fr;gap:12px;">
                     ${card('DI','Entradas Digitais (DI)',typ.DI)}
@@ -2190,10 +2190,10 @@ export const loadsIO = {
                     ${card('AI','Entradas Analógicas (AI)',typ.AI)}
                     ${card('AO','Saídas Analógicas (AO)',typ.AO)}
                 </div>
-                <div style="padding:12px 20px;border-top:1px solid #e2e8f0;display:flex;gap:8px;justify-content:flex-end;background:#f8fafc;border-radius:0 0 12px 12px;">
+                <div style="padding:12px 20px;border-top: 1px solid var(--color-border);display:flex;gap:8px;justify-content:flex-end;background: var(--color-bg-app);border-radius:0 0 12px 12px;">
                     <button type="button" class="btn btn-sm btn-ghost" onclick="document.getElementById('modal-io-typicals').remove();window.propostaTecnicaModule.saveIOTypeTypicalsAsTemplate()" style="font-size:11px;border-radius:4px;"><i class="ph ph-floppy-disk"></i> Salvar como Template</button>
                     <button type="button" class="btn btn-sm btn-ghost" onclick="window.propostaTecnicaModule.loadIOTypeTypicalsTemplate()" style="font-size:11px;border-radius:4px;"><i class="ph ph-tray-arrow-down"></i> Carregar Template</button>
-                    <button type="button" class="btn btn-sm" onclick="window.propostaTecnicaModule._saveIOTypeTypicals()" style="background:#0f172a;color:white;font-size:11px;border-radius:4px;padding:6px 16px;font-weight:700;"><i class="ph ph-check"></i> Salvar</button>
+                    <button type="button" class="btn btn-sm" onclick="window.propostaTecnicaModule._saveIOTypeTypicals()" style="background:#0f172a;color: var(--color-text-inverse);font-size:11px;border-radius:4px;padding:6px 16px;font-weight:700;"><i class="ph ph-check"></i> Salvar</button>
                 </div>
             </div>
         `;
@@ -2269,8 +2269,8 @@ export const loadsIO = {
 
         if (templates.length === 0) {
             modal.innerHTML = `
-                <div style="background:white;border-radius:12px;padding:30px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.2);">
-                    <p style="color:#64748b;">Nenhum template de Típicos I/O salvo.</p>
+                <div style="background: var(--color-bg-panel);border-radius:12px;padding:30px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.2);">
+                    <p style="color: var(--color-text-muted);">Nenhum template de Típicos I/O salvo.</p>
                     <button class="btn btn-sm btn-ghost" onclick="document.getElementById('modal-load-io-typicals-template').remove()" style="margin-top:10px;">Fechar</button>
                 </div>
             `;
@@ -2279,23 +2279,23 @@ export const loadsIO = {
         }
 
         modal.innerHTML = `
-            <div style="background:white;border-radius:12px;width:460px;max-width:95vw;box-shadow:0 20px 60px rgba(0,0,0,0.2);">
-                <div style="padding:16px 20px;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;">
+            <div style="background: var(--color-bg-panel);border-radius:12px;width:460px;max-width:95vw;box-shadow:0 20px 60px rgba(0,0,0,0.2);">
+                <div style="padding:16px 20px;border-bottom: 1px solid var(--color-border);display:flex;align-items:center;justify-content:space-between;">
                     <span style="font-weight:700;font-size:15px;color:#1e3a8a;"><i class="ph ph-tray-arrow-down"></i> Carregar Template</span>
-                    <button onclick="document.getElementById('modal-load-io-typicals-template').remove()" style="background:none;border:none;font-size:18px;cursor:pointer;color:#94a3b8;">✕</button>
+                    <button onclick="document.getElementById('modal-load-io-typicals-template').remove()" style="background:none;border:none;font-size:18px;cursor:pointer;color: var(--color-text-muted);">✕</button>
                 </div>
                 <div style="padding:12px 20px;max-height:300px;overflow-y:auto;">
                     ${templates.map(t => `
-                        <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f1f5f9;">
-                            <span style="font-size:13px;color:#1e293b;">${t.name}</span>
+                        <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom: 1px solid var(--color-border);">
+                            <span style="font-size:13px;color: var(--color-text-main);">${t.name}</span>
                             <div style="display:flex;gap:6px;">
-                                <button class="btn btn-sm" onclick="window.propostaTecnicaModule._confirmIOTypeTypicalsTemplate('${t.name.replace(/'/g, "\\'")}')" style="background:#0f172a;color:white;font-size:10px;border-radius:4px;padding:4px 10px;">Aplicar</button>
+                                <button class="btn btn-sm" onclick="window.propostaTecnicaModule._confirmIOTypeTypicalsTemplate('${t.name.replace(/'/g, "\\'")}')" style="background:#0f172a;color: var(--color-text-inverse);font-size:10px;border-radius:4px;padding:4px 10px;">Aplicar</button>
                                 <button class="btn btn-sm btn-ghost" onclick="window.propostaTecnicaModule._deleteIOTypeTypicalsTemplate('${t.name.replace(/'/g, "\\'")}')" style="color:#ef4444;font-size:10px;border-radius:4px;padding:4px 10px;">Excluir</button>
                             </div>
                         </div>
                     `).join('')}
                 </div>
-                <div style="padding:12px 20px;border-top:1px solid #e2e8f0;text-align:right;background:#f8fafc;border-radius:0 0 12px 12px;">
+                <div style="padding:12px 20px;border-top: 1px solid var(--color-border);text-align:right;background: var(--color-bg-app);border-radius:0 0 12px 12px;">
                     <button class="btn btn-sm btn-ghost" onclick="document.getElementById('modal-load-io-typicals-template').remove()">Fechar</button>
                 </div>
             </div>
@@ -2375,7 +2375,7 @@ export const loadsIO = {
 
         if (!hasRacks) {
             return `
-                <div style="padding: 60px; text-align: center; color: #94a3b8; border: 2px dashed #e2e8f0; border-radius: 8px;">
+                <div style="padding: 60px; text-align: center;color: var(--color-text-muted);border: 2px dashed var(--color-border); border-radius: 8px;">
                     <i class="ph ph-list-bullets" style="font-size: 48px; opacity: 0.2;"></i>
                     <p style="margin-top: 10px; font-weight: 600;">Nenhum material derivado</p>
                     <p style="font-size: 12px; margin-top: 4px;">Configure a Lista de I/O com racks, slots e canais para gerar a lista de materiais automaticamente.</p>
@@ -2405,7 +2405,7 @@ export const loadsIO = {
         }
 
         if (items.length === 0) {
-            return `<div style="padding:40px;text-align:center;color:#94a3b8;">Nenhum material derivado da configuração de I/O atual.</div>`;
+            return `<div style="padding:40px;text-align:center;color: var(--color-text-muted);">Nenhum material derivado da configuração de I/O atual.</div>`;
         }
 
         const grouped = {};
@@ -2436,11 +2436,11 @@ export const loadsIO = {
                         <button type="button" class="btn btn-sm btn-outline" onclick="window.propostaTecnicaModule.toggleBOMExportMenu()" style="font-size: 11px; border-radius: 4px;">
                             <i class="ph ph-download-simple"></i> Exportar ▾
                         </button>
-                        <div id="bom-export-menu" style="display:none;position:absolute;top:100%;right:0;margin-top:4px;background:white;border:1px solid #e2e8f0;border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,0.1);z-index:100;min-width:140px;overflow:hidden;">
-                            <a href="#" onclick="event.preventDefault();window.propostaTecnicaModule.exportAutomationBOMCSV()" style="display:flex;align-items:center;gap:8px;padding:10px 14px;font-size:12px;color:#1e293b;text-decoration:none;border-bottom:1px solid #f1f5f9;" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background=''">
+                        <div id="bom-export-menu" style="display:none;position:absolute;top:100%;right:0;margin-top:4px;background: var(--color-bg-panel);border: 1px solid var(--color-border);border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,0.1);z-index:100;min-width:140px;overflow:hidden;">
+                            <a href="#" onclick="event.preventDefault();window.propostaTecnicaModule.exportAutomationBOMCSV()" style="display:flex;align-items:center;gap:8px;padding:10px 14px;font-size:12px;color: var(--color-text-main);text-decoration:none;border-bottom: 1px solid var(--color-border);" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background=''">
                                 <i class="ph ph-file-csv" style="color:var(--color-accent);"></i> CSV
                             </a>
-                            <a href="#" onclick="event.preventDefault();window.propostaTecnicaModule.exportAutomationBOMXLSX()" style="display:flex;align-items:center;gap:8px;padding:10px 14px;font-size:12px;color:#1e293b;text-decoration:none;" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background=''">
+                            <a href="#" onclick="event.preventDefault();window.propostaTecnicaModule.exportAutomationBOMXLSX()" style="display:flex;align-items:center;gap:8px;padding:10px 14px;font-size:12px;color: var(--color-text-main);text-decoration:none;" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background=''">
                                 <i class="ph ph-file-xls" style="color:#3b82f6;"></i> XLSX (Formatado)
                             </a>
                         </div>
@@ -2448,9 +2448,9 @@ export const loadsIO = {
                 </div>
 
                 <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px;">
-                    <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 20px; text-align: center;">
+                    <div style="background: var(--color-bg-app);border: 1px solid var(--color-border); border-radius: 8px; padding: 12px 20px; text-align: center;">
                         <div style="font-size: 20px; font-weight: 800; color: #0f172a;">${items.length}</div>
-                        <div style="font-size: 11px; color: #64748b;">Itens</div>
+                        <div style="font-size: 11px;color: var(--color-text-muted);">Itens</div>
                     </div>
                     <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 12px 20px; text-align: center;">
                         <div style="font-size: 20px; font-weight: 800; color: #15803d;">${app.formatCurrency(total)}</div>
@@ -2459,16 +2459,16 @@ export const loadsIO = {
                 </div>
 
                 ${Object.entries(grouped).map(([cat, catItems]) => `
-                    <div style="border: 1px solid #e2e8f0; border-radius: 8px; margin-bottom: 16px; overflow: hidden; background: white;">
-                        <div style="background: #f1f5f9; padding: 10px 16px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #e2e8f0;">
+                    <div style="border: 1px solid var(--color-border); border-radius: 8px; margin-bottom: 16px; overflow: hidden;background: var(--color-bg-panel);">
+                        <div style="background: var(--color-bg-hover); padding: 10px 16px; display: flex; align-items: center; gap: 8px;border-bottom: 1px solid var(--color-border);">
                             <i class="ph ${categoryIcons[cat] || 'ph-circle'}"></i>
-                            <span style="font-weight: 700; font-size: 13px; color: #1e293b;">${cat}</span>
-                            <span style="font-size: 11px; color: #64748b;">${catItems.length} item(ns)</span>
+                            <span style="font-weight: 700; font-size: 13px;color: var(--color-text-main);">${cat}</span>
+                            <span style="font-size: 11px;color: var(--color-text-muted);">${catItems.length} item(ns)</span>
                         </div>
                         <div style="overflow-x: auto;">
                             <table style="font-size: 11px; border-collapse: collapse; width: 100%; table-layout: fixed;">
                                 <thead>
-                                    <tr style="background: #f8fafc; border-bottom: 1px solid #e2e8f0;">
+                                    <tr style="background: var(--color-bg-app);border-bottom: 1px solid var(--color-border);">
                                         <th style="padding: 8px 12px; text-align: left;">Descrição</th>
                                         <th style="padding: 8px 12px; text-align: center; width: 60px;">Qtd</th>
                                         <th style="padding: 8px 12px; text-align: center; width: 50px;">Un.</th>
@@ -2496,20 +2496,20 @@ export const loadsIO = {
                                             ).join('')}`
                                             : '';
                                         return `
-                                        <tr style="border-bottom: 1px solid #f1f5f9;">
+                                        <tr style="border-bottom: 1px solid var(--color-border);">
                                             <td style="padding: 6px 12px;">${item.descricao}</td>
                                             <td style="padding: 6px 12px; text-align: center; font-weight: 600; width: 60px;">${item.qtd}</td>
                                             <td style="padding: 6px 12px; text-align: center; width: 50px;">${item.unidade || 'un'}</td>
                                             <td style="padding: 6px 12px; text-align: right; width: 100px;">${item.materialId ? app.formatCurrency(item.custoUnitario) : '-'}</td>
                                             <td style="padding: 6px 12px; text-align: right; font-weight: 700; width: 100px;">${item.materialId ? app.formatCurrency(item.custoUnitario * item.qtd) : '-'}</td>
-                                            <td style="padding: 6px 12px; text-align: right; width: 80px; font-size: 10px; color: #475569;">${(item.icms && item.materialId) ? app.formatCurrency(item.custoUnitario * item.qtd * item.icms / 100) + ' (' + item.icms + '%)' : '-'}</td>
-                                            <td style="padding: 6px 12px; text-align: right; width: 80px; font-size: 10px; color: #475569;">${(item.ipi && item.materialId) ? app.formatCurrency(item.custoUnitario * item.qtd * item.ipi / 100) + ' (' + item.ipi + '%)' : '-'}</td>
+                                            <td style="padding: 6px 12px; text-align: right; width: 80px; font-size: 10px;color: var(--color-text-secondary);">${(item.icms && item.materialId) ? app.formatCurrency(item.custoUnitario * item.qtd * item.icms / 100) + ' (' + item.icms + '%)' : '-'}</td>
+                                            <td style="padding: 6px 12px; text-align: right; width: 80px; font-size: 10px;color: var(--color-text-secondary);">${(item.ipi && item.materialId) ? app.formatCurrency(item.custoUnitario * item.qtd * item.ipi / 100) + ' (' + item.ipi + '%)' : '-'}</td>
                                             <td style="padding: 6px 12px; text-align: left; width: 180px;">
                                                 ${selOpts
-                                                    ? `<select data-key="${item._key}" onchange="window.propostaTecnicaModule._changeBOMMaterial(this)" style="max-width:140px;font-size:10px;border:1px solid #cbd5e1;border-radius:3px;padding:2px 4px;">${selOpts}</select>`
+                                                    ? `<select data-key="${item._key}" onchange="window.propostaTecnicaModule._changeBOMMaterial(this)" style="max-width:140px;font-size:10px;border: 1px solid var(--color-border-strong);border-radius:3px;padding:2px 4px;">${selOpts}</select>`
                                                     : item.codigoFabricante
                                                         ? `<span style="font-size:10px;color:#3b82f6;" title="${item.fabricante || ''}">${item.codigoFabricante}</span>`
-                                                        : '<span style="font-size:10px;color:#94a3b8;">não encontrado</span>'
+                                                        : '<span style="font-size:10px;color: var(--color-text-muted);">não encontrado</span>'
                                                 }
                                             </td>
                                         </tr>`;
@@ -2520,7 +2520,7 @@ export const loadsIO = {
                     </div>
                 `).join('')}
 
-                <div style="display: flex; justify-content: flex-end; padding: 16px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; margin-top: 8px;">
+                <div style="display: flex; justify-content: flex-end; padding: 16px;background: var(--color-bg-app);border: 1px solid var(--color-border); border-radius: 8px; margin-top: 8px;">
                     <div style="font-size: 16px; font-weight: 800; color: #0f172a;">Total: ${app.formatCurrency(total)}</div>
                 </div>
             </div>
@@ -2823,46 +2823,46 @@ eq.ioList.racks.push({
         modal.className = 'modal-overlay';
         modal.innerHTML = `
             <div class="modal" style="width: 700px;">
-                <div class="modal-header" style="background: #0f172a; color: white;">
+                <div class="modal-header" style="background: #0f172a;color: var(--color-text-inverse);">
                     <h3 style="margin: 0; display: flex; align-items: center; gap: 8px;">
                         <i class="ph ph-microsoft-excel-logo"></i> Importar Lista de I/O
                     </h3>
-                    <button class="btn btn-ghost" style="color: white;" onclick="this.closest('.modal-overlay').remove()"><i class="ph ph-x"></i></button>
+                    <button class="btn btn-ghost" style="color: var(--color-text-inverse);" onclick="this.closest('.modal-overlay').remove()"><i class="ph ph-x"></i></button>
                 </div>
                 <div class="modal-body" style="padding: 16px;">
-                    <p style="font-size: 13px; color: #475569; margin: 0 0 12px;">
+                    <p style="font-size: 13px;color: var(--color-text-secondary); margin: 0 0 12px;">
                         ${rows.length} linha(s) encontradas. Mapeie as colunas da planilha para os campos do sistema.
                     </p>
 
                     <div style="overflow-x: auto; margin-bottom: 16px;">
                         <table style="width: 100%; border-collapse: collapse; font-size: 12px;">
                             <thead>
-                                <tr style="background: #f1f5f9;">
-                                    <th style="padding: 6px 10px; text-align: left; border: 1px solid #e2e8f0; min-width: 120px;">Coluna da Planilha</th>
-                                    <th style="padding: 6px 10px; text-align: left; border: 1px solid #e2e8f0; min-width: 160px;">Campo no Sistema</th>
-                                    <th style="padding: 6px 10px; text-align: left; border: 1px solid #e2e8f0;">Amostra (1ª linha)</th>
+                                <tr style="background: var(--color-bg-hover);">
+                                    <th style="padding: 6px 10px; text-align: left;border: 1px solid var(--color-border); min-width: 120px;">Coluna da Planilha</th>
+                                    <th style="padding: 6px 10px; text-align: left;border: 1px solid var(--color-border); min-width: 160px;">Campo no Sistema</th>
+                                    <th style="padding: 6px 10px; text-align: left;border: 1px solid var(--color-border);">Amostra (1ª linha)</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 ${headers.map(h => `
                                     <tr>
-                                        <td style="padding: 6px 10px; border: 1px solid #e2e8f0; font-weight: 600;">${h}</td>
-                                        <td style="padding: 6px 10px; border: 1px solid #e2e8f0;">
-                                            <select class="form-select io-import-map" data-col="${h}" style="width: 100%; padding: 4px 6px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                                        <td style="padding: 6px 10px;border: 1px solid var(--color-border); font-weight: 600;">${h}</td>
+                                        <td style="padding: 6px 10px;border: 1px solid var(--color-border);">
+                                            <select class="form-select io-import-map" data-col="${h}" style="width: 100%; padding: 4px 6px; font-size: 12px;border: 1px solid var(--color-border-strong); border-radius: 4px;">
                                                 ${fieldOptions.map(f => `
                                                     <option value="${f.value}" ${autoDetect[f.value] === h ? 'selected' : ''}>${f.label}</option>
                                                 `).join('')}
                                             </select>
                                         </td>
-                                        <td style="padding: 6px 10px; border: 1px solid #e2e8f0; color: #64748b; max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${rows[0][h] || ''}">${rows[0][h] || '-'}</td>
+                                        <td style="padding: 6px 10px;border: 1px solid var(--color-border);color: var(--color-text-muted); max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${rows[0][h] || ''}">${rows[0][h] || '-'}</td>
                                     </tr>
                                 `).join('')}
                             </tbody>
                         </table>
                     </div>
 
-                    <div style="display: flex; gap: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; align-items: center;">
-                        <div style="font-size: 12px; color: #475569;">
+                    <div style="display: flex; gap: 12px;background: var(--color-bg-app);border: 1px solid var(--color-border); border-radius: 8px; padding: 12px; align-items: center;">
+                        <div style="font-size: 12px;color: var(--color-text-secondary);">
                             <label style="display: block; font-weight: 600; margin-bottom: 4px;">Opções de Importação</label>
                             <label style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer; margin-right: 16px;">
                                 <input type="checkbox" id="io-import-clear-existing" checked>
@@ -2877,7 +2877,7 @@ eq.ioList.racks.push({
                 </div>
                 <div class="modal-footer" style="display: flex; justify-content: flex-end; gap: 8px;">
                     <button type="button" class="btn btn-cancel" onclick="this.closest('.modal-overlay').remove()">Cancelar</button>
-                    <button type="button" class="btn btn-primary" style="background: #0f172a; color: white; font-weight: 600;" onclick="window.propostaTecnicaModule._executeIOImport()">
+                    <button type="button" class="btn btn-primary" style="background: #0f172a;color: var(--color-text-inverse); font-weight: 600;" onclick="window.propostaTecnicaModule._executeIOImport()">
                         <i class="ph ph-check"></i> Importar ${rows.length} linha(s)
                     </button>
                 </div>
@@ -3108,26 +3108,26 @@ eq.ioList.racks.push({
         modal.className = 'modal-overlay';
         modal.innerHTML = `
             <div class="modal" style="width: 520px;">
-                <div class="modal-header" style="background: #0f172a; color: white;">
+                <div class="modal-header" style="background: #0f172a;color: var(--color-text-inverse);">
                     <h3 style="margin: 0; display: flex; align-items: center; gap: 8px;">
                         <i class="ph ph-tray-arrow-down"></i> Carregar Template de I/O
                     </h3>
-                    <button class="btn btn-ghost" style="color: white;" onclick="this.closest('.modal-overlay').remove()"><i class="ph ph-x"></i></button>
+                    <button class="btn btn-ghost" style="color: var(--color-text-inverse);" onclick="this.closest('.modal-overlay').remove()"><i class="ph ph-x"></i></button>
                 </div>
                 <div class="modal-body" style="padding: 16px;">
-                    ${ioLists.length === 0 ? '<p style="color: #94a3b8; text-align: center; padding: 20px;">Nenhum template salvo.</p>' : `
+                    ${ioLists.length === 0 ? '<p style="color: var(--color-text-muted); text-align: center; padding: 20px;">Nenhum template salvo.</p>' : `
                         <div style="display: flex; flex-direction: column; gap: 8px;">
                             ${ioLists.map(l => `
-                                <div style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 1px solid #e2e8f0; border-radius: 8px; background: #f8fafc;">
+                                <div style="display: flex; align-items: center; gap: 12px; padding: 12px 16px;border: 1px solid var(--color-border); border-radius: 8px;background: var(--color-bg-app);">
                                     <div style="flex: 1; min-width: 0;">
                                         <div style="font-weight: 600; font-size: 14px; color: #0f172a;">${l.name}</div>
-                                        <div style="font-size: 12px; color: #64748b;">
+                                        <div style="font-size: 12px;color: var(--color-text-muted);">
                                             ${l.items?.racks?.length || 0} rack(s) &middot;
                                             ${(l.items?.racks || []).reduce((s, r) => s + (r.slots || []).length, 0)} slot(s) &middot;
                                             ${new Date(l.createdAt).toLocaleDateString()}
                                         </div>
                                     </div>
-                                    <button type="button" class="btn btn-sm" style="background: #0f172a; color: white; border-radius: 4px; padding: 6px 14px; font-size: 12px;" onclick="window.propostaTecnicaModule._confirmIOTemplate('${l.id}')">
+                                    <button type="button" class="btn btn-sm" style="background: #0f172a;color: var(--color-text-inverse); border-radius: 4px; padding: 6px 14px; font-size: 12px;" onclick="window.propostaTecnicaModule._confirmIOTemplate('${l.id}')">
                                         <i class="ph ph-check"></i> Carregar
                                     </button>
                                     <button type="button" class="btn btn-sm" style="background: #fef2f2; color: #ef4444; border: 1px solid #fee2e2; border-radius: 4px; padding: 6px 10px; font-size: 12px;" onclick="window.propostaTecnicaModule.deleteIOTemplate('${l.id}')" title="Excluir template">
@@ -3278,22 +3278,22 @@ eq.ioList.racks.push({
         modal.className = 'modal-overlay';
         modal.innerHTML = `
             <div class="modal" style="width: 520px;">
-                <div class="modal-header" style="background: #0f172a; color: white;">
+                <div class="modal-header" style="background: #0f172a;color: var(--color-text-inverse);">
                     <h3 style="margin: 0; display: flex; align-items: center; gap: 8px;">
                         <i class="ph ph-tray-arrow-down"></i> Carregar Lista de Cargas
                     </h3>
-                    <button class="btn btn-ghost" style="color: white;" onclick="this.closest('.modal-overlay').remove()"><i class="ph ph-x"></i></button>
+                    <button class="btn btn-ghost" style="color: var(--color-text-inverse);" onclick="this.closest('.modal-overlay').remove()"><i class="ph ph-x"></i></button>
                 </div>
                 <div class="modal-body" style="padding: 16px;">
-                    ${ptLists.length === 0 ? '<p style="color: #94a3b8; text-align: center; padding: 20px;">Nenhum modelo salvo.</p>' : `
+                    ${ptLists.length === 0 ? '<p style="color: var(--color-text-muted); text-align: center; padding: 20px;">Nenhum modelo salvo.</p>' : `
                         <div style="display: flex; flex-direction: column; gap: 8px;">
                             ${ptLists.map((l, i) => `
-                                <div style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 1px solid #e2e8f0; border-radius: 8px; background: #f8fafc;">
+                                <div style="display: flex; align-items: center; gap: 12px; padding: 12px 16px;border: 1px solid var(--color-border); border-radius: 8px;background: var(--color-bg-app);">
                                     <div style="flex: 1; min-width: 0;">
                                         <div style="font-weight: 600; font-size: 14px; color: #0f172a;">${l.name}</div>
-                                        <div style="font-size: 12px; color: #64748b;">${l.items.length} carga(s) &middot; ${new Date(l.createdAt).toLocaleDateString()}</div>
+                                        <div style="font-size: 12px;color: var(--color-text-muted);">${l.items.length} carga(s) &middot; ${new Date(l.createdAt).toLocaleDateString()}</div>
                                     </div>
-                                    <button type="button" class="btn btn-sm" style="background: #0f172a; color: white; border-radius: 4px; padding: 6px 14px; font-size: 12px;" onclick="window.propostaTecnicaModule._confirmLoadList('${l.id}')">
+                                    <button type="button" class="btn btn-sm" style="background: #0f172a;color: var(--color-text-inverse); border-radius: 4px; padding: 6px 14px; font-size: 12px;" onclick="window.propostaTecnicaModule._confirmLoadList('${l.id}')">
                                         <i class="ph ph-check"></i> Carregar
                                     </button>
                                     <button type="button" class="btn btn-sm" style="background: #fef2f2; color: #ef4444; border: 1px solid #fee2e2; border-radius: 4px; padding: 6px 10px; font-size: 12px;" onclick="window.propostaTecnicaModule.deleteLoadList('${l.id}')" title="Excluir modelo">

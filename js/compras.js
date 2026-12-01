@@ -432,7 +432,7 @@ const ComprasModule = {
         const projetos = store.getState().projetos || [];
 
         container.innerHTML = `
-            <div style="height:calc(100vh - 120px);display:flex;flex-direction:column;background:rgb(250,250,250);margin:calc(-1 * var(--spacing-md));position:relative;">
+            <div style="height:calc(100vh - 120px);display:flex;flex-direction:column;background: var(--color-bg-app);margin:calc(-1 * var(--spacing-md));position:relative;">
                 <div class="module-header-sticky">
                     <div>
                         <h2>
@@ -612,7 +612,7 @@ const ComprasModule = {
         const erroLote = this._loteErros;
 
         container.innerHTML = `
-            <div style="height:calc(100vh - 120px);display:flex;flex-direction:column;background:rgb(250,250,250);margin:calc(-1 * var(--spacing-md));position:relative;">
+            <div style="height:calc(100vh - 120px);display:flex;flex-direction:column;background: var(--color-bg-app);margin:calc(-1 * var(--spacing-md));position:relative;">
                 <div class="module-header-sticky">
                     <div style="display:flex;align-items:center;gap:14px;">
                         <button class="btn btn-sm btn-ghost" onclick="app.compras.cancelarNova()">
@@ -712,7 +712,7 @@ const ComprasModule = {
                 <div class="cp-footbar">
                     <div class="cp-footbar-info">
                         ${s.itens.length
-                            ? `<b>${resumo.total}</b> item(ns) · <b>${resumo.exato}</b> casado(s) · <b>${resumo.sugestao}</b> sugestão(ões) · <b style="color:${resumo.naoCadastrado ? '#dc2626' : '#6b7280'}">${resumo.naoCadastrado}</b> não cadastrado(s)`
+                            ? `<b>${resumo.total}</b> item(ns) · <b>${resumo.exato}</b> casado(s) · <b>${resumo.sugestao}</b> sugestão(ões) · <b style="color: ${resumo.naoCadastrado ? '#dc2626' : 'var(--color-text-muted)'}">${resumo.naoCadastrado}</b> não cadastrado(s)`
                             : 'Envie a LM da Engenharia para habilitar a liberação para compras.'}
                     </div>
                     <div class="cp-footbar-actions">
@@ -1461,7 +1461,7 @@ const ComprasModule = {
                             <b>${(store.getState().materiais || []).length}</b> materiais.</div>
                     </div>
 
-                    <div style="border-top:1px solid #eef0f3;margin:16px 0 14px;"></div>
+                    <div style="border-top: 1px solid var(--color-border);margin:16px 0 14px;"></div>
 
                     <div class="cp-section-title" style="margin-top:0;">
                         <span class="cp-step">+</span> Cadastrar material novo
@@ -1870,7 +1870,7 @@ const ComprasModule = {
         const pedidos = this._pedidosDaRequisicao(r.id);
 
         container.innerHTML = `
-            <div style="height:calc(100vh - 120px);display:flex;flex-direction:column;background:rgb(250,250,250);margin:calc(-1 * var(--spacing-md));position:relative;">
+            <div style="height:calc(100vh - 120px);display:flex;flex-direction:column;background: var(--color-bg-app);margin:calc(-1 * var(--spacing-md));position:relative;">
                 <div class="module-header-sticky">
                     <div style="display:flex;align-items:center;gap:14px;">
                         <button class="btn btn-sm btn-ghost" onclick="app.compras.backToList()">
@@ -1879,7 +1879,7 @@ const ComprasModule = {
                         <div>
                             <h2>
                                 <i class="ph ph-clipboard-text"></i> ${this._esc(r.codigo)}
-                                <span class="cp-badge ${this._esc(r.status)}" style="background:rgba(255,255,255,.16);color:#fff;">${CP_STATUS[r.status] || this._esc(r.status)}</span>
+                                <span class="cp-badge ${this._esc(r.status)}" style="background:rgba(255,255,255,.16);color: var(--color-text-inverse);">${CP_STATUS[r.status] || this._esc(r.status)}</span>
                             </h2>
                             <div class="module-banner-sub">${this._esc(r.titulo) || 'Sem título'}${proj ? ' · ' + this._esc(proj.codigo || proj.projeto) : ''}</div>
                         </div>
@@ -2347,7 +2347,7 @@ const ComprasModule = {
         return `
             <div class="cp-toolbar" style="justify-content:space-between;">
                 <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-                    <span style="font-size:12.5px;font-weight:700;color:#4b5563;">
+                    <span style="font-size:12.5px;font-weight:700;color: var(--color-text-secondary);">
                         <i class="ph ph-tag"></i> ${cotacoes.length} cotação(ões)
                     </span>
                     ${cotacoes.length ? `
@@ -2411,18 +2411,18 @@ const ComprasModule = {
                 <div><b>Requisição fechada.</b> Todos os ${cob.total} itens têm pedido gerado — não há nada pendente para pedir.</div>
             </div>` : `
             <div class="cp-progresso">
-                <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:#4b5563;margin-bottom:4px;">
+                <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;color: var(--color-text-secondary);margin-bottom:4px;">
                     <span><i class="ph ph-file-arrow-down"></i> Itens com pedido</span>
                     <span>${cob.pedidos}/${cob.total} (${pct}%)</span>
                 </div>
-                <div style="height:6px;background:#e5e7eb;border-radius:3px;overflow:hidden;">
+                <div style="height:6px;background: var(--color-border);border-radius:3px;overflow:hidden;">
                     <div style="height:100%;width:${pct}%;background:${cob.fechada ? '#16a34a' : '#2563eb'};transition:width .3s;"></div>
                 </div>
             </div>`}
 
             <div class="cp-toolbar" style="justify-content:space-between;">
                 <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-                    <span style="font-size:12.5px;font-weight:700;color:#4b5563;">
+                    <span style="font-size:12.5px;font-weight:700;color: var(--color-text-secondary);">
                         <i class="ph ph-file-arrow-down"></i> ${pedidos.length} pedido(s)
                     </span>
                 </div>
@@ -2434,22 +2434,22 @@ const ComprasModule = {
                     const itensP = this._itensDoPedido(p.id);
                     const recebidos = itensP.filter(i => parseFloat(i.qtd_recebida) > 0).length;
                     return `
-                    <div style="background:white;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,0.1);padding:16px;cursor:pointer;transition:box-shadow 0.2s;" onclick="app.compras.openPedido('${p.id}')">
+                    <div style="background: var(--color-bg-panel);border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,0.1);padding:16px;cursor:pointer;transition:box-shadow 0.2s;" onclick="app.compras.openPedido('${p.id}')">
                         <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;">
                             <div>
-                                <div style="font-size:16px;font-weight:800;color:#111827;margin-bottom:4px;">${this._esc(p.codigo)}</div>
-                                <div style="font-size:13px;color:#6b7280;">${this._esc(this._nomeFornecedor(f))}</div>
+                                <div style="font-size:16px;font-weight:800;color: var(--color-text-primary);margin-bottom:4px;">${this._esc(p.codigo)}</div>
+                                <div style="font-size:13px;color: var(--color-text-muted);">${this._esc(this._nomeFornecedor(f))}</div>
                             </div>
                             <span class="cp-badge cp-ped-${this._esc(p.status)}">${this._esc(CP_PED_STATUS[p.status] || p.status)}</span>
                         </div>
-                        <div style="display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid #f3f4f6;">
-                            <div style="font-size:12px;color:#6b7280;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top: 1px solid var(--color-border);">
+                            <div style="font-size:12px;color: var(--color-text-muted);">
                                 <i class="ph ph-calendar"></i> ${this._fmtDate(p.data_pedido)}
                             </div>
-                            <div style="font-size:18px;font-weight:800;color:#111827;">${window.app.formatCurrency(p.total || 0)}</div>
+                            <div style="font-size:18px;font-weight:800;color: var(--color-text-primary);">${window.app.formatCurrency(p.total || 0)}</div>
                         </div>
                         ${recebidos ? `
-                        <div style="margin-top:8px;font-size:11px;color:#6b7280;">
+                        <div style="margin-top:8px;font-size:11px;color: var(--color-text-muted);">
                             <i class="ph ph-check-circle"></i> ${recebidos}/${itensP.length} item(ns) recebido(s)
                         </div>` : ''}
                     </div>`;
@@ -2972,7 +2972,7 @@ const ComprasModule = {
         const precisaAprovacao = p.total > CP_APROVACAO_LIMITE && !p.aprovado_por;
 
         container.innerHTML = `
-            <div style="height:calc(100vh - 120px);display:flex;flex-direction:column;background:rgb(250,250,250);margin:calc(-1 * var(--spacing-md));position:relative;">
+            <div style="height:calc(100vh - 120px);display:flex;flex-direction:column;background: var(--color-bg-app);margin:calc(-1 * var(--spacing-md));position:relative;">
                 <div class="module-header-sticky">
                     <div style="display:flex;align-items:center;gap:14px;">
                         <button class="btn btn-sm btn-ghost" onclick="app.compras.voltarDoPedido()">
@@ -2981,7 +2981,7 @@ const ComprasModule = {
                         <div>
                             <h2>
                                 <i class="ph ph-file-arrow-down"></i> ${this._esc(p.codigo)}
-                                <span class="cp-badge cp-ped-${this._esc(p.status)}" style="background:rgba(255,255,255,.16);color:#fff;">${this._esc(CP_PED_STATUS[p.status] || p.status)}</span>
+                                <span class="cp-badge cp-ped-${this._esc(p.status)}" style="background:rgba(255,255,255,.16);color: var(--color-text-inverse);">${this._esc(CP_PED_STATUS[p.status] || p.status)}</span>
                             </h2>
                             <div class="module-banner-sub">${this._esc(this._nomeFornecedor(f))} · ${this._esc(r ? r.codigo : '')}</div>
                         </div>
@@ -3023,7 +3023,7 @@ const ComprasModule = {
 
                     <div class="cp-toolbar" style="justify-content:space-between;">
                         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-                            <span style="font-size:12.5px;font-weight:700;color:#4b5563;">
+                            <span style="font-size:12.5px;font-weight:700;color: var(--color-text-secondary);">
                                 <i class="ph ph-list"></i> ${st.itens.length} item(ns)
                             </span>
                         </div>
@@ -3036,37 +3036,37 @@ const ComprasModule = {
                         </div>
                     </div>
 
-                    <div style="background:white;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,0.1);overflow:hidden;">
+                    <div style="background: var(--color-bg-panel);border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,0.1);overflow:hidden;">
                         <table style="width:100%;border-collapse:collapse;font-size:13px;">
                             <thead>
-                                <tr style="background:#f9fafb;border-bottom:2px solid #e5e7eb;">
-                                    <th style="padding:10px 12px;text-align:left;font-weight:700;color:#374151;">Código</th>
-                                    <th style="padding:10px 12px;text-align:left;font-weight:700;color:#374151;">Descrição</th>
-                                    <th style="padding:10px 12px;text-align:center;font-weight:700;color:#374151;">Qtd</th>
-                                    <th style="padding:10px 12px;text-align:center;font-weight:700;color:#374151;">Un</th>
-                                    <th style="padding:10px 12px;text-align:right;font-weight:700;color:#374151;">Unitário</th>
-                                    <th style="padding:10px 12px;text-align:right;font-weight:700;color:#374151;">IPI %</th>
-                                    <th style="padding:10px 12px;text-align:right;font-weight:700;color:#374151;">Desc %</th>
-                                    <th style="padding:10px 12px;text-align:right;font-weight:700;color:#374151;">Total</th>
+                                <tr style="background: var(--color-bg-app);border-bottom: 2px solid var(--color-border);">
+                                    <th style="padding:10px 12px;text-align:left;font-weight:700;color: var(--color-text-secondary);">Código</th>
+                                    <th style="padding:10px 12px;text-align:left;font-weight:700;color: var(--color-text-secondary);">Descrição</th>
+                                    <th style="padding:10px 12px;text-align:center;font-weight:700;color: var(--color-text-secondary);">Qtd</th>
+                                    <th style="padding:10px 12px;text-align:center;font-weight:700;color: var(--color-text-secondary);">Un</th>
+                                    <th style="padding:10px 12px;text-align:right;font-weight:700;color: var(--color-text-secondary);">Unitário</th>
+                                    <th style="padding:10px 12px;text-align:right;font-weight:700;color: var(--color-text-secondary);">IPI %</th>
+                                    <th style="padding:10px 12px;text-align:right;font-weight:700;color: var(--color-text-secondary);">Desc %</th>
+                                    <th style="padding:10px 12px;text-align:right;font-weight:700;color: var(--color-text-secondary);">Total</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 ${st.itens.map((pi, idx) => `
-                                <tr style="border-bottom:1px solid #f3f4f6;${idx % 2 === 0 ? 'background:white;' : 'background:#fafafa;'}">
-                                    <td style="padding:10px 12px;font-family:ui-monospace,monospace;font-size:12px;color:#6b7280;">${this._esc(pi.codigo) || '—'}</td>
+                                <tr style="border-bottom: 1px solid var(--color-border);${idx % 2 === 0 ? 'background:white;' : 'background:#fafafa;'}">
+                                    <td style="padding:10px 12px;font-family:ui-monospace,monospace;font-size:12px;color: var(--color-text-muted);">${this._esc(pi.codigo) || '—'}</td>
                                     <td style="padding:10px 12px;">${this._esc(pi.descricao).slice(0, 60)}</td>
                                     <td style="padding:10px 12px;text-align:center;font-weight:600;">${this._fmtQtd(pi.qtd)}</td>
-                                    <td style="padding:10px 12px;text-align:center;color:#6b7280;">${this._esc(pi.unidade) || '—'}</td>
+                                    <td style="padding:10px 12px;text-align:center;color: var(--color-text-muted);">${this._esc(pi.unidade) || '—'}</td>
                                     <td style="padding:10px 12px;text-align:right;">${window.app.formatCurrency(pi.custo_unitario || 0)}</td>
-                                    <td style="padding:10px 12px;text-align:right;color:#6b7280;">${pi.ipi || 0}%</td>
-                                    <td style="padding:10px 12px;text-align:right;color:#6b7280;">${pi.desconto || 0}%</td>
+                                    <td style="padding:10px 12px;text-align:right;color: var(--color-text-muted);">${pi.ipi || 0}%</td>
+                                    <td style="padding:10px 12px;text-align:right;color: var(--color-text-muted);">${pi.desconto || 0}%</td>
                                     <td style="padding:10px 12px;text-align:right;font-weight:700;">${window.app.formatCurrency(pi.total || 0)}</td>
                                 </tr>`).join('')}
                             </tbody>
                             <tfoot>
-                                <tr style="background:#f9fafb;border-top:2px solid #e5e7eb;">
-                                    <td colspan="7" style="padding:12px;text-align:right;font-weight:700;color:#374151;">Total do Pedido</td>
-                                    <td style="padding:12px;text-align:right;font-weight:800;font-size:15px;color:#111827;">${window.app.formatCurrency(p.total || 0)}</td>
+                                <tr style="background: var(--color-bg-app);border-top: 2px solid var(--color-border);">
+                                    <td colspan="7" style="padding:12px;text-align:right;font-weight:700;color: var(--color-text-secondary);">Total do Pedido</td>
+                                    <td style="padding:12px;text-align:right;font-weight:800;font-size:15px;color: var(--color-text-primary);">${window.app.formatCurrency(p.total || 0)}</td>
                                 </tr>
                             </tfoot>
                         </table>
@@ -3362,7 +3362,7 @@ const ComprasModule = {
         const semPreco = !st.itens.some(ci => this._cotItemTotal(ci) > 0);
 
         container.innerHTML = `
-            <div style="height:calc(100vh - 120px);display:flex;flex-direction:column;background:rgb(250,250,250);margin:calc(-1 * var(--spacing-md));position:relative;">
+            <div style="height:calc(100vh - 120px);display:flex;flex-direction:column;background: var(--color-bg-app);margin:calc(-1 * var(--spacing-md));position:relative;">
                 <div class="module-header-sticky">
                     <div style="display:flex;align-items:center;gap:14px;">
                         <button class="btn btn-sm btn-ghost" onclick="app.compras.voltarDaCotacao()">
@@ -3371,7 +3371,7 @@ const ComprasModule = {
                         <div>
                             <h2>
                                 <i class="ph ph-tag"></i> ${this._esc(c.numero)}
-                                <span class="cp-badge cp-badge-cot cp-cot-${this._esc(c.status)}" style="background:rgba(255,255,255,.16);color:#fff;">${this._esc(CP_COT_STATUS[c.status] || c.status)}</span>
+                                <span class="cp-badge cp-badge-cot cp-cot-${this._esc(c.status)}" style="background:rgba(255,255,255,.16);color: var(--color-text-inverse);">${this._esc(CP_COT_STATUS[c.status] || c.status)}</span>
                             </h2>
                             <div class="module-banner-sub">${this._esc(this._nomeFornecedor(f))} · ${this._esc(r ? r.codigo : '')}</div>
                         </div>
@@ -3457,7 +3457,7 @@ const ComprasModule = {
                                 </thead>
                                 <tbody>
                                     ${st.itens.length ? st.itens.map((ci, i) => this._precoLinhaHTML(ci, i, podeEditar)).join('')
-                                                      : '<tr><td colspan="10" style="padding:22px;text-align:center;color:#9ca3af;">Sem itens vinculados.</td></tr>'}
+                                                      : '<tr><td colspan="10" style="padding:22px;text-align:center;color: var(--color-text-muted);">Sem itens vinculados.</td></tr>'}
                                 </tbody>
                             </table>
                         </div>
@@ -4742,7 +4742,7 @@ const ComprasModule = {
             <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
                 <i class="ph ph-file-xml" style="font-size:20px;color:#4F46E5;"></i>
                 <b>XML da NF-e importado</b>
-                <span style="font-size:12px;color:#6b7280;">${esc(imp ? imp.nomeArquivo : '')} · emitente ${esc(rev.emitente || '—')}</span>
+                <span style="font-size:12px;color: var(--color-text-muted);">${esc(imp ? imp.nomeArquivo : '')} · emitente ${esc(rev.emitente || '—')}</span>
                 <span style="margin-left:auto;font-size:12px;">${casados}/${total} itens casados com o pedido${naoCasados ? ` · <b style="color:#991b1b;">${naoCasados} só na NF</b>` : ''}</span>
                 <button class="btn btn-sm btn-ghost" onclick="app.compras.limparRevisaoXml()" title="Descartar a importação e voltar aos itens do pedido"><i class="ph ph-arrow-counter-clockwise"></i> Desfazer</button>
             </div>
@@ -4754,7 +4754,7 @@ const ComprasModule = {
                     </table>
                 </div>
             </div>
-            <div style="margin-top:8px;font-size:12px;color:#6b7280;">
+            <div style="margin-top:8px;font-size:12px;color: var(--color-text-muted);">
                 <b>Próximo passo:</b> confira as quantidades e custos acima. Itens <b>só na NF</b> ficam sem vínculo com o pedido — ajuste ou remova antes de <b>Salvar NF</b>. Nada foi gravado ainda.
             </div>
         </div>`;
@@ -5337,11 +5337,11 @@ const ComprasModule = {
             </div>
 
             <div class="cp-progresso" style="margin-bottom:12px;">
-                <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:#4b5563;margin-bottom:4px;">
+                <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;color: var(--color-text-secondary);margin-bottom:4px;">
                     <span><i class="ph ph-truck"></i> Recebido</span>
                     <span>${this._fmtQtd(recebido)}/${this._fmtQtd(totalQtd)} (${totalQtd ? Math.round((recebido / totalQtd) * 100) : 0}%)</span>
                 </div>
-                <div style="height:6px;background:#e5e7eb;border-radius:3px;overflow:hidden;">
+                <div style="height:6px;background: var(--color-border);border-radius:3px;overflow:hidden;">
                     <div style="height:100%;width:${totalQtd ? Math.min(100, (recebido / totalQtd) * 100) : 0}%;background:${recebido >= totalQtd ? '#16a34a' : '#f59e0b'};transition:width .3s;"></div>
                 </div>
             </div>
@@ -5399,7 +5399,7 @@ const ComprasModule = {
         const ehNova = n._novo || !this._nota(n.id);
 
         container.innerHTML = `
-            <div style="height:calc(100vh - 120px);display:flex;flex-direction:column;background:rgb(250,250,250);margin:calc(-1 * var(--spacing-md));position:relative;">
+            <div style="height:calc(100vh - 120px);display:flex;flex-direction:column;background: var(--color-bg-app);margin:calc(-1 * var(--spacing-md));position:relative;">
                 <div class="module-header-sticky">
                     <div style="display:flex;align-items:center;gap:14px;">
                         <button class="btn btn-sm btn-ghost" onclick="app.compras.voltarDaNF()">
@@ -5464,9 +5464,9 @@ const ComprasModule = {
                                 <input type="number" step="0.01" min="0" class="form-control" value="${parseFloat(n.valor_desconto) || 0}" ${podeEditar ? '' : 'readonly'} oninput="app.compras.setNotaCampo('valor_desconto', this.value)"></div>
                             <div class="cp-field"><label>ICMS (R$)</label>
                                 <input type="number" step="0.01" min="0" class="form-control" value="${parseFloat(n.icms) || 0}" ${podeEditar ? '' : 'readonly'} oninput="app.compras.setNotaCampo('icms', this.value)"></div>
-                            <div class="cp-field"><label>CBS (R$) <span style="color:#94a3b8;font-size:10px;">2027</span></label>
+                            <div class="cp-field"><label>CBS (R$) <span style="color: var(--color-text-muted);font-size:10px;">2027</span></label>
                                 <input type="number" step="0.01" min="0" class="form-control" value="${parseFloat(n.cbs) || 0}" ${podeEditar ? '' : 'readonly'} oninput="app.compras.setNotaCampo('cbs', this.value)"></div>
-                            <div class="cp-field"><label>IBS (R$) <span style="color:#94a3b8;font-size:10px;">teste 2027</span></label>
+                            <div class="cp-field"><label>IBS (R$) <span style="color: var(--color-text-muted);font-size:10px;">teste 2027</span></label>
                                 <input type="number" step="0.01" min="0" class="form-control" value="${parseFloat(n.ibs) || 0}" ${podeEditar ? '' : 'readonly'} oninput="app.compras.setNotaCampo('ibs', this.value)"></div>
                             <div class="cp-field"><label>Volumes</label>
                                 <input type="number" step="1" min="0" class="form-control" value="${parseFloat(n.volumes) || 0}" ${podeEditar ? '' : 'readonly'} oninput="app.compras.setNotaCampo('volumes', this.value)"></div>
@@ -5493,7 +5493,7 @@ const ComprasModule = {
                                 </thead>
                                 <tbody>
                                     ${st.itens.length ? st.itens.map((ni, i) => this._notaItemLinhaHTML(ni, i, podeEditar)).join('')
-                                                      : '<tr><td colspan="9" style="padding:22px;text-align:center;color:#9ca3af;">Sem itens com saldo para receber.</td></tr>'}
+                                                      : '<tr><td colspan="9" style="padding:22px;text-align:center;color: var(--color-text-muted);">Sem itens com saldo para receber.</td></tr>'}
                                 </tbody>
                             </table>
                         </div>
@@ -5537,7 +5537,7 @@ const ComprasModule = {
                 <div class="cp-mat-desc">${this._esc(ni.descricao)}</div>
             </td>
             <td style="width:90px;text-align:right;">${this._fmtQtd(qtdPed)}</td>
-            <td style="width:90px;text-align:right;color:#6b7280;">${this._fmtQtd(jaRec)}</td>
+            <td style="width:90px;text-align:right;color: var(--color-text-muted);">${this._fmtQtd(jaRec)}</td>
             <td style="width:120px;text-align:right;">
                 <input type="number" min="0" step="0.001" max="${saldo}" class="form-control cp-price-in" ${dis}
                     value="${qtd || ''}" oninput="app.compras.setNotaItemCampo(${i},'qtd_recebida',this.value)">
@@ -5549,7 +5549,7 @@ const ComprasModule = {
                     value="${unit || ''}" oninput="app.compras.setNotaItemCampo(${i},'custo_unitario',this.value)">
                 ${difPreco ? `<div class="cp-sub" style="color:#dc2626;">≠ pedido</div>` : ''}
             </td>
-            <td style="width:110px;text-align:right;color:#6b7280;">${pi ? window.app.formatCurrency(parseFloat(pi.custo_unitario) || 0) : '—'}</td>
+            <td style="width:110px;text-align:right;color: var(--color-text-muted);">${pi ? window.app.formatCurrency(parseFloat(pi.custo_unitario) || 0) : '—'}</td>
             <td style="width:120px;text-align:right;font-weight:700;">${window.app.formatCurrency(qtd * unit)}</td>
         </tr>`;
     },
@@ -5797,7 +5797,7 @@ const ComprasModule = {
         const dup = this._painelDuplicidade();
 
         container.innerHTML = `
-            <div style="height:calc(100vh - 120px);display:flex;flex-direction:column;background:rgb(250,250,250);margin:calc(-1 * var(--spacing-md));position:relative;">
+            <div style="height:calc(100vh - 120px);display:flex;flex-direction:column;background: var(--color-bg-app);margin:calc(-1 * var(--spacing-md));position:relative;">
                 <div class="module-header-sticky">
                     <div style="display:flex;align-items:center;gap:14px;">
                         <button class="btn btn-sm btn-ghost" onclick="app.compras.fecharPainel()">
@@ -5845,7 +5845,7 @@ const ComprasModule = {
                                         <td style="text-align:center;">${l.cat}</td>
                                         <td style="text-align:center;">${l.previsto === null ? '—' : l.previsto}</td>
                                         <td style="text-align:center;font-weight:700;">${l.real}</td>
-                                        <td style="text-align:center;color:${l.delta > 0 ? '#dc2626' : (l.delta < 0 ? '#16a34a' : '#6b7280')};">${l.delta > 0 ? '+' + l.delta : l.delta}</td>
+                                        <td style="text-align:center;color: ${l.delta > 0 ? '#dc2626' : (l.delta < 0 ? '#16a34a' : 'var(--color-text-muted)')};">${l.delta > 0 ? '+' + l.delta : l.delta}</td>
                                         <td style="text-align:center;">${l.amostras}</td>
                                         <td style="text-align:right;">
                                             <button class="btn btn-sm btn-ghost" onclick="app.compras.aplicarLeadCatalogo('${l.matId}', ${l.real})" title="Copiar este lead real para o catálogo"><i class="ph ph-download-simple"></i></button>
@@ -5879,7 +5879,7 @@ const ComprasModule = {
                                         <td style="text-align:center;" title="${f.estornadas ? f.estornadas + ' nota(s) estornada(s)' : ''}">${f.nf}${f.estornadas ? ' · ' + f.estornadas + 'est' : ''}</td>
                                         <td style="text-align:center;${f.divergentes ? 'color:#dc2626;font-weight:700;' : ''}">${f.divergentes}</td>
                                         <td style="text-align:center;">${f.indice}%</td>
-                                        <td style="text-align:center;color:${f.preco === null ? '#6b7280' : (f.preco > 0 ? '#dc2626' : '#16a34a')};">${f.preco === null ? '—' : (f.preco > 0 ? '+' : '') + f.preco + '%'}</td>
+                                        <td style="text-align:center;color: ${f.preco === null ? 'var(--color-text-muted)' : (f.preco > 0 ? '#dc2626' : '#16a34a')};">${f.preco === null ? '—' : (f.preco > 0 ? '+' : '') + f.preco + '%'}</td>
                                     </tr>`).join('')}
                                 </tbody>
                             </table>

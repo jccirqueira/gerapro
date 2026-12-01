@@ -50,7 +50,7 @@ const RelatorioPropostas = {
         if (!container) return;
 
         container.innerHTML = `
-            <div style="height: calc(100vh - 120px); display: flex; flex-direction: column; background: rgb(250, 250, 250); margin: calc(-1 * var(--spacing-md)); position: relative;">
+            <div style="height: calc(100vh - 120px); display: flex; flex-direction: column;background: var(--color-bg-app); margin: calc(-1 * var(--spacing-md)); position: relative;">
                 <div class="module-header-sticky">
                     <div>
                         <h2>
@@ -62,16 +62,16 @@ const RelatorioPropostas = {
                 <div style="flex: 1; overflow-y: auto; padding: 24px;">
                 <div class="card" style="padding: 20px; margin-bottom: 20px;">
                     <div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap;">
-                        <div style="display: flex; gap: 8px; background: #f1f5f9; padding: 4px; border-radius: 8px;">
-                            <button class="btn-type ${this.currentType === 'tecnicas' ? 'btn-type-active' : ''}" data-type="tecnicas" style="padding: 8px 20px; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 13px; ${this.currentType === 'tecnicas' ? 'background: var(--color-accent); color: white;' : 'background: transparent; color: #64748b;'}">
+                        <div style="display: flex; gap: 8px;background: var(--color-bg-hover); padding: 4px; border-radius: 8px;">
+                            <button class="btn-type ${this.currentType === 'tecnicas' ? 'btn-type-active' : ''}" data-type="tecnicas" style="padding: 8px 20px; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 13px; ${this.currentType === 'tecnicas' ? 'background: var(--color-accent);color: var(--color-text-inverse);' : 'background: transparent;color: var(--color-text-muted);'}">
                                 <i class="ph ph-file-text"></i> Propostas Técnicas
                             </button>
-                            <button class="btn-type ${this.currentType === 'comerciais' ? 'btn-type-active' : ''}" data-type="comerciais" style="padding: 8px 20px; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 13px; ${this.currentType === 'comerciais' ? 'background: var(--color-accent); color: white;' : 'background: transparent; color: #64748b;'}">
+                            <button class="btn-type ${this.currentType === 'comerciais' ? 'btn-type-active' : ''}" data-type="comerciais" style="padding: 8px 20px; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 13px; ${this.currentType === 'comerciais' ? 'background: var(--color-accent);color: var(--color-text-inverse);' : 'background: transparent;color: var(--color-text-muted);'}">
                                 <i class="ph ph-briefcase"></i> Propostas Comerciais
                             </button>
                         </div>
                         <div style="flex: 1; min-width: 200px;">
-                            <input type="text" id="rel-prop-filtro-texto" placeholder="Buscar por cliente, projeto, código..." style="width: 100%; padding: 8px 12px; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 13px;">
+                            <input type="text" id="rel-prop-filtro-texto" placeholder="Buscar por cliente, projeto, código..." style="width: 100%; padding: 8px 12px;border: 1px solid var(--color-border); border-radius: 6px; font-size: 13px;">
                         </div>
                         <button id="rel-prop-btn-relatorio" class="btn btn-primary" style="display: flex; align-items: center; gap: 6px; padding: 8px 20px;" disabled>
                             <i class="ph ph-file-arrow-down"></i> Gerar Relatório Selecionados
@@ -80,73 +80,73 @@ const RelatorioPropostas = {
                             <button id="rel-prop-btn-exportar" class="btn btn-outline" style="display: flex; align-items: center; gap: 6px; padding: 8px 14px;">
                                 <i class="ph ph-download"></i> Exportar <span style="font-size: 10px; margin-left: 2px;">▾</span>
                             </button>
-                            <div id="rel-prop-export-dropdown" style="display: none; position: absolute; top: 100%; right: 0; margin-top: 4px; background: white; border: 1px solid #e2e8f0; border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,0.12); z-index: 100; min-width: 140px; overflow: hidden;">
-                                <button id="rel-prop-export-csv" style="display: flex; align-items: center; gap: 8px; width: 100%; padding: 10px 14px; border: none; background: none; cursor: pointer; font-size: 13px; text-align: left; color: #1e293b;">
+                            <div id="rel-prop-export-dropdown" style="display: none; position: absolute; top: 100%; right: 0; margin-top: 4px;background: var(--color-bg-panel);border: 1px solid var(--color-border); border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,0.12); z-index: 100; min-width: 140px; overflow: hidden;">
+                                <button id="rel-prop-export-csv" style="display: flex; align-items: center; gap: 8px; width: 100%; padding: 10px 14px; border: none; background: none; cursor: pointer; font-size: 13px; text-align: left;color: var(--color-text-main);">
                                     <i class="ph ph-file-csv" style="color: var(--color-accent);"></i> CSV
                                 </button>
-                                <button id="rel-prop-export-xls" style="display: flex; align-items: center; gap: 8px; width: 100%; padding: 10px 14px; border: none; background: none; cursor: pointer; font-size: 13px; text-align: left; color: #1e293b;">
+                                <button id="rel-prop-export-xls" style="display: flex; align-items: center; gap: 8px; width: 100%; padding: 10px 14px; border: none; background: none; cursor: pointer; font-size: 13px; text-align: left;color: var(--color-text-main);">
                                     <i class="ph ph-file-xls" style="color: var(--color-accent);"></i> XLS (Excel)
                                 </button>
                             </div>
                         </div>
                     </div>
-                    <div style="margin-top: 16px; padding-top: 16px; border-top: 1px solid #e2e8f0;">
+                    <div style="margin-top: 16px; padding-top: 16px;border-top: 1px solid var(--color-border);">
                         <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 12px;">
-                            <span style="font-weight: 600; color: #475569; white-space: nowrap;">Filtros Avançados</span>
+                            <span style="font-weight: 600;color: var(--color-text-secondary); white-space: nowrap;">Filtros Avançados</span>
                             <label style="display: flex; align-items: center; gap: 4px; white-space: nowrap;">
-                                <span style="color: #64748b;">Criação:</span>
-                                <input type="date" id="rel-prop-filtro-data-inicio" style="padding: 4px 8px; border: 1px solid #e2e8f0; border-radius: 4px; font-size: 12px; width: 130px;">
-                                <span style="color: #94a3b8;">até</span>
-                                <input type="date" id="rel-prop-filtro-data-fim" style="padding: 4px 8px; border: 1px solid #e2e8f0; border-radius: 4px; font-size: 12px; width: 130px;">
+                                <span style="color: var(--color-text-muted);">Criação:</span>
+                                <input type="date" id="rel-prop-filtro-data-inicio" style="padding: 4px 8px;border: 1px solid var(--color-border); border-radius: 4px; font-size: 12px; width: 130px;">
+                                <span style="color: var(--color-text-muted);">até</span>
+                                <input type="date" id="rel-prop-filtro-data-fim" style="padding: 4px 8px;border: 1px solid var(--color-border); border-radius: 4px; font-size: 12px; width: 130px;">
                             </label>
                             <label style="display: flex; align-items: center; gap: 4px; white-space: nowrap;">
-                                <span style="color: #64748b;">Atualização:</span>
-                                <input type="date" id="rel-prop-filtro-data-atualizacao-inicio" style="padding: 4px 8px; border: 1px solid #e2e8f0; border-radius: 4px; font-size: 12px; width: 130px;">
-                                <span style="color: #94a3b8;">até</span>
-                                <input type="date" id="rel-prop-filtro-data-atualizacao-fim" style="padding: 4px 8px; border: 1px solid #e2e8f0; border-radius: 4px; font-size: 12px; width: 130px;">
+                                <span style="color: var(--color-text-muted);">Atualização:</span>
+                                <input type="date" id="rel-prop-filtro-data-atualizacao-inicio" style="padding: 4px 8px;border: 1px solid var(--color-border); border-radius: 4px; font-size: 12px; width: 130px;">
+                                <span style="color: var(--color-text-muted);">até</span>
+                                <input type="date" id="rel-prop-filtro-data-atualizacao-fim" style="padding: 4px 8px;border: 1px solid var(--color-border); border-radius: 4px; font-size: 12px; width: 130px;">
                             </label>
                             <label style="display: flex; align-items: center; gap: 4px; white-space: nowrap;">
-                                <span style="color: #64748b;">Cliente:</span>
-                                <input type="text" id="rel-prop-filtro-cliente" list="rel-prop-clientes" placeholder="Filtrar cliente" style="padding: 4px 8px; border: 1px solid #e2e8f0; border-radius: 4px; font-size: 12px; width: 130px;">
+                                <span style="color: var(--color-text-muted);">Cliente:</span>
+                                <input type="text" id="rel-prop-filtro-cliente" list="rel-prop-clientes" placeholder="Filtrar cliente" style="padding: 4px 8px;border: 1px solid var(--color-border); border-radius: 4px; font-size: 12px; width: 130px;">
                                 <datalist id="rel-prop-clientes"></datalist>
                             </label>
                             <label style="display: flex; align-items: center; gap: 4px; white-space: nowrap;">
-                                <span style="color: #64748b;">Responsável:</span>
-                                <input type="text" id="rel-prop-filtro-responsavel" placeholder="Ex: M.S" style="padding: 4px 8px; border: 1px solid #e2e8f0; border-radius: 4px; font-size: 12px; width: 110px;">
+                                <span style="color: var(--color-text-muted);">Responsável:</span>
+                                <input type="text" id="rel-prop-filtro-responsavel" placeholder="Ex: M.S" style="padding: 4px 8px;border: 1px solid var(--color-border); border-radius: 4px; font-size: 12px; width: 110px;">
                             </label>
                             <label style="display: flex; align-items: center; gap: 4px; white-space: nowrap;">
-                                <span style="color: #64748b;">Eng. Resp.:</span>
-                                <select id="rel-prop-filtro-eng-resp" style="padding: 4px 8px; border: 1px solid #e2e8f0; border-radius: 4px; font-size: 12px; background: white; width: 110px;">
+                                <span style="color: var(--color-text-muted);">Eng. Resp.:</span>
+                                <select id="rel-prop-filtro-eng-resp" style="padding: 4px 8px;border: 1px solid var(--color-border); border-radius: 4px; font-size: 12px;background: var(--color-bg-panel); width: 110px;">
                                     <option value="">Todos</option>
                                 </select>
                             </label>
                             <label style="display: flex; align-items: center; gap: 4px; white-space: nowrap;">
-                                <span style="color: #64748b;">Revisão:</span>
-                                <input type="text" id="rel-prop-filtro-revisao" placeholder="Ex: 01" style="padding: 4px 8px; border: 1px solid #e2e8f0; border-radius: 4px; font-size: 12px; width: 60px;">
+                                <span style="color: var(--color-text-muted);">Revisão:</span>
+                                <input type="text" id="rel-prop-filtro-revisao" placeholder="Ex: 01" style="padding: 4px 8px;border: 1px solid var(--color-border); border-radius: 4px; font-size: 12px; width: 60px;">
                             </label>
                             <label style="display: flex; align-items: center; gap: 4px; white-space: nowrap;">
-                                <span style="color: #64748b;">Rev. Elab.:</span>
-                                <input type="text" id="rel-prop-filtro-rev-elab" placeholder="Nome" style="padding: 4px 8px; border: 1px solid #e2e8f0; border-radius: 4px; font-size: 12px; width: 110px;">
+                                <span style="color: var(--color-text-muted);">Rev. Elab.:</span>
+                                <input type="text" id="rel-prop-filtro-rev-elab" placeholder="Nome" style="padding: 4px 8px;border: 1px solid var(--color-border); border-radius: 4px; font-size: 12px; width: 110px;">
                             </label>
                             <label style="display: flex; align-items: center; gap: 4px; white-space: nowrap;">
-                                <span style="color: #64748b;">Eq. Tipo:</span>
-                                <input type="text" id="rel-prop-filtro-tipo-equip" placeholder="CCM-BT, CUB-MT..." style="padding: 4px 8px; border: 1px solid #e2e8f0; border-radius: 4px; font-size: 12px; width: 110px;">
+                                <span style="color: var(--color-text-muted);">Eq. Tipo:</span>
+                                <input type="text" id="rel-prop-filtro-tipo-equip" placeholder="CCM-BT, CUB-MT..." style="padding: 4px 8px;border: 1px solid var(--color-border); border-radius: 4px; font-size: 12px; width: 110px;">
                             </label>
                             <label style="display: flex; align-items: center; gap: 4px; white-space: nowrap;">
-                                <span style="color: #64748b;">Valor R$:</span>
-                                <input type="text" id="rel-prop-filtro-valor-min" placeholder="min" style="padding: 4px 8px; border: 1px solid #e2e8f0; border-radius: 4px; font-size: 12px; width: 70px;">
-                                <span style="color: #94a3b8;">-</span>
-                                <input type="text" id="rel-prop-filtro-valor-max" placeholder="max" style="padding: 4px 8px; border: 1px solid #e2e8f0; border-radius: 4px; font-size: 12px; width: 70px;">
+                                <span style="color: var(--color-text-muted);">Valor R$:</span>
+                                <input type="text" id="rel-prop-filtro-valor-min" placeholder="min" style="padding: 4px 8px;border: 1px solid var(--color-border); border-radius: 4px; font-size: 12px; width: 70px;">
+                                <span style="color: var(--color-text-muted);">-</span>
+                                <input type="text" id="rel-prop-filtro-valor-max" placeholder="max" style="padding: 4px 8px;border: 1px solid var(--color-border); border-radius: 4px; font-size: 12px; width: 70px;">
                             </label>
                             <label style="display: flex; align-items: center; gap: 4px; white-space: nowrap;">
-                                <span style="color: #64748b;">Vendedor:</span>
-                                <select id="rel-prop-filtro-vendedor" style="padding: 4px 8px; border: 1px solid #e2e8f0; border-radius: 4px; font-size: 12px; background: white; width: 100px;">
+                                <span style="color: var(--color-text-muted);">Vendedor:</span>
+                                <select id="rel-prop-filtro-vendedor" style="padding: 4px 8px;border: 1px solid var(--color-border); border-radius: 4px; font-size: 12px;background: var(--color-bg-panel); width: 100px;">
                                     <option value="">Todos</option>
                                 </select>
                             </label>
                             <label style="display: flex; align-items: center; gap: 4px; white-space: nowrap;">
-                                <span style="color: #64748b;">Probab.:</span>
-                                <select id="rel-prop-filtro-probabilidade" style="padding: 4px 8px; border: 1px solid #e2e8f0; border-radius: 4px; font-size: 12px; background: white;">
+                                <span style="color: var(--color-text-muted);">Probab.:</span>
+                                <select id="rel-prop-filtro-probabilidade" style="padding: 4px 8px;border: 1px solid var(--color-border); border-radius: 4px; font-size: 12px;background: var(--color-bg-panel);">
                                     <option value="">Todas</option>
                                     <option value="Hot">Hot</option>
                                     <option value="Warm">Warm</option>
@@ -154,8 +154,8 @@ const RelatorioPropostas = {
                                 </select>
                             </label>
                             <label style="display: flex; align-items: center; gap: 4px; white-space: nowrap;">
-                                <span style="color: #64748b;">Status:</span>
-                                <select id="rel-prop-filtro-fase" style="padding: 4px 8px; border: 1px solid #e2e8f0; border-radius: 4px; font-size: 12px; background: white;">
+                                <span style="color: var(--color-text-muted);">Status:</span>
+                                <select id="rel-prop-filtro-fase" style="padding: 4px 8px;border: 1px solid var(--color-border); border-radius: 4px; font-size: 12px;background: var(--color-bg-panel);">
                                     <option value="">Todos</option>
                                     <option value="prospect">Aguardando Início</option>
                                     <option value="elaboracao">Em Elaboração</option>
@@ -166,25 +166,25 @@ const RelatorioPropostas = {
                                 </select>
                             </label>
                             <label style="display: flex; align-items: center; gap: 4px; white-space: nowrap;">
-                                <span style="color: #64748b;">Região/UF:</span>
-                                <input type="text" id="rel-prop-filtro-regiao" placeholder="Ex: SP, RJ" style="padding: 4px 8px; border: 1px solid #e2e8f0; border-radius: 4px; font-size: 12px; width: 80px;">
+                                <span style="color: var(--color-text-muted);">Região/UF:</span>
+                                <input type="text" id="rel-prop-filtro-regiao" placeholder="Ex: SP, RJ" style="padding: 4px 8px;border: 1px solid var(--color-border); border-radius: 4px; font-size: 12px; width: 80px;">
                             </label>
                             <label style="display: flex; align-items: center; gap: 4px; white-space: nowrap;">
-                                <span style="color: #64748b;">Tags:</span>
-                                <input type="text" id="rel-prop-filtro-tags" placeholder="palavra-chave" style="padding: 4px 8px; border: 1px solid #e2e8f0; border-radius: 4px; font-size: 12px; width: 100px;">
+                                <span style="color: var(--color-text-muted);">Tags:</span>
+                                <input type="text" id="rel-prop-filtro-tags" placeholder="palavra-chave" style="padding: 4px 8px;border: 1px solid var(--color-border); border-radius: 4px; font-size: 12px; width: 100px;">
                             </label>
                             <label style="display: flex; align-items: center; gap: 4px; white-space: nowrap;">
-                                <span style="color: #64748b;">Vigência:</span>
-                                <input type="date" id="rel-prop-filtro-vigencia-inicio" style="padding: 4px 8px; border: 1px solid #e2e8f0; border-radius: 4px; font-size: 12px; width: 120px;">
-                                <span style="color: #94a3b8;">até</span>
-                                <input type="date" id="rel-prop-filtro-vigencia-fim" style="padding: 4px 8px; border: 1px solid #e2e8f0; border-radius: 4px; font-size: 12px; width: 120px;">
+                                <span style="color: var(--color-text-muted);">Vigência:</span>
+                                <input type="date" id="rel-prop-filtro-vigencia-inicio" style="padding: 4px 8px;border: 1px solid var(--color-border); border-radius: 4px; font-size: 12px; width: 120px;">
+                                <span style="color: var(--color-text-muted);">até</span>
+                                <input type="date" id="rel-prop-filtro-vigencia-fim" style="padding: 4px 8px;border: 1px solid var(--color-border); border-radius: 4px; font-size: 12px; width: 120px;">
                             </label>
                         </div>
                     </div>
-                    <div style="margin-top: 16px; padding-top: 16px; border-top: 1px solid #e2e8f0;">
+                    <div style="margin-top: 16px; padding-top: 16px;border-top: 1px solid var(--color-border);">
                         <div id="rel-prop-sections-toggle" style="cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 13px; user-select: none;">
                             <span id="rel-prop-sections-chevron" style="transition: transform 0.2s; display: inline-block;">▶</span>
-                            <span style="font-weight: 600; color: #475569;">Seções do Relatório</span>
+                            <span style="font-weight: 600;color: var(--color-text-secondary);">Seções do Relatório</span>
                         </div>
                         <div id="rel-prop-sections-body" style="display: none; margin-top: 12px;">
                             <div style="display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px;">
@@ -213,8 +213,8 @@ const RelatorioPropostas = {
                                     <input type="checkbox" ${this.reportSections.logos ? 'checked' : ''}> Logos
                                 </label>
                             </div>
-                            <div id="rel-prop-sections-sub" style="display: ${this.reportSections.equipamentos ? 'flex' : 'none'}; flex-wrap: wrap; gap: 12px; font-size: 12px; margin-top: 12px; padding-top: 12px; border-top: 1px solid #e2e8f0;">
-                                <span style="font-weight: 600; color: #475569; white-space: nowrap;">Equipamentos →</span>
+                            <div id="rel-prop-sections-sub" style="display: ${this.reportSections.equipamentos ? 'flex' : 'none'}; flex-wrap: wrap; gap: 12px; font-size: 12px; margin-top: 12px; padding-top: 12px;border-top: 1px solid var(--color-border);">
+                                <span style="font-weight: 600;color: var(--color-text-secondary); white-space: nowrap;">Equipamentos →</span>
                                 <label class="rel-prop-section-label" data-section="fichaTecnica" style="display: flex; align-items: center; gap: 4px; cursor: pointer; white-space: nowrap;">
                                     <input type="checkbox" ${this.reportSections.fichaTecnica ? 'checked' : ''}> Ficha Técnica
                                 </label>
@@ -250,26 +250,26 @@ const RelatorioPropostas = {
                     <div style="overflow-x: auto;">
                         <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
                             <thead>
-                                <tr style="background: #f8fafc; border-bottom: 2px solid #e2e8f0;">
+                                <tr style="background: var(--color-bg-app);border-bottom: 2px solid var(--color-border);">
                                     <th style="padding: 12px 16px; text-align: left; width: 40px;">
                                         <input type="checkbox" id="rel-prop-select-all" style="cursor: pointer;">
                                     </th>
-                                    <th style="padding: 12px 16px; text-align: left; font-weight: 600; color: #475569;">PTC</th>
-                                    <th style="padding: 12px 16px; text-align: left; font-weight: 600; color: #475569;">Cliente</th>
-                                    <th style="padding: 12px 16px; text-align: left; font-weight: 600; color: #475569;">Projeto</th>
-                                    <th style="padding: 12px 16px; text-align: left; font-weight: 600; color: #475569;">Código</th>
-                                    <th style="padding: 12px 16px; text-align: left; font-weight: 600; color: #475569;">Revisão</th>
-                                    <th style="padding: 12px 16px; text-align: left; font-weight: 600; color: #475569;">Eng. Resp.</th>
-                                    <th style="padding: 12px 16px; text-align: left; font-weight: 600; color: #475569;">Rev. Elab.</th>
-                                    <th style="padding: 12px 16px; text-align: left; font-weight: 600; color: #475569;">Vendedor</th>
-                                    <th style="padding: 12px 16px; text-align: left; font-weight: 600; color: #475569;">Status</th>
-                                    <th style="padding: 12px 16px; text-align: left; font-weight: 600; color: #475569;">Data</th>
-                                    <th style="padding: 12px 16px; text-align: center; font-weight: 600; color: #475569; width: 120px;">Relatório</th>
+                                    <th style="padding: 12px 16px; text-align: left; font-weight: 600;color: var(--color-text-secondary);">PTC</th>
+                                    <th style="padding: 12px 16px; text-align: left; font-weight: 600;color: var(--color-text-secondary);">Cliente</th>
+                                    <th style="padding: 12px 16px; text-align: left; font-weight: 600;color: var(--color-text-secondary);">Projeto</th>
+                                    <th style="padding: 12px 16px; text-align: left; font-weight: 600;color: var(--color-text-secondary);">Código</th>
+                                    <th style="padding: 12px 16px; text-align: left; font-weight: 600;color: var(--color-text-secondary);">Revisão</th>
+                                    <th style="padding: 12px 16px; text-align: left; font-weight: 600;color: var(--color-text-secondary);">Eng. Resp.</th>
+                                    <th style="padding: 12px 16px; text-align: left; font-weight: 600;color: var(--color-text-secondary);">Rev. Elab.</th>
+                                    <th style="padding: 12px 16px; text-align: left; font-weight: 600;color: var(--color-text-secondary);">Vendedor</th>
+                                    <th style="padding: 12px 16px; text-align: left; font-weight: 600;color: var(--color-text-secondary);">Status</th>
+                                    <th style="padding: 12px 16px; text-align: left; font-weight: 600;color: var(--color-text-secondary);">Data</th>
+                                    <th style="padding: 12px 16px; text-align: center; font-weight: 600;color: var(--color-text-secondary); width: 120px;">Relatório</th>
                                 </tr>
                             </thead>
                             <tbody id="rel-prop-tbody">
                                 <tr>
-                                    <td colspan="12" style="padding: 40px; text-align: center; color: #94a3b8;">
+                                    <td colspan="12" style="padding: 40px; text-align: center;color: var(--color-text-muted);">
                                 <i class="ph ph-spinner" style="font-size: 24px; animation: spin 1s linear infinite; display: inline-block;"></i>
                                         <br><br>Carregando propostas...
                                     </td>
@@ -525,7 +525,7 @@ const RelatorioPropostas = {
         if (!tbody) return;
 
         if (proposals.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="12" style="padding: 40px; text-align: center; color: #94a3b8;">
+            tbody.innerHTML = `<tr><td colspan="12" style="padding: 40px; text-align: center;color: var(--color-text-muted);">
                 <i class="ph ph-magnifying-glass" style="font-size: 24px;"></i>
                 <br><br>Nenhuma proposta encontrada.</td></tr>`;
             return;
@@ -536,16 +536,16 @@ const RelatorioPropostas = {
                 <td style="text-align: center;">
                     <input type="checkbox" class="rel-prop-select-item" data-ptc="${p.ptcFolder || ''}" data-rev="${p.revision || '0'}" style="cursor: pointer;">
                 </td>
-                <td style="font-weight: 600; color: #1e293b;">${this._escapeHtml(p.ptcFolder || 'N/A')}</td>
+                <td style="font-weight: 600;color: var(--color-text-main);">${this._escapeHtml(p.ptcFolder || 'N/A')}</td>
                 <td>${this._escapeHtml(p.clienteName || p.cliente || 'N/A')}</td>
                 <td>${this._escapeHtml(p.obra || p.projeto || p.titulo || '-')}</td>
                 <td style="font-family: monospace; font-size: 12px;">${this._escapeHtml(p.numero || p.codigo || '-')}</td>
                 <td>${this._escapeHtml(p._rev || p.revision || '0')}</td>
-                <td style="font-size: 12px; color: #475569;">${this._escapeHtml(p.engenheiroResponsavel || '-')}</td>
-                <td style="font-size: 12px; color: #475569;">${this._escapeHtml(p.ultimoElab || '-')}</td>
+                <td style="font-size: 12px;color: var(--color-text-secondary);">${this._escapeHtml(p.engenheiroResponsavel || '-')}</td>
+                <td style="font-size: 12px;color: var(--color-text-secondary);">${this._escapeHtml(p.ultimoElab || '-')}</td>
                 <td style="font-size: 12px; color: #b45309;">${this._escapeHtml(p.vendedor || '-')}</td>
-                <td style="font-size: 12px; color: #475569;">${this._labelPipelineStatus(p.statusPipeline)}</td>
-                <td style="font-size: 12px; color: #64748b;">${p.createdAt ? new Date(p.createdAt).toLocaleDateString('pt-BR') : '-'}</td>
+                <td style="font-size: 12px;color: var(--color-text-secondary);">${this._labelPipelineStatus(p.statusPipeline)}</td>
+                <td style="font-size: 12px;color: var(--color-text-muted);">${p.createdAt ? new Date(p.createdAt).toLocaleDateString('pt-BR') : '-'}</td>
                 <td style="text-align: center;">
                     <button class="btn btn-xs btn-primary rel-prop-gerar" data-ptc="${p.ptcFolder || ''}" data-rev="${p.revision || '0'}" style="font-size: 11px; padding: 4px 10px;">
                         <i class="ph ph-file-arrow-down"></i> Relatório
@@ -611,11 +611,11 @@ const RelatorioPropostas = {
         modal.className = 'modal-overlay';
         modal.innerHTML = `
             <div class="modal" style="width: 540px;">
-                <div class="modal-header" style="background: var(--color-accent); color: white;">
+                <div class="modal-header" style="background: var(--color-accent);color: var(--color-text-inverse);">
                     <h3 style="margin: 0; display: flex; align-items: center; gap: 8px;">
                         <i class="ph ph-copy"></i> Duplicar Proposta
                     </h3>
-                    <button class="btn btn-ghost" style="color: white;" onclick="this.closest('.modal-overlay').remove()"><i class="ph ph-x"></i></button>
+                    <button class="btn btn-ghost" style="color: var(--color-text-inverse);" onclick="this.closest('.modal-overlay').remove()"><i class="ph ph-x"></i></button>
                 </div>
                 <div class="modal-body" style="padding: 24px;">
                     <div class="form-group" style="margin-bottom: 16px;">
@@ -625,7 +625,7 @@ const RelatorioPropostas = {
                                 <input type="radio" name="dup-ptc-option" value="new" checked onchange="document.getElementById('dup-ptc-new-fields').style.display='block'; document.getElementById('dup-ptc-existing-fields').style.display='none';">
                                 Criar nova PTC
                             </label>
-                            <label style="flex: 1; padding: 8px 12px; border: 1px solid #e2e8f0; border-radius: 6px; cursor: pointer; text-align: center; font-size: 13px;">
+                            <label style="flex: 1; padding: 8px 12px;border: 1px solid var(--color-border); border-radius: 6px; cursor: pointer; text-align: center; font-size: 13px;">
                                 <input type="radio" name="dup-ptc-option" value="existing" onchange="document.getElementById('dup-ptc-new-fields').style.display='none'; document.getElementById('dup-ptc-existing-fields').style.display='block'; window.relatorioPropostasModule.loadPtcList();">
                                 PTC existente
                             </label>
@@ -660,16 +660,16 @@ const RelatorioPropostas = {
                         <input type="text" id="dup-objeto" class="form-control" placeholder="Ex: FORNECIMENTO DE PAINÉIS ELÉTRICOS">
                     </div>
 
-                    <div style="padding: 12px; background: #f8fafc; border-radius: 8px; margin-bottom: 16px;">
+                    <div style="padding: 12px;background: var(--color-bg-app); border-radius: 8px; margin-bottom: 16px;">
                         <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer;">
                             <input type="checkbox" id="dup-include-prec" checked>
                             Duplicar também Precificação (se disponível)
                         </label>
                     </div>
 
-                    <div id="dup-status" style="font-size: 13px; color: #64748b; margin-bottom: 8px;"></div>
+                    <div id="dup-status" style="font-size: 13px;color: var(--color-text-muted); margin-bottom: 8px;"></div>
                 </div>
-                <div class="modal-footer" style="padding: 16px 24px; background: #f8fafc; border-top: 1px solid #e2e8f0; display: flex; justify-content: flex-end; gap: 8px;">
+                <div class="modal-footer" style="padding: 16px 24px;background: var(--color-bg-app);border-top: 1px solid var(--color-border); display: flex; justify-content: flex-end; gap: 8px;">
                     <button class="btn btn-cancel" onclick="document.getElementById('modal-duplicar-proposta').remove()">Cancelar</button>
                     <button class="btn btn-primary" id="dup-btn-confirmar" style="background: var(--color-accent); display: flex; align-items: center; gap: 6px;">
                         <i class="ph ph-copy"></i> Duplicar

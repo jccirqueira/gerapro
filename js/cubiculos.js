@@ -58,7 +58,7 @@ const CubiculosModule = {
         if (!container) return;
 
         container.innerHTML = `
-            <div style="height: calc(100vh - 120px); display: flex; flex-direction: column; background: rgb(250, 250, 250); margin: calc(-1 * var(--spacing-md)); position: relative;">
+            <div style="height: calc(100vh - 120px); display: flex; flex-direction: column;background: var(--color-bg-app); margin: calc(-1 * var(--spacing-md)); position: relative;">
                 <!-- Header -->
                 <div class="module-header-sticky">
                     <div>
@@ -104,7 +104,7 @@ const CubiculosModule = {
         if (!tbody) return;
 
         if (!cubiculos || cubiculos.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: 20px; color: #64748b;">Nenhum cubículo cadastrado.</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: 20px;color: var(--color-text-muted);">Nenhum cubículo cadastrado.</td></tr>`;
             return;
         }
 
@@ -213,9 +213,9 @@ const CubiculosModule = {
 
         // Modal with full screen builder feel
         const html = `
-            <div id="form-cubiculos-container" class="fade-in" style="background: white; min-height: 100%; display: flex; flex-direction: column;">
+            <div id="form-cubiculos-container" class="fade-in" style="background: var(--color-bg-panel); min-height: 100%; display: flex; flex-direction: column;">
                 <div style="flex: 1; display: flex; flex-direction: column;">
-                    <div style="padding: 20px; border-bottom: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: center; background: #f8fafc;">
+                    <div style="padding: 20px; border-bottom: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: center;background: var(--color-bg-app);">
                         <div>
                             <button class="btn btn-ghost" onclick="app.cubiculos.closeBuilder()" style="margin-right: 10px; padding: 4px 8px;">
                                 <i class="ph ph-arrow-left"></i> Voltar
@@ -232,7 +232,7 @@ const CubiculosModule = {
 
                     <div style="flex: 1; padding: 0; display: flex; overflow: hidden;">
                         <!-- Configuration Pane -->
-                        <div style="width: 450px; padding: 20px; border-right: 1px solid var(--color-border); background: #f8fafc; overflow-y: auto;">
+                        <div style="width: 450px; padding: 20px; border-right: 1px solid var(--color-border);background: var(--color-bg-app); overflow-y: auto;">
                             <h4 class="text-sm font-bold" style="margin-bottom: 16px;">Propriedades</h4>
                     <div class="form-group">
                         <label class="form-label">Nome do Cubículo *</label>
@@ -382,7 +382,7 @@ const CubiculosModule = {
 
                         <!-- BOM List (Right) -->
                         <div style="flex: 1; display: flex; flex-direction: column; overflow: hidden; position: relative;">
-                            <div id="bom-header-container" style="padding: 10px 20px; border-bottom: 1px solid var(--color-border); background: #f1f5f9; display: flex; gap: 10px; align-items: center;">
+                            <div id="bom-header-container" style="padding: 10px 20px; border-bottom: 1px solid var(--color-border);background: var(--color-bg-hover); display: flex; gap: 10px; align-items: center;">
                                 <span class="font-bold text-sm" style="margin-right: auto;">Lista de Materiais (LM)</span>
                                 
                                 <div id="selected-material-display" style="font-size: 11px; color: var(--color-accent); font-weight: 600; display: none;"></div>
@@ -490,7 +490,7 @@ const CubiculosModule = {
 
                 <div style="flex: 1; overflow-y: auto;">
                     <table class="table" style="width: 100%;">
-                        <thead style="position: sticky; top: 0; background: white; z-index: 1;">
+                        <thead style="position: sticky; top: 0;background: var(--color-bg-panel); z-index: 1;">
                             <tr>
                                 <th style="padding: 8px 10px; font-size: 11px;">DESCRIÇÃO</th>
                                 <th style="width: 100px; font-size: 11px;">MODELO</th>
@@ -558,7 +558,7 @@ const CubiculosModule = {
         const limited = filtered.slice(0, 200);
 
         if (limited.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="4" style="text-align: center; padding: 20px; color: #94a3b8;">Nenhum material encontrado para ${manufacturer}.</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="4" style="text-align: center; padding: 20px;color: var(--color-text-muted);">Nenhum material encontrado para ${manufacturer}.</td></tr>`;
             return;
         }
 
@@ -570,7 +570,7 @@ const CubiculosModule = {
                 <td>
                     <div class="text-xs text-muted">${m.modelo || '-'}</div>
                 </td>
-                <td style="font-family: monospace; color: #475569;">${m.codigoFabricante || '-'}</td>
+                <td style="font-family: monospace;color: var(--color-text-secondary);">${m.codigoFabricante || '-'}</td>
                 <td>${app.formatCurrency(m.custo || 0)}</td>
                 <td style="text-align: right;"><i class="ph ph-plus-circle" style="color: var(--color-accent);"></i></td>
             </tr>
@@ -606,7 +606,7 @@ const CubiculosModule = {
                 <div class="modal" style="width: 300px; box-shadow: var(--shadow-md);">
                     <div style="padding: 20px;">
                          <h4 class="text-sm font-bold" style="margin-bottom: 10px;">Quantidade</h4>
-                         <div style="font-size: 13px; margin-bottom: 10px; color: #64748b;">${pending.descricao}</div>
+                         <div style="font-size: 13px; margin-bottom: 10px;color: var(--color-text-muted);">${pending.descricao}</div>
                          <input type="number" id="input-qty-add" class="form-control" value="1" min="1" autofocus>
                          <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
                              <button class="btn btn-cancel" onclick="document.getElementById('modal-qty-input').remove()">Cancelar</button>

@@ -37,7 +37,7 @@ const FornecedoresModule = {
 
         // Restore List Layout
         container.innerHTML = `
-            <div style="height: calc(100vh - 120px); display: flex; flex-direction: column; background: rgb(250, 250, 250); margin: calc(-1 * var(--spacing-md)); position: relative;">
+            <div style="height: calc(100vh - 120px); display: flex; flex-direction: column;background: var(--color-bg-app); margin: calc(-1 * var(--spacing-md)); position: relative;">
                 <!-- Header -->
                 <div class="module-header-sticky">
                     <div>
@@ -57,7 +57,7 @@ const FornecedoresModule = {
                 <div style="padding: 24px; overflow-y: auto; flex: 1;">
                     <div id="for-search-controls" style="display: flex; gap: 10px; margin-bottom: 20px;">
                         <div style="position: relative; flex: 1; max-width: 400px;">
-                            <i class="ph ph-magnifying-glass" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #94a3b8;"></i>
+                            <i class="ph ph-magnifying-glass" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%);color: var(--color-text-muted);"></i>
                             <input type="text" class="form-control" placeholder="Buscar por Razão Social ou CNPJ..." style="padding-left: 38px;" oninput="app.fornecedores.filterSuppliers()">
                         </div>
                     </div>
@@ -109,7 +109,7 @@ const FornecedoresModule = {
         if (!tbody) return;
 
         if (!fornecedores || fornecedores.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; padding: 20px; color: #64748b;">Nenhum fornecedor cadastrado. Clique em "Novo Fornecedor" para começar.</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; padding: 20px;color: var(--color-text-muted);">Nenhum fornecedor cadastrado. Clique em "Novo Fornecedor" para começar.</td></tr>`;
             return;
         }
 
@@ -194,9 +194,9 @@ const FornecedoresModule = {
         const isEdit = !!data.id;
 
         const html = `
-            <div id="form-fornecedor-container" class="fade-in" style="background: white; min-height: 100%; display: flex; flex-direction: column;">
+            <div id="form-fornecedor-container" class="fade-in" style="background: var(--color-bg-panel); min-height: 100%; display: flex; flex-direction: column;">
                 <div style="flex: 1; display: flex; flex-direction: column;">
-                    <div style="padding: 20px; border-bottom: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: center; background: #f8fafc;">
+                    <div style="padding: 20px; border-bottom: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: center;background: var(--color-bg-app);">
                         <div>
                             <button class="btn btn-ghost" onclick="app.fornecedores.closeModal()" style="margin-right: 10px; padding: 4px 8px;">
                                 <i class="ph ph-arrow-left"></i> Voltar
@@ -210,7 +210,7 @@ const FornecedoresModule = {
                         </div>
                     </div>
                     
-                    <div style="padding: 0 var(--spacing-md); border-bottom: 1px solid var(--color-border); background: #f8fafc;">
+                    <div style="padding: 0 var(--spacing-md); border-bottom: 1px solid var(--color-border);background: var(--color-bg-app);">
                         <button id="btn-tab-for-geral" class="tab-btn active" onclick="app.fornecedores.switchTab('geral')">Dados Gerais</button>
                         <button id="btn-tab-for-endereco" class="tab-btn" onclick="app.fornecedores.switchTab('endereco')">Endereço & Fiscal</button>
                         <button id="btn-tab-for-contato" class="tab-btn" onclick="app.fornecedores.switchTab('contato')">Contatos</button>
@@ -366,7 +366,7 @@ const FornecedoresModule = {
         const template = store.getPriceImportTemplate(id);
         if (!template) {
             container.innerHTML = `
-                <div style="padding: 20px; text-align: center; color: #94a3b8; border: 1px dashed #e2e8f0; border-radius: 8px;">
+                <div style="padding: 20px; text-align: center;color: var(--color-text-muted);border: 1px dashed var(--color-border); border-radius: 8px;">
                     <i class="ph ph-file" style="font-size: 32px; opacity: 0.3; margin-bottom: 8px;"></i>
                     <br>Nenhum template de importação salvo.
                     <br><span class="text-xs text-muted">Acesse "Catálogo de Materiais → Importar" e selecione este fornecedor para criar um template.</span>
@@ -392,7 +392,7 @@ const FornecedoresModule = {
                     <span style="font-weight:600;color:#166534;">${template.name || 'Template'}</span>
                     <span class="text-xs text-muted">${template.updatedAt ? 'Última atualização: ' + new Date(template.updatedAt).toLocaleDateString('pt-BR') : ''}</span>
                 </div>
-                <div class="text-xs" style="color:#475569;line-height:1.6;">
+                <div class="text-xs" style="color: var(--color-text-secondary);line-height:1.6;">
                     ${colLabels.join(' · ')}
                 </div>
             </div>

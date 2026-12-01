@@ -64,18 +64,18 @@ class PrecificacaoModule {
                     </div>
                     
                     <div style="display: flex; flex: 1; overflow: hidden;">
-                        <div class="prec-sidebar" style="width: 260px; background: #f8fafc; border-right: 1px solid #e2e8f0; display: flex; flex-direction: column;">
-                            <div style="padding: 20px; border-bottom: 1px solid #e2e8f0;">
-                                <h3 style="font-size: 11px; text-transform: uppercase; color: #64748b; font-weight: 800; letter-spacing: 0.05em; margin: 0;">Navegação por Equipamento</h3>
+                        <div class="prec-sidebar" style="width: 260px;background: var(--color-bg-app);border-right: 1px solid var(--color-border); display: flex; flex-direction: column;">
+                            <div style="padding: 20px;border-bottom: 1px solid var(--color-border);">
+                                <h3 style="font-size: 11px; text-transform: uppercase;color: var(--color-text-muted); font-weight: 800; letter-spacing: 0.05em; margin: 0;">Navegação por Equipamento</h3>
                             </div>
                             <div id="prec-tag-list" style="flex: 1; overflow-y: auto; padding: 10px 0;"></div>
-                            <div style="padding: 15px; border-top: 1px solid #e2e8f0; background: white;">
+                            <div style="padding: 15px;border-top: 1px solid var(--color-border);background: var(--color-bg-panel);">
                                  <button class="btn btn-primary" id="btn-save-precificacao" onclick="app.precificacao.saveToServer()" style="width: 100%; justify-content: center; gap: 8px;">
                                     <i class="ph ph-floppy-disk"></i> Salvar Tudo
                                  </button>
                             </div>
                         </div>
-                        <div id="prec-content-viewport" style="flex: 1; overflow-y: auto; padding: 0; background: #f1f5f9; position: relative;"></div>
+                        <div id="prec-content-viewport" style="flex: 1; overflow-y: auto; padding: 0;background: var(--color-bg-hover); position: relative;"></div>
                     </div>
                 </div>
             `;
@@ -95,7 +95,7 @@ class PrecificacaoModule {
             return `
                 <div class="tag-nav-item ${isActive ? 'active' : ''}" 
                      onclick="app.precificacao.switchTag('${eq.tag}')"
-                     style="padding: 12px 20px; cursor: pointer; display: flex; align-items: center; gap: 12px; font-weight: ${isActive ? '700' : '500'}; color: ${isActive ? 'white' : '#475569'}; border-left: 4px solid ${isActive ? 'var(--color-accent)' : 'transparent'}; background: ${isActive ? 'var(--color-accent)' : 'transparent'}; transition: all 0.2s;">
+                     style="padding: 12px 20px; cursor: pointer; display: flex; align-items: center; gap: 12px; font-weight: ${isActive ? '700' : '500'};color: ${isActive ? 'var(--color-text-inverse)' : 'var(--color-text-secondary)'}; border-left: 4px solid ${isActive ? 'var(--color-accent)' : 'transparent'}; background: ${isActive ? 'var(--color-accent)' : 'transparent'}; transition: all 0.2s;">
                     <i class="ph ph-cpu" style="font-size: 20px; opacity: ${isActive ? '1' : '0.5'};"></i>
                     <span style="flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px;">${eq.tag}</span>
                     ${isActive ? '<i class="ph ph-caret-right" style="font-size: 12px;"></i>' : ''}
@@ -106,8 +106,8 @@ class PrecificacaoModule {
         // SEUs — botões clicáveis separados
         const seus = equipments.filter(eq => eq.type === 'SEU');
         if (seus.length > 0) {
-            html += `<div style="margin: 12px 10px 0 10px; padding-top: 12px; border-top: 1px solid #e2e8f0;">
-                <div style="font-size: 10px; text-transform: uppercase; color: #64748b; font-weight: 700; padding: 0 10px 6px;">Subestações Unitárias</div>
+            html += `<div style="margin: 12px 10px 0 10px; padding-top: 12px;border-top: 1px solid var(--color-border);">
+                <div style="font-size: 10px; text-transform: uppercase;color: var(--color-text-muted); font-weight: 700; padding: 0 10px 6px;">Subestações Unitárias</div>
                 ${seus.map(s => {
                     const isActive = this.activeTag === s.tag;
                     return `
@@ -136,18 +136,17 @@ class PrecificacaoModule {
         if (totalInfraItens > 0) {
             const infraActive = this.activeTag === '__INFRA__';
             html += `
-                <div style="margin: 12px 10px 0 10px; padding-top: 12px; border-top: 1px solid #e2e8f0;">
+                <div style="margin: 12px 10px 0 10px; padding-top: 12px;border-top: 1px solid var(--color-border);">
                     <div class="tag-nav-item ${infraActive ? 'active' : ''}"
                          onclick="app.precificacao.switchTag('__INFRA__')"
                          style="padding: 12px 20px; cursor: pointer; display: flex; align-items: center; gap: 12px;
-                                font-weight: ${infraActive ? '700' : '500'};
-                                color: ${infraActive ? 'white' : '#475569'};
+                                font-weight: ${infraActive ? '700' : '500'};color: ${infraActive ? 'var(--color-text-inverse)' : 'var(--color-text-secondary)'};
                                 border-left: 4px solid ${infraActive ? 'var(--color-accent)' : 'transparent'};
                                 background: ${infraActive ? 'var(--color-accent)' : 'transparent'};
                                 transition: all 0.2s;">
                         <i class="ph ph-wrench" style="font-size: 20px; opacity: ${infraActive ? '1' : '0.5'};"></i>
                         <span style="flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px;">Infraestrutura</span>
-                        <span style="background:${infraActive ? 'rgba(255,255,255,0.2)' : '#e5e7eb'};padding:0 7px;border-radius:8px;font-size:10px;line-height:18px;">${totalInfraItens}</span>
+                        <span style="background: ${infraActive ? 'rgba(255,255,255,0.2)' : 'var(--color-border)'};padding:0 7px;border-radius:8px;font-size:10px;line-height:18px;">${totalInfraItens}</span>
                         ${infraActive ? '<i class="ph ph-caret-right" style="font-size: 12px;"></i>' : ''}
                     </div>
                 </div>`;
@@ -155,10 +154,10 @@ class PrecificacaoModule {
 
         const summaryActive = this.activeTag === 'SUMMARY';
         html += `
-            <div style="margin: 15px 10px 0 10px; padding-top: 15px; border-top: 1px solid #e2e8f0;">
+            <div style="margin: 15px 10px 0 10px; padding-top: 15px;border-top: 1px solid var(--color-border);">
                 <div class="tag-nav-item ${summaryActive ? 'active' : ''}" id="btn-resumo-consolidado"
                      onclick="app.precificacao.switchTag('SUMMARY')"
-                     style="padding: 14px 16px; cursor: pointer; display: flex; align-items: center; gap: 12px; font-weight: 700; color: white; border-radius: 8px; background: var(--color-accent); border: 1px solid var(--color-accent); box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); transition: all 0.2s;">
+                     style="padding: 14px 16px; cursor: pointer; display: flex; align-items: center; gap: 12px; font-weight: 700;color: var(--color-text-inverse); border-radius: 8px; background: var(--color-accent); border: 1px solid var(--color-accent); box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); transition: all 0.2s;">
                     <i class="ph ph-chart-line-up" style="font-size: 20px;"></i>
                     <span style="flex: 1; font-size: 13px;">Resumo Consolidado</span>
                 </div>
@@ -232,7 +231,7 @@ class PrecificacaoModule {
 
         const seuMargin = seuSales > 0 ? (seuProfit / seuSales) * 100 : 0;
         const emptyMsg = compEqs.length === 0
-            ? `<tr><td colspan="5" style="text-align:center;padding:30px;color:#94a3b8;">
+            ? `<tr><td colspan="5" style="text-align:center;padding:30px;color: var(--color-text-muted);">
                    <i class="ph ph-info" style="font-size:24px;display:block;margin-bottom:8px;"></i>
                    Nenhum componente selecionado para esta SEU.<br>
                    <small>Edite a Ficha Técnica da SEU para selecionar os equipamentos.</small>
@@ -630,7 +629,7 @@ class PrecificacaoModule {
                                         <input type="text" id="prec_ipi_credito" class="form-control" value="${app.formatCurrencyRaw(data.ipiCredito || 0)}" style="text-align: right;">
                                     </div>
                                 </div>
-                                ${m2027 ? `<div style="font-size:10px;color:#64748b;margin-top:6px;"><i class="ph ph-info"></i> Modelo 2027: o crédito de PIS/COFINS foi substituído pela CBS. No Lucro Real o crédito é financeiro — ajuste o valor manualmente para incluir insumos além dos materiais.</div>` : ''}
+                                ${m2027 ? `<div style="font-size:10px;color: var(--color-text-muted);margin-top:6px;"><i class="ph ph-info"></i> Modelo 2027: o crédito de PIS/COFINS foi substituído pela CBS. No Lucro Real o crédito é financeiro — ajuste o valor manualmente para incluir insumos além dos materiais.</div>` : ''}
                             </div>
 
                             <div style="margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--color-border); display: flex; justify-content: space-between;">
@@ -663,11 +662,11 @@ class PrecificacaoModule {
                                     <input type="number" id="prec_pis_cofins" class="form-control" value="${data.pisCofins || 9.25}" step="0.01">
                                 </div>
                                 <div class="form-group" id="group-cbs" style="display: ${m2027 ? 'block' : 'none'};">
-                                    <label class="form-label">CBS (%) <span class="text-xs" style="color:#94a3b8;" title="LC 214/2025 — substitui o PIS/COFINS a partir de 2027. Alíquota de referência TCU: 11,2%.">2027</span></label>
+                                    <label class="form-label">CBS (%) <span class="text-xs" style="color: var(--color-text-muted);" title="LC 214/2025 — substitui o PIS/COFINS a partir de 2027. Alíquota de referência TCU: 11,2%.">2027</span></label>
                                     <input type="number" id="prec_cbs" class="form-control" value="${data.cbs ?? aliqCbs}" step="0.01">
                                 </div>
                                 <div class="form-group" id="group-ibs" style="display: ${m2027 ? 'block' : 'none'};">
-                                    <label class="form-label">IBS (%) <span class="text-xs" style="color:#94a3b8;" title="LC 214/2025 — em 2027 é alíquota de teste compensável (0,1% = 0,05% est. + 0,05% mun.).">teste 2027</span></label>
+                                    <label class="form-label">IBS (%) <span class="text-xs" style="color: var(--color-text-muted);" title="LC 214/2025 — em 2027 é alíquota de teste compensável (0,1% = 0,05% est. + 0,05% mun.).">teste 2027</span></label>
                                     <input type="number" id="prec_ibs" class="form-control" value="${data.ibs ?? aliqIbs}" step="0.01">
                                 </div>
                                 <div class="form-group" id="group-iss" style="display: ${data.businessType === 'Prestação de Serviços' ? 'block' : 'none'};">
@@ -681,10 +680,10 @@ class PrecificacaoModule {
                                             <input type="checkbox" id="prec_ipi_isento" ${(data.ipiIsento || isSeuComponent || isCubMt) ? 'checked' : ''} ${(isSeuComponent || isCubMt) ? 'disabled' : ''}> Isento
                                         </label>
                                     </div>
-                                    <input type="number" id="prec_ipi" class="form-control" value="${(isSeuComponent || isCubMt) ? 0 : (data.ipi != null ? data.ipi : (m2027 ? 0 : 9.75))}" step="0.01" ${(isSeuComponent || isCubMt) ? 'disabled style="background:#f1f5f9;color:#94a3b8;"' : ''}>
+                                    <input type="number" id="prec_ipi" class="form-control" value="${(isSeuComponent || isCubMt) ? 0 : (data.ipi != null ? data.ipi : (m2027 ? 0 : 9.75))}" step="0.01" ${(isSeuComponent || isCubMt) ? 'disabled style="background: var(--color-bg-hover);color: var(--color-text-muted);"' : ''}>
                                     ${isSeuComponent ? `<div style="font-size:10px;color:#92400e;margin-top:4px;"><i class="ph ph-lock-simple"></i> IPI zerado — Componente de SEU (NCM 8537.20.90)</div>` : ''}
                                     ${isCubMt ? `<div style="font-size:10px;color:#92400e;margin-top:4px;"><i class="ph ph-lock-simple"></i> IPI zerado — Cubículo de Média Tensão (NCM 8537.20.90)</div>` : ''}
-                                    ${m2027 && !isSeuComponent && !isCubMt ? `<div style="font-size:10px;color:#64748b;margin-top:4px;"><i class="ph ph-info"></i> Modelo 2027: IPI de saída zerado (LC 214/2025 — zerar IPI fora da ZFM). Desmarque "Isento" se algum item ainda tiver IPI.</div>` : ''}
+                                    ${m2027 && !isSeuComponent && !isCubMt ? `<div style="font-size:10px;color: var(--color-text-muted);margin-top:4px;"><i class="ph ph-info"></i> Modelo 2027: IPI de saída zerado (LC 214/2025 — zerar IPI fora da ZFM). Desmarque "Isento" se algum item ainda tiver IPI.</div>` : ''}
                                 </div>
                             </div>
                         </div>
@@ -703,7 +702,7 @@ class PrecificacaoModule {
                                     <div style="display:flex;align-items:center;gap:8px;background:#f0fdf4;padding:8px 12px;border-radius:6px;border:1px solid #bbf7d0;">
                                         <i class="ph ph-check-circle" style="color:#16a34a;font-size:16px;flex-shrink:0;"></i>
                                         <div>
-                                            <div style="font-size:11px;color:#475569;font-weight:600;">Comissão Fixa AutPro</div>
+                                            <div style="font-size:11px;color: var(--color-text-secondary);font-weight:600;">Comissão Fixa AutPro</div>
                                             <div style="font-weight:700;color:#16a34a;">0,5% s/ Valor Bruto</div>
                                             <div style="font-size:10px;color:#ca8a04;">Limitada a R$ 30.000,00 por proposta</div>
                                         </div>
@@ -746,7 +745,7 @@ class PrecificacaoModule {
                                 <span class="font-bold" id="res_valor_ipi">R$ 0,00</span>
                             </div>
 
-                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; background: #0369a1; color: #fff; padding: 12px; border-radius: 6px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; background: #0369a1;color: var(--color-text-inverse); padding: 12px; border-radius: 6px;">
                                 <span class="font-bold">Total (Com IPI):</span>
                                 <span class="font-bold" style="font-size: 20px;" id="res_preco_final_c_ipi">R$ 0,00</span>
                             </div>
@@ -823,7 +822,7 @@ class PrecificacaoModule {
                 if (result.direto) {
                     totalDiretoSales += result.finalPriceNoIpi || 0;
                     rows.push(_tr(
-                        `<td class="font-bold">${eq.tag}<br><span style="font-size:10px;color:#64748b;">FATURAMENTO DIRETO</span></td>` +
+                        `<td class="font-bold">${eq.tag}<br><span style="font-size:10px;color: var(--color-text-muted);">FATURAMENTO DIRETO</span></td>` +
                         _td(app.formatCurrency(result.cost || 0)) +
                         _td(app.formatCurrency(result.finalPriceNoIpi || 0), 'color:var(--color-primary);font-weight:600;') +
                         _td(app.formatCurrency(0)) +
@@ -907,7 +906,7 @@ class PrecificacaoModule {
         
         if (equipments.length === 0) {
             container.innerHTML = `
-                <div style="text-align: center; padding: 60px; color: #94a3b8;">
+                <div style="text-align: center; padding: 60px;color: var(--color-text-muted);">
                     <i class="ph ph-warning-circle" style="font-size: 48px; opacity: 0.2;"></i>
                     <p style="margin-top: 10px;">Adicione equipamentos na Proposta Técnica para visualizar o resumo.</p>
                 </div>
@@ -931,7 +930,7 @@ class PrecificacaoModule {
 
                 ${useSeuMode ? `
                 <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 30px;">
-                    <div style="background: #f8fafc; padding: 20px; border-radius: 8px; border: 1px solid #e2e8f0;">
+                    <div style="background: var(--color-bg-app); padding: 20px; border-radius: 8px;border: 1px solid var(--color-border);">
                         <span class="text-xs text-muted text-uppercase font-bold">Custo Total Global</span>
                         <div style="font-size: 20px; font-weight: 700; margin-top: 4px;">${app.formatCurrency(totalCost)}</div>
                     </div>
@@ -950,7 +949,7 @@ class PrecificacaoModule {
                 </div>
                 ` : hasDireto ? `
                 <div style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-bottom: 30px;">
-                    <div style="background: #f8fafc; padding: 16px; border-radius: 8px; border: 1px solid #e2e8f0;">
+                    <div style="background: var(--color-bg-app); padding: 16px; border-radius: 8px;border: 1px solid var(--color-border);">
                         <span class="text-xs text-muted text-uppercase font-bold">Custo Total</span>
                         <div style="font-size: 18px; font-weight: 700; margin-top: 4px;">${app.formatCurrency(totalCost)}</div>
                     </div>
@@ -977,7 +976,7 @@ class PrecificacaoModule {
                 </div>
                 ` : `
                 <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 30px;">
-                    <div style="background: #f8fafc; padding: 20px; border-radius: 8px; border: 1px solid #e2e8f0;">
+                    <div style="background: var(--color-bg-app); padding: 20px; border-radius: 8px;border: 1px solid var(--color-border);">
                         <span class="text-xs text-muted text-uppercase font-bold">Custo Total Global</span>
                         <div style="font-size: 20px; font-weight: 700; margin-top: 4px;">${app.formatCurrency(totalCost)}</div>
                     </div>
@@ -1002,8 +1001,8 @@ class PrecificacaoModule {
                     <div style="flex: 1;">
                         <span class="text-xs text-muted text-uppercase font-bold">Comissão AutPro (0,5% s/ Valor Bruto)</span>
                         <div style="display: flex; gap: 24px; margin-top: 4px; flex-wrap: wrap;">
-                            <span style="font-size: 13px; color: #475569;">Bruta: <strong>${app.formatCurrency(autproComissaoBruta)}</strong></span>
-                            <span style="font-size: 13px; color: #475569;">Cap: <strong>R$ 30.000,00</strong></span>
+                            <span style="font-size: 13px;color: var(--color-text-secondary);">Bruta: <strong>${app.formatCurrency(autproComissaoBruta)}</strong></span>
+                            <span style="font-size: 13px;color: var(--color-text-secondary);">Cap: <strong>R$ 30.000,00</strong></span>
                             <span style="font-size: 13px; font-weight: 700; color: #16a34a;">Efetiva: ${app.formatCurrency(autproComissaoEfetiva)}</span>
                             ${autproEconomiaCap > 0 ? `<span style="font-size: 13px; color: #ca8a04;">Economia (adicionada ao lucro): <strong>${app.formatCurrency(autproEconomiaCap)}</strong></span>` : ''}
                         </div>
@@ -1028,7 +1027,7 @@ class PrecificacaoModule {
                             ${d.tableRows}
                         </tbody>
                         <tfoot>
-                            <tr style="background: #f1f5f9; font-weight: 700;">
+                            <tr style="background: var(--color-bg-hover); font-weight: 700;">
                                 <td>TOTAIS</td>
                                 <td style="text-align: right;">${app.formatCurrency(totalCost)}</td>
                                 <td style="text-align: right;">${app.formatCurrency(totalSalesNoIpi)}</td>
@@ -1153,7 +1152,7 @@ class PrecificacaoModule {
     renderInfraSummaryView(container) {
         const pt = store.getState().activeTechnicalProposal;
         if (!pt?.infraestrutura) {
-            container.innerHTML = '<div style="padding:60px;text-align:center;color:#94a3b8;font-size:13px;">Infraestrutura n\u00e3o configurada.</div>';
+            container.innerHTML = '<div style="padding:60px;text-align:center;color: var(--color-text-muted);font-size:13px;">Infraestrutura n\u00e3o configurada.</div>';
             return;
         }
         const infra = pt.infraestrutura;
@@ -1180,20 +1179,20 @@ class PrecificacaoModule {
         const totalMO = discData.reduce((s, d) => s + d.custoMO, 0);
 
         const cardsHtml = discData.filter(dd => dd.qtdItens > 0).map(dd => `
-            <div style="background:white;border:1px solid #e2e8f0;border-radius:8px;padding:16px;">
+            <div style="background: var(--color-bg-panel);border: 1px solid var(--color-border);border-radius:8px;padding:16px;">
                 <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
                     <i class="ph ${dd.icone}" style="font-size:20px;color:var(--color-accent);"></i>
-                    <h4 style="margin:0;font-size:13px;font-weight:600;color:#1e293b;">${dd.nome}</h4>
+                    <h4 style="margin:0;font-size:13px;font-weight:600;color: var(--color-text-main);">${dd.nome}</h4>
                 </div>
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:11px;">
-                    <div style="color:#64748b;">Itens:</div>
-                    <div style="text-align:right;font-weight:600;color:#1e293b;">${dd.qtdItens}</div>
-                    <div style="color:#64748b;">Custo Material:</div>
-                    <div style="text-align:right;font-weight:600;color:#1e293b;">${app.formatCurrency(dd.custoMaterial)}</div>
-                    <div style="color:#64748b;">M\u00e3o de Obra:</div>
-                    <div style="text-align:right;font-weight:600;color:#1e293b;">${app.formatCurrency(dd.custoMO)}</div>
-                    <div style="border-top:1px solid #e2e8f0;padding-top:6px;color:#1e293b;font-weight:700;">Custo Direto:</div>
-                    <div style="border-top:1px solid #e2e8f0;padding-top:6px;text-align:right;font-weight:700;color:#1e293b;font-size:13px;">${app.formatCurrency(dd.subtotal)}</div>
+                    <div style="color: var(--color-text-muted);">Itens:</div>
+                    <div style="text-align:right;font-weight:600;color: var(--color-text-main);">${dd.qtdItens}</div>
+                    <div style="color: var(--color-text-muted);">Custo Material:</div>
+                    <div style="text-align:right;font-weight:600;color: var(--color-text-main);">${app.formatCurrency(dd.custoMaterial)}</div>
+                    <div style="color: var(--color-text-muted);">M\u00e3o de Obra:</div>
+                    <div style="text-align:right;font-weight:600;color: var(--color-text-main);">${app.formatCurrency(dd.custoMO)}</div>
+                    <div style="border-top: 1px solid var(--color-border);padding-top:6px;color: var(--color-text-main);font-weight:700;">Custo Direto:</div>
+                    <div style="border-top: 1px solid var(--color-border);padding-top:6px;text-align:right;font-weight:700;color: var(--color-text-main);font-size:13px;">${app.formatCurrency(dd.subtotal)}</div>
                     <div style="color:#4d7c0f;font-weight:700;">Pre\u00e7o Final:</div>
                     <div style="text-align:right;font-weight:700;color:#4d7c0f;font-size:13px;">${app.formatCurrency(dd.precoFinal)}</div>
                 </div>
@@ -1203,7 +1202,7 @@ class PrecificacaoModule {
         container.innerHTML = `
             <div style="padding:24px;height:100%;display:flex;flex-direction:column;">
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-shrink:0;">
-                    <h3 style="margin:0;font-size:15px;font-weight:700;color:#1e293b;">
+                    <h3 style="margin:0;font-size:15px;font-weight:700;color: var(--color-text-main);">
                         <i class="ph ph-wrench" style="margin-right:6px;"></i>
                         Resumo da Infraestrutura
                     </h3>
@@ -1224,8 +1223,8 @@ class PrecificacaoModule {
                     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;margin-bottom:16px;">
                         ${cardsHtml}
                     </div>
-                    <div style="background:white;border:2px solid var(--color-accent);border-radius:8px;padding:16px;display:flex;align-items:center;justify-content:space-between;">
-                        <div style="font-size:12px;color:#64748b;">
+                    <div style="background: var(--color-bg-panel);border:2px solid var(--color-accent);border-radius:8px;padding:16px;display:flex;align-items:center;justify-content:space-between;">
+                        <div style="font-size:12px;color: var(--color-text-muted);">
                             Itens: <strong>${totalItens}</strong>
                             <span style="margin:0 10px;color:#d1d5db;">|</span>
                             Custo Material: <strong>${app.formatCurrency(totalMaterial)}</strong>
@@ -1233,11 +1232,11 @@ class PrecificacaoModule {
                             M\u00e3o de Obra: <strong>${app.formatCurrency(totalMO)}</strong>
                         </div>
                         <div style="text-align:right;">
-                            <div style="font-size:12px;color:#475569;">Custo Direto Total: <strong>${app.formatCurrency(totalGeral)}</strong></div>
+                            <div style="font-size:12px;color: var(--color-text-secondary);">Custo Direto Total: <strong>${app.formatCurrency(totalGeral)}</strong></div>
                             <div style="font-size:18px;font-weight:700;color:var(--color-accent);">Pre\u00e7o Final Total: ${app.formatCurrency(totalPrecoFinal)}</div>
                         </div>
                     </div>
-                    ` : '<div style="padding:60px;text-align:center;color:#94a3b8;font-size:13px;"><i class="ph ph-package" style="font-size:32px;display:block;margin-bottom:8px;"></i>Nenhum item cadastrado na Infraestrutura.</div>'}
+                    ` : '<div style="padding:60px;text-align:center;color: var(--color-text-muted);font-size:13px;"><i class="ph ph-package" style="font-size:32px;display:block;margin-bottom:8px;"></i>Nenhum item cadastrado na Infraestrutura.</div>'}
                 </div>
             </div>
         `;
@@ -1370,60 +1369,60 @@ class PrecificacaoModule {
         }).join('');
 
         modal.innerHTML = `
-            <div style="background:#fff;border-radius:8px;width:800px;max-height:80vh;display:flex;flex-direction:column;box-shadow:0 4px 24px rgba(0,0,0,0.2);">
+            <div style="background: var(--color-bg-panel);border-radius:8px;width:800px;max-height:80vh;display:flex;flex-direction:column;box-shadow:0 4px 24px rgba(0,0,0,0.2);">
                 <div style="padding:16px 20px;border-bottom:1px solid var(--color-border);display:flex;justify-content:space-between;align-items:center;">
                     <h3 style="margin:0;font-size:16px;">Override de Custos — Materiais</h3>
                     <button onclick="this.closest('.modal-overlay').remove()" style="background:none;border:none;font-size:20px;cursor:pointer;">&times;</button>
                 </div>
-                <div style="padding:12px 20px;font-size:13px;color:#64748b;">
+                <div style="padding:12px 20px;font-size:13px;color: var(--color-text-muted);">
                     <i>Preencha o custo negociado para esta proposta. Deixe em branco para usar o custo do cadastro.</i>
                 </div>
 
                 <!-- Ajuste em massa (só preenche os campos abaixo; nada vai ao Banco de Materiais) -->
-                <div id="bulk-override-panel" style="margin:0 20px 12px;padding:12px 14px;border:1px solid var(--color-border);border-radius:8px;background:var(--color-bg-app,#f8fafc);">
+                <div id="bulk-override-panel" style="margin:0 20px 12px;padding:12px 14px;border:1px solid var(--color-border);border-radius:8px;background: var(--color-bg-app,var(--color-bg-app));">
                     <div style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;margin-bottom:10px;">
                         <i class="ph ph-arrows-clockwise"></i> Ajuste em Massa (somente nesta proposta)
-                        <span style="font-weight:400;font-size:12px;color:#64748b;">— não altera o Banco de Materiais</span>
+                        <span style="font-weight:400;font-size:12px;color: var(--color-text-muted);">— não altera o Banco de Materiais</span>
                     </div>
                     <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;">
                         <div style="min-width:140px;">
-                            <label style="font-size:11px;color:#64748b;display:block;margin-bottom:2px;">Fabricante</label>
+                            <label style="font-size:11px;color: var(--color-text-muted);display:block;margin-bottom:2px;">Fabricante</label>
                             <select id="bulk-ov-fab" class="form-control" style="font-size:12px;padding:4px 6px;"><option value="">Todos</option></select>
                         </div>
                         <div style="min-width:140px;">
-                            <label style="font-size:11px;color:#64748b;display:block;margin-bottom:2px;">Categoria</label>
+                            <label style="font-size:11px;color: var(--color-text-muted);display:block;margin-bottom:2px;">Categoria</label>
                             <select id="bulk-ov-cat" class="form-control" style="font-size:12px;padding:4px 6px;"><option value="">Todas</option></select>
                         </div>
                         <div style="min-width:130px;">
-                            <label style="font-size:11px;color:#64748b;display:block;margin-bottom:2px;">Área</label>
+                            <label style="font-size:11px;color: var(--color-text-muted);display:block;margin-bottom:2px;">Área</label>
                             <select id="bulk-ov-area" class="form-control" style="font-size:12px;padding:4px 6px;"><option value="">Todas</option></select>
                         </div>
                         <div style="min-width:130px;">
-                            <label style="font-size:11px;color:#64748b;display:block;margin-bottom:2px;">Grupo Siemens</label>
+                            <label style="font-size:11px;color: var(--color-text-muted);display:block;margin-bottom:2px;">Grupo Siemens</label>
                             <select id="bulk-ov-grupo" class="form-control" style="font-size:12px;padding:4px 6px;"><option value="">Todos</option></select>
                         </div>
                         <div style="min-width:200px;">
-                            <label style="font-size:11px;color:#64748b;display:block;margin-bottom:2px;">Base de cálculo</label>
+                            <label style="font-size:11px;color: var(--color-text-muted);display:block;margin-bottom:2px;">Base de cálculo</label>
                             <select id="bulk-ov-base" class="form-control" style="font-size:12px;padding:4px 6px;">
                                 <option value="efetivo">Valor efetivo (override atual, senão cadastro)</option>
                                 <option value="cadastro">Custo de cadastro</option>
                             </select>
                         </div>
                         <div style="min-width:110px;">
-                            <label style="font-size:11px;color:#64748b;display:block;margin-bottom:2px;">Tipo</label>
+                            <label style="font-size:11px;color: var(--color-text-muted);display:block;margin-bottom:2px;">Tipo</label>
                             <select id="bulk-ov-type" class="form-control" style="font-size:12px;padding:4px 6px;">
                                 <option value="percent">Percentual (%)</option>
                                 <option value="fixed">Valor fixo (R$)</option>
                             </select>
                         </div>
                         <div style="min-width:100px;">
-                            <label style="font-size:11px;color:#64748b;display:block;margin-bottom:2px;">Valor (+ ou −)</label>
+                            <label style="font-size:11px;color: var(--color-text-muted);display:block;margin-bottom:2px;">Valor (+ ou −)</label>
                             <input type="number" id="bulk-ov-value" class="form-control" step="0.01" placeholder="Ex: 5.5" style="font-size:12px;padding:4px 6px;">
                         </div>
                         <button id="btn-bulk-override" class="btn btn-primary btn-sm" style="height:30px;">Aplicar</button>
                         <button id="btn-bulk-clear" class="btn btn-sm" style="height:30px;" title="Remove todos os overrides e volta ao custo do cadastro">Limpar Overrides</button>
                     </div>
-                    <div id="bulk-ov-preview" style="margin-top:8px;font-size:12px;color:#64748b;">Selecione filtros (ou deixe Todos) para ver quantos itens serão afetados.</div>
+                    <div id="bulk-ov-preview" style="margin-top:8px;font-size:12px;color: var(--color-text-muted);">Selecione filtros (ou deixe Todos) para ver quantos itens serão afetados.</div>
                 </div>
                 <div style="overflow-y:auto;flex:1;padding:0 20px 12px;">
                     <table style="width:100%;border-collapse:collapse;">

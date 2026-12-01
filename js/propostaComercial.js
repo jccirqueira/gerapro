@@ -185,7 +185,7 @@ const PropostaComercialModule = {
         if (ptc && ptc.folder && this.viewMode === 'list' && !this._forcedList && !active) {
             this._loadFromPtc(ptc.folder, ptc.revision || '');
             if (!container.querySelector('.card')) {
-                container.innerHTML = `<div style="text-align:center;padding:60px;color:#94a3b8;"><i class="ph ph-spinner ph-spin" style="font-size:32px;"></i><p style="margin-top:12px;">Carregando proposta da PTC ${ptc.folder}...</p></div>`;
+                container.innerHTML = `<div style="text-align:center;padding:60px;color: var(--color-text-muted);"><i class="ph ph-spinner ph-spin" style="font-size:32px;"></i><p style="margin-top:12px;">Carregando proposta da PTC ${ptc.folder}...</p></div>`;
             }
             return;
         }
@@ -211,7 +211,7 @@ const PropostaComercialModule = {
         // Static Shell if not exists
         if (!container.querySelector('.module-header-sticky')) {
             container.innerHTML = `
-                <div style="height:calc(100vh - 120px);display:flex;flex-direction:column;background:rgb(250,250,250);margin:calc(-1 * var(--spacing-md));position:relative;">
+                <div style="height:calc(100vh - 120px);display:flex;flex-direction:column;background: var(--color-bg-app);margin:calc(-1 * var(--spacing-md));position:relative;">
                     <div class="module-header-sticky">
                         <div>
                             <h2>
@@ -242,8 +242,8 @@ ${store.canEdit() ? `<button class="btn btn-sm btn-ghost" onclick="app.propostaC
 
         if (propostas.length === 0) {
             listContainer.innerHTML = `
-                <div style="height: 100%; display: flex; align-items: center; justify-content: center; background: #f8fafc;">
-                    <div style="text-align: center; color: #94a3b8;">
+                <div style="height: 100%; display: flex; align-items: center; justify-content: center;background: var(--color-bg-app);">
+                    <div style="text-align: center;color: var(--color-text-muted);">
                         <i class="ph ph-briefcase" style="font-size: 48px; margin-bottom: 16px;"></i>
                         <p>Nenhuma proposta comercial cadastrada.</p>
                         <button class="btn btn-sm btn-secondary" style="margin-top: 10px;" onclick="app.propostaComercial.create()">Criar a primeira</button>
@@ -256,7 +256,7 @@ ${store.canEdit() ? `<button class="btn btn-sm btn-ghost" onclick="app.propostaC
         let html = '<table class="w-full text-left" style="border-collapse: collapse;">';
         html += `
             <thead>
-                <tr style="border-bottom: 1px solid var(--color-border); background: #f8fafc;">
+                <tr style="border-bottom: 1px solid var(--color-border);background: var(--color-bg-app);">
                     <th style="padding: 12px 16px; font-weight: 600; font-size: 13px;">Data</th>
                     <th style="padding: 12px 16px; font-weight: 600; font-size: 13px;">PTC</th>
                     <th style="padding: 12px 16px; font-weight: 600; font-size: 13px;">Cliente</th>
@@ -408,8 +408,7 @@ ${store.canEdit() ? `                        <button class="btn-icon" onclick="a
                 <button type="button" class="pc-tab-btn" data-tab="${id}"
                     onclick="app.propostaComercial.switchTab('${id}')"
                     style="padding:14px 20px;border:none;background:transparent;font-weight:${tab===id?'700':'600'};
-                           font-size:13px;cursor:pointer;white-space:nowrap;
-                           color:${tab===id?'var(--color-accent)':'#64748b'};
+                           font-size:13px;cursor:pointer;white-space:nowrap;color: ${tab===id?'var(--color-accent)':'var(--color-text-muted)'};
                            border-bottom:3px solid ${tab===id?'var(--color-accent)':'transparent'};
                            transition:all 0.2s;">
                     <i class="ph ${icon}"></i> ${label}
@@ -417,7 +416,7 @@ ${store.canEdit() ? `                        <button class="btn-icon" onclick="a
 
             const html = `
                 <div id="form-proposta-comercial-container" class="fade-in"
-                     style="height:calc(100vh - 120px);display:flex;flex-direction:column;background:rgb(250,250,250);margin:calc(-1 * var(--spacing-md));position:relative;">
+                     style="height:calc(100vh - 120px);display:flex;flex-direction:column;background: var(--color-bg-app);margin:calc(-1 * var(--spacing-md));position:relative;">
                     <!-- Header -->
                     <div class="module-header-sticky">
                         <div>
@@ -432,7 +431,7 @@ ${store.canEdit() ? `                        <button class="btn-icon" onclick="a
                     </div>
 
                     <!-- Tab Bar -->
-                    <div style="border-bottom:1px solid #e2e8f0;background:white;display:flex;overflow-x:auto;flex-shrink:0;padding:0 20px;">
+                    <div style="border-bottom: 1px solid var(--color-border);background: var(--color-bg-panel);display:flex;overflow-x:auto;flex-shrink:0;padding:0 20px;">
                         ${tabBtn('geral',      'Dados Gerais',          'ph-identification-card')}
                         ${tabBtn('escopo',     'Escopo',                'ph-list-checks')}
                         ${tabBtn('condicoes',  'Condições Comerciais',  'ph-handshake')}
@@ -451,14 +450,14 @@ ${store.canEdit() ? `                        <button class="btn-icon" onclick="a
                     </form>
 
                     <!-- Footer -->
-                    <div class="module-footer" style="padding:15px 30px;background:#f8fafc;border-top:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;">
+                    <div class="module-footer" style="padding:15px 30px;background: var(--color-bg-app);border-top: 1px solid var(--color-border);display:flex;justify-content:space-between;align-items:center;">
                         <div style="display:flex;gap:8px;">
-                            <button type="button" class="btn btn-ghost btn-export-word" onclick="app.propostaComercial.exportToWord()" style="background:var(--color-accent);color:white;"><i class="ph ph-file-doc"></i> Exportar Word</button>
+                            <button type="button" class="btn btn-ghost btn-export-word" onclick="app.propostaComercial.exportToWord()" style="background:var(--color-accent);color: var(--color-text-inverse);"><i class="ph ph-file-doc"></i> Exportar Word</button>
                         </div>
                         <div style="display:flex;gap:12px;">
                             <button type="button" class="btn btn-cancel" onclick="app.propostaComercial.closeModal()">Cancelar</button>
                             <button type="button" class="btn btn-primary btn-save" onclick="app.propostaComercial.save()">Salvar</button>
-                            <button type="button" class="btn btn-outline btn-save-as-new" onclick="app.propostaComercial.saveAsNew()" style="background:var(--color-accent);color:white;display:flex;align-items:center;gap:6px;"><i class="ph ph-copy"></i> Salvar como Nova</button>
+                            <button type="button" class="btn btn-outline btn-save-as-new" onclick="app.propostaComercial.saveAsNew()" style="background:var(--color-accent);color: var(--color-text-inverse);display:flex;align-items:center;gap:6px;"><i class="ph ph-copy"></i> Salvar como Nova</button>
                         </div>
                     </div>
                 </div>
@@ -520,10 +519,10 @@ ${store.canEdit() ? `                        <button class="btn-icon" onclick="a
 
             <div style="padding: 40px; max-width: 1200px; margin: 0 auto;">
 
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; border-bottom: 1px solid #f1f5f9; padding-bottom: 15px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;border-bottom: 1px solid var(--color-border); padding-bottom: 15px;">
                     <div>
                         <h3 style="margin: 0; color: #1e3a8a; font-size: 18px;">Dados Gerais da Proposta</h3>
-                        <div style="font-size: 12px; color: #64748b; margin-top: 4px;">Informações do cliente e detalhes do projeto</div>
+                        <div style="font-size: 12px;color: var(--color-text-muted); margin-top: 4px;">Informações do cliente e detalhes do projeto</div>
                     </div>
                 </div>
 
@@ -564,7 +563,7 @@ ${store.canEdit() ? `                        <button class="btn-icon" onclick="a
 
                     </select>
 
-                    <div style="margin-top: 5px; font-size: 12px; color: #94a3b8;">
+                    <div style="margin-top: 5px; font-size: 12px;color: var(--color-text-muted);">
                         Unidade cadastrada no cliente &mdash; selecione o cliente primeiro se a lista estiver vazia
                     </div>
 
@@ -587,7 +586,7 @@ ${store.canEdit() ? `                        <button class="btn-icon" onclick="a
                                 const oldMatch = ptcFolder.match(/PTC-\d{4}-\d+/i);
                                 const basePtc = newMatch ? newMatch[1] : (oldMatch ? oldMatch[0].toUpperCase() : (window.app.currentPtcInfo?.ptcNumber || 'PTC-0000-0000'));
                                 return `${basePtc}-PC${data.customCodigoSuffix || '_Rev00'}`;
-                            })()}" readonly style="background-color: #f1f5f9; font-weight: 500;">
+                            })()}" readonly style="background-color: var(--color-bg-hover); font-weight: 500;">
 
                             <button type="button" class="btn btn-secondary" title="Editar Código" onclick="const el = document.getElementById('prop-codigo'); el.removeAttribute('readonly'); el.style.backgroundColor = 'white'; el.focus();">
 
@@ -635,7 +634,7 @@ ${store.canEdit() ? `                        <button class="btn-icon" onclick="a
 
                         <label class="form-label">E-mail</label>
 
-                        <input type="email" name="email" id="pc_email" class="form-control" value="${data.email || ''}" placeholder="email@exemplo.com" readonly style="background: #f1f5f9; cursor: not-allowed;">
+                        <input type="email" name="email" id="pc_email" class="form-control" value="${data.email || ''}" placeholder="email@exemplo.com" readonly style="background: var(--color-bg-hover); cursor: not-allowed;">
 
                     </div>
 
@@ -643,7 +642,7 @@ ${store.canEdit() ? `                        <button class="btn-icon" onclick="a
 
                         <label class="form-label">Telefone</label>
 
-                        <input type="text" name="telefone" id="pc_telefone" class="form-control" value="${data.telefone || ''}" placeholder="(00) 00000-0000" readonly style="background: #f1f5f9; cursor: not-allowed;">
+                        <input type="text" name="telefone" id="pc_telefone" class="form-control" value="${data.telefone || ''}" placeholder="(00) 00000-0000" readonly style="background: var(--color-bg-hover); cursor: not-allowed;">
 
                     </div>
 
@@ -728,7 +727,7 @@ ${store.canEdit() ? `                        <button class="btn-icon" onclick="a
 
                 <!-- Image Uploads Row -->
 
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 30px; padding-top: 20px; border-top: 1px dashed #e2e8f0;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 30px; padding-top: 20px;border-top: 1px dashed var(--color-border);">
 
                     <!-- Company Header Logo -->
 
@@ -748,7 +747,7 @@ ${store.canEdit() ? `                        <button class="btn-icon" onclick="a
 
                             <div id="calc_logo_preview_container" style="display: ${data.logo_base64 ? 'block' : 'none'}; text-align: center;">
 
-                                <img id="calc_logo_preview" src="${data.logo_base64 || ''}" style="max-height: 60px; max-width: 100%; border: 1px solid #e2e8f0; padding: 4px; border-radius: 4px;">
+                                <img id="calc_logo_preview" src="${data.logo_base64 || ''}" style="max-height: 60px; max-width: 100%;border: 1px solid var(--color-border); padding: 4px; border-radius: 4px;">
 
                                 <input type="hidden" id="calc_logo_base64" name="logo_base64" value="${data.logo_base64 || ''}">
 
@@ -778,7 +777,7 @@ ${store.canEdit() ? `                        <button class="btn-icon" onclick="a
 
                             <div id="client_logo_preview_container" style="display: ${data.client_logo_base64 ? 'block' : 'none'}; text-align: center;">
 
-                                <img id="client_logo_preview" src="${data.client_logo_base64 || ''}" style="max-height: 60px; max-width: 100%; border: 1px solid #e2e8f0; padding: 4px; border-radius: 4px;">
+                                <img id="client_logo_preview" src="${data.client_logo_base64 || ''}" style="max-height: 60px; max-width: 100%;border: 1px solid var(--color-border); padding: 4px; border-radius: 4px;">
 
                                 <input type="hidden" id="client_logo_base64" name="client_logo_base64" value="${data.client_logo_base64 || ''}">
                                 <div style="margin-top: 8px;">
@@ -815,7 +814,7 @@ ${store.canEdit() ? `                        <button class="btn-icon" onclick="a
 
                             <div id="calc_watermark_preview_container" style="display: ${data.watermark_base64 ? 'block' : 'none'}; text-align: center;">
 
-                                <img id="calc_watermark_preview" src="${data.watermark_base64 || ''}" style="max-height: 60px; max-width: 100%; border: 1px solid #e2e8f0; padding: 4px; border-radius: 4px; opacity: 0.5;">
+                                <img id="calc_watermark_preview" src="${data.watermark_base64 || ''}" style="max-height: 60px; max-width: 100%;border: 1px solid var(--color-border); padding: 4px; border-radius: 4px; opacity: 0.5;">
 
                                 <input type="hidden" id="calc_watermark_base64" name="watermark_base64" value="${data.watermark_base64 || ''}">
 
@@ -856,7 +855,7 @@ ${store.canEdit() ? `                        <button class="btn-icon" onclick="a
             </div>
             <div class="form-group" style="margin-top:15px;">
                 <label class="form-label">Matriz de Responsabilidade (Marque o que é Escopo da Minha Empresa)</label>
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#f8fafc;padding:10px;border-radius:6px;border:1px solid var(--color-border);">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;background: var(--color-bg-app);padding:10px;border-radius:6px;border:1px solid var(--color-border);">
                     <label><input type="checkbox" name="resp_projeto" ${data.resp_projeto?'checked':''}> Projeto / Estudos Elétricos</label>
                     <label><input type="checkbox" name="resp_montagem" ${data.resp_montagem?'checked':''}> Montagem em Campo</label>
                     <label><input type="checkbox" name="resp_supervisao" ${data.resp_supervisao?'checked':''}> Supervisão de Montagem</label>
@@ -870,7 +869,7 @@ ${store.canEdit() ? `                        <button class="btn-icon" onclick="a
                     <button type="button" class="btn btn-sm btn-secondary" onclick="app.propostaComercial.addItemRow()">+ Adicionar Item</button>
                 </div>
                 <table class="w-full text-left" style="font-size:13px;border:1px solid var(--color-border);">
-                    <thead><tr style="background:#f1f5f9;">
+                    <thead><tr style="background: var(--color-bg-hover);">
                         <th style="padding:5px;">Qtd</th><th style="padding:5px;">Descrição</th>
                         <th style="padding:5px;">IPI (%)</th><th style="padding:5px;">Preço Unit. (R$)</th>
                         <th style="padding:5px;text-align:center;font-size:10px;" title="Faturamento Direto">Fat. Dir?</th>
@@ -930,10 +929,10 @@ ${store.canEdit() ? `                        <button class="btn-icon" onclick="a
             const bruto = base * pct / 100;
             const liq = bruto * (1 - info.aliq / 100);
             alvo.innerHTML = `<div style="font-size:12.5px;font-weight:700;color:#065f46;">${app.formatCurrency(liq)}</div>
-                              <div style="font-size:10px;color:#94a3b8;">bruto ${app.formatCurrency(bruto)} · retém ${info.aliq.toFixed(2).replace('.', ',')}%</div>`;
+                              <div style="font-size:10px;color: var(--color-text-muted);">bruto ${app.formatCurrency(bruto)} · retém ${info.aliq.toFixed(2).replace('.', ',')}%</div>`;
         } else {
             alvo.innerHTML = `<div style="font-size:12.5px;font-weight:700;color:#065f46;">${liqPct.toFixed(2).replace('.', ',')}%</div>
-                              <div style="font-size:10px;color:#94a3b8;">líq. do total</div>`;
+                              <div style="font-size:10px;color: var(--color-text-muted);">líq. do total</div>`;
         }
     },
 
@@ -963,10 +962,10 @@ ${store.canEdit() ? `                        <button class="btn-icon" onclick="a
                 const bruto = baseInv * pct / 100;
                 const liq = bruto * (1 - split.aliq / 100);
                 return `<div style="font-size:12.5px;font-weight:700;color:#065f46;">${app.formatCurrency(liq)}</div>
-                        <div style="font-size:10px;color:#94a3b8;">bruto ${app.formatCurrency(bruto)} · retém ${split.aliq.toFixed(2).replace('.', ',')}%</div>`;
+                        <div style="font-size:10px;color: var(--color-text-muted);">bruto ${app.formatCurrency(bruto)} · retém ${split.aliq.toFixed(2).replace('.', ',')}%</div>`;
             }
             return `<div style="font-size:12.5px;font-weight:700;color:#065f46;">${liqPct.toFixed(2).replace('.', ',')}%</div>
-                    <div style="font-size:10px;color:#94a3b8;">líq. do total</div>`;
+                    <div style="font-size:10px;color: var(--color-text-muted);">líq. do total</div>`;
         };
         const eventRows = events.map((ev, i) => `
             <tr class="pagamento-evento-row">
@@ -980,10 +979,10 @@ ${store.canEdit() ? `                        <button class="btn-icon" onclick="a
         return `<div style="padding:30px;max-width:900px;">
             <div class="form-group">
                 <label class="form-label">4 - Condição de Pagamento</label>
-                <div class="table-container" style="border:1px solid #e2e8f0;border-radius:8px;overflow:hidden;">
+                <div class="table-container" style="border: 1px solid var(--color-border);border-radius:8px;overflow:hidden;">
                     <table class="w-full" style="font-size:13px;border-collapse:collapse;">
                         <thead>
-                            <tr style="background:#f8fafc;border-bottom:1px solid #e2e8f0;">
+                            <tr style="background: var(--color-bg-app);border-bottom: 1px solid var(--color-border);">
                                 <th style="padding:10px 8px;text-align:left;color:#1e3a8a;font-size:12px;">Evento</th>
                                 <th style="padding:10px 8px;text-align:left;color:#1e3a8a;font-size:12px;width:120px;">%</th>
                                 <th style="padding:10px 8px;text-align:left;color:#1e3a8a;font-size:12px;">Descrição</th>
@@ -1062,7 +1061,7 @@ ${store.canEdit() ? `                        <button class="btn-icon" onclick="a
 
     _renderTabAssinaturas(data) {
         const sig = (n, label, defNome, defCargo, defTel, defCel, defEmail) => `
-            <div style="background:#f8fafc;padding:12px;border-radius:8px;margin-bottom:12px;border:1px solid var(--color-border);">
+            <div style="background: var(--color-bg-app);padding:12px;border-radius:8px;margin-bottom:12px;border:1px solid var(--color-border);">
                 <label style="display:flex;align-items:center;gap:6px;margin-bottom:8px;">
                     <input type="checkbox" name="sig${n}_active" ${data['sig'+n+'_active'] !== false ? 'checked' : ''} style="width:16px;height:16px;">
                     <span style="font-size:11px;font-weight:600;">${label}</span>
@@ -1087,17 +1086,17 @@ ${store.canEdit() ? `                        <button class="btn-icon" onclick="a
     _renderTabRevisoes(data) {
         return `
             <div style="padding: 40px; max-width: 1200px; margin: 0 auto;">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; border-bottom: 1px solid #f1f5f9; padding-bottom: 15px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;border-bottom: 1px solid var(--color-border); padding-bottom: 15px;">
                     <div>
                         <h3 style="margin: 0; color: #1e3a8a; font-size: 18px;">Controle de Revisões</h3>
-                        <div style="font-size: 12px; color: #64748b; margin-top: 4px;">Histórico de versões da proposta comercial</div>
+                        <div style="font-size: 12px;color: var(--color-text-muted); margin-top: 4px;">Histórico de versões da proposta comercial</div>
                     </div>
                     <button type="button" class="btn btn-sm btn-secondary" onclick="app.propostaComercial.addRevisionRow()">+ Nova Revisão</button>
                 </div>
-                <div class="table-container" style="border: 1px solid #e2e8f0; border-radius: 12px; max-height: 440px; overflow-y: auto;">
+                <div class="table-container" style="border: 1px solid var(--color-border); border-radius: 12px; max-height: 440px; overflow-y: auto;">
                 <table class="w-full" style="font-size: 13px; border-collapse: collapse;">
                     <thead>
-                        <tr style="background: var(--color-accent); border-bottom: 2px solid #e2e8f0;">
+                        <tr style="background: var(--color-accent);border-bottom: 2px solid var(--color-border);">
                             <th style="padding: 14px; width: 70px; color: #1e3a8a; font-size: 13px;">Nú</th>
                             <th style="padding: 14px; color: #1e3a8a; font-size: 13px;">Descrição</th>
                             <th style="padding: 14px; width: 70px; text-align: center; color: #1e3a8a; font-size: 13px;">Elab.</th>
@@ -1109,7 +1108,7 @@ ${store.canEdit() ? `                        <button class="btn-icon" onclick="a
                     </thead>
                     <tbody id="pc-revisions-body">
                         ${(data.revisions || []).map((rev, index) => `
-                            <tr class="revision-row" style="border-bottom: 1px solid #f1f5f9;">
+                            <tr class="revision-row" style="border-bottom: 1px solid var(--color-border);">
                                 <td style="padding: 12px;"><input type="text" name="rev_no_${index}" class="form-control" value="${rev.no || ''}" style="text-align: center; padding: 10px 4px;"></td>
                                 <td style="padding: 12px;"><input type="text" name="rev_desc_${index}" class="form-control" value="${rev.desc || ''}"></td>
                                 <td style="padding: 12px;"><select name="rev_elab_${index}" class="form-control" data-user-select data-initials-only style="text-align: center; padding: 10px 4px;" onchange="window.propostaComercialModule._setRevisionUserText(this)">${this._userOptions(rev.elab, true)}</select></td>
@@ -1609,14 +1608,14 @@ ${store.canEdit() ? `                        <button class="btn-icon" onclick="a
         modal.className = 'modal-overlay';
         modal.innerHTML = `
             <div class="modal" style="width: 480px;">
-                <div class="modal-header" style="background: var(--color-accent); color: white;">
+                <div class="modal-header" style="background: var(--color-accent);color: var(--color-text-inverse);">
                     <h3 style="margin: 0; display: flex; align-items: center; gap: 8px;">
                         <i class="ph ph-copy"></i> Salvar como Nova Proposta
                     </h3>
-                    <button class="btn btn-ghost" style="color: white;" onclick="this.closest('.modal-overlay').remove()"><i class="ph ph-x"></i></button>
+                    <button class="btn btn-ghost" style="color: var(--color-text-inverse);" onclick="this.closest('.modal-overlay').remove()"><i class="ph ph-x"></i></button>
                 </div>
                 <div class="modal-body" style="padding: 24px;">
-                    <p style="font-size: 13px; color: #64748b; margin-bottom: 16px;">
+                    <p style="font-size: 13px;color: var(--color-text-muted); margin-bottom: 16px;">
                         Uma cópia da proposta atual será salva em uma nova PTC.
                     </p>
                     <div class="form-group" style="margin-bottom: 16px;">
@@ -1626,11 +1625,11 @@ ${store.canEdit() ? `                        <button class="btn-icon" onclick="a
                                 <input type="radio" name="sas-com-ptc-option" value="new-dual" checked onchange="document.getElementById('sas-com-ptc-new-fields').style.display='block'; document.getElementById('sas-com-ptc-existing-fields').style.display='none';">
                                 Criar nova PTC (2 arquivos PT + PC)
                             </label>
-                            <label style="flex: 1; padding: 8px 12px; border: 1px solid #e2e8f0; border-radius: 6px; cursor: pointer; text-align: center; font-size: 13px;">
+                            <label style="flex: 1; padding: 8px 12px;border: 1px solid var(--color-border); border-radius: 6px; cursor: pointer; text-align: center; font-size: 13px;">
                                 <input type="radio" name="sas-com-ptc-option" value="new-single" onchange="document.getElementById('sas-com-ptc-new-fields').style.display='block'; document.getElementById('sas-com-ptc-existing-fields').style.display='none';">
                                 Criar nova PTC (arquivo \u00fanico)
                             </label>
-                            <label style="flex: 1; padding: 8px 12px; border: 1px solid #e2e8f0; border-radius: 6px; cursor: pointer; text-align: center; font-size: 13px;">
+                            <label style="flex: 1; padding: 8px 12px;border: 1px solid var(--color-border); border-radius: 6px; cursor: pointer; text-align: center; font-size: 13px;">
                                 <input type="radio" name="sas-com-ptc-option" value="existing" onchange="document.getElementById('sas-com-ptc-new-fields').style.display='none'; document.getElementById('sas-com-ptc-existing-fields').style.display='block'; app.propostaComercial.loadPtcListSas();">
                                 PTC existente
                             </label>
@@ -1657,9 +1656,9 @@ ${store.canEdit() ? `                        <button class="btn-icon" onclick="a
                             <input type="text" id="sas-com-projeto" class="form-control" value="${this._escapeHtml(sourceData.projeto || '')}">
                         </div>
                     </div>
-                    <div id="sas-com-status" style="font-size: 13px; color: #64748b; margin-top: 12px;"></div>
+                    <div id="sas-com-status" style="font-size: 13px;color: var(--color-text-muted); margin-top: 12px;"></div>
                 </div>
-                <div class="modal-footer" style="padding: 16px 24px; background: #f8fafc; border-top: 1px solid #e2e8f0; display: flex; justify-content: flex-end; gap: 8px;">
+                <div class="modal-footer" style="padding: 16px 24px;background: var(--color-bg-app);border-top: 1px solid var(--color-border); display: flex; justify-content: flex-end; gap: 8px;">
                     <button class="btn btn-cancel" onclick="document.getElementById('modal-save-as-comercial').remove()">Cancelar</button>
                     <button class="btn btn-primary" id="sas-com-btn-confirmar" style="background: var(--color-accent); display: flex; align-items: center; gap: 6px;">
                         <i class="ph ph-copy"></i> Salvar como Nova

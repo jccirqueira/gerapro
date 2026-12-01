@@ -41,7 +41,7 @@ const ClientesModule = {
 
         // Restore List Layout
         container.innerHTML = `
-            <div style="height: calc(100vh - 120px); display: flex; flex-direction: column; background: rgb(250, 250, 250); margin: calc(-1 * var(--spacing-md)); position: relative;">
+            <div style="height: calc(100vh - 120px); display: flex; flex-direction: column;background: var(--color-bg-app); margin: calc(-1 * var(--spacing-md)); position: relative;">
                 <!-- Header -->
                 <div class="module-header-sticky">
                     <div>
@@ -62,7 +62,7 @@ const ClientesModule = {
                 <div style="padding: 24px; overflow-y: auto; flex: 1;">
                     <div id="cli-search-controls" style="display: flex; gap: 10px; margin-bottom: 20px;">
                         <div style="position: relative; flex: 1; max-width: 400px;">
-                            <i class="ph ph-magnifying-glass" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #94a3b8;"></i>
+                            <i class="ph ph-magnifying-glass" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%);color: var(--color-text-muted);"></i>
                             <input type="text" class="form-control" placeholder="Buscar por Razão Social ou CNPJ..." style="padding-left: 38px;" oninput="app.clientes.filterClients()">
                         </div>
                     </div>
@@ -111,7 +111,7 @@ const ClientesModule = {
         if (!tbody) return;
 
         if (!clientes || clientes.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; padding: 20px; color: #64748b;">Nenhum cliente cadastrado. Clique em "Novo Cliente" para começar.</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; padding: 20px;color: var(--color-text-muted);">Nenhum cliente cadastrado. Clique em "Novo Cliente" para começar.</td></tr>`;
             return;
         }
 
@@ -189,9 +189,9 @@ const ClientesModule = {
         const isAUTPRO = store.getState().company?.folderName?.startsWith('AUT_');
 
         const html = `
-            <div id="form-cliente-container" class="fade-in" style="background: white; min-height: 100%; display: flex; flex-direction: column;">
+            <div id="form-cliente-container" class="fade-in" style="background: var(--color-bg-panel); min-height: 100%; display: flex; flex-direction: column;">
                 <div style="flex: 1; display: flex; flex-direction: column;">
-                    <div style="padding: 20px; border-bottom: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: center; background: #f8fafc;">
+                    <div style="padding: 20px; border-bottom: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: center;background: var(--color-bg-app);">
                         <div>
                             <button class="btn btn-ghost" onclick="app.clientes.closeModal()" style="margin-right: 10px; padding: 4px 8px;">
                                 <i class="ph ph-arrow-left"></i> Voltar
@@ -205,7 +205,7 @@ const ClientesModule = {
                         </div>
                     </div>
                     
-                    <div style="padding: 0 var(--spacing-md); border-bottom: 1px solid var(--color-border); background: #f8fafc;">
+                    <div style="padding: 0 var(--spacing-md); border-bottom: 1px solid var(--color-border);background: var(--color-bg-app);">
                         <button id="btn-tab-geral" class="tab-btn active" onclick="app.clientes.switchTab('geral')">Dados Gerais</button>
                         <button id="btn-tab-endereco" class="tab-btn" onclick="app.clientes.switchTab('endereco')">Endereço & Fiscal</button>
                         ${!isAUTPRO ? '<button id="btn-tab-contato" class="tab-btn" onclick="app.clientes.switchTab(\'contato\')">Contatos</button>' : ''}
@@ -236,7 +236,7 @@ const ClientesModule = {
                                 <div class="form-group" style="max-width: 200px;">
                                     <label class="form-label">Código do Cliente</label>
                                     <input type="text" name="codigo_cliente" class="form-control" value="${data.codigo_cliente || ''}" placeholder="Ex: 008" maxlength="10" style="font-weight: bold;">
-                                    <small style="color: #64748b;">Usado na numeração AUTPRO (ex: 00801XXX)</small>
+                                    <small style="color: var(--color-text-muted);">Usado na numeração AUTPRO (ex: 00801XXX)</small>
                                 </div>
                                 <div class="row" style="display: flex; gap: 16px;">
                                     <div class="form-group" style="flex: 1;">
@@ -316,12 +316,12 @@ const ClientesModule = {
                                 <div class="form-group">
                                     <label class="form-label">Logo do Cliente (PNG/JPEG)</label>
                                     <div style="display: flex; flex-direction: column; gap: 10px;">
-                                        <label class="btn btn-secondary btn-sm" style="cursor: pointer; width: 100%; text-align: center; padding: 8px 16px; border: 1px solid var(--color-border); border-radius: 6px; background: #f8fafc;">
+                                        <label class="btn btn-secondary btn-sm" style="cursor: pointer; width: 100%; text-align: center; padding: 8px 16px; border: 1px solid var(--color-border); border-radius: 6px;background: var(--color-bg-app);">
                                             <i class="ph ph-upload-simple"></i> Escolher Imagem
                                             <input type="file" accept="image/png,image/jpeg" style="display: none;" onchange="app.clientes.handleLogoUpload(this)">
                                         </label>
                                         <div id="cli-logo-preview-container" style="display: ${data.logo ? 'block' : 'none'}; text-align: center;">
-                                            <img id="cli-logo-preview" src="${data.logo || ''}" style="max-height: 120px; max-width: 100%; border: 1px solid #e2e8f0; padding: 4px; border-radius: 4px; background: #fff;">
+                                            <img id="cli-logo-preview" src="${data.logo || ''}" style="max-height: 120px; max-width: 100%;border: 1px solid var(--color-border); padding: 4px; border-radius: 4px;background: var(--color-bg-panel);">
                                             <input type="hidden" name="logo" value="${data.logo || ''}">
                                             <div style="margin-top: 8px;">
                                                 <button type="button" class="btn btn-sm btn-danger" onclick="app.clientes.removeClientLogo()">
@@ -341,7 +341,7 @@ const ClientesModule = {
                                 </div>
                                 <div id="unidades-container" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px;">
                                     ${(data.id ? this.getUnidadesByCliente(data.id) : []).map((u, idx) => `
-                                        <div class="unidade-row" data-unidade-id="${u.id}" style="background: #fff; border: 1px solid var(--color-border); padding: 10px; border-radius: 6px; position: relative;">
+                                        <div class="unidade-row" data-unidade-id="${u.id}" style="background: var(--color-bg-panel); border: 1px solid var(--color-border); padding: 10px; border-radius: 6px; position: relative;">
                                             <button type="button" onclick="app.clientes.removeUnidadeRow(this)" class="btn-icon" style="position: absolute; top: 10px; right: 10px; color: red;" title="Remover Unidade"><i class="ph ph-trash"></i></button>
                                             <div class="row" style="display: flex; gap: 10px; margin-bottom: 8px; padding-right: 30px;">
                                                 <div class="form-group" style="width: 100px;">
@@ -382,14 +382,14 @@ const ClientesModule = {
                                                 </div>
                                             </div>
                                             ${isAUTPRO ? `
-                                            <div class="unit-contacts-section" style="margin-top: 10px; padding-top: 10px; border-top: 1px dashed #e2e8f0;">
+                                            <div class="unit-contacts-section" style="margin-top: 10px; padding-top: 10px;border-top: 1px dashed var(--color-border);">
                                                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
                                                     <label class="form-label" style="font-size: 11px; margin-bottom: 0;"><i class="ph ph-users"></i> Contatos da Unidade</label>
                                                     <button type="button" class="btn btn-sm btn-ghost" onclick="app.clientes.addUnitContactRow(this)" style="font-size: 11px; padding: 2px 8px;">+ Adicionar Contato</button>
                                                 </div>
                                                 <div class="unit-contacts-container">
                                                     ${(u.contatos || []).map((c, ci) => `
-                                                        <div class="unit-contact-row" style="background: #f8fafc; border: 1px solid #e2e8f0; padding: 8px; border-radius: 4px; margin-bottom: 6px; position: relative;">
+                                                        <div class="unit-contact-row" style="background: var(--color-bg-app);border: 1px solid var(--color-border); padding: 8px; border-radius: 4px; margin-bottom: 6px; position: relative;">
                                                             <button type="button" onclick="this.closest('.unit-contact-row').remove()" class="btn-icon" style="position: absolute; top: 4px; right: 4px; color: red; font-size: 11px; padding: 2px;" title="Remover Contato"><i class="ph ph-trash"></i></button>
                                                             <div class="row" style="display: flex; gap: 8px; padding-right: 20px;">
                                                                 <div class="form-group" style="flex: 1;">
@@ -434,7 +434,7 @@ const ClientesModule = {
                                     ${(Array.isArray(data.contatos) && data.contatos.length > 0 ? data.contatos : [
                                         { nome: data.contatoNome || '', cargo: data.contatoCargo || '', email: data.email || '', telefone: data.telefone || '' }
                                     ]).map((c, index) => `
-                                        <div class="contact-row" style="background: #fff; border: 1px solid var(--color-border); padding: 10px; border-radius: 6px; position: relative;">
+                                        <div class="contact-row" style="background: var(--color-bg-panel); border: 1px solid var(--color-border); padding: 10px; border-radius: 6px; position: relative;">
                                             <button type="button" onclick="this.closest('.contact-row').remove()" class="btn-icon" style="position: absolute; top: 10px; right: 10px; color: red;" title="Remover Contato"><i class="ph ph-trash"></i></button>
                                             <div class="row" style="display: flex; gap: 16px; margin-bottom: 10px; padding-right: 30px;">
                                                 <div class="form-group" style="flex: 1;">
@@ -671,7 +671,7 @@ const ClientesModule = {
         const index = new Date().getTime(); // unique id
         
         const html = `
-            <div class="contact-row" style="background: #fff; border: 1px solid var(--color-border); padding: 10px; border-radius: 6px; position: relative; animation: fadeIn 0.3s ease;">
+            <div class="contact-row" style="background: var(--color-bg-panel); border: 1px solid var(--color-border); padding: 10px; border-radius: 6px; position: relative; animation: fadeIn 0.3s ease;">
                 <button type="button" onclick="this.closest('.contact-row').remove()" class="btn-icon" style="position: absolute; top: 10px; right: 10px; color: red;" title="Remover Contato"><i class="ph ph-trash"></i></button>
                 <div class="row" style="display: flex; gap: 16px; margin-bottom: 10px; padding-right: 30px;">
                     <div class="form-group" style="flex: 1;">
@@ -703,7 +703,7 @@ const ClientesModule = {
         if (!container) return;
         const isAUTPRO = store.getState().company?.folderName?.startsWith('AUT_');
         const html = `
-            <div class="unidade-row" style="background: #fff; border: 1px solid var(--color-border); padding: 10px; border-radius: 6px; position: relative; animation: fadeIn 0.3s ease;">
+            <div class="unidade-row" style="background: var(--color-bg-panel); border: 1px solid var(--color-border); padding: 10px; border-radius: 6px; position: relative; animation: fadeIn 0.3s ease;">
                 <button type="button" onclick="this.closest('.unidade-row').remove()" class="btn-icon" style="position: absolute; top: 10px; right: 10px; color: red;" title="Remover Unidade"><i class="ph ph-trash"></i></button>
                 <div class="row" style="display: flex; gap: 10px; margin-bottom: 8px; padding-right: 30px;">
                     <div class="form-group" style="width: 100px;">
@@ -744,7 +744,7 @@ const ClientesModule = {
                     </div>
                 </div>
                 ${isAUTPRO ? `
-                <div class="unit-contacts-section" style="margin-top: 10px; padding-top: 10px; border-top: 1px dashed #e2e8f0;">
+                <div class="unit-contacts-section" style="margin-top: 10px; padding-top: 10px;border-top: 1px dashed var(--color-border);">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
                         <label class="form-label" style="font-size: 11px; margin-bottom: 0;"><i class="ph ph-users"></i> Contatos da Unidade</label>
                         <button type="button" class="btn btn-sm btn-ghost" onclick="app.clientes.addUnitContactRow(this)" style="font-size: 11px; padding: 2px 8px;">+ Adicionar Contato</button>
@@ -764,7 +764,7 @@ const ClientesModule = {
         const container = section.querySelector('.unit-contacts-container');
         if (!container) return;
         const html = `
-            <div class="unit-contact-row" style="background: #f8fafc; border: 1px solid #e2e8f0; padding: 8px; border-radius: 4px; margin-bottom: 6px; position: relative; animation: fadeIn 0.2s ease;">
+            <div class="unit-contact-row" style="background: var(--color-bg-app);border: 1px solid var(--color-border); padding: 8px; border-radius: 4px; margin-bottom: 6px; position: relative; animation: fadeIn 0.2s ease;">
                 <button type="button" onclick="this.closest('.unit-contact-row').remove()" class="btn-icon" style="position: absolute; top: 4px; right: 4px; color: red; font-size: 11px; padding: 2px;" title="Remover Contato"><i class="ph ph-trash"></i></button>
                 <div class="row" style="display: flex; gap: 8px; padding-right: 20px;">
                     <div class="form-group" style="flex: 1;">

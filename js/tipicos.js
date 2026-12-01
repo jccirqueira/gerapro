@@ -66,7 +66,7 @@ const TipicosModule = {
         if (!container) return;
 
         container.innerHTML = `
-            <div style="height: calc(100vh - 120px); display: flex; flex-direction: column; background: rgb(250, 250, 250); margin: calc(-1 * var(--spacing-md)); position: relative;">
+            <div style="height: calc(100vh - 120px); display: flex; flex-direction: column;background: var(--color-bg-app); margin: calc(-1 * var(--spacing-md)); position: relative;">
                 <!-- Header -->
                 <div class="module-header-sticky">
                     <div>
@@ -112,7 +112,7 @@ const TipicosModule = {
         if (!tbody) return;
 
         if (!tipicos || tipicos.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: 20px; color: #64748b;">Nenhum típico cadastrado.</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: 20px;color: var(--color-text-muted);">Nenhum típico cadastrado.</td></tr>`;
             return;
         }
 
@@ -337,7 +337,7 @@ const TipicosModule = {
                                 <label class="form-label">Nome do Tipo *</label>
                                 <input type="text" id="input-novo-tipo" class="form-control" placeholder="Ex: Arranjo de Barramento" maxlength="60" autocomplete="off">
                             </div>
-                            <div style="font-size:11px;color:#94a3b8;margin-top:8px;">O tipo fica disponível na lista deste e de próximos típicos.</div>
+                            <div style="font-size:11px;color: var(--color-text-muted);margin-top:8px;">O tipo fica disponível na lista deste e de próximos típicos.</div>
                         </div>
                         <div class="modal-footer">
                             <button class="btn btn-cancel" id="btn-novo-tipo-cancel">Cancelar</button>
@@ -381,17 +381,17 @@ const TipicosModule = {
 
         // Modal with full screen builder feel
         const html = `
-            <div id="form-tipicos-container" class="fade-in" style="background: white; min-height: 100%; display: flex; flex-direction: column;">
+            <div id="form-tipicos-container" class="fade-in" style="background: var(--color-bg-panel); min-height: 100%; display: flex; flex-direction: column;">
                 <div style="flex: 1; display: flex; flex-direction: column;">
-                    <div style="padding: 20px; border-bottom: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: center; background: #f8fafc;">
+                    <div style="padding: 20px; border-bottom: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: center;background: var(--color-bg-app);">
                         <div>
                             <button class="btn btn-ghost" onclick="app.tipicos.closeBuilder()" style="margin-right: 10px; padding: 4px 8px;">
                                 <i class="ph ph-arrow-left"></i> Voltar
                             </button>
                             <h3 class="card-title" style="display: inline-block;">Construtor de Típico</h3>
                             <div id="builder-context-info" style="display: none; font-size: 12px; margin-left: 16px; vertical-align: middle; border-left: 2px solid var(--color-border); padding-left: 16px;">
-                                <div id="builder-context-name" style="font-weight: 600; color: #1e293b;"></div>
-                                <div id="builder-context-current" style="color: #64748b; font-size: 11px;"></div>
+                                <div id="builder-context-name" style="font-weight: 600;color: var(--color-text-main);"></div>
+                                <div id="builder-context-current" style="color: var(--color-text-muted); font-size: 11px;"></div>
                             </div>
                         </div>
                         <div style="display: flex; gap: 10px;">
@@ -404,7 +404,7 @@ const TipicosModule = {
 
                     <div style="flex: 1; padding: 0; display: flex; overflow: hidden;">
                         <!-- Configuration Pane -->
-                        <div id="builder-props-pane" style="width: 450px; padding: 20px; border-right: 1px solid var(--color-border); background: #f8fafc; overflow-y: auto;">
+                        <div id="builder-props-pane" style="width: 450px; padding: 20px; border-right: 1px solid var(--color-border);background: var(--color-bg-app); overflow-y: auto;">
                             <h4 class="text-sm font-bold" style="margin-bottom: 16px;">Propriedades</h4>
                             <div class="form-group">
                                 <label class="form-label">Nome do Típico *</label>
@@ -547,7 +547,7 @@ const TipicosModule = {
                             <div id="group-corrente" class="row" style="display: flex; gap: 10px;">
                                 <div class="form-group" style="flex: 1;">
                                     <label class="form-label">Corrente Aproximada (A)</label>
-                                    <input type="text" id="t-correnteApx" class="form-control" value="${(state.correnteApx || '').toString().replace('.', ',')}" readonly style="background: #e2e8f0; font-weight: bold; color: var(--color-accent);">
+                                    <input type="text" id="t-correnteApx" class="form-control" value="${(state.correnteApx || '').toString().replace('.', ',')}" readonly style="background: var(--color-border); font-weight: bold; color: var(--color-accent);">
                                 </div>
                                 <div class="form-group" style="flex: 1;">
                                     <label class="form-label">Corrente Placa (A)</label>
@@ -657,7 +657,7 @@ const TipicosModule = {
 
                         <!-- BOM List (Right) -->
                         <div style="flex: 1; display: flex; flex-direction: column; overflow: hidden; position: relative;">
-                            <div id="bom-header-container" style="padding: 10px 20px; border-bottom: 1px solid var(--color-border); background: #f1f5f9; display: flex; gap: 10px; align-items: center;">
+                            <div id="bom-header-container" style="padding: 10px 20px; border-bottom: 1px solid var(--color-border);background: var(--color-bg-hover); display: flex; gap: 10px; align-items: center;">
                                 <span class="font-bold text-sm" style="margin-right: auto;">Lista de Materiais (LM)</span>
                                 
                                 <div id="selected-material-display" style="font-size: 11px; color: var(--color-accent); font-weight: 600; display: none;"></div>
@@ -1100,7 +1100,7 @@ const TipicosModule = {
 
                 <div style="flex: 1; overflow-y: auto;">
                     <table class="table" style="width: 100%;">
-                        <thead style="position: sticky; top: 0; background: white; z-index: 1;">
+                        <thead style="position: sticky; top: 0;background: var(--color-bg-panel); z-index: 1;">
                             <tr>
                                 <th style="padding: 8px 10px; font-size: 11px;">DESCRIÇÃO</th>
                                 <th style="width: 100px; font-size: 11px;">MODELO</th>
@@ -1175,7 +1175,7 @@ const TipicosModule = {
         const limited = filtered.slice(0, 200);
 
         if (limited.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="4" style="text-align: center; padding: 20px; color: #94a3b8;">Nenhum material encontrado para ${manufacturer}.</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="4" style="text-align: center; padding: 20px;color: var(--color-text-muted);">Nenhum material encontrado para ${manufacturer}.</td></tr>`;
             return;
         }
 
@@ -1187,7 +1187,7 @@ const TipicosModule = {
                 <td>
                     <div class="text-xs text-muted">${m.modelo || '-'}</div>
                 </td>
-                <td style="font-family: monospace; color: #475569;">${m.codigoFabricante || '-'}</td>
+                <td style="font-family: monospace;color: var(--color-text-secondary);">${m.codigoFabricante || '-'}</td>
                 <td>${app.formatCurrency(m.custo || 0)}</td>
                 <td style="text-align: right;"><i class="ph ph-plus-circle" style="color: var(--color-accent);"></i></td>
             </tr>
@@ -1223,7 +1223,7 @@ const TipicosModule = {
                 <div class="modal" style="width: 300px; box-shadow: var(--shadow-md);">
                     <div style="padding: 20px;">
                          <h4 class="text-sm font-bold" style="margin-bottom: 10px;">Quantidade</h4>
-                         <div style="font-size: 13px; margin-bottom: 10px; color: #64748b;">${pending.descricao}</div>
+                         <div style="font-size: 13px; margin-bottom: 10px;color: var(--color-text-muted);">${pending.descricao}</div>
                          <input type="number" id="input-qty-add" class="form-control" value="1" min="1" autofocus>
                          <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
                              <button class="btn btn-cancel" onclick="document.getElementById('modal-qty-input').remove()">Cancelar</button>

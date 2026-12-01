@@ -164,8 +164,8 @@ const RelatorioProposta = {
             </div>
             ${_s('logos') ? `
             <div class="logos">
-                ${logo ? `<img src="${logo}" alt="Logo" style="background:white;padding:4px;">` : ''}
-                ${clientLogo ? `<img src="${clientLogo}" alt="Logo Cliente" style="background:white;padding:4px;">` : ''}
+                ${logo ? `<img src="${logo}" alt="Logo" style="background: var(--color-bg-panel);padding:4px;">` : ''}
+                ${clientLogo ? `<img src="${clientLogo}" alt="Logo Cliente" style="background: var(--color-bg-panel);padding:4px;">` : ''}
             </div>` : ''}
         </div>
 
@@ -193,7 +193,7 @@ const RelatorioProposta = {
                 <tbody>
                     ${scopeItems.map((item, i) => `
                         <tr>
-                            <td style="width:40px;color:#94a3b8;">${i + 1}</td>
+                            <td style="width:40px;color: var(--color-text-muted);">${i + 1}</td>
                             <td>${this._escapeHtml(item.desc)} ${item.auto ? '<span class="badge badge-green" style="margin-left:8px;">Auto</span>' : ''}</td>
                             <td style="text-align:center">${item.minhaEmpresa ? '<i class="ph ph-check" style="color:#16a34a;"></i>' : '<i class="ph ph-minus" style="color:#cbd5e1;"></i>'}</td>
                             <td style="text-align:center">${item.cli ? '<i class="ph ph-check" style="color:#16a34a;"></i>' : '<i class="ph ph-minus" style="color:#cbd5e1;"></i>'}</td>
@@ -239,7 +239,7 @@ const RelatorioProposta = {
 
                     ${_s('fichaTecnica') && Object.keys(t).length > 0 ? `
                     <div style="margin-bottom:12px;">
-                        <div style="font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;margin-bottom:6px;">Ficha Técnica</div>
+                        <div style="font-size:11px;font-weight:700;color: var(--color-text-muted);text-transform:uppercase;margin-bottom:6px;">Ficha Técnica</div>
                         <div class="sub-grid">
                             ${Object.entries(t).map(([key, val]) => val ? `
                                 <div class="field"><div class="field-label">${this._escapeHtml(key)}</div><div class="field-value">${this._escapeHtml(String(val))}</div></div>
@@ -249,7 +249,7 @@ const RelatorioProposta = {
 
                     ${_s('normas') && (norms.length > 0 || customNorms.length > 0) ? `
                     <div style="margin-bottom:12px;">
-                        <div style="font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;margin-bottom:6px;">Normas Aplicáveis</div>
+                        <div style="font-size:11px;font-weight:700;color: var(--color-text-muted);text-transform:uppercase;margin-bottom:6px;">Normas Aplicáveis</div>
                         <div class="norms-list">
                             ${norms.map(n => `<span>${this._escapeHtml(n)}</span>`).join('')}
                             ${customNorms.map(cn => `<span style="background:#fef3c7;color:#92400e;">${this._escapeHtml(cn.label)}</span>`).join('')}
@@ -258,7 +258,7 @@ const RelatorioProposta = {
 
                     ${_s('cargas') && loads.length > 0 ? `
                     <div style="margin-bottom:12px;">
-                        <div style="font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;margin-bottom:6px;">Cargas (${loads.length})</div>
+                        <div style="font-size:11px;font-weight:700;color: var(--color-text-muted);text-transform:uppercase;margin-bottom:6px;">Cargas (${loads.length})</div>
                         <table>
                             <thead><tr><th>Tag</th><th>Descrição</th><th>Potência</th><th>Tensão</th><th>Corrente</th></tr></thead>
                             <tbody>
@@ -269,7 +269,7 @@ const RelatorioProposta = {
 
                     ${_s('chaparia') && enclosureItems.length > 0 ? `
                     <div style="margin-bottom:12px;">
-                        <div style="font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;margin-bottom:6px;">Chaparia (${enclosureItems.length})</div>
+                        <div style="font-size:11px;font-weight:700;color: var(--color-text-muted);text-transform:uppercase;margin-bottom:6px;">Chaparia (${enclosureItems.length})</div>
                         <table>
                             <thead><tr><th>Col.</th><th>Tipo</th><th>Dimensão</th><th>IP</th><th>Cor</th></tr></thead>
                             <tbody>
@@ -280,7 +280,7 @@ const RelatorioProposta = {
 
                     ${_s('barramentos') && (busbars.main || busbars.branch || busbars.ground) ? `
                     <div style="margin-bottom:12px;">
-                        <div style="font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;margin-bottom:6px;">Barramentos</div>
+                        <div style="font-size:11px;font-weight:700;color: var(--color-text-muted);text-transform:uppercase;margin-bottom:6px;">Barramentos</div>
                         <div class="sub-grid">
                             ${busbars.main ? `<div class="field"><div class="field-label">Principal</div><div class="field-value">${this._escapeHtml(busbars.main.mat)} ${this._escapeHtml(busbars.main.dim)} (${busbars.main.inc || ''})</div></div>` : ''}
                             ${busbars.branch ? `<div class="field"><div class="field-label">Derivação</div><div class="field-value">${this._escapeHtml(busbars.branch.mat)} ${this._escapeHtml(busbars.branch.dim)} (${busbars.branch.inc || ''})</div></div>` : ''}
@@ -291,7 +291,7 @@ const RelatorioProposta = {
                     ${_s('exclusionsDeviations') && deviations.length > 0 ? `
                     <div style="margin-bottom:12px;">
                         <div style="font-size:11px;font-weight:700;color:#d97706;text-transform:uppercase;margin-bottom:6px;">Desvios</div>
-                        <ul style="margin-left:20px;font-size:13px;color:#475569;">
+                        <ul style="margin-left:20px;font-size:13px;color: var(--color-text-secondary);">
                             ${deviations.map(dv => {
                                 if (typeof dv === 'string') return `<li>${this._escapeHtml(dv)}</li>`;
                                 const parts = [];
@@ -305,7 +305,7 @@ const RelatorioProposta = {
 
                     ${_s('maoDeObra') && laborItems.length > 0 ? `
                     <div style="margin-bottom:12px;">
-                        <div style="font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;margin-bottom:6px;">Mão de Obra (${laborItems.reduce((s, li) => s + (li.hours || 0), 0)}h)</div>
+                        <div style="font-size:11px;font-weight:700;color: var(--color-text-muted);text-transform:uppercase;margin-bottom:6px;">Mão de Obra (${laborItems.reduce((s, li) => s + (li.hours || 0), 0)}h)</div>
                         <table>
                             <thead><tr><th>Função</th><th>Horas</th><th>Valor/h</th><th>Total</th></tr></thead>
                             <tbody>
@@ -316,7 +316,7 @@ const RelatorioProposta = {
 
                     ${_s('despesas') && expenses.length > 0 ? `
                     <div style="margin-bottom:12px;">
-                        <div style="font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;margin-bottom:6px;">Despesas</div>
+                        <div style="font-size:11px;font-weight:700;color: var(--color-text-muted);text-transform:uppercase;margin-bottom:6px;">Despesas</div>
                         <table>
                             <thead><tr><th>Descrição</th><th>Qtd</th><th>Unitário</th><th>Subtotal</th></tr></thead>
                             <tbody>
@@ -327,7 +327,7 @@ const RelatorioProposta = {
 
                     ${_s('precificacao') && precEq.ipi !== undefined ? `
                     <div style="margin-bottom:0;">
-                        <div style="font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;margin-bottom:6px;">Precificação</div>
+                        <div style="font-size:11px;font-weight:700;color: var(--color-text-muted);text-transform:uppercase;margin-bottom:6px;">Precificação</div>
                         <div class="sub-grid">
                             ${precEq.businessType ? `<div class="field"><div class="field-label">Tipo</div><div class="field-value">${this._escapeHtml(precEq.businessType)}</div></div>` : ''}
                             ${eq.ufOrigem ? `<div class="field"><div class="field-label">UF Origem</div><div class="field-value">${this._escapeHtml(eq.ufOrigem)}</div></div>` : ''}
@@ -345,7 +345,7 @@ const RelatorioProposta = {
         <!-- EXCLUSÕES DA PROPOSTA -->
         <div class="section">
             <div class="section-title"><i class="ph ph-x-circle"></i> Exclusões Técnicas (${proposalExclusions.length})</div>
-            <ul style="margin-left:20px;font-size:13px;color:#475569;">
+            <ul style="margin-left:20px;font-size:13px;color: var(--color-text-secondary);">
                 ${proposalExclusions.map(ex => {
                     if (typeof ex === 'string') return `<li>${this._escapeHtml(ex)}</li>`;
                     return `<li>${this._escapeHtml(ex.texto || '')}</li>`;
@@ -386,8 +386,8 @@ const RelatorioProposta = {
             <div class="grid-2">
                 <div class="field"><div class="field-label">Condição de Pagamento</div><div class="field-value">${condicoes.pagamento_eventos && condicoes.pagamento_eventos.length > 0 ? `
                     <table style="width:100%;font-size:12px;border-collapse:collapse;margin-top:4px;">
-                        <thead><tr style="background:#f1f5f9;"><th style="padding:6px 8px;text-align:left;">Evento</th><th style="padding:6px 8px;text-align:left;width:80px;">%</th><th style="padding:6px 8px;text-align:left;">Descrição</th></tr></thead>
-                        <tbody>${condicoes.pagamento_eventos.map((ev, i) => `<tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:6px 8px;font-weight:600;">${i+1}° EVENTO DE PAGAMENTO</td><td style="padding:6px 8px;">${this._escapeHtml(ev.percentual||'')}</td><td style="padding:6px 8px;">${this._escapeHtml(ev.descricao||'')}</td></tr>`).join('')}</tbody>
+                        <thead><tr style="background: var(--color-bg-hover);"><th style="padding:6px 8px;text-align:left;">Evento</th><th style="padding:6px 8px;text-align:left;width:80px;">%</th><th style="padding:6px 8px;text-align:left;">Descrição</th></tr></thead>
+                        <tbody>${condicoes.pagamento_eventos.map((ev, i) => `<tr style="border-bottom: 1px solid var(--color-border);"><td style="padding:6px 8px;font-weight:600;">${i+1}° EVENTO DE PAGAMENTO</td><td style="padding:6px 8px;">${this._escapeHtml(ev.percentual||'')}</td><td style="padding:6px 8px;">${this._escapeHtml(ev.descricao||'')}</td></tr>`).join('')}</tbody>
                     </table>` : `${this._escapeHtml(condicoes.pgto_evento)} — ${this._escapeHtml(condicoes.pgto_parcela)} (${this._escapeHtml(condicoes.pgto_fat)})`}</div></div>
                 <div class="field"><div class="field-label">Classificação Fiscal (NCM)</div><div class="field-value">${this._escapeHtml(condicoes.faturamento_ncm)}</div></div>
                 <div class="field"><div class="field-label">Prazo de Entrega</div><div class="field-value">${this._escapeHtml(condicoes.prazo_entrega)}</div></div>
@@ -395,7 +395,7 @@ const RelatorioProposta = {
                 <div class="field"><div class="field-label">Despesas</div><div class="field-value">${this._escapeHtml(condicoes.despesas)}</div></div>
                 <div class="field"><div class="field-label">Transporte</div><div class="field-value">${this._escapeHtml(condicoes.transporte)}</div></div>
             </div>
-            ${condicoes.condicoes ? `<div style="margin-top:12px;"><div class="field-label">Observações</div><div style="margin-top:4px;font-size:13px;color:#475569;background:#f8fafc;padding:12px;border-radius:8px;">${this._escapeHtml(condicoes.condicoes)}</div></div>` : ''}
+            ${condicoes.condicoes ? `<div style="margin-top:12px;"><div class="field-label">Observações</div><div style="margin-top:4px;font-size:13px;color: var(--color-text-secondary);background: var(--color-bg-app);padding:12px;border-radius:8px;">${this._escapeHtml(condicoes.condicoes)}</div></div>` : ''}
         </div>` : ''}
 
         ${_s('assinaturas') ? `
@@ -407,13 +407,13 @@ const RelatorioProposta = {
                 ${signatarios.map(s => `
                     <div class="assinatura-card">
                         <div style="font-weight:800;color:#1e3a8a;font-size:15px;">${this._escapeHtml(s.nome)}</div>
-                        <div style="font-size:12px;color:#64748b;margin-top:2px;">${this._escapeHtml(s.cargo)}</div>
-                        <div style="font-size:11px;color:#94a3b8;margin-top:8px;">
+                        <div style="font-size:12px;color: var(--color-text-muted);margin-top:2px;">${this._escapeHtml(s.cargo)}</div>
+                        <div style="font-size:11px;color: var(--color-text-muted);margin-top:8px;">
                             ${s.tel ? `<div>Tel: ${this._escapeHtml(s.tel)}</div>` : ''}
                             ${s.cel ? `<div>Cel: ${this._escapeHtml(s.cel)}</div>` : ''}
                             ${s.email ? `<div>${this._escapeHtml(s.email)}</div>` : ''}
                         </div>
-                        <div style="margin-top:16px;padding-top:12px;border-top:1px dashed #e2e8f0;font-size:11px;color:#94a3b8;">____________________________</div>
+                        <div style="margin-top:16px;padding-top:12px;border-top: 1px dashed var(--color-border);font-size:11px;color: var(--color-text-muted);">____________________________</div>
                     </div>
                 `).join('')}
             </div>

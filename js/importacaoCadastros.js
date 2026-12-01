@@ -408,7 +408,7 @@ const ImportacaoCadastros = {
                     <h3 style="margin: 0; font-size: 18px; font-weight: 700;">Importar ${config.label}</h3>
                     <span style="background: #dbeafe; color: #1e40af; padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 600;">Etapa 1 de 4</span>
                 </div>
-                <p style="color: #64748b; font-size: 13px; margin-bottom: 16px;">Selecione um arquivo CSV ou Excel (.xlsx) preenchido conforme o modelo. Cada linha deve conter os dados de um ${config.labelSingular}.</p>
+                <p style="color: var(--color-text-muted); font-size: 13px; margin-bottom: 16px;">Selecione um arquivo CSV ou Excel (.xlsx) preenchido conforme o modelo. Cada linha deve conter os dados de um ${config.labelSingular}.</p>
 
                 <div style="display: flex; gap: 12px; margin-bottom: 20px;">
                     <button class="btn btn-secondary btn-sm" onclick="window.importacaoCadastros.downloadModelo('${entityType}')" style="display: flex; align-items: center; gap: 6px;">
@@ -416,10 +416,10 @@ const ImportacaoCadastros = {
                     </button>
                 </div>
 
-                <div id="import-dropzone" style="border: 2px dashed #cbd5e1; border-radius: 12px; padding: 40px; text-align: center; background: #f8fafc; cursor: pointer; transition: all 0.2s;">
-                    <i class="ph ph-file-csv" style="font-size: 48px; color: #94a3b8;"></i>
-                    <p style="font-size: 14px; color: #475569; margin: 12px 0 4px;"><strong>Clique para selecionar</strong> ou arraste o arquivo aqui</p>
-                    <p style="font-size: 11px; color: #94a3b8;">Formatos aceitos: .csv, .xlsx, .xls</p>
+                <div id="import-dropzone" style="border: 2px dashed var(--color-border-strong); border-radius: 12px; padding: 40px; text-align: center;background: var(--color-bg-app); cursor: pointer; transition: all 0.2s;">
+                    <i class="ph ph-file-csv" style="font-size: 48px;color: var(--color-text-muted);"></i>
+                    <p style="font-size: 14px;color: var(--color-text-secondary); margin: 12px 0 4px;"><strong>Clique para selecionar</strong> ou arraste o arquivo aqui</p>
+                    <p style="font-size: 11px;color: var(--color-text-muted);">Formatos aceitos: .csv, .xlsx, .xls</p>
                     <input type="file" id="import-file-input" accept=".csv,.xlsx,.xls" style="display: none;">
                 </div>
 
@@ -428,7 +428,7 @@ const ImportacaoCadastros = {
                         <i class="ph ph-check-circle" style="color: #16a34a; font-size: 20px;"></i>
                         <span id="import-file-name" style="font-weight: 600;"></span>
                     </div>
-                    <div style="margin-top: 4px; font-size: 12px; color: #475569;">
+                    <div style="margin-top: 4px; font-size: 12px;color: var(--color-text-secondary);">
                         <span id="import-file-rows"></span> linhas · <span id="import-file-cols"></span> colunas
                     </div>
                 </div>
@@ -538,31 +538,31 @@ const ImportacaoCadastros = {
                     <h3 style="margin: 0; font-size: 18px; font-weight: 700;">Mapear Colunas</h3>
                     <span style="background: #dbeafe; color: #1e40af; padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 600;">Etapa 2 de 4</span>
                 </div>
-                <p style="color: #64748b; font-size: 13px; margin-bottom: 16px;">Confira se as colunas foram detectadas corretamente. Campos obrigatórios marcados com <span style="color: #dc2626;">*</span>.</p>
+                <p style="color: var(--color-text-muted); font-size: 13px; margin-bottom: 16px;">Confira se as colunas foram detectadas corretamente. Campos obrigatórios marcados com <span style="color: #dc2626;">*</span>.</p>
 
                 <div style="background: ${requiredOk ? '#f0fdf4' : '#fef2f2'}; border: 1px solid ${requiredOk ? '#bbf7d0' : '#fecaca'}; border-radius: 8px; padding: 10px 14px; margin-bottom: 16px; font-size: 12px; display: flex; align-items: center; gap: 8px;">
                     <i class="ph ${requiredOk ? 'ph-check-circle' : 'ph-warning-circle'}" style="color: ${requiredOk ? '#16a34a' : '#dc2626'}; font-size: 16px;"></i>
                     <span>${requiredOk ? 'Todos os campos obrigatórios mapeados.' : 'Preencha o mapeamento de todos os campos obrigatórios (*) para continuar.'}</span>
                 </div>
 
-                <div style="max-height: 400px; overflow-y: auto; border: 1px solid #e2e8f0; border-radius: 8px;">
+                <div style="max-height: 400px; overflow-y: auto;border: 1px solid var(--color-border); border-radius: 8px;">
                     <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
                         <thead>
-                            <tr style="background: #f1f5f9;">
-                                <th style="padding: 10px 12px; text-align: left; border-bottom: 1px solid #e2e8f0;">Campo no Sistema</th>
-                                <th style="padding: 10px 12px; text-align: left; border-bottom: 1px solid #e2e8f0;">Coluna no Arquivo</th>
+                            <tr style="background: var(--color-bg-hover);">
+                                <th style="padding: 10px 12px; text-align: left;border-bottom: 1px solid var(--color-border);">Campo no Sistema</th>
+                                <th style="padding: 10px 12px; text-align: left;border-bottom: 1px solid var(--color-border);">Coluna no Arquivo</th>
                             </tr>
                         </thead>
                         <tbody>
                             ${campos.map(c => {
                                 const detected = mapping[c.key];
                                 return `
-                                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                                    <tr style="border-bottom: 1px solid var(--color-border);">
                                         <td style="padding: 10px 12px; font-weight: ${c.required ? '600' : '400'};">
                                             ${c.required ? '<span style="color: #dc2626;">*</span> ' : ''}${c.label}
                                         </td>
                                         <td style="padding: 10px 12px;">
-                                            <select data-map-key="${c.key}" style="width: 100%; padding: 6px 8px; border: 1px solid ${detected ? '#cbd5e1' : '#fecaca'}; border-radius: 4px; font-size: 12px; background: white;">
+                                            <select data-map-key="${c.key}" style="width: 100%; padding: 6px 8px;border: 1px solid ${detected ? 'var(--color-border-strong)' : '#fecaca'}; border-radius: 4px; font-size: 12px;background: var(--color-bg-panel);">
                                                 <option value="">— Ignorar —</option>
                                                 ${headers.map(h => `<option value="${h}" ${detected === h ? 'selected' : ''}>${h}</option>`).join('')}
                                             </select>
@@ -610,18 +610,18 @@ const ImportacaoCadastros = {
                         <div style="font-size: 24px; font-weight: 700; color: #d97706;">${dupCount}</div>
                         <div style="font-size: 11px; color: #92400e;">Duplicatas</div>
                     </div>
-                    <div style="flex: 1; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; text-align: center;">
-                        <div style="font-size: 24px; font-weight: 700; color: #475569;">${total}</div>
-                        <div style="font-size: 11px; color: #64748b;">Total</div>
+                    <div style="flex: 1;background: var(--color-bg-hover);border: 1px solid var(--color-border); border-radius: 8px; padding: 12px; text-align: center;">
+                        <div style="font-size: 24px; font-weight: 700;color: var(--color-text-secondary);">${total}</div>
+                        <div style="font-size: 11px;color: var(--color-text-muted);">Total</div>
                     </div>
                 </div>
 
-                <p style="color: #64748b; font-size: 12px; margin-bottom: 8px;">Mostrando as primeiras ${previewRows.length} de ${total} linha(s).</p>
+                <p style="color: var(--color-text-muted); font-size: 12px; margin-bottom: 8px;">Mostrando as primeiras ${previewRows.length} de ${total} linha(s).</p>
 
-                <div style="max-height: 350px; overflow: auto; border: 1px solid #e2e8f0; border-radius: 8px;">
+                <div style="max-height: 350px; overflow: auto;border: 1px solid var(--color-border); border-radius: 8px;">
                     <table style="width: 100%; border-collapse: collapse; font-size: 12px;">
                         <thead>
-                            <tr style="background: #f1f5f9; position: sticky; top: 0;">
+                            <tr style="background: var(--color-bg-hover); position: sticky; top: 0;">
                                 <th style="padding: 8px 10px; text-align: left; white-space: nowrap;">#</th>
                                 <th style="padding: 8px 10px; text-align: left; white-space: nowrap;">Status</th>
                                 ${mapeados.map(h => `<th style="padding: 8px 10px; text-align: left; white-space: nowrap;">${h}</th>`).join('')}
@@ -633,7 +633,7 @@ const ImportacaoCadastros = {
                                 const statusLabel = r.status === 'valid' ? 'OK' : (r.status === 'duplicate' ? 'Duplicata' : 'Erro');
                                 const bgColor = r.status === 'valid' ? '' : (r.status === 'duplicate' ? '#fffbeb' : '#fef2f2');
                                 return `
-                                    <tr style="border-bottom: 1px solid #f1f5f9; background: ${bgColor};">
+                                    <tr style="border-bottom: 1px solid var(--color-border); background: ${bgColor};">
                                         <td style="padding: 8px 10px;">${i + 1}</td>
                                         <td style="padding: 8px 10px;" title="${r.errors.join(', ')}">${statusIcon} ${statusLabel}</td>
                                         ${mapeados.map(h => `<td style="padding: 8px 10px; max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${_escapeCSV(previewRows[i]?.[h] || '')}</td>`).join('')}
@@ -657,13 +657,13 @@ const ImportacaoCadastros = {
                 <div style="margin: 40px 0;">
                     <i class="ph ph-spinner ph-spin" style="font-size: 48px; color: #16a34a;"></i>
                 </div>
-                <p style="color: #475569; font-size: 14px;">Importando dados, aguarde...</p>
+                <p style="color: var(--color-text-secondary); font-size: 14px;">Importando dados, aguarde...</p>
                 <div style="max-width: 400px; margin: 16px auto;">
-                    <div style="background: #e2e8f0; border-radius: 8px; height: 8px; overflow: hidden;">
+                    <div style="background: var(--color-border); border-radius: 8px; height: 8px; overflow: hidden;">
                         <div id="import-progress-bar" style="background: #16a34a; height: 100%; width: 0%; transition: width 0.3s;"></div>
                     </div>
                 </div>
-                <p id="import-progress-text" style="color: #94a3b8; font-size: 12px;">0 de ${resultados.filter(r => r.status === 'valid' || r.status === 'duplicate').length} registros</p>
+                <p id="import-progress-text" style="color: var(--color-text-muted); font-size: 12px;">0 de ${resultados.filter(r => r.status === 'valid' || r.status === 'duplicate').length} registros</p>
             </div>
         `;
     },
@@ -772,13 +772,13 @@ const ImportacaoCadastros = {
                         <div style="font-size: 28px; font-weight: 700; color: #dc2626;">${errorCount}</div>
                         <div style="font-size: 12px; color: #991b1b;">Com Erro</div>
                     </div>
-                    <div style="flex: 1; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; text-align: center;">
-                        <div style="font-size: 28px; font-weight: 700; color: #64748b;">${skipped + (dupCount - updated)}</div>
-                        <div style="font-size: 12px; color: #64748b;">Ignorados</div>
+                    <div style="flex: 1;background: var(--color-bg-hover);border: 1px solid var(--color-border); border-radius: 8px; padding: 16px; text-align: center;">
+                        <div style="font-size: 28px; font-weight: 700;color: var(--color-text-muted);">${skipped + (dupCount - updated)}</div>
+                        <div style="font-size: 12px;color: var(--color-text-muted);">Ignorados</div>
                     </div>
                 </div>
 
-                ${errorCount > 0 ? `<p style="color: #64748b; font-size: 13px;">Use o botão "Baixar Relatório de Erros" para ver os detalhes.</p>` : ''}
+                ${errorCount > 0 ? `<p style="color: var(--color-text-muted); font-size: 13px;">Use o botão "Baixar Relatório de Erros" para ver os detalhes.</p>` : ''}
             </div>
         `;
     }

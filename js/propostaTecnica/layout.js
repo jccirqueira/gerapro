@@ -72,7 +72,7 @@ export const layout = {
                         </div>
                     </div>
                     <div class="ls-empty">
-                        <i class="ph ph-frame-corners" style="font-size:48px;color:#94a3b8;opacity:0.3;margin-bottom:12px;"></i>
+                        <i class="ph ph-frame-corners" style="font-size:48px;color: var(--color-text-muted);opacity:0.3;margin-bottom:12px;"></i>
                         <div style="font-size:16px;font-weight:700;color:var(--color-text-muted);margin-bottom:16px;">Nenhum armário definido</div>
                         <button class="btn btn-primary" onclick="window.propostaTecnicaModule._gerarLayoutAutomatico()" style="font-size:13px;padding:8px 20px;">
                             <i class="ph ph-magic-wand"></i> Gerar layout automaticamente
@@ -647,7 +647,7 @@ export const layout = {
             const yCentro = l.yCentroTrilho ?? Math.round(((l.yInicio || 0) + (l.yFim || 0)) / 2);
             return `<tr draggable="true" data-linha-idx="${i}" style="cursor:grab;">
                 <td style="display:none;"><input type="hidden" class="lcfg_id" value="${l.id || ''}"></td>
-                <td style="text-align:center;color:#94a3b8;font-size:12px;cursor:grab;user-select:none;" title="Arrastar para reordenar">⠿</td>
+                <td style="text-align:center;color: var(--color-text-muted);font-size:12px;cursor:grab;user-select:none;" title="Arrastar para reordenar">⠿</td>
                 <td><input type="text" class="form-control lcfg_nome" value="${l.nome}" style="width:120px;font-size:12px;"></td>
                 <td><input type="number" class="form-control lcfg_yCentro" value="${yCentro}" style="width:70px;font-size:12px;"></td>
                 <td style="text-align:center;"><input type="checkbox" class="lcfg_trilho" ${l.temTrilho !== false ? 'checked' : ''} style="width:16px;height:16px;cursor:pointer;"></td>
@@ -669,13 +669,13 @@ export const layout = {
 
     _renderCanaletasList(canaletas, blockCabId) {
         if (canaletas.length === 0) {
-            return '<div style="font-size:11px;color:#94a3b8;padding:4px 0;">Nenhuma canaleta adicional.</div>';
+            return '<div style="font-size:11px;color: var(--color-text-muted);padding:4px 0;">Nenhuma canaleta adicional.</div>';
         }
         return canaletas.map(can => {
             const detalhe = can.tipo === 'quadro'
                 ? `${can.modelo}, ${can.larguraQuadro}x${can.alturaQuadro}mm`
                 : `${can.modelo}, ${can.orientacao === 'V' ? 'Vertical' : 'Horizontal'}, ${can.comprimento}mm`;
-            return `<div style="display:flex;justify-content:space-between;align-items:center;padding:4px 6px;background:#f8fafc;border-radius:4px;margin-bottom:2px;font-size:11px;">
+            return `<div style="display:flex;justify-content:space-between;align-items:center;padding:4px 6px;background: var(--color-bg-app);border-radius:4px;margin-bottom:2px;font-size:11px;">
                 <span>${can.tipo === 'quadro' ? '📐' : '📏'} ${detalhe}</span>
                 <div>
                     <button type="button" class="btn btn-xs btn-ghost" onclick="event.stopPropagation();window.propostaTecnicaModule._editarCanaleta('${can.id}','${blockCabId}')" style="color:#3b82f6;font-size:10px;">✏️</button>
@@ -800,7 +800,7 @@ export const layout = {
         let cabinetsHtml = '';
 
         if (!ass || Object.keys(ass).length === 0) {
-            cabinetsHtml = '<div style="font-size:11px;color:#94a3b8;padding:20px 0;text-align:center;">Nenhum armário definido. Use "+ Adicionar" ou "Auto" para criar.</div>';
+            cabinetsHtml = '<div style="font-size:11px;color: var(--color-text-muted);padding:20px 0;text-align:center;">Nenhum armário definido. Use "+ Adicionar" ou "Auto" para criar.</div>';
         } else {
             const dflt = this._getDefaultLayoutConfig();
             cabinetsHtml = Object.entries(ass).flatMap(([cabId, cab]) => {
@@ -834,25 +834,25 @@ export const layout = {
                 const ccwCab = cab.layoutConfig?.colunaCabosWidth || (isEletropoll ? 400 : 200);
                 const temExaustor = cab.layoutConfig?.exaustor !== false;
                 const gavetaWidthCab = isEletropoll ? (cab.width - 400) : 600;
-                return `<div class="cab-config-block" data-cab-id="${blockCabId}" style="border:1px solid #e2e8f0;border-radius:8px;margin-bottom:10px;overflow:hidden;">
-                    <div class="cab-config-header" style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:#f8fafc;cursor:pointer;user-select:none;"
+                return `<div class="cab-config-block" data-cab-id="${blockCabId}" style="border: 1px solid var(--color-border);border-radius:8px;margin-bottom:10px;overflow:hidden;">
+                    <div class="cab-config-header" style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background: var(--color-bg-app);cursor:pointer;user-select:none;"
                         onclick="const b=this.nextElementSibling;if(b){const d=b.style.display;b.style.display=d==='none'?'':'none';this.querySelector('.cab-arrow').textContent=b.style.display==='none'?'▶':'▼'}">
                         <div style="display:flex;align-items:center;gap:8px;flex:1;">
-                            <span class="cab-arrow" style="font-size:10px;color:#94a3b8;">▶</span>
+                            <span class="cab-arrow" style="font-size:10px;color: var(--color-text-muted);">▶</span>
                             <input type="text" value="${blockName}" data-cab-name="${blockCabId}"
-                                style="font-size:12px;padding:2px 6px;border:1px solid #cbd5e1;border-radius:4px;width:130px;font-weight:600;"
+                                style="font-size:12px;padding:2px 6px;border: 1px solid var(--color-border-strong);border-radius:4px;width:130px;font-weight:600;"
                                 onchange="window.propostaTecnicaModule._setNomeArmario('${blockCabId}',this.value)" onclick="event.stopPropagation();">
-                            <span style="color:#64748b;font-size:11px;">${label ? label + ' — ' : ''}${qtdMats} materiais${gavList.length > 0 ? ' — ' + gavList.length + ' gavetas' : ''}</span>
+                            <span style="color: var(--color-text-muted);font-size:11px;">${label ? label + ' — ' : ''}${qtdMats} materiais${gavList.length > 0 ? ' — ' + gavList.length + ' gavetas' : ''}</span>
                         </div>
                         <div style="display:flex;align-items:center;gap:6px;">
                             ${isKF ? (isEletropoll ? `
-                            <span style="font-size:11px;color:#64748b;font-weight:600;">${gavetaWidthCab}mm + 400mm</span>` : `
-                            <select style="font-size:11px;padding:2px 4px;border:1px solid #cbd5e1;border-radius:4px;font-weight:600;" onchange="window.propostaTecnicaModule._onChangeCcwArmario('${blockCabId}',this.value)" onclick="event.stopPropagation();">
+                            <span style="font-size:11px;color: var(--color-text-muted);font-weight:600;">${gavetaWidthCab}mm + 400mm</span>` : `
+                            <select style="font-size:11px;padding:2px 4px;border: 1px solid var(--color-border-strong);border-radius:4px;font-weight:600;" onchange="window.propostaTecnicaModule._onChangeCcwArmario('${blockCabId}',this.value)" onclick="event.stopPropagation();">
                                 <option value="200" ${ccwCab === 200 ? 'selected' : ''}>200mm</option>
                                 <option value="300" ${ccwCab === 300 ? 'selected' : ''}>300mm</option>
                                 <option value="400" ${ccwCab === 400 ? 'selected' : ''}>400mm</option>
                             </select>`) : `
-                            <select style="font-size:11px;padding:2px 4px;border:1px solid #cbd5e1;border-radius:4px;"
+                            <select style="font-size:11px;padding:2px 4px;border: 1px solid var(--color-border-strong);border-radius:4px;"
                                 onchange="window.propostaTecnicaModule._setLarguraArmario('${blockCabId}',this.value)" onclick="event.stopPropagation();">
                                 <option value="400" ${largura == 400 ? 'selected' : ''}>400mm</option>
                                 <option value="600" ${largura == 600 || largura === 'auto' ? 'selected' : ''}>600mm</option>
@@ -862,22 +862,22 @@ export const layout = {
                             <button class="btn btn-xs btn-ghost" onclick="event.stopPropagation();this.closest('.cab-config-block').remove()" style="color:#ef4444;font-size:11px;">✕</button>
                         </div>
                     </div>
-                    <div class="cab-config-body" style="display:none;padding:10px 12px;border-top:1px solid #e2e8f0;background:#fff;">
+                    <div class="cab-config-body" style="display:none;padding:10px 12px;border-top: 1px solid var(--color-border);background: var(--color-bg-panel);">
                         ${isKF ? `
-                        <div style="font-size:12px;color:#64748b;padding:8px 0;">
+                        <div style="font-size:12px;color: var(--color-text-muted);padding:8px 0;">
                             <strong>Gavetas (${gavList.length})</strong>
                             <div style="margin-top:4px;max-height:200px;overflow-y:auto;">
-                                ${gavList.map(tag => `<div style="padding:2px 4px;font-size:11px;border-bottom:1px solid #f1f5f9;">${tag}</div>`).join('')}
+                                ${gavList.map(tag => `<div style="padding:2px 4px;font-size:11px;border-bottom: 1px solid var(--color-border);">${tag}</div>`).join('')}
                             </div>
-                            <div style="margin-top:8px;font-size:11px;color:#94a3b8;">${isEletropoll ? 'Eletropoll' : 'KitFrame'} — ${gavetaWidthCab}mm (gavetas) + ${isEletropoll ? 400 : ccwCab}mm (coluna cabos) = ${largura}mm × 2300mm</div>
+                            <div style="margin-top:8px;font-size:11px;color: var(--color-text-muted);">${isEletropoll ? 'Eletropoll' : 'KitFrame'} — ${gavetaWidthCab}mm (gavetas) + ${isEletropoll ? 400 : ccwCab}mm (coluna cabos) = ${largura}mm × 2300mm</div>
                             ${isEletropoll ? `
                             <div style="margin-top:8px;display:flex;gap:12px;align-items:center;">
-                                <label style="font-size:11px;color:#64748b;font-weight:600;">
+                                <label style="font-size:11px;color: var(--color-text-muted);font-weight:600;">
                                     <input type="checkbox" ${temExaustor ? 'checked' : ''} onchange="window.propostaTecnicaModule._onChangeExaustorArmario('${blockCabId}',this.checked)" onclick="event.stopPropagation();">
                                     Exaustor
                                 </label>
-                                <label style="font-size:11px;color:#64748b;font-weight:600;">Profundidade:</label>
-                                <select style="font-size:11px;padding:2px 4px;border:1px solid #cbd5e1;border-radius:4px;"
+                                <label style="font-size:11px;color: var(--color-text-muted);font-weight:600;">Profundidade:</label>
+                                <select style="font-size:11px;padding:2px 4px;border: 1px solid var(--color-border-strong);border-radius:4px;"
                                     onchange="window.propostaTecnicaModule._onChangeProfundidadeArmario('${blockCabId}',this.value)" onclick="event.stopPropagation();">
                                     <option value="600" ${(cab.depth || 600) == 600 ? 'selected' : ''}>600mm</option>
                                     <option value="800" ${(cab.depth || 600) == 800 ? 'selected' : ''}>800mm</option>
@@ -887,8 +887,8 @@ export const layout = {
                                 </select>
                             </div>` : ''}
                             <div style="margin-top:8px;">
-                                <label style="font-size:11px;color:#64748b;font-weight:600;">Modo:</label>
-                                <select style="font-size:11px;padding:2px 4px;border:1px solid #cbd5e1;border-radius:4px;"
+                                <label style="font-size:11px;color: var(--color-text-muted);font-weight:600;">Modo:</label>
+                                <select style="font-size:11px;padding:2px 4px;border: 1px solid var(--color-border-strong);border-radius:4px;"
                                     onchange="window.propostaTecnicaModule._onChangeGavetaMode('${blockCabId}',this.value)">
                                     <option value="sequential" ${(cab.layoutConfig?.gavetaMode || 'sequential') === 'sequential' ? 'selected' : ''}>Automática (Sequencial)</option>
                                     <option value="otimizada" ${cab.layoutConfig?.gavetaMode === 'otimizada' ? 'selected' : ''}>Automática (Otimizada)</option>
@@ -946,12 +946,12 @@ export const layout = {
                             <div class="cab-canaletas-list" style="margin-top:4px;">${canaletasHtml}</div>
                         </div>
 
-                        <div style="margin-top:12px;border-top:1px solid #e2e8f0;padding-top:12px;">
+                        <div style="margin-top:12px;border-top: 1px solid var(--color-border);padding-top:12px;">
                             <div style="display:flex;justify-content:space-between;align-items:center;">
                                 <strong style="font-size:13px;">Linhas da Porta (Vista Externa)</strong>
                                 <button class="btn btn-sm btn-ghost" onclick="window.propostaTecnicaModule._adicionarLinhaPortaLayout('${blockCabId}')" style="font-size:11px;">+ Adicionar Faixa</button>
                             </div>
-                            <div style="font-size:10px;color:#94a3b8;margin-bottom:6px;">Largura útil da porta: ${cab.width || 800}mm - 10mm = ${(cab.width || 800) - 10}mm</div>
+                            <div style="font-size:10px;color: var(--color-text-muted);margin-bottom:6px;">Largura útil da porta: ${cab.width || 800}mm - 10mm = ${(cab.width || 800) - 10}mm</div>
                             <table class="table" style="width:100%;">
                                 <thead><tr><th style="font-size:10px;">Nome</th><th style="font-size:10px;">Y Centro</th><th style="width:24px;"></th></tr></thead>
                                 <tbody class="cab-door-linhas-tbody">
@@ -970,14 +970,14 @@ export const layout = {
         overlay.id = '_layout_config_overlay';
         overlay.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.4);z-index:9999;display:flex;justify-content:center;align-items:center;';
         overlay.innerHTML = `
-            <div style="background:white;border-radius:12px;padding:20px;max-width:900px;width:90%;max-height:92vh;overflow-y:auto;">
+            <div style="background: var(--color-bg-panel);border-radius:12px;padding:20px;max-width:900px;width:90%;max-height:92vh;overflow-y:auto;">
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
                     <h3 style="margin:0;">Configuração do Layout</h3>
                     <button class="btn btn-ghost" onclick="this.closest('#_layout_config_overlay').remove()"><i class="ph ph-x"></i></button>
                 </div>
                 <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;padding:8px 12px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;">
                     <label style="font-size:12px;font-weight:600;color:#0369a1;white-space:nowrap;">📋 Template:</label>
-                    <select id="layout-template-select" style="flex:1;font-size:12px;padding:4px 8px;border:1px solid #bae6fd;border-radius:4px;background:#fff;"
+                    <select id="layout-template-select" style="flex:1;font-size:12px;padding:4px 8px;border:1px solid #bae6fd;border-radius:4px;background: var(--color-bg-panel);"
                         onchange="if(this.value)window.propostaTecnicaModule._applyLayoutTemplate(this.value);this.value='';">
                         <option value="">Selecione um template...</option>
                         <optgroup label="Pré-definidos">
@@ -1006,7 +1006,7 @@ export const layout = {
                     const rules = eq.layoutConfig?.componentRules || [];
                     if (rules.length === 0) return '';
                     const materiais = window.store?.getState?.().materiais || [];
-                    return `<div style="margin-bottom:14px;padding:10px 12px;background:#fafafa;border:1px solid #e2e8f0;border-radius:8px;">
+                    return `<div style="margin-bottom:14px;padding:10px 12px;background: var(--color-bg-app);border: 1px solid var(--color-border);border-radius:8px;">
                         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
                             <strong style="font-size:12px;">Regras de Posicionamento (${rules.length})</strong>
                             <button class="btn btn-xs btn-ghost" onclick="window.propostaTecnicaModule._addComponentRule()" style="font-size:10px;">+ Adicionar Regra</button>
@@ -1015,10 +1015,10 @@ export const layout = {
                             ${rules.map((r, i) => {
                                 const matchLabel = r.match === 'category' ? `Categoria: ${r.value}` : r.match === 'materialId' ? `Material: ${(materiais.find(m=>m.id===r.value)?.descricao||r.value).slice(0,20)}` : `Padrão: ${r.value}`;
                                 const linhaLabel = (eq.layoutConfig?.linhas || this._getDefaultLayoutConfig().linhas)?.find(l=>l.id===r.linhaId)?.nome || r.linhaId || '?';
-                                return `<div style="display:flex;align-items:center;gap:6px;padding:3px 4px;font-size:11px;border-bottom:1px solid #f1f5f9;">
-                                    <span style="color:#64748b;min-width:130px;">${matchLabel}</span>
-                                    <span style="color:#94a3b8;">→</span>
-                                    <span style="color:#1e293b;font-weight:500;">${linhaLabel}</span>
+                                return `<div style="display:flex;align-items:center;gap:6px;padding:3px 4px;font-size:11px;border-bottom: 1px solid var(--color-border);">
+                                    <span style="color: var(--color-text-muted);min-width:130px;">${matchLabel}</span>
+                                    <span style="color: var(--color-text-muted);">→</span>
+                                    <span style="color: var(--color-text-main);font-weight:500;">${linhaLabel}</span>
                                     ${r.xOffset != null ? `<span style="color:#3b82f6;">X:${r.xOffset}</span>` : ''}
                                     ${r.zOffset != null ? `<span style="color:#8b5cf6;">Z:${r.zOffset}</span>` : ''}
                                     ${r.porta ? '<span style="color:#f59e0b;">Porta</span>' : ''}
@@ -1049,16 +1049,16 @@ export const layout = {
                     return `
                     <div style="border:2px dashed #ef4444;border-radius:8px;padding:12px;margin-top:12px;">
                         <strong style="color:#ef4444;font-size:13px;">⚠️ Cargas não alocadas (${unallocated.length})</strong>
-                        <div style="margin-top:6px;font-size:11px;color:#64748b;max-height:150px;overflow-y:auto;">
+                        <div style="margin-top:6px;font-size:11px;color: var(--color-text-muted);max-height:150px;overflow-y:auto;">
                             ${unallocated.map(l => `
-                            <div style="display:flex;align-items:center;gap:6px;padding:3px 0;border-bottom:1px solid #f1f5f9;">
+                            <div style="display:flex;align-items:center;gap:6px;padding:3px 0;border-bottom: 1px solid var(--color-border);">
                                 <span>• ${l.tag} - ${l.desc || l.tag} (${this._getDrawerHeight(l, eq.technical?.fabricante, eq.technical?.tipoGaveta || 'Fixo')}mm)</span>
                                 <button class="btn btn-xs btn-ghost" style="color:#059669;font-size:10px;margin-left:auto;" onclick="window.propostaTecnicaModule._adicionarArmario()">+ Novo Armário</button>
                             </div>`).join('')}
                         </div>
                     </div>`;
                 })()}
-                <div style="display:flex;justify-content:flex-end;gap:8px;border-top:1px solid #e2e8f0;padding-top:14px;margin-top:14px;">
+                <div style="display:flex;justify-content:flex-end;gap:8px;border-top: 1px solid var(--color-border);padding-top:14px;margin-top:14px;">
                     <button class="btn btn-cancel" onclick="this.closest('#_layout_config_overlay').remove()">Cancelar</button>
                     <button class="btn btn-primary" onclick="window.propostaTecnicaModule._saveLayoutConfig()">Aplicar</button>
                 </div>
@@ -3543,12 +3543,12 @@ export const layout = {
         const cfg = this._getCanaletaTarget(eq, cabId);
         const canaletas = cfg.canaletas || [];
         const html = canaletas.length === 0
-            ? '<div style="font-size:11px;color:#94a3b8;padding:4px 0;">Nenhuma canaleta adicional.</div>'
+            ? '<div style="font-size:11px;color: var(--color-text-muted);padding:4px 0;">Nenhuma canaleta adicional.</div>'
             : canaletas.map(can => {
                 const detalhe = can.tipo === 'quadro'
                     ? `${can.modelo}, ${can.larguraQuadro}x${can.alturaQuadro}mm`
                     : `${can.modelo}, ${can.orientacao === 'V' ? 'Vertical' : 'Horizontal'}, ${can.comprimento}mm`;
-                return `<div style="display:flex;justify-content:space-between;align-items:center;padding:4px 6px;background:#f8fafc;border-radius:4px;margin-bottom:2px;font-size:11px;">
+                return `<div style="display:flex;justify-content:space-between;align-items:center;padding:4px 6px;background: var(--color-bg-app);border-radius:4px;margin-bottom:2px;font-size:11px;">
                             <span>${can.tipo === 'quadro' ? '📐' : '📏'} ${detalhe}</span>
                             <div>
                                 <button type="button" class="btn btn-xs btn-ghost" onclick="event.stopPropagation();window.propostaTecnicaModule._editarCanaleta('${can.id}','${cabId}')" style="color:#3b82f6;font-size:10px;">✏️</button>
@@ -3582,14 +3582,14 @@ export const layout = {
         if (isEdit) dlg.dataset.editId = editCan.id;
         dlg.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.4);z-index:9999;display:flex;justify-content:center;align-items:center;';
         dlg.innerHTML = `
-            <div style="background:white;border-radius:12px;padding:24px;max-width:480px;width:90%;">
+            <div style="background: var(--color-bg-panel);border-radius:12px;padding:24px;max-width:480px;width:90%;">
                 <h3 style="margin:0 0 16px;">${title}</h3>
                 <div class="form-group"><label class="form-label">Modelo</label><select id="can_frame_model" class="form-control">${opts}</select></div>
                 <div style="display:flex;gap:12px;">
                     <div class="form-group" style="flex:1;"><label class="form-label">Largura (mm)</label><input type="number" id="can_frame_w" class="form-control" value="${wVal}" min="100"></div>
                     <div class="form-group" style="flex:1;"><label class="form-label">Altura (mm)</label><input type="number" id="can_frame_h" class="form-control" value="${hVal}" min="100"></div>
                 </div>
-                <div style="font-size:11px;color:#64748b;margin:4px 0 16px;">Posicionado nas bordas da área útil (Y=315-2155mm). Esta é a área útil para uso de canaleta. O ponto "0" superior para canaleta é x=50, y=315</div>
+                <div style="font-size:11px;color: var(--color-text-muted);margin:4px 0 16px;">Posicionado nas bordas da área útil (Y=315-2155mm). Esta é a área útil para uso de canaleta. O ponto "0" superior para canaleta é x=50, y=315</div>
                 <div style="display:flex;justify-content:flex-end;gap:8px;">
                     <button class="btn btn-cancel" onclick="this.closest('#_can_frame_dlg').remove()">Cancelar</button>
                     <button class="btn btn-primary" onclick="window.propostaTecnicaModule._confirmQuadroCanaleta()">${btnText}</button>
@@ -3678,7 +3678,7 @@ export const layout = {
         if (isEdit) dlg.dataset.editId = editCan.id;
         dlg.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.4);z-index:9999;display:flex;justify-content:center;align-items:center;';
         dlg.innerHTML = `
-            <div style="background:white;border-radius:12px;padding:24px;max-width:480px;width:90%;">
+            <div style="background: var(--color-bg-panel);border-radius:12px;padding:24px;max-width:480px;width:90%;">
                 <h3 style="margin:0 0 16px;">${title}</h3>
                 <div class="form-group"><label class="form-label">Modelo</label><select id="can_lin_model" class="form-control">${opts}</select></div>
                 <div style="display:flex;gap:12px;">
@@ -3689,7 +3689,7 @@ export const layout = {
                     <div class="form-group" style="flex:1;"><label class="form-label">Posição X (mm)</label><input type="number" id="can_lin_x" class="form-control" value="${xVal}" min="0"></div>
                     <div class="form-group" style="flex:1;"><label class="form-label">Posição Y (mm)</label><input type="number" id="can_lin_y" class="form-control" value="${yVal}" min="300"></div>
                 </div>
-                <div style="font-size:11px;color:#64748b;margin:4px 0 16px;">Posição relativa ao canto superior esquerdo do armário.</div>
+                <div style="font-size:11px;color: var(--color-text-muted);margin:4px 0 16px;">Posição relativa ao canto superior esquerdo do armário.</div>
                 <div style="display:flex;justify-content:flex-end;gap:8px;">
                     <button class="btn btn-cancel" onclick="this.closest('#_can_lin_dlg').remove()">Cancelar</button>
                     <button class="btn btn-primary" onclick="window.propostaTecnicaModule._confirmPecaRetaCanaleta()">${btnText}</button>
@@ -4312,12 +4312,12 @@ export const layout = {
         dlg.id = '_armario_add_dlg';
         dlg.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.4);z-index:9999;display:flex;justify-content:center;align-items:center;';
         dlg.innerHTML = `
-            <div style="background:white;border-radius:12px;padding:24px;max-width:400px;width:90%;">
+            <div style="background: var(--color-bg-panel);border-radius:12px;padding:24px;max-width:400px;width:90%;">
                 <h3 style="margin:0 0 16px;">Adicionar Armário</h3>
                 <div class="form-group"><label class="form-label">Nome do Armário</label><input type="text" id="arm_add_nome" class="form-control" value="${defaultNome}" style="font-size:13px;"></div>
                 ${isKitFrame ? `
                 <div class="form-group" style="margin-top:12px;"><label class="form-label">Altura</label>
-                    <div style="font-size:13px;padding:6px 0;color:#475569;font-weight:600;">2300 mm</div>
+                    <div style="font-size:13px;padding:6px 0;color: var(--color-text-secondary);font-weight:600;">2300 mm</div>
                 </div>
                 <div class="form-group" style="margin-top:12px;"><label class="form-label">Coluna de Cabos (mm)</label>
                     <select id="arm_add_ccw" class="form-control" style="font-size:13px;">
@@ -4886,20 +4886,20 @@ export const layout = {
         const validForms = ['Forma 1', 'Forma 2a', 'Forma 2b', 'Forma 3a', 'Forma 3b', 'Forma 4a', 'Forma 4b'];
         const seg = eq.technical?.segregacao;
         if (!seg || !validForms.includes(seg)) {
-            return `<div style="text-align:center;padding:60px 40px;color:#94a3b8;">
+            return `<div style="text-align:center;padding:60px 40px;color: var(--color-text-muted);">
                 <i class="ph ph-frame-corners" style="font-size:48px;opacity:0.2;margin-bottom:10px;"></i>
                 <br>
-                <div style="font-weight:700;font-size:16px;color:#64748b;">Layout não disponível</div>
+                <div style="font-weight:700;font-size:16px;color: var(--color-text-muted);">Layout não disponível</div>
                 <div style="font-size:13px;margin-top:6px;">Selecione uma Forma de Segregação na Ficha Técnica.</div>
             </div>`;
         }
 
         const fabricanteAE = eq.technical?.fabricante || 'Genérico';
         if (this._isForma34(seg) && !this._isForma34EstruturaModular(seg, fabricanteAE)) {
-            return `<div style="text-align:center;padding:60px 40px;color:#94a3b8;">
+            return `<div style="text-align:center;padding:60px 40px;color: var(--color-text-muted);">
                 <i class="ph ph-frame-corners" style="font-size:48px;opacity:0.2;margin-bottom:10px;"></i>
                 <br>
-                <div style="font-weight:700;font-size:16px;color:#64748b;">Layout não disponível para este fabricante</div>
+                <div style="font-weight:700;font-size:16px;color: var(--color-text-muted);">Layout não disponível para este fabricante</div>
                 <div style="font-size:13px;margin-top:6px;">Para Formas <strong>3a, 3b, 4a, 4b</strong>, selecione <strong>KitFrame</strong> ou <strong>Eletropoll</strong> como Fabricante na Ficha Técnica.</div>
             </div>`;
         }
@@ -4909,10 +4909,10 @@ export const layout = {
         const result = this._suggestAutomationLayout(eq);
 
         if (!result.hasLoads) {
-            return `<div style="text-align:center;padding:60px 40px;color:#94a3b8;">
+            return `<div style="text-align:center;padding:60px 40px;color: var(--color-text-muted);">
                 <i class="ph ph-list-bullets" style="font-size:48px;opacity:0.2;margin-bottom:10px;"></i>
                 <br>
-                <div style="font-weight:700;font-size:16px;color:#64748b;">Nenhum material da Lista de Materiais</div>
+                <div style="font-weight:700;font-size:16px;color: var(--color-text-muted);">Nenhum material da Lista de Materiais</div>
                 <div style="font-size:13px;margin-top:6px;">Configure a Lista de I/O e certifique-se de que os materiais possuem dimensões no catálogo.</div>
             </div>`;
         }
@@ -4923,15 +4923,15 @@ export const layout = {
             return `
             <div style="animation:fadeIn 0.3s ease;padding:20px;">
                 <div style="max-width:100%;">
-                    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;padding-bottom:15px;margin-bottom:20px;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom: 1px solid var(--color-border);padding-bottom:15px;margin-bottom:20px;">
                         <div>
                             <h4 style="margin:0;color:#1e3a8a;font-size:18px;">Layout Sugerido: ${eq.tag}</h4>
-                            <div style="font-size:12px;color:#64748b;margin-top:4px;">Distribuição física dos armários com base na Lista de Materiais</div>
+                            <div style="font-size:12px;color: var(--color-text-muted);margin-top:4px;">Distribuição física dos armários com base na Lista de Materiais</div>
                         </div>
                     </div>
-                    <div style="text-align:center;padding:40px 40px;background:white;border-radius:12px;border:2px dashed #cbd5e1;margin-bottom:20px;">
-                        <i class="ph ph-frame-corners" style="font-size:48px;color:#94a3b8;opacity:0.3;margin-bottom:12px;"></i>
-                        <div style="font-size:16px;font-weight:700;color:#64748b;margin-bottom:16px;">Nenhum armário definido</div>
+                    <div style="text-align:center;padding:40px 40px;background: var(--color-bg-panel);border-radius:12px;border: 2px dashed var(--color-border-strong);margin-bottom:20px;">
+                        <i class="ph ph-frame-corners" style="font-size:48px;color: var(--color-text-muted);opacity:0.3;margin-bottom:12px;"></i>
+                        <div style="font-size:16px;font-weight:700;color: var(--color-text-muted);margin-bottom:16px;">Nenhum armário definido</div>
                         <button class="btn btn-primary" onclick="window.propostaTecnicaModule._adicionarArmario()" style="font-size:13px;padding:8px 20px;">
                             + Criar Armário
                         </button>
@@ -4953,20 +4953,20 @@ export const layout = {
         };
         const summaryCards = `
             <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;">
-                <div style="background:white;border-radius:10px;border:1px solid #e2e8f0;padding:16px;text-align:center;">
-                    <div style="color:#64748b;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;">Armários</div>
+                <div style="background: var(--color-bg-panel);border-radius:10px;border: 1px solid var(--color-border);padding:16px;text-align:center;">
+                    <div style="color: var(--color-text-muted);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;">Armários</div>
                     <div style="font-size:28px;font-weight:800;color:#1e3a8a;margin-top:4px;">${cabinets.length}</div>
                 </div>
-                <div style="background:white;border-radius:10px;border:1px solid #e2e8f0;padding:16px;text-align:center;">
-                    <div style="color:#64748b;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;">Larguras Instaladas</div>
+                <div style="background: var(--color-bg-panel);border-radius:10px;border: 1px solid var(--color-border);padding:16px;text-align:center;">
+                    <div style="color: var(--color-text-muted);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;">Larguras Instaladas</div>
                     <div style="font-size:18px;font-weight:800;color:#16a34a;margin-top:4px;">${formatGrouped(cabinets, 'width', 'mm')}</div>
                 </div>
-                <div style="background:white;border-radius:10px;border:1px solid #e2e8f0;padding:16px;text-align:center;">
-                    <div style="color:#64748b;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;">Altura Instalada</div>
+                <div style="background: var(--color-bg-panel);border-radius:10px;border: 1px solid var(--color-border);padding:16px;text-align:center;">
+                    <div style="color: var(--color-text-muted);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;">Altura Instalada</div>
                     <div style="font-size:18px;font-weight:800;color:#1e3a8a;margin-top:4px;">${formatGrouped(cabinets, 'height', 'mm')}</div>
                 </div>
-                <div style="background:white;border-radius:10px;border:1px solid #e2e8f0;padding:16px;text-align:center;">
-                    <div style="color:#64748b;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;">Profundidade Instalada</div>
+                <div style="background: var(--color-bg-panel);border-radius:10px;border: 1px solid var(--color-border);padding:16px;text-align:center;">
+                    <div style="color: var(--color-text-muted);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;">Profundidade Instalada</div>
                     <div style="font-size:18px;font-weight:800;color:#1e3a8a;margin-top:4px;">${formatGrouped(cabinets, 'depth', 'mm')}</div>
                 </div>
             </div>
@@ -4994,7 +4994,7 @@ export const layout = {
         const externalViewHtml = hasExternalViewAE ? `
                         <div style="margin-top:24px;">
                             <h5 style="margin:0 0 8px;color:#7c3aed;font-size:14px;font-weight:700;">▸ VISTA FRONTAL EXTERNA</h5>
-                            <div style="background:white;border-radius:12px;overflow:auto;padding:16px;border:2px solid #7c3aed;">
+                            <div style="background: var(--color-bg-panel);border-radius:12px;overflow:auto;padding:16px;border:2px solid #7c3aed;">
                                 <img id="layout-canvas-external" src="${dataUrlExt}" style="display:block;margin:0 auto;" alt="Vista Frontal Externa">
                             </div>
                         </div>` : '';
@@ -5004,10 +5004,10 @@ export const layout = {
         return `
             <div style="animation:fadeIn 0.3s ease;padding:20px;">
                 <div style="max-width:100%;">
-                    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;padding-bottom:15px;margin-bottom:20px;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom: 1px solid var(--color-border);padding-bottom:15px;margin-bottom:20px;">
                         <div>
                             <h4 style="margin:0;color:#1e3a8a;font-size:18px;">Layout Sugerido: ${eq.tag}</h4>
-                            <div style="font-size:12px;color:#64748b;margin-top:4px;">Distribuição física dos armários com base nos materiais da Lista de Materiais</div>
+                            <div style="font-size:12px;color: var(--color-text-muted);margin-top:4px;">Distribuição física dos armários com base nos materiais da Lista de Materiais</div>
                         </div>
                         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
                             <button type="button" class="btn btn-sm btn-ghost" onclick="window.propostaTecnicaModule._showLayoutConfigPanel()" style="gap:4px;">
@@ -5022,56 +5022,56 @@ export const layout = {
                             <button type="button" class="btn btn-sm btn-secondary" onclick="window.propostaTecnicaModule._exportLayoutQET()" style="gap:4px;">
                                 <i class="ph ph-lightning"></i> Exportar QET
                             </button>
-                            <label style="display:flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:#64748b;cursor:pointer;user-select:none;margin-left:4px;">
+                            <label style="display:flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color: var(--color-text-muted);cursor:pointer;user-select:none;margin-left:4px;">
                                 <input type="checkbox" id="chk_side_view" onchange="window.propostaTecnicaModule._toggleSideView()" ${eq.layoutConfig?.showSideView ? 'checked' : ''}> Vista Lateral
                             </label>
                         </div>
                     </div>
                     ${summaryCards}
                     ${warnings}
-                    <div style="background:white;border-radius:12px;overflow:auto;padding:16px;">
+                    <div style="background: var(--color-bg-panel);border-radius:12px;overflow:auto;padding:16px;">
                         <img id="layout-canvas" src="${dataUrl}" style="display:block;margin:0 auto;" alt="Layout Sugerido">
-                        <div style="text-align:center;margin-top:12px;font-size:13px;font-weight:700;color:#64748b;letter-spacing:2px;">LAYOUT ORIENTATIVO</div>
+                        <div style="text-align:center;margin-top:12px;font-size:13px;font-weight:700;color: var(--color-text-muted);letter-spacing:2px;">LAYOUT ORIENTATIVO</div>
                     </div>
                     ${externalViewHtml}
                     <div id="side-view-container" style="display:${eq.layoutConfig?.showSideView ? 'block' : 'none'};margin-top:20px;">
                         <div style="display:flex;align-items:center;gap:12px;margin:0 0 8px;">
                             <h5 style="margin:0;color:#7c3aed;font-size:14px;font-weight:700;">▸ VISTA LATERAL (CORTE)</h5>
-                            <select id="sel_side_view_cabinet" onchange="window.propostaTecnicaModule._onChangeSideViewCabinet()" style="font-size:12px;padding:3px 6px;border:1px solid #cbd5e1;border-radius:4px;">
+                            <select id="sel_side_view_cabinet" onchange="window.propostaTecnicaModule._onChangeSideViewCabinet()" style="font-size:12px;padding:3px 6px;border: 1px solid var(--color-border-strong);border-radius:4px;">
                                 <option value="-1" ${(eq.layoutConfig?.sideViewCabinetIndex ?? -1) === -1 ? 'selected' : ''}>Todos (Combinado)</option>
                                 ${cabinets.map((c, i) => `<option value="${i}" ${eq.layoutConfig?.sideViewCabinetIndex === i ? 'selected' : ''}>${c.name}</option>`).join('')}
                             </select>
                         </div>
-                        <div style="background:white;border-radius:12px;overflow:auto;padding:16px;border:2px solid #7c3aed;">
+                        <div style="background: var(--color-bg-panel);border-radius:12px;overflow:auto;padding:16px;border:2px solid #7c3aed;">
                             <img id="layout-canvas-side" style="display:block;margin:0 auto;" alt="Vista Lateral">
                         </div>
                     </div>
                     <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;justify-content:center;">
                         ${baseCabs.map(bc => {
                             const cabH = bc.height || ((isForma2) ? 2300 : (parseInt(eq.technical?.alturaPainel) || 2200) + 100);
-                            return `<div style="display:flex;align-items:center;gap:6px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:6px 10px;font-size:12px;">
+                            return `<div style="display:flex;align-items:center;gap:6px;background: var(--color-bg-app);border: 1px solid var(--color-border);border-radius:8px;padding:6px 10px;font-size:12px;">
                                 <span style="font-weight:600;color:#1e3a8a;">${bc.name}</span>
-                                <span style="color:#94a3b8;">|</span>
-                                <span style="color:#64748b;">Largura:</span>
-                                <select style="font-size:11px;padding:2px 4px;border:1px solid #cbd5e1;border-radius:4px;"
+                                <span style="color: var(--color-text-muted);">|</span>
+                                <span style="color: var(--color-text-muted);">Largura:</span>
+                                <select style="font-size:11px;padding:2px 4px;border: 1px solid var(--color-border-strong);border-radius:4px;"
                                     onchange="window.propostaTecnicaModule._setLarguraArmario('${bc.id}',this.value)">
                                     <option value="400" ${bc.width === 400 ? 'selected' : ''}>400mm</option>
                                     <option value="600" ${bc.width === 600 ? 'selected' : ''}>600mm</option>
                                     <option value="800" ${bc.width === 800 ? 'selected' : ''}>800mm</option>
                                     <option value="1000" ${bc.width === 1000 ? 'selected' : ''}>1000mm</option>
                                 </select>
-                                ${!isForma2 ? `<span style="color:#94a3b8;">|</span>
-                                <span style="color:#64748b;">Altura:</span>
-                                <select style="font-size:11px;padding:2px 4px;border:1px solid #cbd5e1;border-radius:4px;"
+                                ${!isForma2 ? `<span style="color: var(--color-text-muted);">|</span>
+                                <span style="color: var(--color-text-muted);">Altura:</span>
+                                <select style="font-size:11px;padding:2px 4px;border: 1px solid var(--color-border-strong);border-radius:4px;"
                                     onchange="window.propostaTecnicaModule._setAlturaArmario('${bc.id}',this.value)">
                                     <option value="1600" ${cabH === 1600 ? 'selected' : ''}>1600mm</option>
                                     <option value="1800" ${cabH === 1800 ? 'selected' : ''}>1800mm</option>
                                     <option value="2000" ${cabH === 2000 ? 'selected' : ''}>2000mm</option>
                                     <option value="2300" ${cabH === 2300 ? 'selected' : ''}>2300mm</option>
                                 </select>` : ''}
-                                <span style="color:#94a3b8;">|</span>
-                                <span style="color:#64748b;">Profundidade:</span>
-                                <select style="font-size:11px;padding:2px 4px;border:1px solid #cbd5e1;border-radius:4px;"
+                                <span style="color: var(--color-text-muted);">|</span>
+                                <span style="color: var(--color-text-muted);">Profundidade:</span>
+                                <select style="font-size:11px;padding:2px 4px;border: 1px solid var(--color-border-strong);border-radius:4px;"
                                     onchange="window.propostaTecnicaModule._setProfundidadeArmario('${bc.id}',this.value)">
                                     <option value="400" ${(bc.depth || 600) === 400 ? 'selected' : ''}>400mm</option>
                                     <option value="600" ${(bc.depth || 600) === 600 ? 'selected' : ''}>600mm</option>
@@ -5088,13 +5088,13 @@ export const layout = {
                         const arvoreAuto = this._geraArvoreAutomacao(eq);
                         const totalMats = Object.values(arvoreAuto).reduce((s, tip) => s + Object.keys(tip.materiais).length, 0);
                         const bomHtml = this._renderBOMAlocacao(arvoreAuto, cabinets, montagem);
-                        return `<div style="margin-top:16px;background:white;border-radius:12px;border:1px solid #e2e8f0;overflow:hidden;">
-                            <div onclick="const e=document.getElementById('bom_body_automacao');const v=e.style.display;e.style.display=v==='none'?'':'none';this.querySelector('.bom-arrow').textContent=v==='none'?'▼':'▶'" style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;cursor:pointer;background:#f8fafc;border-bottom:1px solid #e2e8f0;user-select:none;">
+                        return `<div style="margin-top:16px;background: var(--color-bg-panel);border-radius:12px;border: 1px solid var(--color-border);overflow:hidden;">
+                            <div onclick="const e=document.getElementById('bom_body_automacao');const v=e.style.display;e.style.display=v==='none'?'':'none';this.querySelector('.bom-arrow').textContent=v==='none'?'▼':'▶'" style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;cursor:pointer;background: var(--color-bg-app);border-bottom: 1px solid var(--color-border);user-select:none;">
                                 <div style="display:flex;align-items:center;gap:8px;">
                                     <span class="bom-arrow" style="font-size:10px;">▶</span>
                                     <strong style="font-size:14px;">Lista de Materiais (${totalMats} itens)</strong>
                                 </div>
-                                <span style="font-size:11px;color:#64748b;">Aloque materiais aos armários expandindo cada carga</span>
+                                <span style="font-size:11px;color: var(--color-text-muted);">Aloque materiais aos armários expandindo cada carga</span>
                             </div>
                             <div id="bom_body_automacao" style="display:none;padding:16px;">
                                 ${bomHtml}

@@ -56,9 +56,9 @@ const MaoDeObraModule = {
         }
 
         return `
-            <table class="w-full text-left" style="border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+            <table class="w-full text-left" style="border-collapse: collapse;background: var(--color-bg-panel); border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
                 <thead>
-                    <tr style="background: #f1f5f9; border-bottom: 2px solid var(--color-border);">
+                    <tr style="background: var(--color-bg-hover); border-bottom: 2px solid var(--color-border);">
                         <th style="padding: 10px 12px; font-size: 11px; text-transform: uppercase;">Equipamento</th>
                         <th style="padding: 10px 12px; font-size: 11px; text-transform: uppercase;">Tag</th>
                         <th style="padding: 10px 12px; font-size: 11px; text-transform: uppercase;">Itens</th>
@@ -68,7 +68,7 @@ const MaoDeObraModule = {
                 <tbody>
                     ${filtered.map(eq => {
                         const total = (eq.labor?.items || []).reduce((s, i) => s + (i.hours || i.quantidade || 0), 0);
-                        return `<tr style="border-bottom: 1px solid #f1f5f9;">
+                        return `<tr style="border-bottom: 1px solid var(--color-border);">
                             <td style="padding: 8px 12px; font-weight: 500;">${eq.tag || eq.equipamento || '—'}</td>
                             <td style="padding: 8px 12px; color: var(--color-muted);">${eq.tag || eq.id_equipamento || '—'}</td>
                             <td style="padding: 8px 12px;">${(eq.labor?.items || []).length}</td>
@@ -81,11 +81,11 @@ const MaoDeObraModule = {
                 <h4 style="margin: 0 0 10px 0;">Detalhamento por Composição</h4>
                 ${filtered.map(eq => {
                     const comp = eq._composicaoDetalhada || [];
-                    return `<div style="margin-bottom: 16px; padding: 12px; background: #f8fafc; border-radius: 6px; border: 1px solid var(--color-border);">
+                    return `<div style="margin-bottom: 16px; padding: 12px;background: var(--color-bg-app); border-radius: 6px; border: 1px solid var(--color-border);">
                         <div style="font-weight: 600; margin-bottom: 6px;">${eq.tag || eq.equipamento || 'Equipamento'}</div>
                         ${comp.length > 0 ? `
                             <table style="width: 100%; font-size: 12px; border-collapse: collapse;">
-                                <thead><tr style="background: #f1f5f9;"><th style="padding: 4px 8px; text-align: left;">Composição</th><th style="padding: 4px 8px; text-align: left;">Qtd</th><th style="padding: 4px 8px; text-align: left;">Unidade</th></tr></thead>
+                                <thead><tr style="background: var(--color-bg-hover);"><th style="padding: 4px 8px; text-align: left;">Composição</th><th style="padding: 4px 8px; text-align: left;">Qtd</th><th style="padding: 4px 8px; text-align: left;">Unidade</th></tr></thead>
                                 <tbody>${comp.map(c => `<tr><td style="padding: 3px 8px;">${c.composicao_atividade || c.composicao_codigo || '—'}</td><td style="padding: 3px 8px;">${(c.quantidadeCalculada ?? c.quantidade ?? 0).toFixed(2)}</td><td style="padding: 3px 8px;">${c.unidade || 'h'}</td></tr>`).join('')}</tbody>
                             </table>
                         ` : `
@@ -107,7 +107,7 @@ const MaoDeObraModule = {
             const fmt = (v) => (window.app?.formatCurrency || ((x) => `R$ ${x.toFixed(2)}`))(v);
 
             container.innerHTML = `
-                <div style="height: calc(100vh - 120px); display: flex; flex-direction: column; background: rgb(250, 250, 250); margin: calc(-1 * var(--spacing-md)); position: relative;">
+                <div style="height: calc(100vh - 120px); display: flex; flex-direction: column;background: var(--color-bg-app); margin: calc(-1 * var(--spacing-md)); position: relative;">
                     <div class="module-header-sticky">
                         <div>
                             <h2>
@@ -123,17 +123,17 @@ const MaoDeObraModule = {
                         </div>
                     </div>
 
-                    <div style="background: #f8fafc; padding: 16px 24px; border-top: 2px solid var(--color-border);">
+                    <div style="background: var(--color-bg-app); padding: 16px 24px; border-top: 2px solid var(--color-border);">
                         <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px;">
-                            <div class="stat-card" style="background: white; padding: 12px; border-radius: 6px; border: 1px solid var(--color-border);">
+                            <div class="stat-card" style="background: var(--color-bg-panel); padding: 12px; border-radius: 6px; border: 1px solid var(--color-border);">
                                 <div class="text-xs text-muted uppercase font-bold">Total Engenharia</div>
                                 <div class="text-lg font-bold text-main">${fmt(totais.engenharia)}</div>
                             </div>
-                            <div class="stat-card" style="background: white; padding: 12px; border-radius: 6px; border: 1px solid var(--color-border);">
+                            <div class="stat-card" style="background: var(--color-bg-panel); padding: 12px; border-radius: 6px; border: 1px solid var(--color-border);">
                                 <div class="text-xs text-muted uppercase font-bold">Total Montagem</div>
                                 <div class="text-lg font-bold text-main">${fmt(totais.montagem)}</div>
                             </div>
-                            <div class="stat-card" style="background: #0369a1; padding: 12px; border-radius: 6px; color: white;">
+                            <div class="stat-card" style="background: #0369a1; padding: 12px; border-radius: 6px;color: var(--color-text-inverse);">
                                 <div class="text-xs uppercase font-bold" style="opacity: 0.8;">Total Geral Mão de Obra</div>
                                 <div class="text-xl font-bold">${fmt(totais.geral)}</div>
                             </div>

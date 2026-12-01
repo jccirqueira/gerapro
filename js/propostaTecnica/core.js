@@ -735,7 +735,7 @@ export const core = {
 
                 <div class="modal" style="width: 400px; padding: 25px; border-radius: 16px;">
 
-                    <h3 style="margin-top: 0; color: #1e3a8a; border-bottom: 1px solid #e2e8f0; padding-bottom: 15px; margin-bottom: 20px;">Novo Equipamento</h3>
+                    <h3 style="margin-top: 0; color: #1e3a8a;border-bottom: 1px solid var(--color-border); padding-bottom: 15px; margin-bottom: 20px;">Novo Equipamento</h3>
 
                     <div class="form-group">
 
@@ -823,7 +823,7 @@ export const core = {
         const html = `
             <div id="modal-add-seu" class="modal-overlay" style="z-index: 9999;">
                 <div class="modal" style="width: 520px; padding: 25px; border-radius: 16px;">
-                    <h3 style="margin-top: 0; color: #1e3a8a; border-bottom: 1px solid #e2e8f0; padding-bottom: 15px; margin-bottom: 20px;">
+                    <h3 style="margin-top: 0; color: #1e3a8a;border-bottom: 1px solid var(--color-border); padding-bottom: 15px; margin-bottom: 20px;">
                         <i class="ph ph-lightning-slash"></i> Nova Subestação Unitária (SEU)
                     </h3>
 
@@ -847,23 +847,23 @@ export const core = {
                         <div id="seu-tensao-outro-wrap" style="display:none; margin-top:8px;">
                             <input type="text" id="seu-tensao-outro" class="form-control" placeholder="Especifique a tensão...">
                         </div>
-                        <div id="seu-tensao-msg" style="font-size: 12px; margin-top: 4px; color: #94a3b8;"></div>
+                        <div id="seu-tensao-msg" style="font-size: 12px; margin-top: 4px;color: var(--color-text-muted);"></div>
                     </div>
 
-                    <div style="margin-top: 20px; padding-top: 15px; border-top: 1px solid #e2e8f0;">
+                    <div style="margin-top: 20px; padding-top: 15px;border-top: 1px solid var(--color-border);">
                         <label class="form-label" style="font-weight: 700; color: #1e3a8a;">Equipamentos desta SEU</label>
-                        <div style="font-size: 12px; color: #64748b; margin-bottom: 10px;">
+                        <div style="font-size: 12px;color: var(--color-text-muted); margin-bottom: 10px;">
                             Selecione os equipamentos que compõem esta subestação.
                             ${available.length === 0 ? '<div style="color:#dc2626;margin-top:4px;">Nenhum equipamento disponível. Crie equipamentos primeiro.</div>' : ''}
                         </div>
-                        <div id="seu-comp-list" style="max-height: 260px; overflow-y: auto; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px;">
-                            ${available.length === 0 ? '<div style="padding: 20px; text-align: center; color: #94a3b8;">Nenhum equipamento disponível para adicionar à SEU.</div>' : available.map(e => `
+                        <div id="seu-comp-list" style="max-height: 260px; overflow-y: auto;border: 1px solid var(--color-border); border-radius: 8px; padding: 8px;">
+                            ${available.length === 0 ? '<div style="padding: 20px; text-align: center;color: var(--color-text-muted);">Nenhum equipamento disponível para adicionar à SEU.</div>' : available.map(e => `
                                 <label style="display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 6px; cursor: pointer; transition: background 0.15s;"
                                        onmouseenter="this.style.background='#f8fafc'" onmouseleave="this.style.background='transparent'">
                                     <input type="checkbox" name="seu-comp-cb" value="${e.id}" onchange="app.propostaTecnica.updateSeuCompMsg()" style="width: 16px; height: 16px; accent-color: #92400e; flex-shrink: 0;">
                                     <div style="flex: 1; display: flex; align-items: center; gap: 8px;">
                                         <span style="font-size: 13px; font-weight: 600;">${e.tag}</span>
-                                        <span style="background:#f1f5f9;color:#64748b;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700;">${e.type}</span>
+                                        <span style="background: var(--color-bg-hover);color: var(--color-text-muted);padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700;">${e.type}</span>
                                     </div>
                                 </label>
                             `).join('')}
@@ -945,7 +945,7 @@ export const core = {
         const html = `
             <div id="modal-add-seu-comp" class="modal-overlay" style="z-index: 9999;">
                 <div class="modal" style="width: 420px; padding: 25px; border-radius: 16px;">
-                    <h3 style="margin-top:0;color:#1e3a8a;border-bottom:1px solid #e2e8f0;padding-bottom:15px;margin-bottom:20px;">
+                    <h3 style="margin-top:0;color:#1e3a8a;border-bottom: 1px solid var(--color-border);padding-bottom:15px;margin-bottom:20px;">
                         Adicionar Componente — ${seu.tag}
                     </h3>
                     <div style="max-height:300px;overflow-y:auto;">
@@ -954,7 +954,7 @@ export const core = {
                                    onmouseenter="this.style.background='#f8fafc'" onmouseleave="this.style.background='transparent'">
                                 <input type="checkbox" name="seu-add-comp-cb" value="${e.id}" style="width:16px;height:16px;accent-color:#92400e;">
                                 <span style="flex:1;font-size:13px;font-weight:600;">${e.tag}</span>
-                                <span style="background:#f1f5f9;color:#64748b;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700;">${e.type}</span>
+                                <span style="background: var(--color-bg-hover);color: var(--color-text-muted);padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700;">${e.type}</span>
                             </label>
                         `).join('')}
                     </div>
@@ -1313,7 +1313,7 @@ export const core = {
                         </option>
                     `).join('')}
                 </select>
-                <div style="font-size: 11px; color: #64748b; margin-top: 4px;">
+                <div style="font-size: 11px;color: var(--color-text-muted); margin-top: 4px;">
                     ${selecionado && painelSelecionado
                         ? 'Pré-carregado: ' + painelSelecionado.tipo + ' — ' + painelSelecionado.largura + 'x' + painelSelecionado.profundidade + 'mm, IP ' + (painelSelecionado.ip || '-')
                         : 'Selecione para pré-carregar dimensões, IP, cor e BOM da chaparia automaticamente.'}
@@ -1546,18 +1546,18 @@ export const core = {
         const total = itens.reduce((s, i) => s + (i.custo || 0) * i.qtd, 0);
         modal.innerHTML = `
             <div class="modal" style="width:700px;max-width:90vw;">
-                <div class="modal-header" style="background:var(--color-accent);color:white;">
+                <div class="modal-header" style="background:var(--color-accent);color: var(--color-text-inverse);">
                     <h3><i class="ph ph-package"></i> Materiais da Chaparia — ${eq.tag}</h3>
-                    <button class="btn btn-ghost" style="color:white" onclick="this.closest('.modal-overlay').remove()"><i class="ph ph-x"></i></button>
+                    <button class="btn btn-ghost" style="color: var(--color-text-inverse)" onclick="this.closest('.modal-overlay').remove()"><i class="ph ph-x"></i></button>
                 </div>
                 <div class="modal-body">
-                    <div style="font-size:13px;color:#64748b;margin-bottom:16px;">
+                    <div style="font-size:13px;color: var(--color-text-muted);margin-bottom:16px;">
                         Os seguintes materiais serão adicionados à Lista de Materiais do equipamento:
                     </div>
-                    <div style="max-height:360px;overflow-y:auto;border:1px solid #e2e8f0;border-radius:8px;">
+                    <div style="max-height:360px;overflow-y:auto;border: 1px solid var(--color-border);border-radius:8px;">
                         <table class="w-full" style="font-size:12px;">
                             <thead>
-                                <tr style="background:#f8fafc;">
+                                <tr style="background: var(--color-bg-app);">
                                     <th style="padding:8px 10px;text-align:left;font-weight:700;">Descrição</th>
                                     <th style="padding:8px 10px;text-align:center;width:60px;">Qtd</th>
                                     <th style="padding:8px 10px;text-align:right;width:90px;">Custo Unit.</th>
@@ -1566,7 +1566,7 @@ export const core = {
                             </thead>
                             <tbody>
                                 ${itens.map(i => `
-                                    <tr style="border-top:1px solid #f1f5f9;">
+                                    <tr style="border-top: 1px solid var(--color-border);">
                                         <td style="padding:8px 10px;">${i.descricao}</td>
                                         <td style="padding:8px 10px;text-align:center;">${i.qtd}</td>
                                         <td style="padding:8px 10px;text-align:right;">${app.formatCurrency(i.custo || 0)}</td>
@@ -1575,7 +1575,7 @@ export const core = {
                                 `).join('')}
                             </tbody>
                             <tfoot>
-                                <tr style="background:#f8fafc;border-top:2px solid #e2e8f0;">
+                                <tr style="background: var(--color-bg-app);border-top: 2px solid var(--color-border);">
                                     <td colspan="3" style="padding:10px;text-align:right;font-weight:700;text-transform:uppercase;">Total</td>
                                     <td style="padding:10px;text-align:right;font-weight:800;color:#1e3a8a;font-size:15px;">${app.formatCurrency(total)}</td>
                                 </tr>
@@ -1584,7 +1584,7 @@ export const core = {
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <span style="font-size:11px;color:#64748b;flex:1;">
+                    <span style="font-size:11px;color: var(--color-text-muted);flex:1;">
                         ${ehSubstituicao
                             ? `<i class="ph ph-info"></i> Substituirá ${chapariaAnterior.length} item(ns) de chaparia existente — custo: ${app.formatCurrency(custoAnterior)} → ${app.formatCurrency(total)} (diferença ${app.formatCurrency(total - custoAnterior)}).`
                             : `<i class="ph ph-info"></i> Primeira inserção de chaparia — o custo do equipamento aumentará em ${app.formatCurrency(total)}.`}
@@ -1895,7 +1895,7 @@ export const core = {
 
         const html = `
 
-            <div class="hierarchical-pt-view" style="height: calc(100vh - 120px); display: flex; flex-direction: column; background: rgb(250, 250, 250); margin: calc(-1 * var(--spacing-md)); position: relative;">
+            <div class="hierarchical-pt-view" style="height: calc(100vh - 120px); display: flex; flex-direction: column;background: var(--color-bg-app); margin: calc(-1 * var(--spacing-md)); position: relative;">
 
                 <!-- Header -->
 
@@ -1928,27 +1928,27 @@ export const core = {
 
                 <!-- Main Navigation Tabs -->
 
-                <div style="border-bottom:1px solid #e2e8f0;background:white;display:flex;overflow-x:auto;flex-shrink:0;padding:0 20px;">
+                <div style="border-bottom: 1px solid var(--color-border);background: var(--color-bg-panel);display:flex;overflow-x:auto;flex-shrink:0;padding:0 20px;">
 
-                    <button type="button" class="tab-btn ${activeTab === 'geral' ? 'active' : ''}" onclick="window.propostaTecnicaModule.switchTab('geral')" style="padding:14px 20px;border:none;background:transparent;font-weight:${activeTab === 'geral' ? '700' : '600'};font-size:13px;cursor:pointer;white-space:nowrap;color:${activeTab === 'geral' ? 'var(--color-accent)' : '#64748b'};border-bottom:3px solid ${activeTab === 'geral' ? 'var(--color-accent)' : 'transparent'};transition:all 0.2s;"><i class="ph ph-identification-card"></i> Dados Gerais</button>
+                    <button type="button" class="tab-btn ${activeTab === 'geral' ? 'active' : ''}" onclick="window.propostaTecnicaModule.switchTab('geral')" style="padding:14px 20px;border:none;background:transparent;font-weight:${activeTab === 'geral' ? '700' : '600'};font-size:13px;cursor:pointer;white-space:nowrap;color: ${activeTab === 'geral' ? 'var(--color-accent)' : 'var(--color-text-muted)'};border-bottom:3px solid ${activeTab === 'geral' ? 'var(--color-accent)' : 'transparent'};transition:all 0.2s;"><i class="ph ph-identification-card"></i> Dados Gerais</button>
 
-                    <button type="button" class="tab-btn ${activeTab === 'equipments' ? 'active' : ''}" onclick="window.propostaTecnicaModule.switchTab('equipments')" style="padding:14px 20px;border:none;background:transparent;font-weight:${activeTab === 'equipments' ? '700' : '600'};font-size:13px;cursor:pointer;white-space:nowrap;color:${activeTab === 'equipments' ? 'var(--color-accent)' : '#64748b'};border-bottom:3px solid ${activeTab === 'equipments' ? 'var(--color-accent)' : 'transparent'};transition:all 0.2s;"><i class="ph ph-cpu"></i> Equipamentos</button>
+                    <button type="button" class="tab-btn ${activeTab === 'equipments' ? 'active' : ''}" onclick="window.propostaTecnicaModule.switchTab('equipments')" style="padding:14px 20px;border:none;background:transparent;font-weight:${activeTab === 'equipments' ? '700' : '600'};font-size:13px;cursor:pointer;white-space:nowrap;color: ${activeTab === 'equipments' ? 'var(--color-accent)' : 'var(--color-text-muted)'};border-bottom:3px solid ${activeTab === 'equipments' ? 'var(--color-accent)' : 'transparent'};transition:all 0.2s;"><i class="ph ph-cpu"></i> Equipamentos</button>
 
-                    <button type="button" class="tab-btn ${activeTab === 'infraestrutura' ? 'active' : ''}" onclick="window.propostaTecnicaModule.switchTab('infraestrutura')" style="padding:14px 20px;border:none;background:transparent;font-weight:${activeTab === 'infraestrutura' ? '700' : '600'};font-size:13px;cursor:pointer;white-space:nowrap;color:${activeTab === 'infraestrutura' ? 'var(--color-accent)' : '#64748b'};border-bottom:3px solid ${activeTab === 'infraestrutura' ? 'var(--color-accent)' : 'transparent'};transition:all 0.2s;"><i class="ph ph-toolbox"></i> Infraestrutura</button>
+                    <button type="button" class="tab-btn ${activeTab === 'infraestrutura' ? 'active' : ''}" onclick="window.propostaTecnicaModule.switchTab('infraestrutura')" style="padding:14px 20px;border:none;background:transparent;font-weight:${activeTab === 'infraestrutura' ? '700' : '600'};font-size:13px;cursor:pointer;white-space:nowrap;color: ${activeTab === 'infraestrutura' ? 'var(--color-accent)' : 'var(--color-text-muted)'};border-bottom:3px solid ${activeTab === 'infraestrutura' ? 'var(--color-accent)' : 'transparent'};transition:all 0.2s;"><i class="ph ph-toolbox"></i> Infraestrutura</button>
 
-                    <button type="button" class="tab-btn ${activeTab === 'escopo' ? 'active' : ''}" onclick="window.propostaTecnicaModule.switchTab('escopo')" style="padding:14px 20px;border:none;background:transparent;font-weight:${activeTab === 'escopo' ? '700' : '600'};font-size:13px;cursor:pointer;white-space:nowrap;color:${activeTab === 'escopo' ? 'var(--color-accent)' : '#64748b'};border-bottom:3px solid ${activeTab === 'escopo' ? 'var(--color-accent)' : 'transparent'};transition:all 0.2s;"><i class="ph ph-list-checks"></i> Escopo</button>
+                    <button type="button" class="tab-btn ${activeTab === 'escopo' ? 'active' : ''}" onclick="window.propostaTecnicaModule.switchTab('escopo')" style="padding:14px 20px;border:none;background:transparent;font-weight:${activeTab === 'escopo' ? '700' : '600'};font-size:13px;cursor:pointer;white-space:nowrap;color: ${activeTab === 'escopo' ? 'var(--color-accent)' : 'var(--color-text-muted)'};border-bottom:3px solid ${activeTab === 'escopo' ? 'var(--color-accent)' : 'transparent'};transition:all 0.2s;"><i class="ph ph-list-checks"></i> Escopo</button>
 
                     ${isAUTPRO ? `
-                    <button type="button" class="tab-btn ${activeTab === 'escopoAUTPRO' ? 'active' : ''}" onclick="window.propostaTecnicaModule.switchTab('escopoAUTPRO')" style="padding:14px 20px;border:none;background:transparent;font-weight:${activeTab === 'escopoAUTPRO' ? '700' : '600'};font-size:13px;cursor:pointer;white-space:nowrap;color:${activeTab === 'escopoAUTPRO' ? 'var(--color-accent)' : '#64748b'};border-bottom:3px solid ${activeTab === 'escopoAUTPRO' ? 'var(--color-accent)' : 'transparent'};transition:all 0.2s;"><i class="ph ph-clipboard-text"></i> Escopo AUTPRO</button>
+                    <button type="button" class="tab-btn ${activeTab === 'escopoAUTPRO' ? 'active' : ''}" onclick="window.propostaTecnicaModule.switchTab('escopoAUTPRO')" style="padding:14px 20px;border:none;background:transparent;font-weight:${activeTab === 'escopoAUTPRO' ? '700' : '600'};font-size:13px;cursor:pointer;white-space:nowrap;color: ${activeTab === 'escopoAUTPRO' ? 'var(--color-accent)' : 'var(--color-text-muted)'};border-bottom:3px solid ${activeTab === 'escopoAUTPRO' ? 'var(--color-accent)' : 'transparent'};transition:all 0.2s;"><i class="ph ph-clipboard-text"></i> Escopo AUTPRO</button>
                     ` : ''}
 
-                    <button type="button" class="tab-btn ${activeTab === 'vendor' ? 'active' : ''}" onclick="window.propostaTecnicaModule.switchTab('vendor')" style="padding:14px 20px;border:none;background:transparent;font-weight:${activeTab === 'vendor' ? '700' : '600'};font-size:13px;cursor:pointer;white-space:nowrap;color:${activeTab === 'vendor' ? 'var(--color-accent)' : '#64748b'};border-bottom:3px solid ${activeTab === 'vendor' ? 'var(--color-accent)' : 'transparent'};transition:all 0.2s;"><i class="ph ph-buildings"></i> Vendor List</button>
+                    <button type="button" class="tab-btn ${activeTab === 'vendor' ? 'active' : ''}" onclick="window.propostaTecnicaModule.switchTab('vendor')" style="padding:14px 20px;border:none;background:transparent;font-weight:${activeTab === 'vendor' ? '700' : '600'};font-size:13px;cursor:pointer;white-space:nowrap;color: ${activeTab === 'vendor' ? 'var(--color-accent)' : 'var(--color-text-muted)'};border-bottom:3px solid ${activeTab === 'vendor' ? 'var(--color-accent)' : 'transparent'};transition:all 0.2s;"><i class="ph ph-buildings"></i> Vendor List</button>
 
-                    <button type="button" class="tab-btn ${activeTab === 'exclusions' ? 'active' : ''}" onclick="window.propostaTecnicaModule.switchTab('exclusions')" style="padding:14px 20px;border:none;background:transparent;font-weight:${activeTab === 'exclusions' ? '700' : '600'};font-size:13px;cursor:pointer;white-space:nowrap;color:${activeTab === 'exclusions' ? 'var(--color-accent)' : '#64748b'};border-bottom:3px solid ${activeTab === 'exclusions' ? 'var(--color-accent)' : 'transparent'};transition:all 0.2s;"><i class="ph ph-x-circle"></i> Exclusões</button>
+                    <button type="button" class="tab-btn ${activeTab === 'exclusions' ? 'active' : ''}" onclick="window.propostaTecnicaModule.switchTab('exclusions')" style="padding:14px 20px;border:none;background:transparent;font-weight:${activeTab === 'exclusions' ? '700' : '600'};font-size:13px;cursor:pointer;white-space:nowrap;color: ${activeTab === 'exclusions' ? 'var(--color-accent)' : 'var(--color-text-muted)'};border-bottom:3px solid ${activeTab === 'exclusions' ? 'var(--color-accent)' : 'transparent'};transition:all 0.2s;"><i class="ph ph-x-circle"></i> Exclusões</button>
 
-                    <button type="button" class="tab-btn ${activeTab === 'revisoes' ? 'active' : ''}" onclick="window.propostaTecnicaModule.switchTab('revisoes')" style="padding:14px 20px;border:none;background:transparent;font-weight:${activeTab === 'revisoes' ? '700' : '600'};font-size:13px;cursor:pointer;white-space:nowrap;color:${activeTab === 'revisoes' ? 'var(--color-accent)' : '#64748b'};border-bottom:3px solid ${activeTab === 'revisoes' ? 'var(--color-accent)' : 'transparent'};transition:all 0.2s;"><i class="ph ph-clock-counter-clockwise"></i> Revisões</button>
+                    <button type="button" class="tab-btn ${activeTab === 'revisoes' ? 'active' : ''}" onclick="window.propostaTecnicaModule.switchTab('revisoes')" style="padding:14px 20px;border:none;background:transparent;font-weight:${activeTab === 'revisoes' ? '700' : '600'};font-size:13px;cursor:pointer;white-space:nowrap;color: ${activeTab === 'revisoes' ? 'var(--color-accent)' : 'var(--color-text-muted)'};border-bottom:3px solid ${activeTab === 'revisoes' ? 'var(--color-accent)' : 'transparent'};transition:all 0.2s;"><i class="ph ph-clock-counter-clockwise"></i> Revisões</button>
 
-                    <button type="button" class="tab-btn ${activeTab === 'assinaturas' ? 'active' : ''}" onclick="window.propostaTecnicaModule.switchTab('assinaturas')" style="padding:14px 20px;border:none;background:transparent;font-weight:${activeTab === 'assinaturas' ? '700' : '600'};font-size:13px;cursor:pointer;white-space:nowrap;color:${activeTab === 'assinaturas' ? 'var(--color-accent)' : '#64748b'};border-bottom:3px solid ${activeTab === 'assinaturas' ? 'var(--color-accent)' : 'transparent'};transition:all 0.2s;"><i class="ph ph-pen-nib"></i> Assinaturas (Rodapé)</button>
+                    <button type="button" class="tab-btn ${activeTab === 'assinaturas' ? 'active' : ''}" onclick="window.propostaTecnicaModule.switchTab('assinaturas')" style="padding:14px 20px;border:none;background:transparent;font-weight:${activeTab === 'assinaturas' ? '700' : '600'};font-size:13px;cursor:pointer;white-space:nowrap;color: ${activeTab === 'assinaturas' ? 'var(--color-accent)' : 'var(--color-text-muted)'};border-bottom:3px solid ${activeTab === 'assinaturas' ? 'var(--color-accent)' : 'transparent'};transition:all 0.2s;"><i class="ph ph-pen-nib"></i> Assinaturas (Rodapé)</button>
 
                 </div>
 
@@ -1956,7 +1956,7 @@ export const core = {
 
                 <!-- Content Area -->
 
-                <div class="module-body" style="flex: 1; overflow: hidden; background: rgb(250, 250, 250); position: relative; display: flex; flex-direction: column;">
+                <div class="module-body" style="flex: 1; overflow: hidden;background: var(--color-bg-app); position: relative; display: flex; flex-direction: column;">
 
                     <form id="form-proposta-tecnica" onsubmit="return false;" style="height: 100%; display: flex; flex-direction: column;">
 
@@ -1990,10 +1990,10 @@ export const core = {
 
                 <!-- Footer -->
 
-                <div class="module-footer" style="padding: 15px 30px; background: #f8fafc; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center;">
+                <div class="module-footer" style="padding: 15px 30px;background: var(--color-bg-app);border-top: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: center;">
 
                     <div style="display: flex; gap: 8px;">
-                        <button type="button" class="btn btn-ghost btn-export-word" onclick="window.propostaTecnicaModule.exportToWord()" style="background: var(--color-accent); color: white;"><i class="ph ph-file-doc"></i> Exportar Word</button>
+                        <button type="button" class="btn btn-ghost btn-export-word" onclick="window.propostaTecnicaModule.exportToWord()" style="background: var(--color-accent);color: var(--color-text-inverse);"><i class="ph ph-file-doc"></i> Exportar Word</button>
                     </div>
 
                     <div style="display: flex; gap: 12px;">
@@ -2002,7 +2002,7 @@ export const core = {
 
                         <button type="button" class="btn btn-primary btn-save" onclick="window.propostaTecnicaModule.save()">Salvar</button>
 
-                        <button type="button" class="btn btn-outline btn-save-as-new" onclick="window.propostaTecnicaModule.saveAsNew()" style="background: var(--color-accent); color: white; display: flex; align-items: center; gap: 6px;"><i class="ph ph-copy"></i> Salvar como Nova</button>
+                        <button type="button" class="btn btn-outline btn-save-as-new" onclick="window.propostaTecnicaModule.saveAsNew()" style="background: var(--color-accent);color: var(--color-text-inverse); display: flex; align-items: center; gap: 6px;"><i class="ph ph-copy"></i> Salvar como Nova</button>
 
                     </div>
 

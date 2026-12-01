@@ -72,7 +72,7 @@ window.ScreenshotTool = {
           <div id="ss-result" style="display:none;margin-top:16px;padding:12px 16px;background:var(--green-100);border-radius:6px;border-left:3px solid var(--green-600);">
             <strong style="font-size:13px;">✓ Capturado!</strong>
             <p style="font-size:12px;margin:4px 0;">Snippet copiado para área de transferência:</p>
-            <code id="ss-snippet" style="display:block;background:#fff;padding:8px 12px;border-radius:4px;font-size:12px;margin-top:4px;word-break:break-all;"></code>
+            <code id="ss-snippet" style="display:block;background: var(--color-bg-panel);padding:8px 12px;border-radius:4px;font-size:12px;margin-top:4px;word-break:break-all;"></code>
           </div>
         </div>
       </div>

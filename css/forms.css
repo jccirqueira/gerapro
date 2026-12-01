@@ -46,3 +46,14 @@ select.form-control {
     appearance: auto;
     padding-right: 8px;
 }
+
+/* ── Controles nativos SEM tema (sem classe .form-control) ──
+   O default do UA (fundo branco + texto preto) ignorava o dark theme.
+   Variantes/classes específicas continuam vencendo por especificidade;
+   para .form-control os valores são os mesmos já declarados acima. ── */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]):not([type="submit"]):not([type="button"]):not([type="reset"]),
+select,
+textarea {
+    background-color: var(--color-bg-panel);
+    color: var(--color-text-primary);
+}

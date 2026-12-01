@@ -161,7 +161,7 @@ const PropostaCompletaModule = {
         if (!container) return;
 
         container.innerHTML = `
-            <div id="form-proposta-completa-container" class="fade-in" style="height:calc(100vh - 120px);display:flex;flex-direction:column;background:rgb(250,250,250);margin:calc(-1 * var(--spacing-md));position:relative;">
+            <div id="form-proposta-completa-container" class="fade-in" style="height:calc(100vh - 120px);display:flex;flex-direction:column;background: var(--color-bg-app);margin:calc(-1 * var(--spacing-md));position:relative;">
                 <div class="module-header-sticky">
                     <div>
                         <h2>
@@ -237,7 +237,7 @@ const PropostaCompletaModule = {
                     </div>
                 </form>
 
-                <div class="module-footer" style="padding:15px 30px;background:#f8fafc;border-top:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;">
+                <div class="module-footer" style="padding:15px 30px;background: var(--color-bg-app);border-top: 1px solid var(--color-border);display:flex;justify-content:space-between;align-items:center;flex-shrink:0;">
                     <div>
                         <button type="button" class="btn btn-ghost" onclick="app.propostaCompleta.exportToWord()">
                             <i class="ph ph-file-doc"></i> Exportar Word
@@ -372,7 +372,7 @@ const PropostaCompletaModule = {
         overlay.onclick = (e) => { if (e.target === overlay) overlay.remove(); };
 
         overlay.innerHTML = `
-            <div style="background:white;border-radius:8px;width:800px;max-width:90vw;max-height:80vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,0.3);">
+            <div style="background: var(--color-bg-panel);border-radius:8px;width:800px;max-width:90vw;max-height:80vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,0.3);">
                 <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--color-border);">
                     <h3 style="margin:0;font-size:16px;font-weight:600;">Propostas Completas Salvas</h3>
                     <button class="btn btn-ghost" onclick="this.closest('#lista-propostas-overlay').remove()" style="padding:4px 8px;">
@@ -381,14 +381,14 @@ const PropostaCompletaModule = {
                 </div>
                 <div style="flex:1;overflow-y:auto;padding:0;">
                     ${propostas.length === 0 ? `
-                        <div style="padding:40px;text-align:center;color:#94a3b8;">
+                        <div style="padding:40px;text-align:center;color: var(--color-text-muted);">
                             <i class="ph ph-file" style="font-size:36px;margin-bottom:12px;"></i>
                             <p>Nenhuma proposta completa salva.</p>
                         </div>
                     ` : `
                         <table class="w-full text-left" style="border-collapse:collapse;">
                             <thead>
-                                <tr style="border-bottom:1px solid var(--color-border);background:#f8fafc;">
+                                <tr style="border-bottom:1px solid var(--color-border);background: var(--color-bg-app);">
                                     <th style="padding:12px 16px;font-weight:600;font-size:13px;">Data</th>
                                     <th style="padding:12px 16px;font-weight:600;font-size:13px;">Cliente</th>
                                     <th style="padding:12px 16px;font-weight:600;font-size:13px;">Projeto</th>

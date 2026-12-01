@@ -22,7 +22,7 @@ export const editor = {
 
         if (loads.length === 0) {
 
-            return `<div style="padding: 40px; text-align: center; color: #94a3b8; background: white; border-radius: 8px; border: 1px dashed #e2e8f0;">Nenhuma carga cadastrada para gerar a LM.</div>`;
+            return `<div style="padding: 40px; text-align: center;color: var(--color-text-muted);background: var(--color-bg-panel); border-radius: 8px;border: 1px dashed var(--color-border);">Nenhuma carga cadastrada para gerar a LM.</div>`;
 
         }
 
@@ -36,7 +36,7 @@ export const editor = {
 
                     <div style="position: relative; flex: 1; max-width: 400px;">
 
-                        <i class="ph ph-magnifying-glass" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: #94a3b8;"></i>
+                        <i class="ph ph-magnifying-glass" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%);color: var(--color-text-muted);"></i>
 
                         <input type="text" id="lm-search-input" class="form-control" placeholder="Filtrar materiais nesta lista..." style="padding-left: 35px; font-size: 12px; border-radius: 4px;" value="${this.lmFilterQuery}" oninput="window.propostaTecnicaModule.filterLM(this.value)">
 
@@ -46,19 +46,19 @@ export const editor = {
 
                 <div style="display: flex; gap: 8px;">
 
-                    <button type="button" class="btn btn-sm btn-outline" onclick="app.propostaTecnica.exportLMXLS(null, false)" style="font-size: 11px; background: white; border: 1px solid #e2e8f0; border-radius: 4px;">
+                    <button type="button" class="btn btn-sm btn-outline" onclick="app.propostaTecnica.exportLMXLS(null, false)" style="font-size: 11px;background: var(--color-bg-panel);border: 1px solid var(--color-border); border-radius: 4px;">
 
                         <i class="ph ph-file-xls"></i> Exportar Excel
 
                     </button>
 
-                    <button type="button" class="btn btn-sm btn-outline" onclick="app.propostaTecnica.exportLMXLS(null, true)" style="font-size: 11px; background: white; border: 1px solid #e2e8f0; border-radius: 4px;">
+                    <button type="button" class="btn btn-sm btn-outline" onclick="app.propostaTecnica.exportLMXLS(null, true)" style="font-size: 11px;background: var(--color-bg-panel);border: 1px solid var(--color-border); border-radius: 4px;">
 
                         <i class="ph ph-file-xls"></i> Exportar Excel (Preço)
 
                     </button>
 
-                    <button type="button" class="btn btn-sm" onclick="window.propostaTecnicaModule.switchCargasSubView('lm')" style="background: #0284c7; color: white; font-size: 11px; border-radius: 4px;">
+                    <button type="button" class="btn btn-sm" onclick="window.propostaTecnicaModule.switchCargasSubView('lm')" style="background: #0284c7;color: var(--color-text-inverse); font-size: 11px; border-radius: 4px;">
 
                         <i class="ph ph-arrows-clockwise"></i> Atualizar Lista
 
@@ -112,19 +112,19 @@ export const editor = {
 
                     return `
 
-                        <div class="lm-group-card" style="border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; background: white; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+                        <div class="lm-group-card" style="border: 1px solid var(--color-border); border-radius: 8px; overflow: hidden;background: var(--color-bg-panel); box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
 
-                            <div style="background: #f8fafc; padding: 12px 16px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center;">
+                            <div style="background: var(--color-bg-app); padding: 12px 16px;border-bottom: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: center;">
 
                                 <div style="display: flex; align-items: center; gap: 10px;">
 
                                     <span class="lm-drag-handle" style="cursor: grab; margin-right: 2px;"><i class="ph ph-grip-vertical" style="font-size: 14px; opacity: 0.3;"></i></span>
 
-                                    <span style="background: #1e3a8a; color: white; padding: 2px 8px; border-radius: 4px; font-weight: 800; font-size: 12px;">${load.tag || '?' }</span>
+                                    <span style="background: #1e3a8a;color: var(--color-text-inverse); padding: 2px 8px; border-radius: 4px; font-weight: 800; font-size: 12px;">${load.tag || '?' }</span>
 
-                                    <span style="font-weight: 700; color: #334155; font-size: 13px;">${load.desc || 'Sem Descrição'}</span>
+                                    <span style="font-weight: 700;color: var(--color-text-secondary); font-size: 13px;">${load.desc || 'Sem Descrição'}</span>
 
-                                    <span style="color: #64748b; font-size: 12px; font-style: italic;">(${typicalName})</span>
+                                    <span style="color: var(--color-text-muted); font-size: 12px; font-style: italic;">(${typicalName})</span>
 
                                 </div>
 
@@ -140,25 +140,25 @@ export const editor = {
 
                                 <thead>
 
-                                    <tr style="background: ${lmHeaderBg}; border-bottom: 1px solid #f1f5f9; color: #fff; text-transform: uppercase;">
+                                    <tr style="background: ${lmHeaderBg};border-bottom: 1px solid var(--color-border);color: var(--color-text-inverse); text-transform: uppercase;">
 
-                                        <th style="padding: 8px; text-align: center; width: 40px; color:#fff;">QTD</th>
+                                        <th style="padding: 8px; text-align: center; width: 40px;color: var(--color-text-inverse);">QTD</th>
 
-                                        <th style="padding: 8px; text-align: left; color:#fff;">DESCRIÇÃO</th>
+                                        <th style="padding: 8px; text-align: left;color: var(--color-text-inverse);">DESCRIÇÃO</th>
 
-                                        <th style="padding: 8px; text-align: left; width: 120px; color:#fff;">MODELO</th>
+                                        <th style="padding: 8px; text-align: left; width: 120px;color: var(--color-text-inverse);">MODELO</th>
 
-                                        <th style="padding: 8px; text-align: left; width: 120px; color:#fff;">CÓD. FAB.</th>
+                                        <th style="padding: 8px; text-align: left; width: 120px;color: var(--color-text-inverse);">CÓD. FAB.</th>
 
-                                        <th style="padding: 8px; text-align: left; width: 100px; color:#fff;">FABRICANTE</th>
+                                        <th style="padding: 8px; text-align: left; width: 100px;color: var(--color-text-inverse);">FABRICANTE</th>
 
-                                        <th style="padding: 8px; text-align: center; width: 50px; color:#fff;">ICMS</th>
+                                        <th style="padding: 8px; text-align: center; width: 50px;color: var(--color-text-inverse);">ICMS</th>
 
-                                        <th style="padding: 8px; text-align: center; width: 50px; color:#fff;">IPI</th>
+                                        <th style="padding: 8px; text-align: center; width: 50px;color: var(--color-text-inverse);">IPI</th>
 
-                                        <th style="padding: 8px; text-align: right; width: 80px; color:#fff;">UNIT.</th>
+                                        <th style="padding: 8px; text-align: right; width: 80px;color: var(--color-text-inverse);">UNIT.</th>
 
-                                        <th style="padding: 8px; text-align: right; width: 80px; color:#fff;">TOTAL</th>
+                                        <th style="padding: 8px; text-align: right; width: 80px;color: var(--color-text-inverse);">TOTAL</th>
 
                                     </tr>
 
@@ -168,23 +168,23 @@ export const editor = {
 
                                     ${items.map(item => `
 
-                                        <tr style="border-bottom: 1px solid #f8fafc;">
+                                        <tr style="border-bottom: 1px solid var(--color-border);">
 
                                             <td style="padding: 8px; text-align: center; font-weight: 700;">${item.qtd}</td>
 
-                                            <td style="padding: 8px; color: #334155;">${item.descricao}</td>
+                                            <td style="padding: 8px;color: var(--color-text-secondary);">${item.descricao}</td>
 
-                                            <td style="padding: 8px; color: #64748b;">${item.modelo || '-'}</td>
+                                            <td style="padding: 8px;color: var(--color-text-muted);">${item.modelo || '-'}</td>
 
-                                            <td style="padding: 8px; color: #64748b; font-family: monospace;">${item.codigoFabricante || '-'}</td>
+                                            <td style="padding: 8px;color: var(--color-text-muted); font-family: monospace;">${item.codigoFabricante || '-'}</td>
 
-                                            <td style="padding: 8px; color: #64748b;">${item.fabricante || '-'}</td>
+                                            <td style="padding: 8px;color: var(--color-text-muted);">${item.fabricante || '-'}</td>
 
-                                            <td style="padding: 8px; text-align: center; color: #94a3b8;">${item.icms || '18'}%</td>
+                                            <td style="padding: 8px; text-align: center;color: var(--color-text-muted);">${item.icms || '18'}%</td>
 
-                                            <td style="padding: 8px; text-align: center; color: #94a3b8;">${item.ipi || '0'}%</td>
+                                            <td style="padding: 8px; text-align: center;color: var(--color-text-muted);">${item.ipi || '0'}%</td>
 
-                                            <td style="padding: 8px; text-align: right; color: #64748b;">${app.formatCurrency(item.custo || 0)}</td>
+                                            <td style="padding: 8px; text-align: right;color: var(--color-text-muted);">${app.formatCurrency(item.custo || 0)}</td>
 
                                             <td style="padding: 8px; text-align: right; font-weight: 700; color: #1e3a8a;">${app.formatCurrency(parseFloat(item.qtd) * parseFloat(item.custo || 0))}</td>
 
@@ -192,13 +192,13 @@ export const editor = {
 
                                     `).join('')}
 
-                                    ${items.length === 0 ? '<tr><td colspan="9" style="padding: 20px; text-align: center; color: #94a3b8;">Nenhum material vinculado a este típico.</td></tr>' : ''}
+                                    ${items.length === 0 ? '<tr><td colspan="9" style="padding: 20px; text-align: center;color: var(--color-text-muted);">Nenhum material vinculado a este típico.</td></tr>' : ''}
 
                                 </tbody>
 
                             </table>
 
-                            <div style="padding: 10px 16px; background: #f8fafc; border-top: 1px solid #e2e8f0; display: flex; gap: 10px; justify-content: flex-end;">
+                            <div style="padding: 10px 16px;background: var(--color-bg-app);border-top: 1px solid var(--color-border); display: flex; gap: 10px; justify-content: flex-end;">
 
                                 <button type="button" class="btn btn-xs btn-outline" style="font-size: 10px; padding: 4px 8px;" onclick="app.propostaTecnica.openAddItemModal('${load.typicalId}', ${eq.type === 'CUB-MT'}, ${idx})"><i class="ph ph-plus"></i> Incluir Itens</button>
 
@@ -230,9 +230,9 @@ export const editor = {
         modal.id = 'modal-add-item-lm';
         modal.innerHTML = `
             <div class="modal" style="width:800px;max-width:90vw;">
-                <div class="modal-header" style="background:var(--color-accent);color:white;">
+                <div class="modal-header" style="background:var(--color-accent);color: var(--color-text-inverse);">
                     <h3>Adicionar Itens — ${this._escapeHtml(tipico.nome)}</h3>
-                    <button class="btn btn-ghost" style="color:white" onclick="this.closest('.modal-overlay').remove()"><i class="ph ph-x"></i></button>
+                    <button class="btn btn-ghost" style="color: var(--color-text-inverse)" onclick="this.closest('.modal-overlay').remove()"><i class="ph ph-x"></i></button>
                 </div>
                 <div class="modal-body">
                     <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;">
@@ -247,7 +247,7 @@ export const editor = {
                     </div>
                     <div style="max-height:400px;overflow-y:auto;border:1px solid var(--color-border);border-radius:4px;">
                         <table class="w-full" style="font-size:13px;">
-                            <thead><tr style="background:#f1f5f9;">
+                            <thead><tr style="background: var(--color-bg-hover);">
                                 <th style="padding:10px;">DESCRIÇÃO</th>
                                 <th style="padding:10px;width:120px;">MODELO</th>
                                 <th style="padding:10px;width:130px;">CÓD. FAB.</th>
@@ -259,7 +259,7 @@ export const editor = {
                             <tbody id="ami-items-body"></tbody>
                         </table>
                     </div>
-                    <div id="ami-pagination" style="padding:10px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #e2e8f0;font-size:12px;color:#64748b;">
+                    <div id="ami-pagination" style="padding:10px;display:flex;justify-content:space-between;align-items:center;border-top: 1px solid var(--color-border);font-size:12px;color: var(--color-text-muted);">
                         <span>Carregando...</span>
                     </div>
                 </div>
@@ -294,14 +294,14 @@ export const editor = {
         modal.id = 'modal-edit-items';
         modal.innerHTML = `
             <div class="modal" style="width:800px;max-width:90vw;">
-                <div class="modal-header" style="background:var(--color-accent);color:white;">
+                <div class="modal-header" style="background:var(--color-accent);color: var(--color-text-inverse);">
                     <h3>Editar Itens — ${this._escapeHtml(tipico.nome)}</h3>
-                    <button class="btn btn-ghost" style="color:white" onclick="this.closest('.modal-overlay').remove()"><i class="ph ph-x"></i></button>
+                    <button class="btn btn-ghost" style="color: var(--color-text-inverse)" onclick="this.closest('.modal-overlay').remove()"><i class="ph ph-x"></i></button>
                 </div>
                 <div class="modal-body">
                     <div style="max-height:450px;overflow-y:auto;border:1px solid var(--color-border);border-radius:4px;">
                         <table class="w-full" style="font-size:13px;">
-                            <thead><tr style="background:#f1f5f9;">
+                            <thead><tr style="background: var(--color-bg-hover);">
                                 <th style="padding:8px;width:50px;text-align:center;">QTD</th>
                                 <th style="padding:8px;">DESCRIÇÃO</th>
                                 <th style="padding:8px;width:100px;">MODELO</th>
@@ -332,7 +332,7 @@ export const editor = {
             const load = hasOverride ? store.getState().activeTechnicalProposal?.equipments?.[this.activeEquipmentIndex]?.loads?.[loadIndex] : null;
             const items = load?._itemsOverride || tipico.items || [];
             if (items.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:30px;color:#94a3b8;">Nenhum item neste típico.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:30px;color: var(--color-text-muted);">Nenhum item neste típico.</td></tr>';
             } else {
                 tbody.innerHTML = items.map((item, idx) => {
                     const desc = this._escapeHtml(item.descricao || '');
@@ -394,15 +394,15 @@ export const editor = {
             overlay.style.zIndex = 100001;
             overlay.innerHTML = `
                 <div class="modal" style="width:460px;">
-                    <div class="modal-header" style="background:var(--color-accent);color:white;">
+                    <div class="modal-header" style="background:var(--color-accent);color: var(--color-text-inverse);">
                         <h3 style="margin:0;font-size:15px;">Alterar ${isCubMt ? 'Cubículo' : 'Típico'} na Base?</h3>
                     </div>
                     <div class="modal-body" style="padding:20px;line-height:1.6;">
-                        <p style="margin:0 0 12px;font-size:14px;color:#334155;">
+                        <p style="margin:0 0 12px;font-size:14px;color: var(--color-text-secondary);">
                             <strong>Sim</strong> — altera o ${isCubMt ? 'cubículo' : 'típico'} original.<br>
                             Todas as propostas que usam este ${isCubMt ? 'cubículo' : 'típico'} serão afetadas.
                         </p>
-                        <p style="margin:0;font-size:14px;color:#334155;">
+                        <p style="margin:0;font-size:14px;color: var(--color-text-secondary);">
                             <strong>Não</strong> — altera apenas nesta proposta.<br>
                             O ${isCubMt ? 'cubículo' : 'típico'} original permanece intacto.
                         </p>
@@ -522,7 +522,7 @@ export const editor = {
         const tbody = modal.querySelector('#ami-items-body');
         if (!tbody) return;
 
-        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:30px;color:#94a3b8;"><i class="ph ph-spinner ph-spin"></i> Carregando...</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:30px;color: var(--color-text-muted);"><i class="ph ph-spinner ph-spin"></i> Carregando...</td></tr>';
 
         const q = [filterModel, filterCode].filter(Boolean).join(' ');
         const page = parseInt(modal._searchPage || 1);
@@ -548,7 +548,7 @@ export const editor = {
         const isCubMt = modal._isCubMt;
 
         if (rows.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:30px;color:#94a3b8;">Nenhum material encontrado.</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:30px;color: var(--color-text-muted);">Nenhum material encontrado.</td></tr>';
             this._renderAddItemPagination(modal);
             return;
         }
@@ -726,9 +726,9 @@ export const editor = {
         modal.id = 'modal-add-eq-material';
         modal.innerHTML = `
             <div class="modal" style="width:800px;max-width:90vw;">
-                <div class="modal-header" style="background:var(--color-accent);color:white;">
+                <div class="modal-header" style="background:var(--color-accent);color: var(--color-text-inverse);">
                     <h3>Adicionar Material — ${this._escapeHtml(eq.tag)}</h3>
-                    <button class="btn btn-ghost" style="color:white" onclick="this.closest('.modal-overlay').remove()"><i class="ph ph-x"></i></button>
+                    <button class="btn btn-ghost" style="color: var(--color-text-inverse)" onclick="this.closest('.modal-overlay').remove()"><i class="ph ph-x"></i></button>
                 </div>
                 <div class="modal-body">
                     <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;">
@@ -743,7 +743,7 @@ export const editor = {
                     </div>
                     <div style="max-height:400px;overflow-y:auto;border:1px solid var(--color-border);border-radius:4px;">
                         <table class="w-full" style="font-size:13px;">
-                            <thead><tr style="background:#f1f5f9;">
+                            <thead><tr style="background: var(--color-bg-hover);">
                                 <th style="padding:10px;">DESCRIÇÃO</th>
                                 <th style="padding:10px;width:120px;">MODELO</th>
                                 <th style="padding:10px;width:130px;">CÓD. FAB.</th>
@@ -755,7 +755,7 @@ export const editor = {
                             <tbody id="aem-items-body"></tbody>
                         </table>
                     </div>
-                    <div id="aem-pagination" style="padding:10px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #e2e8f0;font-size:12px;color:#64748b;">
+                    <div id="aem-pagination" style="padding:10px;display:flex;justify-content:space-between;align-items:center;border-top: 1px solid var(--color-border);font-size:12px;color: var(--color-text-muted);">
                         <span>Carregando...</span>
                     </div>
                 </div>
@@ -805,7 +805,7 @@ export const editor = {
         const tbody = modal.querySelector('#aem-items-body');
         if (!tbody) return;
 
-        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:30px;color:#94a3b8;"><i class="ph ph-spinner ph-spin"></i> Carregando...</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:30px;color: var(--color-text-muted);"><i class="ph ph-spinner ph-spin"></i> Carregando...</td></tr>';
 
         const q = [filterModel, filterCode].filter(Boolean).join(' ');
         const page = parseInt(modal._searchPage || 1);
@@ -829,7 +829,7 @@ export const editor = {
         if (!tbody) return;
 
         if (rows.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:30px;color:#94a3b8;">Nenhum material encontrado.</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:30px;color: var(--color-text-muted);">Nenhum material encontrado.</td></tr>';
             this._renderAddEqMaterialPagination(modal);
             return;
         }
@@ -1295,7 +1295,7 @@ export const editor = {
         // e abortava o closeModal (syncProposals/render finais nunca rodavam).
         if (!container.querySelector('.module-header-sticky') || !container.querySelector('#propostas-tecnicas-list-container')) {
             container.innerHTML = `
-                <div style="height:calc(100vh - 120px);display:flex;flex-direction:column;background:rgb(250,250,250);margin:calc(-1 * var(--spacing-md));position:relative;">
+                <div style="height:calc(100vh - 120px);display:flex;flex-direction:column;background: var(--color-bg-app);margin:calc(-1 * var(--spacing-md));position:relative;">
                     <div class="module-header-sticky">
                         <div>
                             <h2>
@@ -1325,8 +1325,8 @@ ${store.canEdit() ? `<button class="btn btn-sm btn-ghost" onclick="app.propostaT
 
         if (propostas.length === 0) {
             listContainer.innerHTML = `
-                <div style="height: 100%; display: flex; align-items: center; justify-content: center; background: #f8fafc;">
-                    <div style="text-align: center; color: #94a3b8;">
+                <div style="height: 100%; display: flex; align-items: center; justify-content: center;background: var(--color-bg-app);">
+                    <div style="text-align: center;color: var(--color-text-muted);">
                         <i class="ph ph-file-text" style="font-size: 48px; margin-bottom: 16px;"></i>
                         <p>Nenhuma proposta técnica cadastrada.</p>
                         <button class="btn btn-sm btn-secondary" style="margin-top: 10px;" onclick="app.propostaTecnica.create()">Criar a primeira</button>
@@ -1339,7 +1339,7 @@ ${store.canEdit() ? `<button class="btn btn-sm btn-ghost" onclick="app.propostaT
         let html = '<table class="w-full text-left" style="border-collapse: collapse;">';
         html += `
             <thead>
-                <tr style="border-bottom: 1px solid var(--color-border); background: #f8fafc;">
+                <tr style="border-bottom: 1px solid var(--color-border);background: var(--color-bg-app);">
                     <th style="padding: 12px 16px; font-weight: 600; font-size: 13px;">Data</th>
                     <th style="padding: 12px 16px; font-weight: 600; font-size: 13px;">PTC</th>
                     <th style="padding: 12px 16px; font-weight: 600; font-size: 13px;">Cliente</th>
@@ -1411,9 +1411,9 @@ ${store.canEdit() ? `                        <button class="btn-icon" onclick="a
 
                 return `
 
-                <tr class="el-scope-row" data-group="${gi}" style="border-bottom: 1px solid #f1f5f9;">
+                <tr class="el-scope-row" data-group="${gi}" style="border-bottom: 1px solid var(--color-border);">
 
-                    <td class="el-scope-index" style="padding: 12px; text-align: center; font-weight: 800; color: #64748b; width: 60px;">${String(idx).padStart(2, '0')}</td>
+                    <td class="el-scope-index" style="padding: 12px; text-align: center; font-weight: 800;color: var(--color-text-muted); width: 60px;">${String(idx).padStart(2, '0')}</td>
 
                     <td style="padding: 12px;"><input type="text" name="el_scope_desc" class="form-control" value="${(it.desc || '').replace(/"/g, '&quot;')}"></td>
 
@@ -1435,11 +1435,11 @@ ${store.canEdit() ? `                        <button class="btn-icon" onclick="a
 
             <tbody class="el-scope-group" data-group="${gi}">
 
-                <tr class="el-section-row" style="background:#f1f5f9; border-bottom:1px solid #cbd5e1;">
+                <tr class="el-section-row" style="background: var(--color-bg-hover);border-bottom: 1px solid var(--color-border-strong);">
 
-                    <td style="background:#e2e8f0; width:60px;"></td>
+                    <td style="background: var(--color-border); width:60px;"></td>
 
-                    <td style="background:#e2e8f0; padding:8px 12px;">
+                    <td style="background: var(--color-border); padding:8px 12px;">
 
                         <input type="text" class="el-group-name form-control" data-group="${gi}"
 
@@ -1451,13 +1451,13 @@ ${store.canEdit() ? `                        <button class="btn-icon" onclick="a
 
                     </td>
 
-                    <td style="background:#e2e8f0;"></td>
+                    <td style="background: var(--color-border);"></td>
 
-                    <td style="background:#e2e8f0;"></td>
+                    <td style="background: var(--color-border);"></td>
 
-                    <td style="background:#e2e8f0;"></td>
+                    <td style="background: var(--color-border);"></td>
 
-                    <td style="background:#e2e8f0; text-align:center; white-space:nowrap;">
+                    <td style="background: var(--color-border); text-align:center; white-space:nowrap;">
 
                         <button type="button" class="btn-icon" style="color:#3b82f6; font-size:11px; margin-right:4px;" title="Adicionar item neste grupo" onclick="app.propostaTecnica.addEletrocentroRowToGroup(${gi})"><i class="ph ph-plus-circle"></i></button>
 
@@ -1479,13 +1479,13 @@ ${store.canEdit() ? `                        <button class="btn-icon" onclick="a
 
             <div style="animation: fadeIn 0.3s ease;">
 
-                <div style="max-width: 800px; display:flex; justify-content:space-between; align-items:center; margin-bottom:25px; border-bottom:1px solid #f1f5f9; padding-bottom:15px;">
+                <div style="max-width: 800px; display:flex; justify-content:space-between; align-items:center; margin-bottom:25px;border-bottom: 1px solid var(--color-border); padding-bottom:15px;">
 
                     <div>
 
                         <h4 style="margin:0; color:#1e3a8a; font-size:18px;">Escopo: ${eq.tag}</h4>
 
-                        <div style="font-size:12px; color:#64748b; margin-top:4px;">Definição de itens inclusos na sala modular</div>
+                        <div style="font-size:12px;color: var(--color-text-muted); margin-top:4px;">Definição de itens inclusos na sala modular</div>
 
                     </div>
 
@@ -1499,7 +1499,7 @@ ${store.canEdit() ? `                        <button class="btn-icon" onclick="a
 
                 </div>
 
-                <div id="el-scope-container" style="border:1px solid #e2e8f0; border-radius:0 12px 12px 12px; overflow:hidden; background:white;">
+                <div id="el-scope-container" style="border: 1px solid var(--color-border); border-radius:0 12px 12px 12px; overflow:hidden;background: var(--color-bg-panel);">
 
                     <div style="max-height:500px; overflow-y:auto;">
 
@@ -1507,19 +1507,19 @@ ${store.canEdit() ? `                        <button class="btn-icon" onclick="a
 
                             <thead>
 
-                                <tr style="position:sticky; top:0; background:rgb(30, 58, 138); color:#fff; z-index:10; box-shadow:inset 0 -2px 0 #e2e8f0;">
+                                <tr style="position:sticky; top:0; background:rgb(30, 58, 138);color: var(--color-text-inverse); z-index:10; box-shadow:inset 0 -2px 0 #e2e8f0;">
 
-                                    <th style="padding:14px; text-align:center; width:60px; background:rgb(30, 58, 138); color:#fff;">ITEM</th>
+                                    <th style="padding:14px; text-align:center; width:60px; background:rgb(30, 58, 138);color: var(--color-text-inverse);">ITEM</th>
 
-                                    <th style="padding:14px; text-align:left; background:rgb(30, 58, 138); color:#fff;">MATRIZ DE RESPONSABILIDADE</th>
+                                    <th style="padding:14px; text-align:left; background:rgb(30, 58, 138);color: var(--color-text-inverse);">MATRIZ DE RESPONSABILIDADE</th>
 
-                                    <th style="padding:14px; text-align:center; width:90px; background:rgb(30, 58, 138); color:#fff;">PTC</th>
+                                    <th style="padding:14px; text-align:center; width:90px; background:rgb(30, 58, 138);color: var(--color-text-inverse);">PTC</th>
 
-                                    <th style="padding:14px; text-align:center; width:90px; background:rgb(30, 58, 138); color:#fff;">N/A</th>
+                                    <th style="padding:14px; text-align:center; width:90px; background:rgb(30, 58, 138);color: var(--color-text-inverse);">N/A</th>
 
-                                    <th style="padding:14px; text-align:center; width:90px; background:rgb(30, 58, 138); color:#fff;">CLIENTE</th>
+                                    <th style="padding:14px; text-align:center; width:90px; background:rgb(30, 58, 138);color: var(--color-text-inverse);">CLIENTE</th>
 
-                                    <th style="padding:14px; width:80px; background:rgb(30, 58, 138); color:#fff;"></th>
+                                    <th style="padding:14px; width:80px; background:rgb(30, 58, 138);color: var(--color-text-inverse);"></th>
 
                                 </tr>
 
@@ -1531,7 +1531,7 @@ ${store.canEdit() ? `                        <button class="btn-icon" onclick="a
 
                     </div>
 
-                    ${groups.length === 0 ? '<div style="padding:40px; text-align:center; color:#94a3b8;">Nenhum grupo. Clique em "+ Adicionar Grupo".</div>' : ''}
+                    ${groups.length === 0 ? '<div style="padding:40px; text-align:center;color: var(--color-text-muted);">Nenhum grupo. Clique em "+ Adicionar Grupo".</div>' : ''}
 
                 </div>
 
@@ -1561,11 +1561,11 @@ ${store.canEdit() ? `                        <button class="btn-icon" onclick="a
 
         tbody.innerHTML = `
 
-            <tr class="el-section-row" style="background:#f1f5f9; border-bottom:1px solid #cbd5e1;">
+            <tr class="el-section-row" style="background: var(--color-bg-hover);border-bottom: 1px solid var(--color-border-strong);">
 
-                <td style="background:#e2e8f0; width:60px;"></td>
+                <td style="background: var(--color-border); width:60px;"></td>
 
-                <td style="background:#e2e8f0; padding:8px 12px;">
+                <td style="background: var(--color-border); padding:8px 12px;">
 
                     <input type="text" class="el-group-name form-control" data-group="${gi}"
 
@@ -1577,13 +1577,13 @@ ${store.canEdit() ? `                        <button class="btn-icon" onclick="a
 
                 </td>
 
-                <td style="background:#e2e8f0;"></td>
+                <td style="background: var(--color-border);"></td>
 
-                <td style="background:#e2e8f0;"></td>
+                <td style="background: var(--color-border);"></td>
 
-                <td style="background:#e2e8f0;"></td>
+                <td style="background: var(--color-border);"></td>
 
-                <td style="background:#e2e8f0; text-align:center; white-space:nowrap;">
+                <td style="background: var(--color-border); text-align:center; white-space:nowrap;">
 
                     <button type="button" class="btn-icon" style="color:#3b82f6; font-size:11px; margin-right:4px;" title="Adicionar item neste grupo" onclick="app.propostaTecnica.addEletrocentroRowToGroup(${gi})"><i class="ph ph-plus-circle"></i></button>
 
@@ -1619,7 +1619,7 @@ ${store.canEdit() ? `                        <button class="btn-icon" onclick="a
 
         row.innerHTML = `
 
-            <td class="el-scope-index" style="padding:12px; text-align:center; font-weight:800; color:#64748b; width:60px;">00</td>
+            <td class="el-scope-index" style="padding:12px; text-align:center; font-weight:800;color: var(--color-text-muted); width:60px;">00</td>
 
             <td style="padding:12px;"><input type="text" name="el_scope_desc" class="form-control" value=""></td>
 

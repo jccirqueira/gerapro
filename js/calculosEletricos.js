@@ -68,7 +68,7 @@ const CalculosEletricosModule = {
         return `
             <div style="animation: fadeIn 0.3s ease;">
                 <!-- Header -->
-                <div style="background: var(--color-accent); color: white; padding: 20px 30px; display: flex; justify-content: space-between; align-items: center; border-radius: 12px; margin-bottom: 20px;">
+                <div style="background: var(--color-accent);color: var(--color-text-inverse); padding: 20px 30px; display: flex; justify-content: space-between; align-items: center; border-radius: 12px; margin-bottom: 20px;">
                     <div>
                         <h4 style="margin: 0; font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 8px;">
                             <i class="ph ph-lightning"></i> Cálculos Elétricos
@@ -76,21 +76,21 @@ const CalculosEletricosModule = {
                         </h4>
                         <div style="font-size: 12px; opacity: 0.9; margin-top: 2px;">Análise de Cargas, Potência e Dimensionamento · Painel: <b>${activeTag || '—'}</b></div>
                     </div>
-                    <button class="btn btn-sm" onclick="app.propostaTecnica && app.propostaTecnica.refreshCalcEletrico ? app.propostaTecnica.refreshCalcEletrico() : app.calculosEletricos.render()" style="color: white; border: 1px solid rgba(255,255,255,0.4); background: transparent;">
+                    <button class="btn btn-sm" onclick="app.propostaTecnica && app.propostaTecnica.refreshCalcEletrico ? app.propostaTecnica.refreshCalcEletrico() : app.calculosEletricos.render()" style="color: var(--color-text-inverse); border: 1px solid rgba(255,255,255,0.4); background: transparent;">
                         <i class="ph ph-arrows-clockwise"></i> Atualizar
                     </button>
                 </div>
 
                 <!-- Seletor de Painel -->
                 ${panelTags.length > 1 ? `
-                <div style="display: flex; gap: 8px; margin-bottom: 20px; overflow-x: auto; padding-bottom: 8px; border-bottom: 1px solid #e2e8f0;">
+                <div style="display: flex; gap: 8px; margin-bottom: 20px; overflow-x: auto; padding-bottom: 8px;border-bottom: 1px solid var(--color-border);">
                     ${panelTabsHtml}
                 </div>` : ''}
 
                 <!-- Cards Resumo -->
                 <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px;">
                     <div class="card" style="padding: 20px; background: #fdf4ff; border-color: #f5d0fe; display: flex; align-items: center; gap: 16px;">
-                        <div style="width: 50px; height: 50px; border-radius: 50%; background: #d946ef; display: flex; align-items: center; justify-content: center; color: white;">
+                        <div style="width: 50px; height: 50px; border-radius: 50%; background: #d946ef; display: flex; align-items: center; justify-content: center;color: var(--color-text-inverse);">
                             <i class="ph ph-engine" style="font-size: 24px;"></i>
                         </div>
                         <div>
@@ -99,7 +99,7 @@ const CalculosEletricosModule = {
                         </div>
                     </div>
                     <div class="card" style="padding: 20px; background: #eff6ff; border-color: #bfdbfe; display: flex; align-items: center; gap: 16px;">
-                        <div style="width: 50px; height: 50px; border-radius: 50%; background: #3b82f6; display: flex; align-items: center; justify-content: center; color: white;">
+                        <div style="width: 50px; height: 50px; border-radius: 50%; background: #3b82f6; display: flex; align-items: center; justify-content: center;color: var(--color-text-inverse);">
                             <i class="ph ph-lightning" style="font-size: 24px;"></i>
                         </div>
                         <div>
@@ -108,7 +108,7 @@ const CalculosEletricosModule = {
                         </div>
                     </div>
                     <div class="card" style="padding: 20px; background: #ecfdf5; border-color: #a7f3d0; display: flex; align-items: center; gap: 16px;">
-                        <div style="width: 50px; height: 50px; border-radius: 50%; background: #10b981; display: flex; align-items: center; justify-content: center; color: white;">
+                        <div style="width: 50px; height: 50px; border-radius: 50%; background: #10b981; display: flex; align-items: center; justify-content: center;color: var(--color-text-inverse);">
                             <i class="ph ph-trend-up" style="font-size: 24px;"></i>
                         </div>
                         <div>
@@ -122,7 +122,7 @@ const CalculosEletricosModule = {
                         </div>
                     </div>
                     <div class="card" style="padding: 20px; background: #fffbeb; border-color: #fef08a; display: flex; align-items: center; gap: 16px;">
-                        <div style="width: 50px; height: 50px; border-radius: 50%; background: #eab308; display: flex; align-items: center; justify-content: center; color: white;">
+                        <div style="width: 50px; height: 50px; border-radius: 50%; background: #eab308; display: flex; align-items: center; justify-content: center;color: var(--color-text-inverse);">
                             <i class="ph ph-shield-check" style="font-size: 24px;"></i>
                         </div>
                         <div>
@@ -145,11 +145,11 @@ const CalculosEletricosModule = {
                             </tr>
                         </thead>
                         <tbody>
-                            ${tableRows || `<tr><td colspan="4" style="text-align: center; padding: 20px; color: #94a3b8;">Nenhuma carga detectada para este painel.</td></tr>`}
+                            ${tableRows || `<tr><td colspan="4" style="text-align: center; padding: 20px;color: var(--color-text-muted);">Nenhuma carga detectada para este painel.</td></tr>`}
                         </tbody>
                         ${loads.length > 0 ? `
                         <tfoot>
-                            <tr style="font-weight: bold; background: #f1f5f9;">
+                            <tr style="font-weight: bold;background: var(--color-bg-hover);">
                                 <td colspan="2" style="text-align: right;">TOTAL:</td>
                                 <td style="text-align: center;">${this._formatNumber(totalCV)} CV</td>
                                 <td style="text-align: center;">${this._formatNumber(totalCurrent)} A</td>

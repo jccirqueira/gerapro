@@ -191,7 +191,7 @@ export const bom = {
 
     _renderBOMAlocacao(arvore, cabinets, montagem) {
         const tipKeys = Object.keys(arvore);
-        if (tipKeys.length === 0) return '<div style="padding:12px;color:#94a3b8;font-size:13px;text-align:center;">Nenhum material encontrado para alocação.</div>';
+        if (tipKeys.length === 0) return '<div style="padding:12px;color: var(--color-text-muted);font-size:13px;text-align:center;">Nenhum material encontrado para alocação.</div>';
 
         const data = store.getState().activeTechnicalProposal;
         const eq = data?.equipments?.[this.activeEquipmentIndex];
@@ -266,7 +266,7 @@ export const bom = {
                             ).join('');
                             if (!isSplit) {
                                 const chkPorta = `
-                                    <span style="margin-left:6px;color:#64748b;font-size:11px;font-weight:600;">
+                                    <span style="margin-left:6px;color: var(--color-text-muted);font-size:11px;font-weight:600;">
                                         <input type="checkbox" ${isPorta ? 'checked' : ''}
                                             onchange="window.propostaTecnicaModule._setPortaMaterial('${matId}','${loadKey}','${cabId}',this.checked)"
                                             style="width:14px;height:14px;cursor:pointer;vertical-align:middle;"> Porta
@@ -274,8 +274,8 @@ export const bom = {
                                 if (isPorta) {
                                     linhaHtml = `
                                         ${chkPorta}
-                                        <span style="margin-left:4px;color:#64748b;font-size:11px;font-weight:600;">Faixa:</span>
-                                        <select style="font-size:11px;padding:1px 3px;border:1px solid #cbd5e1;border-radius:4px;height:24px;vertical-align:middle;"
+                                        <span style="margin-left:4px;color: var(--color-text-muted);font-size:11px;font-weight:600;">Faixa:</span>
+                                        <select style="font-size:11px;padding:1px 3px;border: 1px solid var(--color-border-strong);border-radius:4px;height:24px;vertical-align:middle;"
                                             onchange="window.propostaTecnicaModule._setPortaLinhaMaterial('${matId}','${loadKey}','${cabId}',this.value)">
                                             <option value="">Auto</option>
                                             ${doorLinhaOptions}
@@ -283,32 +283,32 @@ export const bom = {
                                 } else {
                                     linhaHtml = `
                                         ${chkPorta}
-                                        <span style="margin-left:4px;color:#64748b;font-size:11px;font-weight:600;">Linha:</span>
-                                        <select style="font-size:11px;padding:1px 3px;border:1px solid #cbd5e1;border-radius:4px;height:24px;vertical-align:middle;"
+                                        <span style="margin-left:4px;color: var(--color-text-muted);font-size:11px;font-weight:600;">Linha:</span>
+                                        <select style="font-size:11px;padding:1px 3px;border: 1px solid var(--color-border-strong);border-radius:4px;height:24px;vertical-align:middle;"
                                             onchange="window.propostaTecnicaModule._setLinhaMaterial('${matId}','${loadKey}','${cabId}',this.value)">
                                             <option value="">Auto</option>
                                             ${linhaOptions}
                                         </select>
-                                        <span style="font-size:10px;color:#94a3b8;cursor:pointer;margin-left:3px;" onclick="window.propostaTecnicaModule._toggleSplitMode('${matId}','${loadKey}','${cabId}')" title="Fracionar entre linhas">[⊕]</span>`;
+                                        <span style="font-size:10px;color: var(--color-text-muted);cursor:pointer;margin-left:3px;" onclick="window.propostaTecnicaModule._toggleSplitMode('${matId}','${loadKey}','${cabId}')" title="Fracionar entre linhas">[⊕]</span>`;
                                 }
                             }
                             const xVal = matEntry.xOffset;
                             const zVal = matEntry.zOffset;
-                            xInputHtml = `<span style="margin-left:4px;color:#64748b;font-size:11px;font-weight:600;">X:</span>
+                            xInputHtml = `<span style="margin-left:4px;color: var(--color-text-muted);font-size:11px;font-weight:600;">X:</span>
                                 <input type="number" value="${xVal != null ? xVal : ''}" placeholder="auto"
-                                style="width:56px;font-size:12px;padding:2px 4px;border:1px solid #cbd5e1;border-radius:4px;text-align:center;height:26px;"
+                                style="width:56px;font-size:12px;padding:2px 4px;border: 1px solid var(--color-border-strong);border-radius:4px;text-align:center;height:26px;"
                                 onchange="window.propostaTecnicaModule._setManualX('${matId}','${loadKey}','${cabId}',0,this.value)"
                                 onblur="window.propostaTecnicaModule._setManualX('${matId}','${loadKey}','${cabId}',0,this.value)"
                                 onkeydown="if(event.key==='Enter'){event.preventDefault();window.propostaTecnicaModule._setManualX('${matId}','${loadKey}','${cabId}',0,this.value)}" title="Posicao X (mm)">
-                                <button class="btn btn-xs btn-ghost" style="font-size:11px;padding:1px 5px;height:26px;border:1px solid #e2e8f0;border-radius:4px;background:#f8fafc;cursor:pointer;vertical-align:middle;"
+                                <button class="btn btn-xs btn-ghost" style="font-size:11px;padding:1px 5px;height:26px;border: 1px solid var(--color-border);border-radius:4px;background: var(--color-bg-app);cursor:pointer;vertical-align:middle;"
                                 onclick="this.previousElementSibling.value='';window.propostaTecnicaModule._setManualX('${matId}','${loadKey}','${cabId}',0,'')" title="Auto">A</button>
-                                <span style="margin-left:4px;color:#64748b;font-size:11px;font-weight:600;">Z:</span>
+                                <span style="margin-left:4px;color: var(--color-text-muted);font-size:11px;font-weight:600;">Z:</span>
                                 <input type="number" value="${zVal != null ? zVal : ''}" placeholder="auto"
-                                style="width:56px;font-size:12px;padding:2px 4px;border:1px solid #cbd5e1;border-radius:4px;text-align:center;height:26px;"
+                                style="width:56px;font-size:12px;padding:2px 4px;border: 1px solid var(--color-border-strong);border-radius:4px;text-align:center;height:26px;"
                                 onchange="window.propostaTecnicaModule._setManualZ('${matId}','${loadKey}','${cabId}',0,this.value)"
                                 onblur="window.propostaTecnicaModule._setManualZ('${matId}','${loadKey}','${cabId}',0,this.value)"
                                 onkeydown="if(event.key==='Enter'){event.preventDefault();window.propostaTecnicaModule._setManualZ('${matId}','${loadKey}','${cabId}',0,this.value)}" title="Posicao Z (profundidade) - Enter ou sair do campo para aplicar">
-                                <button class="btn btn-xs btn-ghost" style="font-size:11px;padding:1px 5px;height:26px;border:1px solid #e2e8f0;border-radius:4px;background:#f8fafc;cursor:pointer;vertical-align:middle;"
+                                <button class="btn btn-xs btn-ghost" style="font-size:11px;padding:1px 5px;height:26px;border: 1px solid var(--color-border);border-radius:4px;background: var(--color-bg-app);cursor:pointer;vertical-align:middle;"
                                 onclick="this.previousElementSibling.value='';window.propostaTecnicaModule._setManualZ('${matId}','${loadKey}','${cabId}',0,'')" title="Auto">A</button>`;
 
                             if (isSplit) {
@@ -318,10 +318,10 @@ export const bom = {
                                     ).join('');
                                     return `<div style="display:flex;align-items:center;gap:4px;padding:1px 0;">
                                         <input type="number" value="${entry.qtd}" min="1"
-                                            style="width:36px;font-size:11px;padding:1px 3px;border:1px solid #cbd5e1;border-radius:4px;text-align:center;height:22px;"
+                                            style="width:36px;font-size:11px;padding:1px 3px;border: 1px solid var(--color-border-strong);border-radius:4px;text-align:center;height:22px;"
                                             onchange="window.propostaTecnicaModule._updateSplitEntry('${matId}','${loadKey}','${cabId}',${ei},'qtd',this.value)"
                                             onkeydown="if(event.key==='Enter')this.blur()">
-                                        <select style="font-size:11px;padding:1px 3px;border:1px solid #cbd5e1;border-radius:4px;height:22px;"
+                                        <select style="font-size:11px;padding:1px 3px;border: 1px solid var(--color-border-strong);border-radius:4px;height:22px;"
                                             onchange="window.propostaTecnicaModule._updateSplitEntry('${matId}','${loadKey}','${cabId}',${ei},'linhaId',this.value)">
                                             <option value="">Auto</option>
                                             ${splitLinhaOpts}
@@ -337,11 +337,11 @@ export const bom = {
                                         <span style="font-weight:600;">${cabName}${faceLabel}:</span>
                                         <span style="font-weight:700;">${qtd}x</span>
                                         <a href="#" onclick="event.preventDefault();window.propostaTecnicaModule._removerMaterial('${cabId}','${matId}','${loadKey}')" style="color:#ef4444;text-decoration:none;margin-left:2px;" title="Remover">&#10005;</a>
-                                        <span style="font-size:10px;color:#94a3b8;cursor:pointer;margin-left:3px;" onclick="window.propostaTecnicaModule._toggleSplitMode('${matId}','${loadKey}','${cabId}')" title="Agrupar em uma linha">[⊖]</span>
+                                        <span style="font-size:10px;color: var(--color-text-muted);cursor:pointer;margin-left:3px;" onclick="window.propostaTecnicaModule._toggleSplitMode('${matId}','${loadKey}','${cabId}')" title="Agrupar em uma linha">[⊖]</span>
                                     </div>
                                     <div style="padding-left:4px;">${splitRows}</div>
                                     <div style="padding-left:4px;margin-top:1px;">${addBtn}</div>
-                                    <div style="padding-left:4px;margin-top:2px;">${xInputHtml ? `<span style="color:#64748b;font-size:11px;font-weight:600;">X:</span>${xInputHtml}` : ''}</div>
+                                    <div style="padding-left:4px;margin-top:2px;">${xInputHtml ? `<span style="color: var(--color-text-muted);font-size:11px;font-weight:600;">X:</span>${xInputHtml}` : ''}</div>
                                 </div>`;
                             }
                         }
@@ -354,11 +354,11 @@ export const bom = {
                 const isManual = alocadoTotal > 0;
                 const statusBadge = isManual
                     ? `<span style="display:inline-flex;align-items:center;gap:2px;margin-left:6px;font-size:11px;color:#6366f1;font-weight:600;" title="Alocação manual — o sistema respeita sua posição">🔧 Manual</span>`
-                    : `<span style="display:inline-flex;align-items:center;gap:2px;margin-left:6px;font-size:11px;color:#94a3b8;font-weight:600;" title="Alocação automática — pode mudar se as cargas forem alteradas">⚙️ Auto</span>`;
-                const extraInfo = `<span style="color:#64748b;margin-left:8px;font-size:11px;">(${m.categoria}, ${m.w}x${m.h}mm)</span>`;
+                    : `<span style="display:inline-flex;align-items:center;gap:2px;margin-left:6px;font-size:11px;color: var(--color-text-muted);font-weight:600;" title="Alocação automática — pode mudar se as cargas forem alteradas">⚙️ Auto</span>`;
+                const extraInfo = `<span style="color: var(--color-text-muted);margin-left:8px;font-size:11px;">(${m.categoria}, ${m.w}x${m.h}mm)</span>`;
                 const selectId = `bom_assign_cab_${loadKey}_${matId}`;
                 const qtdId = `bom_assign_qtd_${loadKey}_${matId}`;
-                return `<div style="display:flex;justify-content:space-between;align-items:center;padding:4px 8px;border-bottom:1px solid #f1f5f9;font-size:13px;margin-left:12px;">
+                return `<div style="display:flex;justify-content:space-between;align-items:center;padding:4px 8px;border-bottom: 1px solid var(--color-border);font-size:13px;margin-left:12px;">
                     <div style="flex:1;">
                         <span style="font-weight:500;">${m.desc}</span>
                         ${statusBadge}
@@ -367,12 +367,12 @@ export const bom = {
                     <div style="display:flex;align-items:center;gap:8px;white-space:nowrap;">
                         <span style="font-weight:700;color:#1e3a8a;">${m.qtdTotal}x</span>
                         ${disp > 0 ? `
-                            <select id="${selectId}" style="font-size:11px;padding:2px 4px;border:1px solid #cbd5e1;border-radius:4px;">
+                            <select id="${selectId}" style="font-size:11px;padding:2px 4px;border: 1px solid var(--color-border-strong);border-radius:4px;">
                                 <option value="">Alocar em...</option>
                                 ${cabOptions}
                                 <option value="__new__">+ Novo Armário</option>
                             </select>
-                            <input type="number" id="${qtdId}" value="${disp}" min="1" max="${disp}" style="width:50px;font-size:11px;padding:2px 4px;border:1px solid #cbd5e1;border-radius:4px;">
+                            <input type="number" id="${qtdId}" value="${disp}" min="1" max="${disp}" style="width:50px;font-size:11px;padding:2px 4px;border: 1px solid var(--color-border-strong);border-radius:4px;">
                             <button type="button" class="btn btn-xs btn-primary" onclick="window.propostaTecnicaModule._atribuirMaterial('${matId}','${loadKey}')" style="font-size:11px;">Alocar</button>
                         ` : '<span style="color:#10b981;font-size:11px;">✓</span>'}
                         ${alocStr ? `<div style="display:flex;gap:3px;flex-wrap:wrap;">${alocStr}</div>` : ''}
@@ -382,10 +382,10 @@ export const bom = {
 
             const loadCabSelId = `bom_load_cab_${loadKey}`;
             const loadInfoHtml = `
-                <div style="display:flex;align-items:center;gap:8px;padding:4px 8px;background:#f8fafc;border-radius:4px;margin:4px 8px;">
-                    <span style="font-size:12px;font-weight:600;color:#64748b;">Carga toda:</span>
+                <div style="display:flex;align-items:center;gap:8px;padding:4px 8px;background: var(--color-bg-app);border-radius:4px;margin:4px 8px;">
+                    <span style="font-size:12px;font-weight:600;color: var(--color-text-muted);">Carga toda:</span>
                     ${loadDisp > 0 ? `
-                        <select id="${loadCabSelId}" style="font-size:11px;padding:2px 4px;border:1px solid #cbd5e1;border-radius:4px;">
+                        <select id="${loadCabSelId}" style="font-size:11px;padding:2px 4px;border: 1px solid var(--color-border-strong);border-radius:4px;">
                             <option value="">Alocar em...</option>
                             ${cabOptions}
                             <option value="__new__">+ Novo Armário</option>
@@ -395,15 +395,15 @@ export const bom = {
                     ${alocadoTotalMats > 0 ? `<button type="button" class="btn btn-xs btn-ghost" onclick="window.propostaTecnicaModule._removerCarga('${loadKey}')" style="font-size:11px;color:#ef4444;">Remover Carga</button>` : ''}
                 </div>`;
 
-            return `<div class="bom-load-section" style="margin-bottom:8px;border:1px solid #e2e8f0;border-radius:8px;overflow:hidden;">
-                <div class="bom-load-header" style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#f1f5f9;cursor:pointer;user-select:none;"
+            return `<div class="bom-load-section" style="margin-bottom:8px;border: 1px solid var(--color-border);border-radius:8px;overflow:hidden;">
+                <div class="bom-load-header" style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background: var(--color-bg-hover);cursor:pointer;user-select:none;"
                     onclick="const b=this.nextElementSibling;const a=this.querySelector('.bom-arrow');b.style.display=b.style.display==='none'?'':'none';a.textContent=b.style.display==='none'?'▶':'▼'">
                     <div style="display:flex;align-items:center;gap:8px;">
-                        <span class="bom-arrow" style="font-size:12px;color:#64748b;">▼</span>
+                        <span class="bom-arrow" style="font-size:12px;color: var(--color-text-muted);">▼</span>
                         <span style="font-weight:700;font-size:13px;color:#1e3a8a;">${load.nome}</span>
                     </div>
                     <div style="font-size:12px;white-space:nowrap;">
-                        ${statusIcon} <span style="color:#64748b;">${statusText} itens alocados</span>
+                        ${statusIcon} <span style="color: var(--color-text-muted);">${statusText} itens alocados</span>
                     </div>
                 </div>
                 <div class="bom-load-body" style="padding:4px 0 8px;">
@@ -420,10 +420,10 @@ export const bom = {
             if (matIds.length === 0) return '';
             const matHtml = matIds.map(matId => {
                 const m = tip.materiais[matId];
-                return `<div style="display:flex;justify-content:space-between;align-items:center;padding:4px 8px;border-bottom:1px solid #f1f5f9;font-size:13px;">
+                return `<div style="display:flex;justify-content:space-between;align-items:center;padding:4px 8px;border-bottom: 1px solid var(--color-border);font-size:13px;">
                     <div style="flex:1;">
                         <span style="font-weight:500;">${m.desc}</span>
-                        ${m._consumo ? `<span style="color:#64748b;font-size:11px;margin-left:4px;">(${m._consumo}mm, sobra ${m._sobra}mm)</span>` : ''}
+                        ${m._consumo ? `<span style="color: var(--color-text-muted);font-size:11px;margin-left:4px;">(${m._consumo}mm, sobra ${m._sobra}mm)</span>` : ''}
                     </div>
                     <div style="display:flex;align-items:center;gap:8px;white-space:nowrap;">
                         <span style="font-weight:700;color:#1e3a8a;">${m.qtdTotal}x</span>
@@ -432,7 +432,7 @@ export const bom = {
                 </div>`;
             }).join('');
             return `<div style="margin-bottom:8px;">
-                <div style="font-weight:700;font-size:13px;color:#0e7490;padding:6px 8px;background:#f8fafc;border-radius:6px;border:1px solid #e2e8f0;">${tip.nome}</div>
+                <div style="font-weight:700;font-size:13px;color:#0e7490;padding:6px 8px;background: var(--color-bg-app);border-radius:6px;border: 1px solid var(--color-border);">${tip.nome}</div>
                 ${matHtml}
             </div>`;
         }).join('');
@@ -924,23 +924,23 @@ export const bom = {
             dlg.style.cssText = 'position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:9999;display:flex;align-items:center;justify-content:center;';
 
             dlg.innerHTML = `
-                <div style="background:#fff;border-radius:12px;padding:24px;max-width:560px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.3);max-height:90vh;overflow-y:auto;">
+                <div style="background: var(--color-bg-panel);border-radius:12px;padding:24px;max-width:560px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.3);max-height:90vh;overflow-y:auto;">
                     <h3 style="margin:0 0 4px;color:#059669;font-size:16px;">📦 Personalizar Gavetas Reservas</h3>
-                    <p style="font-size:13px;color:#475569;margin:0 0 16px;">Escolha a distribuição de gavetas reservas para cada armário:</p>
+                    <p style="font-size:13px;color: var(--color-text-secondary);margin:0 0 16px;">Escolha a distribuição de gavetas reservas para cada armário:</p>
                     ${cabinetReserves.map(cr => `
                         <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:12px;margin-bottom:12px;">
                             <div style="font-weight:600;font-size:14px;color:#166534;margin-bottom:6px;">${cr.cabName} — ${cr.space}mm disponível</div>
                             ${cr.options.map((opt, oi) => {
                                 const label = opt.map(h => h + 'mm').join(' + ');
-                                return `<label style="display:block;padding:4px 0;font-size:13px;color:#374151;cursor:pointer;">
+                                return `<label style="display:block;padding:4px 0;font-size:13px;color: var(--color-text-secondary);cursor:pointer;">
                                     <input type="radio" name="reserve_${cr.cabIndex}" value="${oi}" ${oi === 0 ? 'checked' : ''} style="margin-right:6px;">
                                     ${label} (${opt.length} gaveta${opt.length > 1 ? 's' : ''})
                                 </label>`;
                             }).join('')}
                         </div>
                     `).join('')}
-                    <div style="display:flex;gap:8px;justify-content:flex-end;border-top:1px solid #e2e8f0;padding-top:16px;">
-                        <button class="btn btn-sm btn-ghost" id="btn_skip_reserves" style="color:#64748b;">Pular, usar default</button>
+                    <div style="display:flex;gap:8px;justify-content:flex-end;border-top: 1px solid var(--color-border);padding-top:16px;">
+                        <button class="btn btn-sm btn-ghost" id="btn_skip_reserves" style="color: var(--color-text-muted);">Pular, usar default</button>
                         <button class="btn btn-sm btn-primary" id="btn_apply_reserves" style="background:#059669;border-color:#059669;">✔ Aplicar</button>
                     </div>
                 </div>`;
@@ -1097,14 +1097,14 @@ export const bom = {
         dlg.id = '_excess_loads_dlg';
         dlg.style.cssText = 'position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:9999;display:flex;align-items:center;justify-content:center;';
         dlg.innerHTML = `
-            <div style="background:#fff;border-radius:12px;padding:24px;max-width:480px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.3);">
+            <div style="background: var(--color-bg-panel);border-radius:12px;padding:24px;max-width:480px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.3);">
                 <h3 style="margin:0 0 8px;color:#dc2626;font-size:16px;">⚠️ Capacidade máxima atingida</h3>
-                <p style="font-size:13px;color:#475569;margin:0 0 12px;">${excessLoads.length} carga(s) não puderam ser alocadas:</p>
-                <div style="font-size:12px;color:#64748b;margin-bottom:16px;">
+                <p style="font-size:13px;color: var(--color-text-secondary);margin:0 0 12px;">${excessLoads.length} carga(s) não puderam ser alocadas:</p>
+                <div style="font-size:12px;color: var(--color-text-muted);margin-bottom:16px;">
                     ${excessLoads.map(l => `<div style="padding:3px 0;">• ${l.tag} - ${l.desc || l.tag} (${this._getDrawerHeight(l, data?.equipments?.[this.activeEquipmentIndex]?.technical?.fabricante, data?.equipments?.[this.activeEquipmentIndex]?.technical?.tipoGaveta || 'Fixo')}mm)</div>`).join('')}
                 </div>
-                <div style="display:flex;gap:8px;justify-content:flex-end;border-top:1px solid #e2e8f0;padding-top:16px;">
-                    <button class="btn btn-sm btn-ghost" onclick="this.closest('#_excess_loads_dlg').remove()" style="color:#64748b;">Cancelar</button>
+                <div style="display:flex;gap:8px;justify-content:flex-end;border-top: 1px solid var(--color-border);padding-top:16px;">
+                    <button class="btn btn-sm btn-ghost" onclick="this.closest('#_excess_loads_dlg').remove()" style="color: var(--color-text-muted);">Cancelar</button>
                     <button class="btn btn-sm btn-secondary" onclick="window.propostaTecnicaModule._showLayoutConfigPanel();this.closest('#_excess_loads_dlg').remove()" style="gap:4px;">
                         ⚙️ Abrir Config Layout
                     </button>
@@ -1884,13 +1884,13 @@ export const bom = {
 
             <div style="animation: fadeIn 0.3s ease;">
 
-                <div style="max-width: 800px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 1px solid #f1f5f9; padding-bottom: 15px;">
+                <div style="max-width: 800px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;border-bottom: 1px solid var(--color-border); padding-bottom: 15px;">
 
                     <div>
 
                         <h4 style="margin: 0; color: #1e3a8a; font-size: 18px;">Mão de Obra Estimada: ${eq.tag}</h4>
 
-                        <div style="font-size: 12px; color: #64748b; margin-top: 4px;">Horas de engenharia e montagem para este equipamento</div>
+                        <div style="font-size: 12px;color: var(--color-text-muted); margin-top: 4px;">Horas de engenharia e montagem para este equipamento</div>
 
                     </div>
 
@@ -1911,7 +1911,7 @@ export const bom = {
                         ` : ''}
                         <button type="button" class="btn btn-sm btn-secondary" onclick="this.nextElementSibling.style.display='block'; this.style.display='none';">+ Adicionar Função</button>
 
-                        <select style="display: none; font-size: 12px; padding: 4px 8px; border: 1px solid #cbd5e1; border-radius: 6px;" onchange="app.propostaTecnica.addLaborRow(this.value); this.style.display='none'; this.previousElementSibling.style.display=''; this.value='';">
+                        <select style="display: none; font-size: 12px; padding: 4px 8px;border: 1px solid var(--color-border-strong); border-radius: 6px;" onchange="app.propostaTecnica.addLaborRow(this.value); this.style.display='none'; this.previousElementSibling.style.display=''; this.value='';">
                             <option value="">Selecione a Área...</option>
                             ${uniqueAreas.map(a => `<option value="${a}">${a}</option>`).join('')}
                         </select>
@@ -1939,7 +1939,7 @@ export const bom = {
                             </thead>
                             <tbody>
                                 ${detalhe.map(d => `
-                                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                                    <tr style="border-bottom: 1px solid var(--color-border);">
                                         <td style="padding: 3px 6px; font-weight: 600;">${d.regra}</td>
                                         <td style="padding: 3px 6px;">[${d.composicao_codigo}] ${d.composicao_atividade}</td>
                                         <td style="padding: 3px 6px; font-family: monospace; text-align: center;">${d.expressao}</td>
@@ -1954,23 +1954,23 @@ export const bom = {
                 </div>
                 ` : ''}
 
-                <div class="table-container" style="border: 1px solid #e2e8f0; border-radius: 12px; max-height: 440px; overflow-y: auto; background: white;">
+                <div class="table-container" style="border: 1px solid var(--color-border); border-radius: 12px; max-height: 440px; overflow-y: auto;background: var(--color-bg-panel);">
 
                     <table class="w-full" style="font-size: 13px; border-collapse: collapse;">
 
                         <thead>
 
-                            <tr style="background: var(--color-accent); border-bottom: 2px solid #e2e8f0; color: #fff;">
+                            <tr style="background: var(--color-accent);border-bottom: 2px solid var(--color-border);color: var(--color-text-inverse);">
 
-                                <th style="padding: 14px; text-align: left; width: 210px; color:#fff;">Área</th>
+                                <th style="padding: 14px; text-align: left; width: 210px;color: var(--color-text-inverse);">Área</th>
 
-                                <th style="padding: 14px; text-align: left; color:#fff;">Função / Atividade</th>
+                                <th style="padding: 14px; text-align: left;color: var(--color-text-inverse);">Função / Atividade</th>
 
-                                <th style="padding: 14px; text-align: center; width: 100px; color:#fff;">Horas</th>
+                                <th style="padding: 14px; text-align: center; width: 100px;color: var(--color-text-inverse);">Horas</th>
 
-                                <th style="padding: 14px; text-align: right; width: 120px; color:#fff;">Valor/h (R$)</th>
+                                <th style="padding: 14px; text-align: right; width: 120px;color: var(--color-text-inverse);">Valor/h (R$)</th>
 
-                                <th style="padding: 14px; text-align: right; width: 140px; color:#fff;">Subtotal</th>
+                                <th style="padding: 14px; text-align: right; width: 140px;color: var(--color-text-inverse);">Subtotal</th>
 
                             </tr>
 
@@ -1987,25 +1987,25 @@ export const bom = {
                                 const isAuto = !!it.auto;
                                 const rowBg = isAuto ? '#f5f3ff' : (isOverridden ? '#eff6ff' : '');
                                 return `
-                                <tr class="labor-row" style="border-bottom: 1px solid #f1f5f9;${rowBg ? ` background: ${rowBg};` : ''}">
+                                <tr class="labor-row" style="border-bottom: 1px solid var(--color-border);${rowBg ? ` background: ${rowBg};` : ''}">
                                     <input type="hidden" name="labor_auto_${i}" value="${isAuto ? 'true' : ''}">
 
                                     <td style="padding: 12px;">
 
-                                        <input type="text" name="labor_group_${i}" class="form-control" value="${it.group || ''}" readonly style="font-size: 12px; background: #f8fafc; cursor: default;">
+                                        <input type="text" name="labor_group_${i}" class="form-control" value="${it.group || ''}" readonly style="font-size: 12px;background: var(--color-bg-app); cursor: default;">
 
                                     </td>
 
                                     <td style="padding: 12px; display: flex; align-items: center; gap: 4px;">
                                         <input type="text" name="labor_role_${i}" class="form-control" value="${it.role || ''}" style="font-weight: 600;" ${roleReadonly}>
-                                        ${isAuto ? `<span style="font-size: 9px; background: #7c3aed; color: white; padding: 1px 5px; border-radius: 4px; white-space: nowrap;">auto</span>` : ''}
+                                        ${isAuto ? `<span style="font-size: 9px; background: #7c3aed;color: var(--color-text-inverse); padding: 1px 5px; border-radius: 4px; white-space: nowrap;">auto</span>` : ''}
                                     </td>
 
                                     <td style="padding: 12px;"><input type="number" name="labor_hours_${i}" class="form-control" value="${it.hours || 0}" style="text-align: center;" oninput="app.propostaTecnica.updateLaborTotals()"></td>
 
                                     <td style="padding: 12px; display: flex; align-items: center; gap: 4px; justify-content: flex-end;">
                                         <input type="text" name="labor_rate_${i}" class="form-control" value="${app.formatCurrency(effectiveRate).replace('R$', '').trim()}" style="text-align: right;" oninput="app.propostaTecnica.updateLaborTotals()" onblur="this.value=app.formatCurrencyRaw(app.parseCurrency(this.value))">
-                                        ${isOverridden ? `<span title="Valor diferente do padrão: ${app.formatCurrency(defaultRate)}" style="font-size: 9px; background: #2563eb; color: white; padding: 1px 5px; border-radius: 4px; white-space: nowrap; cursor: help;">edit</span>` : ''}
+                                        ${isOverridden ? `<span title="Valor diferente do padrão: ${app.formatCurrency(defaultRate)}" style="font-size: 9px; background: #2563eb;color: var(--color-text-inverse); padding: 1px 5px; border-radius: 4px; white-space: nowrap; cursor: help;">edit</span>` : ''}
                                     </td>
 
                                     <td style="padding: 12px; text-align: right; font-weight: 700; color: #1e3a8a;">${app.formatCurrency((it.hours || 0) * effectiveRate)}</td>
@@ -2015,11 +2015,11 @@ export const bom = {
 
                         </tbody>
 
-                        <tfoot style="background: #f8fafc; font-weight: 800; border-top: 2px solid #e2e8f0;">
+                        <tfoot style="background: var(--color-bg-app); font-weight: 800;border-top: 2px solid var(--color-border);">
 
                             <tr>
 
-                                <td colspan="2" style="padding: 14px; text-align: right; text-transform: uppercase; color: #64748b;">Totais do Equipamento</td>
+                                <td colspan="2" style="padding: 14px; text-align: right; text-transform: uppercase;color: var(--color-text-muted);">Totais do Equipamento</td>
 
                                 <td id="labor-total-hours" style="padding: 14px; text-align: center; color: #1e3a8a;">${totalHours}h</td>
 
@@ -2151,13 +2151,13 @@ export const bom = {
 
             <div style="animation: fadeIn 0.3s ease;">
 
-                <div style="max-width: 800px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; border-bottom: 1px solid #f1f5f9; padding-bottom: 15px;">
+                <div style="max-width: 800px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;border-bottom: 1px solid var(--color-border); padding-bottom: 15px;">
 
                     <div>
 
                         <h4 style="margin: 0; color: #1e3a8a; font-size: 18px;">Despesas Logísticas e Extras: ${eq.tag}</h4>
 
-                        <div style="font-size: 12px; color: #64748b; margin-top: 4px;">Custos adicionais relacionados a este equipamento (Frete, Diárias, etc.)</div>
+                        <div style="font-size: 12px;color: var(--color-text-muted); margin-top: 4px;">Custos adicionais relacionados a este equipamento (Frete, Diárias, etc.)</div>
 
                     </div>
 
@@ -2167,23 +2167,23 @@ export const bom = {
 
 
 
-                <div class="table-container" style="border: 1px solid #e2e8f0; border-radius: 12px; max-height: 440px; overflow-y: auto; background: white;">
+                <div class="table-container" style="border: 1px solid var(--color-border); border-radius: 12px; max-height: 440px; overflow-y: auto;background: var(--color-bg-panel);">
 
                     <table class="w-full" style="font-size: 12px; border-collapse: collapse;">
 
                         <thead>
 
-                            <tr style="background: var(--color-accent); border-bottom: 2px solid #e2e8f0; color: #fff;">
+                            <tr style="background: var(--color-accent);border-bottom: 2px solid var(--color-border);color: var(--color-text-inverse);">
 
-                                <th style="padding: 14px; text-align: left; color:#fff;">Descrição da Despesa</th>
+                                <th style="padding: 14px; text-align: left;color: var(--color-text-inverse);">Descrição da Despesa</th>
 
-                                <th style="padding: 14px; text-align: center; width: 80px; color:#fff;">Qtd</th>
+                                <th style="padding: 14px; text-align: center; width: 80px;color: var(--color-text-inverse);">Qtd</th>
 
-                                <th style="padding: 14px; text-align: right; width: 120px; color:#fff;">Unitário (R$)</th>
+                                <th style="padding: 14px; text-align: right; width: 120px;color: var(--color-text-inverse);">Unitário (R$)</th>
 
-                                <th style="padding: 14px; text-align: right; width: 130px; color:#fff;">Subtotal</th>
+                                <th style="padding: 14px; text-align: right; width: 130px;color: var(--color-text-inverse);">Subtotal</th>
 
-                                <th style="padding: 14px; width: 60px; color:#fff;"></th>
+                                <th style="padding: 14px; width: 60px;color: var(--color-text-inverse);"></th>
 
                             </tr>
 
@@ -2193,7 +2193,7 @@ export const bom = {
 
                             ${expenses.map((it, i) => `
 
-                                <tr class="expense-row" style="border-bottom: 1px solid #f1f5f9;">
+                                <tr class="expense-row" style="border-bottom: 1px solid var(--color-border);">
 
                                     <td style="padding: 10px;"><input type="text" name="exp_desc_${i}" class="form-control" value="${it.desc || ''}" style="font-weight: 600;"></td>
 
@@ -2211,11 +2211,11 @@ export const bom = {
 
                         </tbody>
 
-                        <tfoot style="background: #f8fafc; font-weight: 800; border-top: 2px solid #e2e8f0;">
+                        <tfoot style="background: var(--color-bg-app); font-weight: 800;border-top: 2px solid var(--color-border);">
 
                             <tr>
 
-                                <td colspan="3" style="padding: 14px; text-align: right; text-transform: uppercase; color: #64748b;">Custo Total de Despesas</td>
+                                <td colspan="3" style="padding: 14px; text-align: right; text-transform: uppercase;color: var(--color-text-muted);">Custo Total de Despesas</td>
 
                                 <td id="expense-total-cost" style="padding: 14px; text-align: right; color: #1e3a8a; font-size: 16px;">${app.formatCurrency(total)}</td>
 
@@ -2244,11 +2244,11 @@ export const bom = {
         return `
             <div style="animation: fadeIn 0.3s ease;">
 
-                <div style="max-width: 960px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; border-bottom: 1px solid #f1f5f9; padding-bottom: 15px;">
+                <div style="max-width: 960px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;border-bottom: 1px solid var(--color-border); padding-bottom: 15px;">
 
                     <div>
                         <h4 style="margin: 0; color: #1e3a8a; font-size: 18px;">Lista de Materiais: ${eq.tag}</h4>
-                        <div style="font-size: 12px; color: #64748b; margin-top: 4px;">Materiais do catálogo associados a este equipamento</div>
+                        <div style="font-size: 12px;color: var(--color-text-muted); margin-top: 4px;">Materiais do catálogo associados a este equipamento</div>
                     </div>
 
                     <div style="display: flex; gap: 8px;">
@@ -2258,12 +2258,12 @@ export const bom = {
 
                 </div>
 
-                <div class="table-container" style="border: 1px solid #e2e8f0; border-radius: 12px; max-height: 440px; overflow-y: auto; background: white;">
+                <div class="table-container" style="border: 1px solid var(--color-border); border-radius: 12px; max-height: 440px; overflow-y: auto;background: var(--color-bg-panel);">
 
                     <table class="w-full" style="font-size: 12px; border-collapse: collapse;">
 
                         <thead>
-                            <tr style="background: var(--color-accent); border-bottom: 2px solid #e2e8f0; color: #fff;">
+                            <tr style="background: var(--color-accent);border-bottom: 2px solid var(--color-border);color: var(--color-text-inverse);">
                                 <th style="padding: 10px; text-align: center; width: 60px;">Qtd</th>
                                 <th style="padding: 10px; text-align: left;">Descrição</th>
                                 <th style="padding: 10px; text-align: left; width: 120px;">Fabricante</th>
@@ -2278,7 +2278,7 @@ export const bom = {
                         <tbody id="materiais-body">
 
                             ${materiais.map((it, i) => `
-                                <tr class="mat-row" style="border-bottom: 1px solid #f1f5f9;">
+                                <tr class="mat-row" style="border-bottom: 1px solid var(--color-border);">
                                     <td style="padding: 8px; text-align: center;">
                                         <input type="hidden" name="mat_materialId_${i}" value="${this._escapeHtml(it.materialId || '')}">
                                         <input type="number" name="mat_qtd_${i}" class="form-control" value="${it.qtd || 0}" min="0" step="1"
@@ -2314,13 +2314,13 @@ export const bom = {
                                 </tr>
                             `).join('')}
 
-                            ${materiais.length === 0 ? '<tr><td colspan="8" style="padding: 40px; text-align: center; color: #94a3b8;">Nenhum material associado. Clique em "Adicionar do Catálogo" para selecionar materiais ou "Adicionar Manual" para incluir manualmente.</td></tr>' : ''}
+                            ${materiais.length === 0 ? '<tr><td colspan="8" style="padding: 40px; text-align: center;color: var(--color-text-muted);">Nenhum material associado. Clique em "Adicionar do Catálogo" para selecionar materiais ou "Adicionar Manual" para incluir manualmente.</td></tr>' : ''}
 
                         </tbody>
 
-                        <tfoot style="background: #f8fafc; font-weight: 800; border-top: 2px solid #e2e8f0;">
+                        <tfoot style="background: var(--color-bg-app); font-weight: 800;border-top: 2px solid var(--color-border);">
                             <tr>
-                                <td colspan="6" style="padding: 14px; text-align: right; text-transform: uppercase; color: #64748b;">Custo Total de Materiais</td>
+                                <td colspan="6" style="padding: 14px; text-align: right; text-transform: uppercase;color: var(--color-text-muted);">Custo Total de Materiais</td>
                                 <td id="materiais-total-cost" style="padding: 14px; text-align: right; color: #1e3a8a; font-size: 16px;">${app.formatCurrency(total)}</td>
                                 <td></td>
                             </tr>
@@ -2527,7 +2527,7 @@ export const bom = {
 
             <td style="padding: 12px;">
 
-                <input type="text" name="labor_group_${newIndex}" class="form-control" value="${area}" readonly style="font-size: 12px; background: #f8fafc; cursor: default;">
+                <input type="text" name="labor_group_${newIndex}" class="form-control" value="${area}" readonly style="font-size: 12px;background: var(--color-bg-app); cursor: default;">
 
             </td>
 
@@ -2607,7 +2607,7 @@ export const bom = {
         const html = `
             <div id="modal-custom-norm" class="modal-overlay" style="z-index: 9999;">
                 <div class="modal" style="width: 480px; padding: 25px; border-radius: 16px;">
-                    <h3 style="margin-top: 0; color: #1e3a8a; border-bottom: 1px solid #e2e8f0; padding-bottom: 15px; margin-bottom: 20px;">Inserir Norma Técnica</h3>
+                    <h3 style="margin-top: 0; color: #1e3a8a;border-bottom: 1px solid var(--color-border); padding-bottom: 15px; margin-bottom: 20px;">Inserir Norma Técnica</h3>
                     <div class="form-group" style="margin-bottom: 16px;">
                         <label class="form-label">Nome da Norma</label>
                         <input type="text" id="custom-norm-label" class="form-control" placeholder="Ex: ABNT NBR IEC 60529">
@@ -2667,7 +2667,7 @@ export const bom = {
         const html = `
             <div id="modal-custom-characteristic" class="modal-overlay" style="z-index: 9999;">
                 <div class="modal" style="width: 480px; padding: 25px; border-radius: 16px;">
-                    <h3 style="margin-top: 0; color: #1e3a8a; border-bottom: 1px solid #e2e8f0; padding-bottom: 15px; margin-bottom: 20px;">Inserir Característica</h3>
+                    <h3 style="margin-top: 0; color: #1e3a8a;border-bottom: 1px solid var(--color-border); padding-bottom: 15px; margin-bottom: 20px;">Inserir Característica</h3>
                     <div class="form-group" style="margin-bottom: 16px;">
                         <label class="form-label">Nome da Característica</label>
                         <input type="text" id="custom-char-name" class="form-control" placeholder="Ex: Tensão de Isolamento">
@@ -2775,26 +2775,26 @@ export const bom = {
 
             <div style="padding: 40px; max-width: 1200px; margin: 0 auto;">
 
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; border-bottom: 1px solid #f1f5f9; padding-bottom: 15px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;border-bottom: 1px solid var(--color-border); padding-bottom: 15px;">
                     <div>
                         <h3 style="margin: 0; color: #1e3a8a; font-size: 18px;">Vendor List / Lista de Fabricantes${data._aiChanges?.vendorList ? '<span class="ai-label">IA</span>' : ''}</h3>
-                        <div style="font-size: 12px; color: #64748b; margin-top: 4px;">Definição de marcas homologadas para os componentes principais</div>
+                        <div style="font-size: 12px;color: var(--color-text-muted); margin-top: 4px;">Definição de marcas homologadas para os componentes principais</div>
                     </div>
                     <button type="button" class="btn btn-sm btn-secondary" onclick="app.propostaTecnica.addVendorRow()">
                         <i class="ph ph-plus-circle"></i> Inserir Linha
                     </button>
                 </div>
 
-                <div class="table-container" style="border: 1px solid #e2e8f0; border-radius: 12px; max-height: 440px; overflow-y: auto;" onchange="window.propostaTecnicaModule._clearAiVendorList()">
+                <div class="table-container" style="border: 1px solid var(--color-border); border-radius: 12px; max-height: 440px; overflow-y: auto;" onchange="window.propostaTecnicaModule._clearAiVendorList()">
 
                     <table class="w-full" style="font-size: 13px; border-collapse: collapse;">
 
                         <thead>
-                            <tr style="background: var(--color-accent); border-bottom: 2px solid #e2e8f0;">
-                                <th style="padding: 14px; text-align: left; font-weight: 800; color: #ffffff; font-size: 13px;">Componente / Material</th>
-                                <th style="padding: 14px; text-align: left; font-weight: 800; color: #ffffff; font-size: 13px;">Fabricante Sugerido (Padrão)</th>
-                                <th style="padding: 14px; text-align: left; font-weight: 800; color: #ffffff; font-size: 13px;">Alternativas Aceitáveis</th>
-                                <th style="padding: 14px; width: 50px; color: #ffffff; font-size: 13px;">Ações</th>
+                            <tr style="background: var(--color-accent);border-bottom: 2px solid var(--color-border);">
+                                <th style="padding: 14px; text-align: left; font-weight: 800;color: var(--color-text-inverse); font-size: 13px;">Componente / Material</th>
+                                <th style="padding: 14px; text-align: left; font-weight: 800;color: var(--color-text-inverse); font-size: 13px;">Fabricante Sugerido (Padrão)</th>
+                                <th style="padding: 14px; text-align: left; font-weight: 800;color: var(--color-text-inverse); font-size: 13px;">Alternativas Aceitáveis</th>
+                                <th style="padding: 14px; width: 50px;color: var(--color-text-inverse); font-size: 13px;">Ações</th>
                             </tr>
                         </thead>
 
@@ -2807,7 +2807,7 @@ export const bom = {
                                 const isPadrao = v.opt === '__PADRAO__';
                                 const showEspecifique = isOutro;
                                 return `
-                                <tr class="vendor-row" style="border-bottom: 1px solid #f1f5f9;">
+                                <tr class="vendor-row" style="border-bottom: 1px solid var(--color-border);">
                                     <td style="padding: 12px; font-weight: 600; color: #1e3a8a; font-size: 10px;">
                                         ${isCustom ? `
                                             <input type="text" name="ven_comp_${i}" class="form-control" style="font-size: 10px; font-weight: 600; color: #1e3a8a; width: 100%;" value="${v.comp}">
@@ -2914,36 +2914,36 @@ export const bom = {
 
             <div style="padding: 40px; max-width: 1200px; margin: 0 auto;">
 
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; border-bottom: 1px solid #f1f5f9; padding-bottom: 15px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;border-bottom: 1px solid var(--color-border); padding-bottom: 15px;">
 
                     <div>
                         <h3 style="margin: 0; color: #1e3a8a; font-size: 18px;">Controle de Revisões</h3>
-                        <div style="font-size: 12px; color: #64748b; margin-top: 4px;">Histórico de versões da proposta técnica</div>
+                        <div style="font-size: 12px;color: var(--color-text-muted); margin-top: 4px;">Histórico de versões da proposta técnica</div>
                     </div>
 
                     <button type="button" class="btn btn-sm btn-primary btn-add-revision" onclick="app.propostaTecnica.addRevisionRow()">+ Nova Revisão</button>
 
                 </div>
 
-                <div class="table-container" style="border: 1px solid #e2e8f0; border-radius: 12px; max-height: 440px; overflow-y: auto;">
+                <div class="table-container" style="border: 1px solid var(--color-border); border-radius: 12px; max-height: 440px; overflow-y: auto;">
 
                 <table class="w-full" style="font-size: 13px; border-collapse: collapse;">
 
                     <thead>
 
-                        <tr style="background: var(--color-accent); border-bottom: 2px solid #e2e8f0;">
+                        <tr style="background: var(--color-accent);border-bottom: 2px solid var(--color-border);">
 
-                            <th style="padding: 14px; width: 70px; color: #ffffff; font-size: 13px;">Nú</th>
+                            <th style="padding: 14px; width: 70px;color: var(--color-text-inverse); font-size: 13px;">Nú</th>
 
-                            <th style="padding: 14px; color: #ffffff; font-size: 13px;">Descrição</th>
+                            <th style="padding: 14px;color: var(--color-text-inverse); font-size: 13px;">Descrição</th>
 
-                            <th style="padding: 14px; width: 70px; text-align: center; color: #ffffff; font-size: 13px;">Elab.</th>
+                            <th style="padding: 14px; width: 70px; text-align: center;color: var(--color-text-inverse); font-size: 13px;">Elab.</th>
 
-                            <th style="padding: 14px; width: 70px; text-align: center; color: #ffffff; font-size: 13px;">Verif.</th>
+                            <th style="padding: 14px; width: 70px; text-align: center;color: var(--color-text-inverse); font-size: 13px;">Verif.</th>
 
-                            <th style="padding: 14px; width: 70px; text-align: center; color: #ffffff; font-size: 13px;">Aprov.</th>
+                            <th style="padding: 14px; width: 70px; text-align: center;color: var(--color-text-inverse); font-size: 13px;">Aprov.</th>
 
-                            <th style="padding: 14px; width: 120px; text-align: center; color: #ffffff; font-size: 13px;">Data</th>
+                            <th style="padding: 14px; width: 120px; text-align: center;color: var(--color-text-inverse); font-size: 13px;">Data</th>
 
                             <th style="padding: 14px; width: 50px;"></th>
 
@@ -2955,7 +2955,7 @@ export const bom = {
 
                         ${(data.revisions || []).map((rev, index) => `
 
-                            <tr class="revision-row" style="border-bottom: 1px solid #f1f5f9;">
+                            <tr class="revision-row" style="border-bottom: 1px solid var(--color-border);">
 
                                 <td style="padding: 12px;"><input type="text" name="rev_no_${index}" class="form-control" value="${rev.no || ''}" style="text-align: center; padding: 10px 4px;"></td>
 
@@ -3002,7 +3002,7 @@ export const bom = {
 
     renderTabAssinaturas(data) {
         const sig = (n, label, defNome, defCargo, defTel, defCel, defEmail) => `
-            <div style="background:#f8fafc;padding:12px;border-radius:8px;margin-bottom:12px;border:1px solid var(--color-border);">
+            <div style="background: var(--color-bg-app);padding:12px;border-radius:8px;margin-bottom:12px;border:1px solid var(--color-border);">
                 <label style="display:flex;align-items:center;gap:6px;margin-bottom:8px;">
                     <input type="checkbox" name="sig${n}_active" ${data['sig'+n+'_active'] !== false ? 'checked' : ''} style="width:16px;height:16px;">
                     <span style="font-size:11px;font-weight:600;">${label}</span>
@@ -3126,7 +3126,7 @@ export const bom = {
 
         row.innerHTML = `
 
-            <div style="width: 30px; height: 30px; background: #f1f5f9; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; color: #64748b; flex-shrink: 0;">${index + 1}</div>
+            <div style="width: 30px; height: 30px;background: var(--color-bg-hover); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800;color: var(--color-text-muted); flex-shrink: 0;">${index + 1}</div>
 
             <input type="text" name="text_item_${index}" class="form-control" style="flex: 1;">
 
@@ -3145,13 +3145,13 @@ export const bom = {
         return `
             <div style="animation: fadeIn 0.3s ease;">
 
-                <div style="max-width: 100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; border-bottom: 1px solid #f1f5f9; padding-bottom: 15px;">
+                <div style="max-width: 100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;border-bottom: 1px solid var(--color-border); padding-bottom: 15px;">
 
                     <div>
 
                         <h4 style="margin: 0; color: #1e3a8a; font-size: 18px;">Desvios / Comentários Técnicos: ${eq.tag || ''}</h4>
 
-                        <div style="font-size: 12px; color: #64748b; margin-top: 4px;">Divergências entre a solicitação do cliente e a proposta ofertada</div>
+                        <div style="font-size: 12px;color: var(--color-text-muted); margin-top: 4px;">Divergências entre a solicitação do cliente e a proposta ofertada</div>
 
                     </div>
 
@@ -3160,19 +3160,19 @@ export const bom = {
                 </div>
 
                 ${items.length === 0 ? `
-                    <div style="padding: 40px; text-align: center; color: #94a3b8; border: 1px dashed #e2e8f0; border-radius: 12px;">
+                    <div style="padding: 40px; text-align: center;color: var(--color-text-muted);border: 1px dashed var(--color-border); border-radius: 12px;">
                         Clique em "+ Adicionar Item" para listar um desvio.
                     </div>
                 ` : `
                     <div style="overflow-x:auto;">
                         <table style="width:100%;border-collapse:collapse;font-size:13px;">
                             <thead>
-                                <tr style="background:#f8fafc;border-bottom:2px solid #e2e8f0;">
-                                    <th style="padding:10px 12px;text-align:left;font-weight:700;color:#475569;width:30px;">#</th>
-                                    <th style="padding:10px 12px;text-align:left;font-weight:700;color:#475569;">DOCUMENTO</th>
-                                    <th style="padding:10px 12px;text-align:left;font-weight:700;color:#475569;">SOLICITADO</th>
-                                    <th style="padding:10px 12px;text-align:left;font-weight:700;color:#475569;">DESVIO</th>
-                                    ${canEdit ? `<th style="padding:10px 12px;text-align:center;font-weight:700;color:#475569;width:90px;">Ações</th>` : ''}
+                                <tr style="background: var(--color-bg-app);border-bottom: 2px solid var(--color-border);">
+                                    <th style="padding:10px 12px;text-align:left;font-weight:700;color: var(--color-text-secondary);width:30px;">#</th>
+                                    <th style="padding:10px 12px;text-align:left;font-weight:700;color: var(--color-text-secondary);">DOCUMENTO</th>
+                                    <th style="padding:10px 12px;text-align:left;font-weight:700;color: var(--color-text-secondary);">SOLICITADO</th>
+                                    <th style="padding:10px 12px;text-align:left;font-weight:700;color: var(--color-text-secondary);">DESVIO</th>
+                                    ${canEdit ? `<th style="padding:10px 12px;text-align:center;font-weight:700;color: var(--color-text-secondary);width:90px;">Ações</th>` : ''}
                                 </tr>
                             </thead>
                             <tbody>
@@ -3182,8 +3182,8 @@ export const bom = {
                                     const sol = (typeof it === 'string') ? '' : (it.solicitado || '');
                                     const dev = (typeof it === 'string') ? it : (it.desvio || '');
                                     return `
-                                        <tr style="border-bottom:1px solid #f1f5f9;" data-deviation-index="${i}">
-                                            <td style="padding:8px 12px;color:#94a3b8;font-weight:600;">${i + 1}</td>
+                                        <tr style="border-bottom: 1px solid var(--color-border);" data-deviation-index="${i}">
+                                            <td style="padding:8px 12px;color: var(--color-text-muted);font-weight:600;">${i + 1}</td>
                                             <td style="padding:6px 8px;">
                                                 <span class="dev-view-${i}" style="${editing ? 'display:none;' : ''}">${this._escapeHtml(doc) || '—'}</span>
                                                 <input type="text" name="dev_documento_${i}" class="form-control" value="${this._escapeHtml(doc)}" style="${editing ? '' : 'display:none;'}font-size:12px;height:32px;width:100%;" placeholder="DOC-...">
@@ -3279,13 +3279,13 @@ export const bom = {
         return `
             <div style="animation: fadeIn 0.3s ease;">
 
-                <div style="max-width: 100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; border-bottom: 1px solid #f1f5f9; padding-bottom: 15px;">
+                <div style="max-width: 100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;border-bottom: 1px solid var(--color-border); padding-bottom: 15px;">
 
                     <div>
 
                         <h4 style="margin: 0; color: #1e3a8a; font-size: 18px;">Exclusões Técnicas da Proposta</h4>
 
-                        <div style="font-size: 12px; color: #64748b; margin-top: 4px;">Itens e serviços não contemplados para esta proposta</div>
+                        <div style="font-size: 12px;color: var(--color-text-muted); margin-top: 4px;">Itens e serviços não contemplados para esta proposta</div>
 
                     </div>
 
@@ -3294,17 +3294,17 @@ export const bom = {
                 </div>
 
                 ${items.length === 0 ? `
-                    <div style="padding: 40px; text-align: center; color: #94a3b8; border: 1px dashed #e2e8f0; border-radius: 12px;">
+                    <div style="padding: 40px; text-align: center;color: var(--color-text-muted);border: 1px dashed var(--color-border); border-radius: 12px;">
                         Clique em "+ Adicionar Item" para listar uma exclusão.
                     </div>
                 ` : `
                     <div style="overflow-x:auto;">
                         <table style="width:100%;border-collapse:collapse;font-size:13px;">
                             <thead>
-                                <tr style="background:#f8fafc;border-bottom:2px solid #e2e8f0;">
-                                    <th style="padding:10px 12px;text-align:left;font-weight:700;color:#475569;width:30px;">#</th>
-                                    <th style="padding:10px 12px;text-align:left;font-weight:700;color:#475569;">EXCLUSÃO</th>
-                                    ${canEdit ? `<th style="padding:10px 12px;text-align:center;font-weight:700;color:#475569;width:90px;">Ações</th>` : ''}
+                                <tr style="background: var(--color-bg-app);border-bottom: 2px solid var(--color-border);">
+                                    <th style="padding:10px 12px;text-align:left;font-weight:700;color: var(--color-text-secondary);width:30px;">#</th>
+                                    <th style="padding:10px 12px;text-align:left;font-weight:700;color: var(--color-text-secondary);">EXCLUSÃO</th>
+                                    ${canEdit ? `<th style="padding:10px 12px;text-align:center;font-weight:700;color: var(--color-text-secondary);width:90px;">Ações</th>` : ''}
                                 </tr>
                             </thead>
                             <tbody>
@@ -3312,8 +3312,8 @@ export const bom = {
                                     const editing = it._editing === true;
                                     const texto = (typeof it === 'string') ? it : (it.texto || '');
                                     return `
-                                        <tr style="border-bottom:1px solid #f1f5f9;">
-                                            <td style="padding:8px 12px;color:#94a3b8;font-weight:600;">${i + 1}</td>
+                                        <tr style="border-bottom: 1px solid var(--color-border);">
+                                            <td style="padding:8px 12px;color: var(--color-text-muted);font-weight:600;">${i + 1}</td>
                                             <td style="padding:6px 8px;">
                                                 <span style="${editing ? 'display:none;' : ''}">${this._escapeHtml(texto) || '—'}</span>
                                                 <input type="text" name="exc_texto_${i}" class="form-control" value="${this._escapeHtml(texto)}" style="${editing ? '' : 'display:none;'}font-size:12px;height:32px;width:100%;" placeholder="Descreva a exclusão...">

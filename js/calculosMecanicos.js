@@ -16,9 +16,9 @@ const CalculosMecanicosModule = {
         if (!activeProposal) {
             container.innerHTML = `
                 <div class="card" style="padding: 40px; text-align: center;">
-                    <i class="ph ph-file-search" style="font-size: 48px; color: #94a3b8; margin-bottom: 16px;"></i>
-                    <h3 style="color: #64748b; font-weight: 600;">Nenhuma Proposta Técnica Ativa</h3>
-                    <p style="color: #94a3b8; font-size: 14px; margin-top: 8px;">Abra uma Proposta Técnica para visualizar o resumo dos cálculos mecânicos e de barramentos.</p>
+                    <i class="ph ph-file-search" style="font-size: 48px;color: var(--color-text-muted); margin-bottom: 16px;"></i>
+                    <h3 style="color: var(--color-text-muted); font-weight: 600;">Nenhuma Proposta Técnica Ativa</h3>
+                    <p style="color: var(--color-text-muted); font-size: 14px; margin-top: 8px;">Abra uma Proposta Técnica para visualizar o resumo dos cálculos mecânicos e de barramentos.</p>
                 </div>
             `;
             return;
@@ -43,7 +43,7 @@ const CalculosMecanicosModule = {
 
     buildHtml(panelTag, panelTagsOverride, proposalOverride) {
         const activeProposal = proposalOverride || store.getState().activeTechnicalProposal;
-        if (!activeProposal) return `<div style="padding:40px;text-align:center;color:#94a3b8;">Nenhuma proposta ativa.</div>`;
+        if (!activeProposal) return `<div style="padding:40px;text-align:center;color: var(--color-text-muted);">Nenhuma proposta ativa.</div>`;
 
         const panelTags = panelTagsOverride || this._getPanelTags(activeProposal);
         const activeTag = panelTag || (panelTags.length > 0 ? panelTags[0] : null);
@@ -60,7 +60,7 @@ const CalculosMecanicosModule = {
         return `
             <div style="animation: fadeIn 0.3s ease;">
                 <!-- Header -->
-                <div style="background: var(--color-accent); color: white; padding: 20px 30px; display: flex; justify-content: space-between; align-items: center; border-radius: 12px; margin-bottom: 20px;">
+                <div style="background: var(--color-accent);color: var(--color-text-inverse); padding: 20px 30px; display: flex; justify-content: space-between; align-items: center; border-radius: 12px; margin-bottom: 20px;">
                     <div>
                         <h4 style="margin: 0; font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 8px;">
                             <i class="ph ph-wrench"></i> Cálculos Mecânicos
@@ -68,21 +68,21 @@ const CalculosMecanicosModule = {
                         </h4>
                         <div style="font-size: 12px; opacity: 0.9; margin-top: 2px;">Dimensionamento de Barramentos e Estrutura · Painel: <b>${activeTag || '—'}</b></div>
                     </div>
-                    <button class="btn btn-sm" onclick="app.calculosMecanicos.render()" style="color: white; border: 1px solid rgba(255,255,255,0.4); background: transparent;">
+                    <button class="btn btn-sm" onclick="app.calculosMecanicos.render()" style="color: var(--color-text-inverse); border: 1px solid rgba(255,255,255,0.4); background: transparent;">
                         <i class="ph ph-arrows-clockwise"></i> Atualizar
                     </button>
                 </div>
 
                 <!-- Seletor de Painel -->
                 ${panelTags.length > 1 ? `
-                <div style="display: flex; gap: 8px; margin-bottom: 24px; overflow-x: auto; padding-bottom: 8px; border-bottom: 1px solid #e2e8f0;">
+                <div style="display: flex; gap: 8px; margin-bottom: 24px; overflow-x: auto; padding-bottom: 8px;border-bottom: 1px solid var(--color-border);">
                     ${panelTabsHtml}
                 </div>` : ''}
 
                 <!-- Cards Resumo -->
                 <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 24px;">
                     <div class="card" style="padding: 20px; background: #f0fdf4; border-color: #bbf7d0; display: flex; align-items: center; gap: 16px;">
-                        <div style="width: 50px; height: 50px; border-radius: 50%; background: var(--color-accent); display: flex; align-items: center; justify-content: center; color: white;">
+                        <div style="width: 50px; height: 50px; border-radius: 50%; background: var(--color-accent); display: flex; align-items: center; justify-content: center;color: var(--color-text-inverse);">
                             <i class="ph ph-ruler" style="font-size: 24px;"></i>
                         </div>
                         <div>
@@ -94,7 +94,7 @@ const CalculosMecanicosModule = {
                         </div>
                     </div>
                     <div class="card" style="padding: 20px; background: #fff7ed; border-color: #ffedd5; display: flex; align-items: center; gap: 16px;">
-                        <div style="width: 50px; height: 50px; border-radius: 50%; background: #f97316; display: flex; align-items: center; justify-content: center; color: white;">
+                        <div style="width: 50px; height: 50px; border-radius: 50%; background: #f97316; display: flex; align-items: center; justify-content: center;color: var(--color-text-inverse);">
                             <i class="ph ph-cube" style="font-size: 24px;"></i>
                         </div>
                         <div>

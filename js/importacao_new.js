@@ -247,16 +247,16 @@ const ImportacaoModule = {
                 <span style="font-weight: 700; color: rgb(207, 12, 48); font-size: 13px; background: #fef2f2; padding: 4px 10px; border-radius: 4px;">
                     ⚡ Planilha Siemens detectada
                 </span>
-                <button class="btn btn-sm" id="btn-preset-siemens" style="background: var(--color-accent); color: white; border: none; padding: 6px 14px; border-radius: 4px; cursor: pointer;">
+                <button class="btn btn-sm" id="btn-preset-siemens" style="background: var(--color-accent);color: var(--color-text-inverse); border: none; padding: 6px 14px; border-radius: 4px; cursor: pointer;">
                     <i class="ph ph-arrows-clockwise"></i> Reaplicar Mapeamento Siemens
                 </button>
             </div>
         ` : (hasEmptyCols ? `
             <div style="margin-bottom: 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-                <button class="btn btn-sm" id="btn-force-siemens" style="background: rgb(207, 12, 48); color: white; border: none; padding: 6px 14px; border-radius: 4px; cursor: pointer; font-size: 12px;">
+                <button class="btn btn-sm" id="btn-force-siemens" style="background: rgb(207, 12, 48);color: var(--color-text-inverse); border: none; padding: 6px 14px; border-radius: 4px; cursor: pointer; font-size: 12px;">
                     <i class="ph ph-lightning"></i> Forçar Mapeamento Siemens
                 </button>
-                <span style="font-size: 11px; color: #94a3b8;">
+                <span style="font-size: 11px;color: var(--color-text-muted);">
                     <i class="ph ph-info"></i> Colunas __EMPTY detectadas — pode ser uma planilha Siemens não reconhecida automaticamente.
                 </span>
             </div>
@@ -268,7 +268,7 @@ const ImportacaoModule = {
                     <h4 style="margin: 0; font-size: 14px; font-weight: 700;">
                         <i class="ph ph-arrows-left-right" style="margin-right: 6px;"></i> Mapeamento de Colunas
                     </h4>
-                    <span style="font-size: 11px; color: #94a3b8;">
+                    <span style="font-size: 11px;color: var(--color-text-muted);">
                         <i class="ph ph-check-circle" style="color: var(--color-accent);"></i>
                         ${MAPPABLE_FIELDS.filter(f => columnMapping[f.key]).length} / ${MAPPABLE_FIELDS.length} campos
                     </span>
@@ -283,7 +283,7 @@ const ImportacaoModule = {
                         const isMissingRequired = f.required && !selected;
                         return `
                             <div class="form-group" style="margin: 0; ${isMissingRequired ? 'background: #fef2f2; border-radius: 6px; padding: 6px; border: 1px solid #fecaca;' : ''}">
-                                <label style="font-size: 11px; font-weight: 600; color: ${isMissingRequired ? '#dc2626' : '#475569'}; display: flex; align-items: center; gap: 4px;">
+                                <label style="font-size: 11px; font-weight: 600;color: ${isMissingRequired ? '#dc2626' : 'var(--color-text-secondary)'}; display: flex; align-items: center; gap: 4px;">
                                     ${f.label} ${f.required ? '<span style="color: rgb(207, 12, 48);">*</span>' : ''}
                                     ${selected ? '<span style="font-size: 10px; color: var(--color-accent);">✓</span>' : ''}
                                     ${isMissingRequired ? '<span style="font-size: 10px; color: #dc2626; margin-left: auto;">⚠ obrigatório</span>' : ''}
@@ -298,13 +298,13 @@ const ImportacaoModule = {
                         `;
                     }).join('')}
                 </div>
-                <div style="margin-top: 12px; border-top: 1px solid #e2e8f0; padding-top: 12px;">
+                <div style="margin-top: 12px;border-top: 1px solid var(--color-border); padding-top: 12px;">
                     <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 13px;">
                         <input type="checkbox" id="chk-icms-incluso" ${icmsInclusoChecked ? 'checked' : ''}>
                         <span><strong>Pre\u00e7o com ICMS incluso</strong> — o valor do custo informado j\u00e1 inclui ICMS. Marque para deduzir o ICMS automaticamente: <code>custo = custo \u00f7 (1 + ICMS%)</code></span>
                     </label>
                 </div>
-                <div style="margin-top: 12px; font-size: 11px; color: #94a3b8; border-top: 1px dashed #e2e8f0; padding-top: 10px;">
+                <div style="margin-top: 12px; font-size: 11px;color: var(--color-text-muted);border-top: 1px dashed var(--color-border); padding-top: 10px;">
                     <i class="ph ph-info"></i>
                     A Descrição é obrigatória. A importação usa <strong>Código Interno</strong> ou <strong>Cód. Fabricante</strong> para identificar materiais existentes (atualiza) ou criar novos.
                 </div>
@@ -570,7 +570,7 @@ const ImportacaoModule = {
                     <h4 style="margin: 0; font-size: 14px; font-weight: 700;">
                         <i class="ph ph-clock-counter-clockwise"></i> Importações Recentes
                     </h4>
-                    <span style="font-size: 11px; color: #94a3b8;">${sessions.length} sessão(ões)</span>
+                    <span style="font-size: 11px;color: var(--color-text-muted);">${sessions.length} sessão(ões)</span>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 8px;">
                     ${sessions.map(s => {
@@ -580,10 +580,10 @@ const ImportacaoModule = {
                         if (added > 0) parts.push(`${added} novo(s)`);
                         if (modified > 0) parts.push(`${modified} atualizado(s)`);
                         return `
-                            <div style="display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;">
+                            <div style="display: flex; align-items: center; justify-content: space-between; padding: 10px 12px;background: var(--color-bg-app);border: 1px solid var(--color-border); border-radius: 8px;">
                                 <div style="flex: 1;">
-                                    <div style="font-weight: 600; font-size: 13px; color: #1e293b;">${s.title}</div>
-                                    <div style="font-size: 11px; color: #64748b; margin-top: 2px;">${parts.join(', ') || 'Sem alterações'}</div>
+                                    <div style="font-weight: 600; font-size: 13px;color: var(--color-text-main);">${s.title}</div>
+                                    <div style="font-size: 11px;color: var(--color-text-muted); margin-top: 2px;">${parts.join(', ') || 'Sem alterações'}</div>
                                 </div>
                                 <button type="button" class="btn btn-sm btn-outline" style="color: #ef4444; border-color: #fecaca; font-size: 11px; padding: 4px 12px; white-space: nowrap;"
                                     onclick="(async()=>{
@@ -645,10 +645,10 @@ const ImportacaoModule = {
                         `).join('')}
                     </select>
                     ${selectedFab ? `
-                        <span style="font-size: 13px; color: #64748b;">
+                        <span style="font-size: 13px;color: var(--color-text-muted);">
                             <strong>${count}</strong> material(is) encontrado(s)
                         </span>
-                        <button type="button" class="btn btn-sm" style="background: #dc2626; color: white; border: none; padding: 6px 16px; border-radius: 6px; cursor: pointer; font-size: 12px;"
+                        <button type="button" class="btn btn-sm" style="background: #dc2626;color: var(--color-text-inverse); border: none; padding: 6px 16px; border-radius: 6px; cursor: pointer; font-size: 12px;"
                             onclick="ImportacaoModule.cleanupByFabricante('${selectedFab}')">
                             <i class="ph ph-trash"></i> Limpar ${count} material(is)
                         </button>

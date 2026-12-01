@@ -85,7 +85,7 @@ ${store.canEdit() ? `                             <button class="btn btn-primary
         if (!cargas || cargas.length === 0) {
             tbody.innerHTML = `
                 <tr>
-                    <td colspan="5" style="text-align: center; padding: 40px; color: #94a3b8;">
+                    <td colspan="5" style="text-align: center; padding: 40px;color: var(--color-text-muted);">
                         <i class="ph ph-lightning" style="font-size: 32px; opacity: 0.5; margin-bottom: 10px;"></i>
                         <p>Nenhuma carga cadastrada.</p>
                         <button class="btn btn-secondary btn-sm" onclick="app.cargas.openNewModal()" style="margin-top: 10px;">Adicionar Primeira Carga</button>
@@ -98,7 +98,7 @@ ${store.canEdit() ? `                             <button class="btn btn-primary
 
         tbody.innerHTML = cargas.map(c => {
             const tipico = tipicos.find(t => t.id === c.typicalId);
-            const tipicoName = tipico ? tipico.nome : '<span style="color: #94a3b8; font-style: italic;">Não definido / Removido</span>';
+            const tipicoName = tipico ? tipico.nome : '<span style="color: var(--color-text-muted); font-style: italic;">Não definido / Removido</span>';
             const tipicoBadge = tipico ? `<span class="status-badge status-blue" style="font-size: 10px;">${tipico.items?.length || 0} itens</span>` : '';
 
             return `
@@ -185,7 +185,7 @@ ${store.canEdit() ? `                             <button class="btn btn-primary
                                 <input type="text" name="potencia" class="form-control" value="${data.potencia || ''}" placeholder="Ex: 5CV">
                             </div>
 
-                            <div class="form-group" style="background: #f8fafc; padding: 10px; border: 1px solid #e2e8f0; border-radius: 4px;">
+                            <div class="form-group" style="background: var(--color-bg-app); padding: 10px;border: 1px solid var(--color-border); border-radius: 4px;">
                                 <label class="form-label" style="color: var(--color-accent);">Típico de Partida (Composição)</label>
                                 <select name="typicalId" class="form-control" style="border-color: var(--color-accent);">
                                     <option value="">-- Selecione ou deixe vazio --</option>

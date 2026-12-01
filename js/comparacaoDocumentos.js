@@ -124,7 +124,7 @@ const ComparacaoDocumentosModule = {
 
     _getContainerHtml(bodyContent) {
         return `
-            <div style="height: calc(100vh - 120px); display: flex; flex-direction: column; background: white; margin: calc(-1 * var(--spacing-md)); position: relative;">
+            <div style="height: calc(100vh - 120px); display: flex; flex-direction: column;background: var(--color-bg-panel); margin: calc(-1 * var(--spacing-md)); position: relative;">
                 <div class="module-header-sticky">
                     <div>
                         <h3 style="margin:0;font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px;">
@@ -132,7 +132,7 @@ const ComparacaoDocumentosModule = {
                         </h3>
                         <div id="comp-page-subtitle" style="font-size:11px;opacity:0.8;margin-top:2px;">Compare quantitativos entre documentos técnicos</div>
                     </div>
-                    <button type="button" class="btn btn-ghost" onclick="app.comparacaoDocumentos.close()" style="padding:4px 8px;color:white;border-color:rgba(255,255,255,0.3);"><i class="ph ph-x"></i></button>
+                    <button type="button" class="btn btn-ghost" onclick="app.comparacaoDocumentos.close()" style="padding:4px 8px;color: var(--color-text-inverse);border-color:rgba(255,255,255,0.3);"><i class="ph ph-x"></i></button>
                 </div>
                 <div id="comparacao-body" style="flex:1;overflow-y:auto;padding:24px;">
                     ${bodyContent}
@@ -150,25 +150,25 @@ const ComparacaoDocumentosModule = {
         this._renderIntoView(this._getContainerHtml(`
             <div id="comparacao-upload-list" style="max-width:960px;margin:0 auto;">
                 <div style="display:flex;gap:8px;margin-bottom:16px;">
-                    <button class="btn btn-outline" onclick="app.comparacaoDocumentos._addUploadSlot()" style="flex:1;padding:12px;border:2px dashed #cbd5e1;background:#f8fafc;">
+                    <button class="btn btn-outline" onclick="app.comparacaoDocumentos._addUploadSlot()" style="flex:1;padding:12px;border: 2px dashed var(--color-border-strong);background: var(--color-bg-app);">
                         <i class="ph ph-plus-circle"></i> Adicionar Documento
                     </button>
-                    <button class="btn btn-outline" onclick="app.comparacaoDocumentos._showSessionHistory()" style="padding:12px 16px;border:2px dashed #cbd5e1;background:#f8fafc;white-space:nowrap;">
+                    <button class="btn btn-outline" onclick="app.comparacaoDocumentos._showSessionHistory()" style="padding:12px 16px;border: 2px dashed var(--color-border-strong);background: var(--color-bg-app);white-space:nowrap;">
                         <i class="ph ph-clock-counter-clockwise"></i> Histórico
                     </button>
                 </div>
                 <div id="comparacao-slots"></div>
             </div>
-            <div style="max-width:960px;margin:24px auto 0;padding:16px 20px;border:1px solid #e2e8f0;border-radius:8px;background:#fafbfc;">
-                <label style="font-weight:600;font-size:13px;color:#1e293b;display:block;margin-bottom:4px;">
-                    <i class="ph ph-funnel"></i> Termos para busca <span style="font-weight:400;color:#94a3b8;">(opcional)</span>
+            <div style="max-width:960px;margin:24px auto 0;padding:16px 20px;border: 1px solid var(--color-border);border-radius:8px;background: var(--color-bg-app);">
+                <label style="font-weight:600;font-size:13px;color: var(--color-text-main);display:block;margin-bottom:4px;">
+                    <i class="ph ph-funnel"></i> Termos para busca <span style="font-weight:400;color: var(--color-text-muted);">(opcional)</span>
                 </label>
-                <p style="font-size:11px;color:#64748b;margin:0 0 8px;">Informe os itens que a IA deve procurar. Ex: eletrocalha, cabo, condulete, eletroduto</p>
+                <p style="font-size:11px;color: var(--color-text-muted);margin:0 0 8px;">Informe os itens que a IA deve procurar. Ex: eletrocalha, cabo, condulete, eletroduto</p>
                 <textarea id="comp-search-terms"
-                          style="width:100%;padding:10px 14px;border:1px solid #e2e8f0;border-radius:6px;font-size:13px;resize:vertical;min-height:56px;font-family:inherit;"
+                          style="width:100%;padding:10px 14px;border: 1px solid var(--color-border);border-radius:6px;font-size:13px;resize:vertical;min-height:56px;font-family:inherit;"
                           placeholder="Ex: Eletrocalha, Cabo de Cobre, Condulete, Eletroduto, Bandeja, Leito..."></textarea>
             </div>
-            <div style="max-width:960px;margin:24px auto 0;display:flex;gap:8px;justify-content:flex-end;border-top:1px solid #e2e8f0;padding-top:16px;">
+            <div style="max-width:960px;margin:24px auto 0;display:flex;gap:8px;justify-content:flex-end;border-top: 1px solid var(--color-border);padding-top:16px;">
                 <button class="btn btn-cancel" onclick="app.comparacaoDocumentos.close()">Cancelar</button>
                 <button class="btn btn-primary" onclick="app.comparacaoDocumentos._startComparison()" id="btn-compare-start" disabled>
                     <i class="ph ph-arrow-circle-right"></i> Extrair e Configurar
@@ -188,14 +188,14 @@ const ComparacaoDocumentosModule = {
         slot.style.cssText = 'border:1px solid #e2e8f0;border-radius:8px;padding:16px;margin-bottom:12px;background:#fafbfc;';
         slot.innerHTML = `
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-                <span style="font-weight:600;font-size:13px;color:#1e293b;">
+                <span style="font-weight:600;font-size:13px;color: var(--color-text-main);">
                     <i class="ph ph-file"></i> <span class="comp-slot-title">${idx === 0 ? 'Documento de Referência' : 'Documento para Comparar ' + idx}</span>
                 </span>
                 ${idx >= 2 ? `<button class="btn btn-ghost btn-sm" onclick="this.closest('.comp-slot').remove();app.comparacaoDocumentos._checkUploadReady();" style="color:#ef4444;"><i class="ph ph-trash"></i></button>` : ''}
             </div>
             <div style="display:flex;gap:12px;align-items:center;">
                 <div style="flex:1;">
-                    <label style="font-size:11px;color:#64748b;display:block;margin-bottom:4px;">Arquivo (PDF, XLSX, DOCX)</label>
+                    <label style="font-size:11px;color: var(--color-text-muted);display:block;margin-bottom:4px;">Arquivo (PDF, XLSX, DOCX)</label>
                     <input type="file" accept=".pdf,.docx,.doc,.xlsx,.xls,.csv" 
                            onchange="app.comparacaoDocumentos._handleSlotFile(this, ${idx})"
                            style="font-size:13px;width:100%;">
@@ -205,25 +205,25 @@ const ComparacaoDocumentosModule = {
                     <input type="hidden" class="comp-selected-sheets" value="">
                 </div>
                 <div style="flex:1;">
-                    <label style="font-size:11px;color:#64748b;display:block;margin-bottom:4px;">Rótulo (ex: Proposta do Cliente)</label>
+                    <label style="font-size:11px;color: var(--color-text-muted);display:block;margin-bottom:4px;">Rótulo (ex: Proposta do Cliente)</label>
                     <input type="text" class="comp-file-label" placeholder="Ex: Orçamento Fornecedor" 
-                           style="width:100%;padding:8px 12px;border:1px solid #e2e8f0;border-radius:6px;font-size:13px;"
+                           style="width:100%;padding:8px 12px;border: 1px solid var(--color-border);border-radius:6px;font-size:13px;"
                            oninput="app.comparacaoDocumentos._checkUploadReady()">
                 </div>
             </div>
-            <div class="comp-sheet-selector" style="display:none;margin-top:8px;padding:8px 10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;">
+            <div class="comp-sheet-selector" style="display:none;margin-top:8px;padding:8px 10px;background: var(--color-bg-app);border: 1px solid var(--color-border);border-radius:6px;">
                 <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;">
-                    <i class="ph ph-table" style="font-size:12px;color:#475569;"></i>
-                    <span style="font-size:11px;font-weight:600;color:#475569;">Abas da planilha:</span>
+                    <i class="ph ph-table" style="font-size:12px;color: var(--color-text-secondary);"></i>
+                    <span style="font-size:11px;font-weight:600;color: var(--color-text-secondary);">Abas da planilha:</span>
                     <span style="margin-left:auto;">
                         <a href="#" onclick="event.preventDefault();var c=this.closest('.comp-sheet-selector').querySelectorAll('.comp-sheet-cb');c.forEach(function(cb){cb.checked=true;cb.dispatchEvent(new Event('change'))});" style="font-size:10px;color:#3b82f6;text-decoration:none;">Todas</a>
                         <span style="color:#cbd5e1;font-size:10px;"> | </span>
-                        <a href="#" onclick="event.preventDefault();var c=this.closest('.comp-sheet-selector').querySelectorAll('.comp-sheet-cb');c.forEach(function(cb){cb.checked=false;cb.dispatchEvent(new Event('change'))});" style="font-size:10px;color:#64748b;text-decoration:none;">Nenhuma</a>
+                        <a href="#" onclick="event.preventDefault();var c=this.closest('.comp-sheet-selector').querySelectorAll('.comp-sheet-cb');c.forEach(function(cb){cb.checked=false;cb.dispatchEvent(new Event('change'))});" style="font-size:10px;color: var(--color-text-muted);text-decoration:none;">Nenhuma</a>
                     </span>
                 </div>
                 <div class="comp-sheet-checkboxes" style="display:flex;flex-wrap:wrap;gap:4px 12px;"></div>
             </div>
-            <div class="comp-file-status" style="font-size:11px;color:#94a3b8;margin-top:6px;"></div>
+            <div class="comp-file-status" style="font-size:11px;color: var(--color-text-muted);margin-top:6px;"></div>
         `;
         slots.appendChild(slot);
         this._checkUploadReady();
@@ -280,7 +280,7 @@ const ComparacaoDocumentosModule = {
             return;
         }
         checkboxesDiv.innerHTML = sheetNames.map((name, i) => `
-            <label style="display:flex;align-items:center;gap:4px;font-size:11px;cursor:pointer;padding:2px 4px;border-radius:4px;background:#ffffff;border:1px solid #e2e8f0;">
+            <label style="display:flex;align-items:center;gap:4px;font-size:11px;cursor:pointer;padding:2px 4px;border-radius:4px;background: var(--color-bg-panel);border: 1px solid var(--color-border);">
                 <input type="checkbox" class="comp-sheet-cb" value="${name.replace(/"/g, '&quot;')}" checked
                        style="accent-color:#3b82f6;width:13px;height:13px;">
                 <span style="white-space:nowrap;">${this._esc(name)}</span>
@@ -365,8 +365,8 @@ const ComparacaoDocumentosModule = {
         this._renderIntoView(this._getContainerHtml(`
             <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;">
                 <i class="ph ph-spinner ph-spin" style="font-size:48px;color:#16a34a;"></i>
-                <p style="margin-top:16px;font-weight:600;color:#1e293b;">${message}</p>
-                <p style="font-size:12px;color:#94a3b8;">Extraindo itens com IA dos documentos...</p>
+                <p style="margin-top:16px;font-weight:600;color: var(--color-text-main);">${message}</p>
+                <p style="font-size:12px;color: var(--color-text-muted);">Extraindo itens com IA dos documentos...</p>
             </div>
         `));
     },
@@ -378,7 +378,7 @@ const ComparacaoDocumentosModule = {
             <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;">
                 <i class="ph ph-warning-circle" style="font-size:48px;color:#ef4444;"></i>
                 <p style="margin-top:16px;font-weight:600;color:#dc2626;">Erro</p>
-                <p style="font-size:13px;color:#64748b;">${message}</p>
+                <p style="font-size:13px;color: var(--color-text-muted);">${message}</p>
                 <button class="btn btn-secondary" style="margin-top:16px;" onclick="app.comparacaoDocumentos._backToUpload()">Tentar novamente</button>
             </div>
         `));
@@ -392,28 +392,28 @@ const ComparacaoDocumentosModule = {
             <div style="max-width:960px;margin:0 auto;">
 
                 <div style="margin-bottom:24px;">
-                    <h4 style="margin:0 0 4px;font-size:15px;font-weight:700;color:#1e293b;"><i class="ph ph-gear"></i> Configurar Comparação</h4>
-                    <p style="margin:0;font-size:12px;color:#64748b;">Defina o documento de referência e quais serão comparados</p>
+                    <h4 style="margin:0 0 4px;font-size:15px;font-weight:700;color: var(--color-text-main);"><i class="ph ph-gear"></i> Configurar Comparação</h4>
+                    <p style="margin:0;font-size:12px;color: var(--color-text-muted);">Defina o documento de referência e quais serão comparados</p>
                 </div>
 
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px;">
 
                     <div style="border:2px solid #16a34a;border-radius:10px;padding:20px;background:#f0fdf4;">
                         <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px;">
-                            <span style="background:#16a34a;color:white;border-radius:6px;padding:3px 10px;font-size:11px;font-weight:700;">REF</span>
+                            <span style="background:#16a34a;color: var(--color-text-inverse);border-radius:6px;padding:3px 10px;font-size:11px;font-weight:700;">REF</span>
                             <span style="font-weight:700;font-size:14px;color:#166534;">Documento de Referência</span>
                             <span style="margin-left:auto;font-size:11px;color:#166534;font-weight:600;" id="comp-ref-count">0 itens</span>
                         </div>
                         <div id="comp-ref-list" style="display:flex;flex-direction:column;gap:8px;">
                             ${docs.map((d, i) => `
-                                <label style="display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #bbf7d0;border-radius:8px;background:white;cursor:pointer;${i === 0 ? 'border-color:#16a34a;background:#f0fdf4;' : ''}">
+                                <label style="display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #bbf7d0;border-radius:8px;background: var(--color-bg-panel);cursor:pointer;${i === 0 ? 'border-color:#16a34a;background:#f0fdf4;' : ''}">
                                     <input type="radio" name="comp-ref" value="${i}" ${i === 0 ? 'checked' : ''} 
                                            style="accent-color:#16a34a;width:18px;height:18px;">
-                                    <span style="flex:1;font-weight:600;font-size:13px;color:#1e293b;">
+                                    <span style="flex:1;font-weight:600;font-size:13px;color: var(--color-text-main);">
                                         ${this._esc(d.label)}
-                                        <span style="display:block;font-size:10px;color:#64748b;font-weight:400;margin-top:1px;">${this._esc(d.filename)}</span>
+                                        <span style="display:block;font-size:10px;color: var(--color-text-muted);font-weight:400;margin-top:1px;">${this._esc(d.filename)}</span>
                                     </span>
-                                    <span style="font-size:12px;color:#64748b;background:#f1f5f9;padding:2px 8px;border-radius:4px;">${(d.items||[]).length} itens</span>
+                                    <span style="font-size:12px;color: var(--color-text-muted);background: var(--color-bg-hover);padding:2px 8px;border-radius:4px;">${(d.items||[]).length} itens</span>
                                 </label>
                             `).join('')}
                         </div>
@@ -421,21 +421,21 @@ const ComparacaoDocumentosModule = {
 
                     <div style="border:2px solid #3b82f6;border-radius:10px;padding:20px;background:#eff6ff;">
                         <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px;">
-                            <span style="background:#3b82f6;color:white;border-radius:6px;padding:3px 10px;font-size:11px;font-weight:700;">COMP</span>
+                            <span style="background:#3b82f6;color: var(--color-text-inverse);border-radius:6px;padding:3px 10px;font-size:11px;font-weight:700;">COMP</span>
                             <span style="font-weight:700;font-size:14px;color:#1e40af;">Documentos para Comparar</span>
                             <span style="margin-left:auto;font-size:11px;color:#1e40af;font-weight:600;" id="comp-cmp-count">0 itens</span>
                         </div>
                         <div id="comp-cmp-list" style="display:flex;flex-direction:column;gap:8px;">
                             ${docs.map((d, i) => `
-                                <label style="display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #bfdbfe;border-radius:8px;background:white;cursor:pointer;${i !== 0 ? 'border-color:#3b82f6;' : 'opacity:0.5;'}">
+                                <label style="display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #bfdbfe;border-radius:8px;background: var(--color-bg-panel);cursor:pointer;${i !== 0 ? 'border-color:#3b82f6;' : 'opacity:0.5;'}">
                                     <input type="checkbox" class="comp-cmp-cb" value="${i}" ${i !== 0 ? 'checked' : ''} 
                                            ${i === 0 ? 'disabled' : ''}
                                            style="accent-color:#3b82f6;width:18px;height:18px;">
-                                    <span style="flex:1;font-weight:600;font-size:13px;color:#1e293b;">
+                                    <span style="flex:1;font-weight:600;font-size:13px;color: var(--color-text-main);">
                                         ${this._esc(d.label)}
-                                        <span style="display:block;font-size:10px;color:#64748b;font-weight:400;margin-top:1px;">${this._esc(d.filename)}</span>
+                                        <span style="display:block;font-size:10px;color: var(--color-text-muted);font-weight:400;margin-top:1px;">${this._esc(d.filename)}</span>
                                     </span>
-                                    <span style="font-size:12px;color:#64748b;background:#f1f5f9;padding:2px 8px;border-radius:4px;">${(d.items||[]).length} itens</span>
+                                    <span style="font-size:12px;color: var(--color-text-muted);background: var(--color-bg-hover);padding:2px 8px;border-radius:4px;">${(d.items||[]).length} itens</span>
                                 </label>
                             `).join('')}
                         </div>
@@ -447,8 +447,8 @@ const ComparacaoDocumentosModule = {
 
                 </div>
 
-                <div style="margin-bottom:24px;padding:16px 20px;border:1px solid #e2e8f0;border-radius:8px;background:#fafbfc;">
-                    <div style="font-weight:600;font-size:13px;color:#1e293b;margin-bottom:12px;">
+                <div style="margin-bottom:24px;padding:16px 20px;border: 1px solid var(--color-border);border-radius:8px;background: var(--color-bg-app);">
+                    <div style="font-weight:600;font-size:13px;color: var(--color-text-main);margin-bottom:12px;">
                         <i class="ph ph-eye"></i> Modo de Visualização
                     </div>
                     <div style="display:flex;gap:24px;">
@@ -457,23 +457,23 @@ const ComparacaoDocumentosModule = {
                                    style="accent-color:#3b82f6;width:18px;height:18px;">
                             <div>
                                 <div style="font-weight:600;font-size:13px;color:#1e40af;">Individual</div>
-                                <div style="font-size:11px;color:#64748b;margin-top:2px;">Tabela única com colunas para cada documento comparado<br>
+                                <div style="font-size:11px;color: var(--color-text-muted);margin-top:2px;">Tabela única com colunas para cada documento comparado<br>
                                 <small style="color:#3b82f6;">✓ Ideal: 1 referência vs N documentos independentes</small></div>
                             </div>
                         </label>
-                        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;padding:10px 16px;border:2px solid #e2e8f0;border-radius:8px;flex:1;" id="comp-view-aggregate">
+                        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;padding:10px 16px;border: 2px solid var(--color-border);border-radius:8px;flex:1;" id="comp-view-aggregate">
                             <input type="radio" name="comp-view-mode" value="aggregate"
                                    style="accent-color:#8b5cf6;width:18px;height:18px;">
                             <div>
-                                <div style="font-weight:600;font-size:13px;color:#1e293b;">Agregado</div>
-                                <div style="font-size:11px;color:#64748b;margin-top:2px;">Documentos comparados são mesclados em um só<br>
+                                <div style="font-weight:600;font-size:13px;color: var(--color-text-main);">Agregado</div>
+                                <div style="font-size:11px;color: var(--color-text-muted);margin-top:2px;">Documentos comparados são mesclados em um só<br>
                                 <small style="color:#8b5cf6;">✓ Ideal: documentação do cliente fracionada em vários arquivos</small></div>
                             </div>
                         </label>
                     </div>
                 </div>
 
-                <div style="display:flex;gap:8px;justify-content:flex-end;border-top:1px solid #e2e8f0;padding-top:16px;">
+                <div style="display:flex;gap:8px;justify-content:flex-end;border-top: 1px solid var(--color-border);padding-top:16px;">
                     <button class="btn btn-cancel" onclick="app.comparacaoDocumentos._backToUpload()">← Upload</button>
                     <button class="btn btn-primary" onclick="app.comparacaoDocumentos._runFromGroup()" id="btn-comp-run" disabled>
                         <i class="ph ph-arrow-circle-right"></i> Comparar
@@ -644,14 +644,14 @@ const ComparacaoDocumentosModule = {
         }
 
         const pairHeaders = compareDocs.map((cd, pi) => `
-            <th style="padding:6px 4px;text-align:center;border-bottom:2px solid #e2e8f0;background:#f1f5f9;position:sticky;top:0;font-size:11px;white-space:nowrap;border-right:1px solid #e2e8f0;">
-                <span style="background:#3b82f6;color:white;padding:1px 5px;border-radius:4px;font-size:9px;font-weight:700;">Doc ${pi + 1}</span>
-                <span style="display:block;font-size:9px;color:#64748b;font-weight:400;margin-top:1px;">${this._esc(cd.label).substring(0, 20)}</span>
-                <span style="display:block;font-size:8px;color:#94a3b8;font-weight:400;margin-top:0;">${this._esc(cd.filename).substring(0, 25)}</span>
-                <span style="display:block;font-size:10px;color:#1e293b;font-weight:600;margin-top:2px;">Qtd</span>
+            <th style="padding:6px 4px;text-align:center;border-bottom: 2px solid var(--color-border);background: var(--color-bg-hover);position:sticky;top:0;font-size:11px;white-space:nowrap;border-right: 1px solid var(--color-border);">
+                <span style="background:#3b82f6;color: var(--color-text-inverse);padding:1px 5px;border-radius:4px;font-size:9px;font-weight:700;">Doc ${pi + 1}</span>
+                <span style="display:block;font-size:9px;color: var(--color-text-muted);font-weight:400;margin-top:1px;">${this._esc(cd.label).substring(0, 20)}</span>
+                <span style="display:block;font-size:8px;color: var(--color-text-muted);font-weight:400;margin-top:0;">${this._esc(cd.filename).substring(0, 25)}</span>
+                <span style="display:block;font-size:10px;color: var(--color-text-main);font-weight:600;margin-top:2px;">Qtd</span>
             </th>
-            <th style="padding:6px 4px;text-align:center;border-bottom:2px solid #e2e8f0;background:#f1f5f9;position:sticky;top:0;font-size:11px;white-space:nowrap;${pi < compareDocs.length - 1 ? 'border-right:2px solid #cbd5e1;' : ''}">
-                <span style="color:#64748b;font-weight:400;font-size:10px;">Dif. (Ref - Doc ${pi + 1})</span>
+            <th style="padding:6px 4px;text-align:center;border-bottom: 2px solid var(--color-border);background: var(--color-bg-hover);position:sticky;top:0;font-size:11px;white-space:nowrap;${pi < compareDocs.length - 1 ? 'border-right:2px solid #cbd5e1;' : ''}">
+                <span style="color: var(--color-text-muted);font-weight:400;font-size:10px;">Dif. (Ref - Doc ${pi + 1})</span>
             </th>
         `).join('');
 
@@ -674,21 +674,21 @@ const ComparacaoDocumentosModule = {
                 return `<td style="padding:6px 4px;text-align:center;font-weight:600;font-size:12px;${!lastPair ? 'border-right:1px solid #e2e8f0;' : ''}">
                     <input type="number" value="${comp.qtd}" step="0.01" min="0"
                            onchange="app.comparacaoDocumentos._updateMultiQtd(${origIdx},${pi},this.value)"
-                           style="width:52px;padding:2px 4px;border:1px solid #e2e8f0;border-radius:4px;font-size:11px;font-family:inherit;text-align:center;background:white;outline:none;">
+                           style="width:52px;padding:2px 4px;border: 1px solid var(--color-border);border-radius:4px;font-size:11px;font-family:inherit;text-align:center;background: var(--color-bg-panel);outline:none;">
                 </td>
                         <td style="padding:6px 4px;text-align:center;font-weight:700;font-size:12px;${diffClass}">${diffSign}${diff}</td>`;
             }).join('');
-            return `<tr style="border-bottom:1px solid #f1f5f9;" data-multi-idx="${origIdx}">
+            return `<tr style="border-bottom: 1px solid var(--color-border);" data-multi-idx="${origIdx}">
                 <td style="padding:6px 4px;text-align:center;"><input type="checkbox" class="comp-multi-excl-cb" value="${origIdx}" style="accent-color:#64748b;"></td>
                 <td style="padding:6px 8px;font-weight:600;font-size:12px;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${this._esc(row.descricao)}">${this._esc(row.descricao)}</td>
-                <td style="padding:6px 4px;text-align:center;color:#94a3b8;font-size:11px;white-space:nowrap;">${row.un}${unWarnHtml}</td>
+                <td style="padding:6px 4px;text-align:center;color: var(--color-text-muted);font-size:11px;white-space:nowrap;">${row.un}${unWarnHtml}</td>
                 <td style="padding:6px 4px;text-align:center;">
-                    ${bestScore > 0 ? `<span style="display:inline-block;background:${msColor};color:white;padding:1px 5px;border-radius:6px;font-size:9px;font-weight:600;">${Math.round(bestScore * 100)}%</span>` : '<span style="color:#cbd5e1;font-size:9px;">—</span>'}
+                    ${bestScore > 0 ? `<span style="display:inline-block;background:${msColor};color: var(--color-text-inverse);padding:1px 5px;border-radius:6px;font-size:9px;font-weight:600;">${Math.round(bestScore * 100)}%</span>` : '<span style="color:#cbd5e1;font-size:9px;">—</span>'}
                 </td>
-                <td style="padding:6px 8px;text-align:center;font-weight:700;font-size:13px;background:#f0fdf4;border-right:2px solid #cbd5e1;">
+                <td style="padding:6px 8px;text-align:center;font-weight:700;font-size:13px;background:#f0fdf4;border-right: 2px solid var(--color-border-strong);">
                     <input type="number" value="${row.refQtd}" step="0.01" min="0"
                            onchange="app.comparacaoDocumentos._updateMultiQtd(${origIdx},-1,this.value)"
-                           style="width:52px;padding:2px 4px;border:1px solid #e2e8f0;border-radius:4px;font-size:12px;font-family:inherit;text-align:center;background:white;outline:none;">
+                           style="width:52px;padding:2px 4px;border: 1px solid var(--color-border);border-radius:4px;font-size:12px;font-family:inherit;text-align:center;background: var(--color-bg-panel);outline:none;">
                 </td>
                 ${cells}
             </tr>`;
@@ -696,7 +696,7 @@ const ComparacaoDocumentosModule = {
 
         const colCount = 5 + totalPairs * 2;
         const orphansHtml = orphanRows.length > 0 ? `
-            <tr style="background:#f8fafc;"><td colspan="${colCount}" style="padding:8px;font-weight:600;font-size:12px;color:#64748b;border-bottom:1px solid #e2e8f0;">
+            <tr style="background: var(--color-bg-app);"><td colspan="${colCount}" style="padding:8px;font-weight:600;font-size:12px;color: var(--color-text-muted);border-bottom: 1px solid var(--color-border);">
                 <i class="ph ph-warning"></i> Itens que aparecem apenas nos documentos comparados (não na referência)
             </td></tr>
             ${orphanRows.map((row, ri) => {
@@ -707,10 +707,10 @@ const ComparacaoDocumentosModule = {
                     return `<td style="padding:6px 4px;text-align:center;font-weight:600;font-size:12px;color:#3b82f6;${!lastPair ? 'border-right:2px solid #e2e8f0;' : ''}">${comp.qtd}</td>
                             <td style="padding:6px 4px;text-align:center;font-size:11px;color:#3b82f6;">só aqui</td>`;
                 }).join('');
-                return `<tr style="border-bottom:1px solid #f1f5f9;opacity:0.8;">
+                return `<tr style="border-bottom: 1px solid var(--color-border);opacity:0.8;">
                     <td style="padding:6px 4px;"></td>
-                    <td style="padding:6px 8px;font-size:12px;font-style:italic;color:#64748b;">${this._esc(row.descricao)}</td>
-                    <td style="padding:6px 4px;text-align:center;color:#94a3b8;font-size:11px;">${row.un}</td>
+                    <td style="padding:6px 8px;font-size:12px;font-style:italic;color: var(--color-text-muted);">${this._esc(row.descricao)}</td>
+                    <td style="padding:6px 4px;text-align:center;color: var(--color-text-muted);font-size:11px;">${row.un}</td>
                     <td style="padding:6px 4px;text-align:center;"><span style="color:#cbd5e1;font-size:9px;">—</span></td>
                     <td style="padding:6px 8px;text-align:center;color:#cbd5e1;">—</td>
                     ${cells}
@@ -725,20 +725,20 @@ const ComparacaoDocumentosModule = {
                 ${this._renderSummaryCards(totalOk, totalExcedente, totalFaltante, totalApenasRef, totalApenasDoc, 'multi')}
                     </div>
                     <div style="width:280px;flex-shrink:0;display:flex;align-items:center;">
-                        <canvas id="comp-multi-chart" width="280" height="100" style="width:280px;height:100px;border-radius:8px;background:#f8fafc;border:1px solid #e2e8f0;"></canvas>
+                        <canvas id="comp-multi-chart" width="280" height="100" style="width:280px;height:100px;border-radius:8px;background: var(--color-bg-app);border: 1px solid var(--color-border);"></canvas>
                     </div>
                 </div>
                 <div style="display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap;align-items:center;flex-shrink:0;">
                     <div style="margin-left:0;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-                        <span style="font-size:11px;color:#64748b;background:#f1f5f9;padding:4px 10px;border-radius:4px;">
+                        <span style="font-size:11px;color: var(--color-text-muted);background: var(--color-bg-hover);padding:4px 10px;border-radius:4px;">
                             <i class="ph ph-file-text"></i> Ref: <strong>${this._esc(refDoc.label)}</strong>
                         </span>
-                        <span style="font-size:11px;color:#64748b;">
+                        <span style="font-size:11px;color: var(--color-text-muted);">
                             vs ${totalPairs} doc${totalPairs > 1 ? 's' : ''}
                         </span>
                         <input type="number" id="comp-multi-preco" placeholder="Preço unit. (R$)" value="${this._defaultPreco || ''}" step="0.01" min="0"
                                onchange="app.comparacaoDocumentos._aggSetPreco(this.value);app.comparacaoDocumentos._renderMultiMatchResult();"
-                               style="width:130px;padding:5px 8px;border:1px solid #e2e8f0;border-radius:6px;font-size:11px;font-family:inherit;outline:none;">
+                               style="width:130px;padding:5px 8px;border: 1px solid var(--color-border);border-radius:6px;font-size:11px;font-family:inherit;outline:none;">
                         <button class="btn btn-outline btn-sm" onclick="app.comparacaoDocumentos._exportXlsx()" style="font-size:12px;">
                             <i class="ph ph-file-xls"></i> XLSX
                         </button>
@@ -760,10 +760,10 @@ const ComparacaoDocumentosModule = {
                 <div style="flex:1;min-height:0;display:flex;flex-direction:column;">
                     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-shrink:0;gap:8px;flex-wrap:wrap;">
                         <div style="display:flex;align-items:center;gap:8px;flex:1;min-width:200px;">
-                            <i class="ph ph-magnifying-glass" style="color:#94a3b8;font-size:14px;"></i>
+                            <i class="ph ph-magnifying-glass" style="color: var(--color-text-muted);font-size:14px;"></i>
                             <input type="text" id="comp-multi-search" placeholder="Buscar na tabela..." value="${this._esc(this._multiSearch)}"
                                    oninput="app.comparacaoDocumentos._multiSearchChange(this.value)"
-                                   style="flex:1;padding:6px 10px;border:1px solid #e2e8f0;border-radius:6px;font-size:12px;font-family:inherit;outline:none;">
+                                   style="flex:1;padding:6px 10px;border: 1px solid var(--color-border);border-radius:6px;font-size:12px;font-family:inherit;outline:none;">
                         </div>
                         <div style="display:flex;align-items:center;gap:8px;">
                             <button class="btn btn-ghost btn-sm" onclick="app.comparacaoDocumentos._multiExcludeSelected()" style="font-size:11px;color:#ef4444;${this._multiExcluded.size > 0 ? '' : 'opacity:0.4;'}" id="comp-multi-excluir-btn">
@@ -772,21 +772,21 @@ const ComparacaoDocumentosModule = {
                             ${this._multiExcluded.size > 0 ? `<button class="btn btn-ghost btn-sm" onclick="app.comparacaoDocumentos._multiResetExcluded()" style="font-size:11px;color:#3b82f6;"><i class="ph ph-undo"></i> Restaurar (${this._multiExcluded.size})</button>` : ''}
                         </div>
                     </div>
-                    <div style="border:1px solid #e2e8f0;border-radius:8px;overflow:hidden;flex:1;display:flex;flex-direction:column;">
+                    <div style="border: 1px solid var(--color-border);border-radius:8px;overflow:hidden;flex:1;display:flex;flex-direction:column;">
                         <div style="overflow:auto;flex:1;">
                             <table style="width:100%;font-size:12px;border-collapse:collapse;">
                                 <thead>
-                                    <tr style="background:#f1f5f9;position:sticky;top:0;z-index:1;">
-                                        <th style="padding:6px 4px;text-align:center;border-bottom:2px solid #e2e8f0;width:28px;">
+                                    <tr style="background: var(--color-bg-hover);position:sticky;top:0;z-index:1;">
+                                        <th style="padding:6px 4px;text-align:center;border-bottom: 2px solid var(--color-border);width:28px;">
                                             <input type="checkbox" onchange="app.comparacaoDocumentos._multiToggleAll(this)">
                                         </th>
-                                        <th style="padding:8px 8px;text-align:left;border-bottom:2px solid #e2e8f0;white-space:nowrap;cursor:pointer;" onclick="app.comparacaoDocumentos._multiSortToggle()">Descrição ${this._multiSortDir ? (this._multiSortDir === 'asc' ? '▲' : '▼') : ''}</th>
-                                        <th style="padding:8px 4px;text-align:center;border-bottom:2px solid #e2e8f0;width:36px;">UN</th>
-                                        <th style="padding:8px 4px;text-align:center;border-bottom:2px solid #e2e8f0;width:44px;">Match</th>
-                                        <th style="padding:6px 8px;text-align:center;border-bottom:2px solid #e2e8f0;background:#f0fdf4;position:sticky;top:0;white-space:nowrap;border-right:2px solid #cbd5e1;">
-                                            <span style="background:#16a34a;color:white;padding:1px 5px;border-radius:4px;font-size:9px;font-weight:700;">Ref</span>
-                                            <span style="display:block;font-size:9px;color:#64748b;font-weight:400;margin-top:1px;">${this._esc(refDoc.label).substring(0, 20)}</span>
-                                            <span style="display:block;font-size:8px;color:#94a3b8;font-weight:400;margin-top:0;">${this._esc(refDoc.filename).substring(0, 25)}</span>
+                                        <th style="padding:8px 8px;text-align:left;border-bottom: 2px solid var(--color-border);white-space:nowrap;cursor:pointer;" onclick="app.comparacaoDocumentos._multiSortToggle()">Descrição ${this._multiSortDir ? (this._multiSortDir === 'asc' ? '▲' : '▼') : ''}</th>
+                                        <th style="padding:8px 4px;text-align:center;border-bottom: 2px solid var(--color-border);width:36px;">UN</th>
+                                        <th style="padding:8px 4px;text-align:center;border-bottom: 2px solid var(--color-border);width:44px;">Match</th>
+                                        <th style="padding:6px 8px;text-align:center;border-bottom: 2px solid var(--color-border);background:#f0fdf4;position:sticky;top:0;white-space:nowrap;border-right: 2px solid var(--color-border-strong);">
+                                            <span style="background:#16a34a;color: var(--color-text-inverse);padding:1px 5px;border-radius:4px;font-size:9px;font-weight:700;">Ref</span>
+                                            <span style="display:block;font-size:9px;color: var(--color-text-muted);font-weight:400;margin-top:1px;">${this._esc(refDoc.label).substring(0, 20)}</span>
+                                            <span style="display:block;font-size:8px;color: var(--color-text-muted);font-weight:400;margin-top:0;">${this._esc(refDoc.filename).substring(0, 25)}</span>
                                             <span style="display:block;font-size:10px;color:#166534;font-weight:600;margin-top:2px;">Qtd</span>
                                         </th>
                                         ${pairHeaders}
@@ -863,20 +863,20 @@ const ComparacaoDocumentosModule = {
                 ${this._renderSummaryCards(totalOk, totalExcedente, totalFaltante, totalApenasRef, totalApenasDoc, 'agg')}
                     </div>
                     <div style="width:280px;flex-shrink:0;display:flex;align-items:center;">
-                        <canvas id="comp-agg-chart" width="280" height="100" style="width:280px;height:100px;border-radius:8px;background:#f8fafc;border:1px solid #e2e8f0;"></canvas>
+                        <canvas id="comp-agg-chart" width="280" height="100" style="width:280px;height:100px;border-radius:8px;background: var(--color-bg-app);border: 1px solid var(--color-border);"></canvas>
                     </div>
                 </div>
                 <div style="display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap;align-items:center;flex-shrink:0;">
                     <div style="margin-left:0;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-                        <span style="font-size:11px;color:#64748b;background:#f1f5f9;padding:4px 10px;border-radius:4px;">
+                        <span style="font-size:11px;color: var(--color-text-muted);background: var(--color-bg-hover);padding:4px 10px;border-radius:4px;">
                             <i class="ph ph-file-text"></i> Ref: <strong>${this._esc(refDoc.label)}</strong>
                         </span>
-                        <span style="font-size:11px;color:#64748b;background:#eff6ff;padding:4px 10px;border-radius:4px;">
+                        <span style="font-size:11px;color: var(--color-text-muted);background:#eff6ff;padding:4px 10px;border-radius:4px;">
                             <i class="ph ph-files"></i> vs <strong>${this._esc(pair.label)}</strong>
                         </span>
                         <input type="number" id="comp-agg-preco" placeholder="Preço unit. (R$)" value="${this._defaultPreco || ''}" step="0.01" min="0"
                                onchange="app.comparacaoDocumentos._aggSetPreco(this.value)"
-                               style="width:130px;padding:5px 8px;border:1px solid #e2e8f0;border-radius:6px;font-size:11px;font-family:inherit;outline:none;">
+                               style="width:130px;padding:5px 8px;border: 1px solid var(--color-border);border-radius:6px;font-size:11px;font-family:inherit;outline:none;">
                         <button class="btn btn-outline btn-sm" onclick="app.comparacaoDocumentos._exportXlsx()" style="font-size:12px;">
                             <i class="ph ph-file-xls"></i> XLSX
                         </button>
@@ -898,10 +898,10 @@ const ComparacaoDocumentosModule = {
                 <div style="flex:1;min-height:0;display:flex;flex-direction:column;">
                     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-shrink:0;gap:8px;flex-wrap:wrap;">
                         <div style="display:flex;align-items:center;gap:8px;flex:1;min-width:200px;">
-                            <i class="ph ph-magnifying-glass" style="color:#94a3b8;font-size:14px;"></i>
+                            <i class="ph ph-magnifying-glass" style="color: var(--color-text-muted);font-size:14px;"></i>
                             <input type="text" id="comp-agg-search" placeholder="Buscar na tabela..." value="${this._esc(this._aggSearch)}"
                                    oninput="app.comparacaoDocumentos._aggSearchChange(this.value)"
-                                   style="flex:1;padding:6px 10px;border:1px solid #e2e8f0;border-radius:6px;font-size:12px;font-family:inherit;outline:none;">
+                                   style="flex:1;padding:6px 10px;border: 1px solid var(--color-border);border-radius:6px;font-size:12px;font-family:inherit;outline:none;">
                         </div>
                         <div style="display:flex;align-items:center;gap:8px;">
                             <label style="font-size:11px;display:flex;align-items:center;gap:4px;cursor:pointer;">
@@ -914,32 +914,32 @@ const ComparacaoDocumentosModule = {
                             ${this._aggExcluded.size > 0 ? `<button class="btn btn-ghost btn-sm" onclick="app.comparacaoDocumentos._aggResetExcluded()" style="font-size:11px;color:#3b82f6;"><i class="ph ph-undo"></i> Restaurar (${this._aggExcluded.size})</button>` : ''}
                         </div>
                     </div>
-                    <div style="border:1px solid #e2e8f0;border-radius:8px;overflow:hidden;flex:1;display:flex;flex-direction:column;">
+                    <div style="border: 1px solid var(--color-border);border-radius:8px;overflow:hidden;flex:1;display:flex;flex-direction:column;">
                         <div id="comp-diff-table" style="overflow:auto;flex:1;">
                             <table style="width:100%;font-size:12px;border-collapse:collapse;">
                                 <thead>
-                                    <tr style="background:#f1f5f9;position:sticky;top:0;">
-                                        <th style="padding:6px 4px;text-align:center;border-bottom:2px solid #e2e8f0;width:28px;">
+                                    <tr style="background: var(--color-bg-hover);position:sticky;top:0;">
+                                        <th style="padding:6px 4px;text-align:center;border-bottom: 2px solid var(--color-border);width:28px;">
                                             <input type="checkbox" onchange="app.comparacaoDocumentos._aggToggleAll(this)">
                                         </th>
-                                        <th style="padding:8px;text-align:left;border-bottom:2px solid #e2e8f0;cursor:pointer;white-space:nowrap;" onclick="app.comparacaoDocumentos._aggSort('desc')">Descrição<span style="color:#3b82f6;font-size:10px;">${sortIcon('desc')}</span></th>
-                                        <th style="padding:8px;text-align:center;border-bottom:2px solid #e2e8f0;cursor:pointer;width:36px;" onclick="app.comparacaoDocumentos._aggSort('un')">UN<span style="color:#3b82f6;font-size:10px;">${sortIcon('un')}</span></th>
-                                        <th style="padding:8px;text-align:center;border-bottom:2px solid #e2e8f0;background:#f0fdf4;cursor:pointer;" onclick="app.comparacaoDocumentos._aggSort('ref')">
+                                        <th style="padding:8px;text-align:left;border-bottom: 2px solid var(--color-border);cursor:pointer;white-space:nowrap;" onclick="app.comparacaoDocumentos._aggSort('desc')">Descrição<span style="color:#3b82f6;font-size:10px;">${sortIcon('desc')}</span></th>
+                                        <th style="padding:8px;text-align:center;border-bottom: 2px solid var(--color-border);cursor:pointer;width:36px;" onclick="app.comparacaoDocumentos._aggSort('un')">UN<span style="color:#3b82f6;font-size:10px;">${sortIcon('un')}</span></th>
+                                        <th style="padding:8px;text-align:center;border-bottom: 2px solid var(--color-border);background:#f0fdf4;cursor:pointer;" onclick="app.comparacaoDocumentos._aggSort('ref')">
                                             <span>${this._esc(refDoc.label)}</span>
-                                            <span style="display:block;font-size:10px;color:#94a3b8;font-weight:400;">${this._esc(refDoc.filename).substring(0, 30)}</span>
+                                            <span style="display:block;font-size:10px;color: var(--color-text-muted);font-weight:400;">${this._esc(refDoc.filename).substring(0, 30)}</span>
                                             <span style="color:#3b82f6;font-size:10px;">${sortIcon('ref')}</span>
                                         </th>
-                                        <th style="padding:8px;text-align:center;border-bottom:2px solid #e2e8f0;background:#eff6ff;cursor:pointer;" onclick="app.comparacaoDocumentos._aggSort('doc')">
+                                        <th style="padding:8px;text-align:center;border-bottom: 2px solid var(--color-border);background:#eff6ff;cursor:pointer;" onclick="app.comparacaoDocumentos._aggSort('doc')">
                                             <span>${this._esc(pair.label)}</span>
-                                            <span style="display:block;font-size:10px;color:#94a3b8;font-weight:400;">${this._esc(pair.filename).substring(0, 30)}</span>
+                                            <span style="display:block;font-size:10px;color: var(--color-text-muted);font-weight:400;">${this._esc(pair.filename).substring(0, 30)}</span>
                                             <span style="color:#3b82f6;font-size:10px;">${sortIcon('doc')}</span>
                                         </th>
-                                        <th style="padding:8px;text-align:center;border-bottom:2px solid #e2e8f0;cursor:pointer;" onclick="app.comparacaoDocumentos._aggSort('dif')">Diferença<span style="color:#3b82f6;font-size:10px;">${sortIcon('dif')}</span></th>
-                                        <th style="padding:8px;text-align:center;border-bottom:2px solid #e2e8f0;cursor:pointer;" onclick="app.comparacaoDocumentos._aggSort('pct')">%<span style="color:#3b82f6;font-size:10px;">${sortIcon('pct')}</span></th>
-                                        <th style="padding:8px;text-align:center;border-bottom:2px solid #e2e8f0;cursor:pointer;" onclick="app.comparacaoDocumentos._aggSort('status')">Status<span style="color:#3b82f6;font-size:10px;">${sortIcon('status')}</span></th>
-                                        <th style="padding:8px;text-align:center;border-bottom:2px solid #e2e8f0;cursor:pointer;width:60px;" onclick="app.comparacaoDocumentos._aggSort('match')">Match<span style="color:#3b82f6;font-size:10px;">${sortIcon('match')}</span></th>
-                                        <th style="padding:8px;text-align:center;border-bottom:2px solid #e2e8f0;width:72px;">Preço (R$)</th>
-                                        <th style="padding:8px;text-align:center;border-bottom:2px solid #e2e8f0;width:88px;">Dif. Total (R$)</th>
+                                        <th style="padding:8px;text-align:center;border-bottom: 2px solid var(--color-border);cursor:pointer;" onclick="app.comparacaoDocumentos._aggSort('dif')">Diferença<span style="color:#3b82f6;font-size:10px;">${sortIcon('dif')}</span></th>
+                                        <th style="padding:8px;text-align:center;border-bottom: 2px solid var(--color-border);cursor:pointer;" onclick="app.comparacaoDocumentos._aggSort('pct')">%<span style="color:#3b82f6;font-size:10px;">${sortIcon('pct')}</span></th>
+                                        <th style="padding:8px;text-align:center;border-bottom: 2px solid var(--color-border);cursor:pointer;" onclick="app.comparacaoDocumentos._aggSort('status')">Status<span style="color:#3b82f6;font-size:10px;">${sortIcon('status')}</span></th>
+                                        <th style="padding:8px;text-align:center;border-bottom: 2px solid var(--color-border);cursor:pointer;width:60px;" onclick="app.comparacaoDocumentos._aggSort('match')">Match<span style="color:#3b82f6;font-size:10px;">${sortIcon('match')}</span></th>
+                                        <th style="padding:8px;text-align:center;border-bottom: 2px solid var(--color-border);width:72px;">Preço (R$)</th>
+                                        <th style="padding:8px;text-align:center;border-bottom: 2px solid var(--color-border);width:88px;">Dif. Total (R$)</th>
                                     </tr>
                                 </thead>
                                 <tbody id="comp-diff-tbody">
@@ -976,32 +976,32 @@ const ComparacaoDocumentosModule = {
         const rematchBtn = ms < 0.5 && (r.status === 'apenas_documento' || r.status === 'apenas_levantamento')
             ? `<button class="btn btn-ghost btn-sm" onclick="app.comparacaoDocumentos._openRematch(${i})" style="font-size:9px;padding:1px 4px;color:#3b82f6;" title="Vincular manualmente"><i class="ph ph-link"></i></button>`
             : '';
-        return `<tr style="border-bottom:1px solid #f1f5f9;${isEqual ? 'opacity:0.5;' : ''}" class="comp-diff-row ${isEqual ? 'comp-diff-equal' : ''}" data-status="${r.status || ''}">
+        return `<tr style="border-bottom: 1px solid var(--color-border);${isEqual ? 'opacity:0.5;' : ''}" class="comp-diff-row ${isEqual ? 'comp-diff-equal' : ''}" data-status="${r.status || ''}">
             <td style="padding:6px 4px;text-align:center;"><input type="checkbox" class="comp-excl-cb" value="${i}" style="accent-color:#64748b;"></td>
             <td style="padding:6px 8px;font-weight:600;font-size:12px;">${this._esc(r.descricao)}${rematchBtn}</td>
-            <td style="padding:6px 8px;text-align:center;color:#94a3b8;">${r.unidade || 'un'} ${unWarn}</td>
+            <td style="padding:6px 8px;text-align:center;color: var(--color-text-muted);">${r.unidade || 'un'} ${unWarn}</td>
             <td style="padding:6px 8px;text-align:center;font-weight:600;background:#f0fdf4;">
                 <input type="number" value="${r.qtd_documento || 0}" step="0.01" min="0"
                        onchange="app.comparacaoDocumentos._updateAggQtd(${i},'doc',this.value)"
-                       style="width:60px;padding:2px 4px;border:1px solid #e2e8f0;border-radius:4px;font-size:12px;font-family:inherit;text-align:center;background:white;outline:none;">
+                       style="width:60px;padding:2px 4px;border: 1px solid var(--color-border);border-radius:4px;font-size:12px;font-family:inherit;text-align:center;background: var(--color-bg-panel);outline:none;">
             </td>
             <td style="padding:6px 8px;text-align:center;font-weight:600;background:#eff6ff;">
                 <input type="number" value="${r.qtd_levantamento || 0}" step="0.01" min="0"
                        onchange="app.comparacaoDocumentos._updateAggQtd(${i},'lev',this.value)"
-                       style="width:60px;padding:2px 4px;border:1px solid #e2e8f0;border-radius:4px;font-size:12px;font-family:inherit;text-align:center;background:white;outline:none;">
+                       style="width:60px;padding:2px 4px;border: 1px solid var(--color-border);border-radius:4px;font-size:12px;font-family:inherit;text-align:center;background: var(--color-bg-panel);outline:none;">
             </td>
             <td style="padding:6px 8px;text-align:center;font-weight:700;${diffClass}">${diff > 0 ? '+' : ''}${diff}</td>
             <td style="padding:6px 8px;text-align:center;">${r.percentual || 0}%</td>
             <td style="padding:6px 8px;text-align:center;">
-                <span style="background:${statusColor[r.status] || '#94a3b8'};color:white;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:600;">
+                <span style="background:${statusColor[r.status] || '#94a3b8'};color: var(--color-text-inverse);padding:2px 8px;border-radius:10px;font-size:10px;font-weight:600;">
                     ${statusLabel[r.status] || r.status}
                 </span>
             </td>
             <td style="padding:6px 8px;text-align:center;">
-                ${r.matched ? `<span style="background:${msColor};color:white;padding:2px 6px;border-radius:8px;font-size:10px;font-weight:600;">${Math.round(ms * 100)}%</span>` : '<span style="color:#94a3b8;font-size:10px;">—</span>'}
+                ${r.matched ? `<span style="background:${msColor};color: var(--color-text-inverse);padding:2px 6px;border-radius:8px;font-size:10px;font-weight:600;">${Math.round(ms * 100)}%</span>` : '<span style="color: var(--color-text-muted);font-size:10px;">—</span>'}
             </td>
             <td style="padding:6px 8px;text-align:center;font-size:11px;">${preco > 0 ? preco.toFixed(2) : '<span style="color:#cbd5e1;">—</span>'}</td>
-            <td style="padding:6px 8px;text-align:center;font-weight:600;font-size:12px;${difTotalClass}">${difTotal !== 0 ? (difTotal > 0 ? '+' : '') + difTotal.toFixed(2) : '<span style="color:#94a3b8;">0,00</span>'}</td>
+            <td style="padding:6px 8px;text-align:center;font-weight:600;font-size:12px;${difTotalClass}">${difTotal !== 0 ? (difTotal > 0 ? '+' : '') + difTotal.toFixed(2) : '<span style="color: var(--color-text-muted);">0,00</span>'}</td>
         </tr>`;
     },
 
@@ -1175,17 +1175,17 @@ const ComparacaoDocumentosModule = {
         const overlay = document.createElement('div');
         overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:9999;display:flex;align-items:center;justify-content:center;';
         overlay.innerHTML = `
-            <div style="background:white;border-radius:12px;width:640px;max-height:80vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.2);">
-                <div style="padding:16px 20px;border-bottom:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;">
+            <div style="background: var(--color-bg-panel);border-radius:12px;width:640px;max-height:80vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.2);">
+                <div style="padding:16px 20px;border-bottom: 1px solid var(--color-border);display:flex;justify-content:space-between;align-items:center;">
                     <h3 style="margin:0;font-size:15px;font-weight:700;"><i class="ph ph-clock-counter-clockwise"></i> Histórico de Sessões</h3>
                     <button class="btn btn-ghost btn-sm" onclick="this.closest('#comp-session-overlay').remove()" style="font-size:18px;padding:4px 8px;">&times;</button>
                 </div>
                 <div style="padding:12px 20px;">
                     ${sessions.map(s => `
-                        <div style="padding:12px;border:1px solid #e2e8f0;border-radius:8px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;">
+                        <div style="padding:12px;border: 1px solid var(--color-border);border-radius:8px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;">
                             <div style="flex:1;min-width:0;">
                                 <div style="font-weight:600;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${this._esc(s.nome)}</div>
-                                <div style="font-size:11px;color:#94a3b8;margin-top:2px;">
+                                <div style="font-size:11px;color: var(--color-text-muted);margin-top:2px;">
                                     ${s.created_at ? new Date(s.created_at).toLocaleString('pt-BR') : ''}
                                     ${s.results ? ` &middot; ${s.results.length} itens` : ''}
                                 </div>
@@ -1291,7 +1291,7 @@ const ComparacaoDocumentosModule = {
             return `<div onclick="app.comparacaoDocumentos.${prefix === 'agg' ? '_aggFilterByStatus' : '_multiFilterByStatus'}('${status}')"
                         style="background:${active ? color : bg};border:${active ? '2px solid ' + color : '1px solid ' + border};border-radius:8px;padding:8px 14px;text-align:center;cursor:pointer;transition:all 0.15s;${active ? 'box-shadow:0 0 0 2px ' + color + '40;' : ''}"
                         title="Clique para filtrar">
-                        <div style="font-size:20px;font-weight:700;color:${active ? 'white' : color};">${value}</div>
+                        <div style="font-size:20px;font-weight:700;color: ${active ? 'var(--color-text-inverse)' : color};">${value}</div>
                         <div style="font-size:11px;color:${active ? 'rgba(255,255,255,0.9)' : txtColor};">${label}</div>
                     </div>`;
         };
@@ -1302,7 +1302,7 @@ const ComparacaoDocumentosModule = {
                         ${makeCard('Faltante', faltante, 'faltante', '#fef2f2', '#fecaca', '#ef4444', '#991b1b')}
                         ${makeCard('Só Ref', apenasRef, 'apenas_documento', '#eff6ff', '#bfdbfe', '#3b82f6', '#1e40af')}
                         ${makeCard('Só Docs', apenasDoc, 'apenas_levantamento', '#f5f3ff', '#ddd6fe', '#8b5cf6', '#5b21b6')}
-                        ${activeFilter ? `<button class="btn btn-ghost btn-sm" onclick="app.comparacaoDocumentos.${prefix === 'agg' ? '_aggFilterByStatus' : '_multiFilterByStatus'}(null)" style="font-size:10px;color:#64748b;padding:4px 6px;" title="Limpar filtro"><i class="ph ph-x"></i></button>` : ''}
+                        ${activeFilter ? `<button class="btn btn-ghost btn-sm" onclick="app.comparacaoDocumentos.${prefix === 'agg' ? '_aggFilterByStatus' : '_multiFilterByStatus'}(null)" style="font-size:10px;color: var(--color-text-muted);padding:4px 6px;" title="Limpar filtro"><i class="ph ph-x"></i></button>` : ''}
                     </div>
                 </div>`;
     },
@@ -1376,19 +1376,19 @@ const ComparacaoDocumentosModule = {
         const overlay = document.createElement('div');
         overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:9999;display:flex;align-items:center;justify-content:center;';
         overlay.innerHTML = `
-            <div style="background:white;border-radius:12px;width:480px;box-shadow:0 20px 60px rgba(0,0,0,0.2);">
-                <div style="padding:16px 20px;border-bottom:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;">
+            <div style="background: var(--color-bg-panel);border-radius:12px;width:480px;box-shadow:0 20px 60px rgba(0,0,0,0.2);">
+                <div style="padding:16px 20px;border-bottom: 1px solid var(--color-border);display:flex;justify-content:space-between;align-items:center;">
                     <h3 style="margin:0;font-size:15px;font-weight:700;"><i class="ph ph-link"></i> Vincular Item</h3>
                     <button class="btn btn-ghost btn-sm" onclick="this.closest('#comp-rematch-overlay').remove()" style="font-size:18px;padding:4px 8px;">&times;</button>
                 </div>
                 <div style="padding:16px 20px;">
-                    <p style="font-size:12px;color:#475569;margin:0 0 12px;">Selecione o item do documento comparado para vincular a <strong>${this._esc(pair.results[idx]?.descricao || '')}</strong>:</p>
+                    <p style="font-size:12px;color: var(--color-text-secondary);margin:0 0 12px;">Selecione o item do documento comparado para vincular a <strong>${this._esc(pair.results[idx]?.descricao || '')}</strong>:</p>
                     ${unpaired.map((r, i) => `
-                        <div style="padding:8px 12px;border:1px solid #e2e8f0;border-radius:6px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;background:#fafbfc;"
+                        <div style="padding:8px 12px;border: 1px solid var(--color-border);border-radius:6px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;background: var(--color-bg-app);"
                              onclick="app.comparacaoDocumentos._doRematch(${idx},${pair.results.indexOf(r)});this.closest('#comp-rematch-overlay').remove()">
                             <div>
                                 <div style="font-weight:600;font-size:12px;">${this._esc(r.descricao)}</div>
-                                <div style="font-size:11px;color:#94a3b8;">${r.unidade || 'un'} · qtd: ${r.qtd_levantamento || 0}</div>
+                                <div style="font-size:11px;color: var(--color-text-muted);">${r.unidade || 'un'} · qtd: ${r.qtd_levantamento || 0}</div>
                             </div>
                             <i class="ph ph-arrow-circle-right" style="color:#3b82f6;font-size:18px;"></i>
                         </div>

@@ -41,31 +41,31 @@ const ImportacaoETModule = {
         overlay.onclick = (e) => { if (e.target === overlay) this.close(); };
 
         overlay.innerHTML = `
-            <div class="import-et-modal" style="background:white;border-radius:12px;width:540px;max-width:90vw;max-height:85vh;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,0.3);">
-                <div style="padding:20px 24px;border-bottom:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;">
+            <div class="import-et-modal" style="background: var(--color-bg-panel);border-radius:12px;width:540px;max-width:90vw;max-height:85vh;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,0.3);">
+                <div style="padding:20px 24px;border-bottom: 1px solid var(--color-border);display:flex;justify-content:space-between;align-items:center;flex-shrink:0;">
                     <div>
                         <h3 style="margin:0;font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px;">
                             <i class="ph ph-robot"></i> Importar de Documento (IA)
                         </h3>
-                        <div style="font-size:11px;color:#64748b;margin-top:2px;">PDF, Word ou Excel — extração automática</div>
+                        <div style="font-size:11px;color: var(--color-text-muted);margin-top:2px;">PDF, Word ou Excel — extração automática</div>
                     </div>
                     <button type="button" class="btn btn-ghost" onclick="app.importacaoET.close()" style="padding:4px 8px;"><i class="ph ph-x"></i></button>
                 </div>
 
                 <div id="import-et-body" style="flex:1;overflow-y:auto;padding:24px;">
-                    <div id="import-et-upload-area" style="border:2px dashed #cbd5e1;border-radius:12px;padding:40px 20px;text-align:center;cursor:pointer;transition:border-color 0.2s;background:#f8fafc;"
+                    <div id="import-et-upload-area" style="border: 2px dashed var(--color-border-strong);border-radius:12px;padding:40px 20px;text-align:center;cursor:pointer;transition:border-color 0.2s;background: var(--color-bg-app);"
                          onclick="document.getElementById('import-et-file-input').click()"
                          ondragover="this.style.borderColor='var(--color-accent)';this.style.background='#f0fdf4';event.preventDefault();"
                          ondragleave="this.style.borderColor='#cbd5e1';this.style.background='#f8fafc';"
                          ondrop="event.preventDefault();app.importacaoET._handleDrop(event);">
                         <i class="ph ph-cloud-arrow-up" style="font-size:48px;color:var(--color-accent);"></i>
-                        <p style="margin:12px 0 4px;font-weight:600;color:#1e293b;">Clique ou arraste o arquivo</p>
-                        <p style="font-size:12px;color:#94a3b8;">PDF, DOCX, XLSX — máx 10MB</p>
+                        <p style="margin:12px 0 4px;font-weight:600;color: var(--color-text-main);">Clique ou arraste o arquivo</p>
+                        <p style="font-size:12px;color: var(--color-text-muted);">PDF, DOCX, XLSX — máx 10MB</p>
                         <input type="file" id="import-et-file-input" accept=".pdf,.docx,.doc,.xlsx,.xls,.csv" style="display:none;"
                                onchange="app.importacaoET._handleFileSelect(event)">
                     </div>
 
-                    <div id="import-et-details" style="margin-top:16px;font-size:11px;color:#94a3b8;text-align:center;">
+                    <div id="import-et-details" style="margin-top:16px;font-size:11px;color: var(--color-text-muted);text-align:center;">
                         ${this._getProviderBadge()}
                     </div>
                 </div>
@@ -102,19 +102,19 @@ const ImportacaoETModule = {
         body.innerHTML = `
             <div style="text-align:center;padding:40px 20px;">
                 <i class="ph ph-spinner ph-spin" style="font-size:48px;color:#16a34a;"></i>
-                <p style="margin-top:16px;font-weight:600;color:#1e293b;">Analisando ${file.name}...</p>
+                <p style="margin-top:16px;font-weight:600;color: var(--color-text-main);">Analisando ${file.name}...</p>
                 <div style="margin-top:16px;max-width:400px;margin-left:auto;margin-right:auto;">
-                    <div style="background:#e2e8f0;border-radius:6px;height:8px;overflow:hidden;">
+                    <div style="background: var(--color-border);border-radius:6px;height:8px;overflow:hidden;">
                         <div id="import-et-progress" style="background:#16a34a;height:100%;width:5%;transition:width 0.5s ease;"></div>
                     </div>
                 </div>
-                <div style="margin-top:12px;font-size:13px;color:#64748b;line-height:1.6;">
+                <div style="margin-top:12px;font-size:13px;color: var(--color-text-muted);line-height:1.6;">
                     <span id="import-et-step">Preparando...</span>
                 </div>
-                <div style="margin-top:8px;font-size:11px;color:#94a3b8;">
+                <div style="margin-top:8px;font-size:11px;color: var(--color-text-muted);">
                     <span id="import-et-detail">${provider === 'ollama' ? 'Ollama' : provider} — ${model}</span>
                     ${useCache ? '<span style="margin-left:8px;background:#dbeafe;color:#1e40af;padding:1px 6px;border-radius:4px;font-size:10px;">cache ativo</span>' : ''}
-                    <span style="margin-left:8px;color:#94a3b8;">timeout: ${timeoutMin}min</span>
+                    <span style="margin-left:8px;color: var(--color-text-muted);">timeout: ${timeoutMin}min</span>
                 </div>
             </div>
         `;
@@ -164,7 +164,7 @@ const ImportacaoETModule = {
                     <div style="text-align:center;padding:40px 20px;">
                         <i class="ph ph-warning-circle" style="font-size:48px;color:#ef4444;"></i>
                         <p style="margin-top:16px;font-weight:600;color:#dc2626;">Erro na importação</p>
-                        <p style="font-size:13px;color:#64748b;margin-top:8px;">${result.error || 'Erro desconhecido'}</p>
+                        <p style="font-size:13px;color: var(--color-text-muted);margin-top:8px;">${result.error || 'Erro desconhecido'}</p>
                         <button class="btn btn-secondary" style="margin-top:16px;" onclick="app.importacaoET.open()">Tentar novamente</button>
                     </div>
                 `;
@@ -177,8 +177,8 @@ const ImportacaoETModule = {
                     <div style="text-align:center;padding:40px 20px;">
                         <i class="ph ph-${isConnectionError ? 'plugs' : 'clock'}" style="font-size:48px;color:#${isConnectionError ? 'ef4444' : 'f59e0b'};"></i>
                         <p style="margin-top:16px;font-weight:600;color:#${isConnectionError ? 'dc2626' : 'd97706'};">${isConnectionError ? 'IA indisponível' : 'Erro na IA'}</p>
-                        <p style="font-size:13px;color:#64748b;margin-top:8px;">${result.data._error}</p>
-                        <div style="margin-top:12px;font-size:11px;color:#94a3b8;">
+                        <p style="font-size:13px;color: var(--color-text-muted);margin-top:8px;">${result.data._error}</p>
+                        <div style="margin-top:12px;font-size:11px;color: var(--color-text-muted);">
                             ${isConnectionError ? 'Verifique as configurações de IA em <b>Ajustes</b> ou tente novamente mais tarde.' : 'Dica: A segunda tentativa costuma ser mais rápida pois o modelo já estará carregado em memória.'}
                         </div>
                         <button class="btn btn-secondary" style="margin-top:16px;" onclick="app.importacaoET.open()">Tentar novamente</button>
@@ -199,8 +199,8 @@ const ImportacaoETModule = {
                 <div style="text-align:center;padding:40px 20px;">
                     <i class="ph ph-${isTimeout ? 'clock' : 'plugs'}" style="font-size:48px;color:#${isTimeout ? 'f59e0b' : 'ef4444'};"></i>
                     <p style="margin-top:16px;font-weight:600;color:#${isTimeout ? 'd97706' : 'dc2626'};">${isTimeout ? 'Tempo esgotado' : 'Erro de conexão'}</p>
-                    <p style="font-size:13px;color:#64748b;margin-top:8px;">${isTimeout ? `A IA está demorando mais que ${timeoutMin} minutos para responder. Tente novamente — a segunda tentativa costuma ser mais rápida.` : 'Verifique se o servidor está rodando em localhost:8082 e se o provedor de IA está acessível.'}</p>
-                    <p style="font-size:11px;color:#94a3b8;">${err.message}</p>
+                    <p style="font-size:13px;color: var(--color-text-muted);margin-top:8px;">${isTimeout ? `A IA está demorando mais que ${timeoutMin} minutos para responder. Tente novamente — a segunda tentativa costuma ser mais rápida.` : 'Verifique se o servidor está rodando em localhost:8082 e se o provedor de IA está acessível.'}</p>
+                    <p style="font-size:11px;color: var(--color-text-muted);">${err.message}</p>
                     <button class="btn btn-secondary" style="margin-top:16px;" onclick="app.importacaoET.open()">Tentar novamente</button>
                 </div>
             `;
@@ -236,7 +236,7 @@ const ImportacaoETModule = {
         const tabBtn = (id, label, count) => `
             <button class="import-et-tab-btn ${this._activeTab === id ? 'active' : ''}"
                     onclick="app.importacaoET.switchTab('${id}')"
-                    style="padding:10px 16px;border:none;background:transparent;font-weight:${this._activeTab===id?'700':'600'};font-size:12px;cursor:pointer;color:${this._activeTab===id?'var(--color-accent)':'#64748b'};border-bottom:2px solid ${this._activeTab===id?'var(--color-accent)':'transparent'};white-space:nowrap;">
+                    style="padding:10px 16px;border:none;background:transparent;font-weight:${this._activeTab===id?'700':'600'};font-size:12px;cursor:pointer;color: ${this._activeTab===id?'var(--color-accent)':'var(--color-text-muted)'};border-bottom:2px solid ${this._activeTab===id?'var(--color-accent)':'transparent'};white-space:nowrap;">
                 ${label} ${count ? `(${count})` : ''}
             </button>`;
 
@@ -249,7 +249,7 @@ const ImportacaoETModule = {
 
         body.innerHTML = `
             <div style="display:flex;flex-direction:column;height:100%;">
-                <div style="display:flex;border-bottom:1px solid #e2e8f0;overflow-x:auto;flex-shrink:0;">
+                <div style="display:flex;border-bottom: 1px solid var(--color-border);overflow-x:auto;flex-shrink:0;">
                     ${tabBtn('geral', 'Dados Gerais')}
                     ${tabBtn('equipments', 'Equipamentos', equipments.length)}
                     ${tabBtn('loads', 'Cargas', loads.length)}
@@ -262,7 +262,7 @@ const ImportacaoETModule = {
                     ${this._renderTabContent(data)}
                 </div>
 
-                <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0 0;border-top:1px solid #e2e8f0;flex-shrink:0;">
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0 0;border-top: 1px solid var(--color-border);flex-shrink:0;">
                     <div style="display:flex;align-items:center;gap:12px;">
                         ${checkbox(this._activeTab)}
                     </div>
@@ -294,12 +294,12 @@ const ImportacaoETModule = {
                 ['Data', g.data]
             ];
             const anyData = fields.some(([_, v]) => v);
-            if (!anyData) return '<div style="text-align:center;padding:30px;color:#94a3b8;">Nenhum dado geral extraído.</div>';
+            if (!anyData) return '<div style="text-align:center;padding:30px;color: var(--color-text-muted);">Nenhum dado geral extraído.</div>';
             return `
                 <table style="width:100%;font-size:13px;border-collapse:collapse;">
                     ${fields.filter(([_, v]) => v).map(([label, val]) => `
-                        <tr style="border-bottom:1px solid #f1f5f9;">
-                            <td style="padding:8px 0;color:#64748b;width:140px;">${label}</td>
+                        <tr style="border-bottom: 1px solid var(--color-border);">
+                            <td style="padding:8px 0;color: var(--color-text-muted);width:140px;">${label}</td>
                             <td style="padding:8px 0;font-weight:600;">${this._esc(val)}</td>
                         </tr>
                     `).join('')}
@@ -308,7 +308,7 @@ const ImportacaoETModule = {
 
         if (tab === 'equipments') {
             const eqs = data.equipments || [];
-            if (eqs.length === 0) return '<div style="text-align:center;padding:30px;color:#94a3b8;">Nenhum equipamento extraído.</div>';
+            if (eqs.length === 0) return '<div style="text-align:center;padding:30px;color: var(--color-text-muted);">Nenhum equipamento extraído.</div>';
             return eqs.map((eq, i) => {
                 const fields = [
                     ['TAG', eq.tag], ['Tipo', eq.type], ['Tensão', eq.tensao ? `${eq.tensao}V` : ''],
@@ -318,12 +318,12 @@ const ImportacaoETModule = {
                 ].filter(([_, v]) => v);
                 if (fields.length === 0) return '';
                 return `
-                    <div style="margin-bottom:16px;border:1px solid #e2e8f0;border-radius:8px;padding:12px;">
+                    <div style="margin-bottom:16px;border: 1px solid var(--color-border);border-radius:8px;padding:12px;">
                         <div style="font-weight:700;color:#1e3a8a;margin-bottom:8px;font-size:14px;">Equipamento ${i+1}</div>
                         <table style="width:100%;font-size:13px;border-collapse:collapse;">
                             ${fields.map(([label, val]) => `
-                                <tr style="border-bottom:1px solid #f1f5f9;">
-                                    <td style="padding:4px 0;color:#64748b;width:140px;">${label}</td>
+                                <tr style="border-bottom: 1px solid var(--color-border);">
+                                    <td style="padding:4px 0;color: var(--color-text-muted);width:140px;">${label}</td>
                                     <td style="padding:4px 0;font-weight:600;">${this._esc(val)}</td>
                                 </tr>
                             `).join('')}
@@ -334,12 +334,12 @@ const ImportacaoETModule = {
 
         if (tab === 'loads') {
             const loads = data.loads || [];
-            if (loads.length === 0) return '<div style="text-align:center;padding:30px;color:#94a3b8;">Nenhuma carga extraída.</div>';
+            if (loads.length === 0) return '<div style="text-align:center;padding:30px;color: var(--color-text-muted);">Nenhuma carga extraída.</div>';
             return `
                 <div style="overflow-x:auto;">
                     <table style="width:100%;font-size:12px;border-collapse:collapse;">
                         <thead>
-                            <tr style="background:#f8fafc;border-bottom:2px solid #e2e8f0;">
+                            <tr style="background: var(--color-bg-app);border-bottom: 2px solid var(--color-border);">
                                 <th style="padding:8px;text-align:left;">#</th>
                                 <th style="padding:8px;text-align:left;">Descrição</th>
                                 <th style="padding:8px;text-align:center;">CV</th>
@@ -349,8 +349,8 @@ const ImportacaoETModule = {
                         </thead>
                         <tbody>
                             ${loads.map((ld, i) => `
-                                <tr style="border-bottom:1px solid #f1f5f9;">
-                                    <td style="padding:6px 8px;color:#94a3b8;">${i+1}</td>
+                                <tr style="border-bottom: 1px solid var(--color-border);">
+                                    <td style="padding:6px 8px;color: var(--color-text-muted);">${i+1}</td>
                                     <td style="padding:6px 8px;font-weight:600;">${this._esc(ld.descricao || ld.tag || '')}</td>
                                     <td style="padding:6px 8px;text-align:center;">${ld.potenciaCV || ''}</td>
                                     <td style="padding:6px 8px;text-align:center;font-weight:600;color:#16a34a;">${ld.tipoPartida || ''}</td>
@@ -364,7 +364,7 @@ const ImportacaoETModule = {
 
         if (tab === 'normas') {
             const n = data.normas || [];
-            if (n.length === 0) return '<div style="text-align:center;padding:30px;color:#94a3b8;">Nenhuma norma extraída.</div>';
+            if (n.length === 0) return '<div style="text-align:center;padding:30px;color: var(--color-text-muted);">Nenhuma norma extraída.</div>';
             return `
                 <ul style="margin:0;padding:0 0 0 20px;font-size:13px;">
                     ${n.map(norma => `<li style="padding:4px 0;font-weight:600;">${this._esc(norma)}</li>`).join('')}
@@ -373,12 +373,12 @@ const ImportacaoETModule = {
 
         if (tab === 'vendorList') {
             const vl = data.vendorList || [];
-            if (vl.length === 0) return '<div style="text-align:center;padding:30px;color:#94a3b8;">Nenhum vendor extraído.</div>';
+            if (vl.length === 0) return '<div style="text-align:center;padding:30px;color: var(--color-text-muted);">Nenhum vendor extraído.</div>';
             return `
                 <div style="overflow-x:auto;">
                     <table style="width:100%;font-size:12px;border-collapse:collapse;">
                         <thead>
-                            <tr style="background:#f8fafc;border-bottom:2px solid #e2e8f0;">
+                            <tr style="background: var(--color-bg-app);border-bottom: 2px solid var(--color-border);">
                                 <th style="padding:8px;text-align:left;width:30px;">#</th>
                                 <th style="padding:8px;text-align:left;">Componente</th>
                                 <th style="padding:8px;text-align:left;">Fabricante</th>
@@ -386,8 +386,8 @@ const ImportacaoETModule = {
                         </thead>
                         <tbody>
                             ${vl.map((v, i) => `
-                                <tr style="border-bottom:1px solid #f1f5f9;">
-                                    <td style="padding:6px 8px;color:#94a3b8;">${i+1}</td>
+                                <tr style="border-bottom: 1px solid var(--color-border);">
+                                    <td style="padding:6px 8px;color: var(--color-text-muted);">${i+1}</td>
                                     <td style="padding:6px 8px;font-weight:600;">${this._esc(v.componente || '')}</td>
                                     <td style="padding:6px 8px;">${this._esc(v.fabricante || '')}</td>
                                 </tr>
@@ -400,17 +400,17 @@ const ImportacaoETModule = {
         if (tab === 'infraestrutura') {
             const disciplinas = data.infraestrutura?.disciplinas || [];
             if (disciplinas.every(d => !d.itens?.length)) {
-                return '<div style="text-align:center;padding:30px;color:#94a3b8;">Nenhum item de infraestrutura extra\u00eddo.</div>';
+                return '<div style="text-align:center;padding:30px;color: var(--color-text-muted);">Nenhum item de infraestrutura extra\u00eddo.</div>';
             }
             const disciplinaNome = { civil: 'Obra Civil', eletrica: 'Infraestrutura El\u00e9trica', spda: 'SPDA / Aterramento', mecanica: 'Infraestrutura Mec\u00e2nica', cabeamento: 'Cabeamento Estruturado', servicos: 'Servi\u00e7os' };
             return disciplinas.filter(d => d.itens?.length).map(disc => `
-                <div style="margin-bottom:16px;border:1px solid #e2e8f0;border-radius:8px;padding:12px;">
+                <div style="margin-bottom:16px;border: 1px solid var(--color-border);border-radius:8px;padding:12px;">
                     <div style="font-weight:700;color:#1e3a8a;margin-bottom:8px;font-size:14px;">
                         ${this._esc(disciplinaNome[disc.id] || disc.id)} (${disc.itens.length} item(ns))
                     </div>
                     <table style="width:100%;font-size:12px;border-collapse:collapse;">
                         <thead>
-                            <tr style="background:#f8fafc;border-bottom:2px solid #e2e8f0;">
+                            <tr style="background: var(--color-bg-app);border-bottom: 2px solid var(--color-border);">
                                 <th style="padding:6px 8px;text-align:left;">C\u00f3digo</th>
                                 <th style="padding:6px 8px;text-align:left;">Descri\u00e7\u00e3o</th>
                                 <th style="padding:6px 8px;text-align:center;">Qtd</th>
@@ -421,7 +421,7 @@ const ImportacaoETModule = {
                         </thead>
                         <tbody>
                             ${disc.itens.map(item => `
-                                <tr style="border-bottom:1px solid #f1f5f9;">
+                                <tr style="border-bottom: 1px solid var(--color-border);">
                                     <td style="padding:6px 8px;">${this._esc(item.codigo || '-')}</td>
                                     <td style="padding:6px 8px;font-weight:600;">${this._esc(item.descricao || '')}</td>
                                     <td style="padding:6px 8px;text-align:center;">${item.qtd || 0}</td>
@@ -849,7 +849,7 @@ const ImportacaoETModule = {
             'deepseek': 'DeepSeek'
         }[provider] || provider;
 
-        return `<span style="color:#16a34a;">${providerName}</span> — <span style="color:#64748b;">${model}</span>${useCache ? ' <span style="font-size:10px;background:#dbeafe;color:#1e40af;padding:1px 4px;border-radius:3px;">cache</span>' : ''}`;
+        return `<span style="color:#16a34a;">${providerName}</span> — <span style="color: var(--color-text-muted);">${model}</span>${useCache ? ' <span style="font-size:10px;background:#dbeafe;color:#1e40af;padding:1px 4px;border-radius:3px;">cache</span>' : ''}`;
     }
 };
 

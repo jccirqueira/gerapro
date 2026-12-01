@@ -312,29 +312,29 @@ PropostaTecnicaModule.renderTabInfraestrutura = function(data) {
     const totalItensGeral = infra.disciplinas.reduce((s, d) => s + d.itens.length, 0);
     const sidebar = infra.disciplinas.map(d => `
         <button type="button" onclick="window.propostaTecnicaModule.switchDisciplina('${d.id}')"
-            style="display:flex;align-items:center;gap:8px;width:100%;padding:10px 14px;border:none;background:${d.id === infra.activeDisciplina ? 'var(--color-accent)' : 'transparent'};color:${d.id === infra.activeDisciplina ? '#fff' : '#374151'};font-size:12px;font-weight:${d.id === infra.activeDisciplina ? '600' : '400'};cursor:pointer;border-radius:6px;transition:all 0.15s;text-align:left;">
+            style="display:flex;align-items:center;gap:8px;width:100%;padding:10px 14px;border:none;background:${d.id === infra.activeDisciplina ? 'var(--color-accent)' : 'transparent'};color: ${d.id === infra.activeDisciplina ? 'var(--color-text-inverse)' : 'var(--color-text-secondary)'};font-size:12px;font-weight:${d.id === infra.activeDisciplina ? '600' : '400'};cursor:pointer;border-radius:6px;transition:all 0.15s;text-align:left;">
             <i class="ph ${d.icone}" style="font-size:16px;"></i>
             <span>${PropostaTecnicaModule._escapeHtml(d.nome)}</span>
-            <span style="margin-left:auto;background:${d.id === infra.activeDisciplina ? 'rgba(255,255,255,0.2)' : '#e5e7eb'};padding:0 7px;border-radius:8px;font-size:10px;line-height:18px;">${d.itens.length}</span>
+            <span style="margin-left:auto;background: ${d.id === infra.activeDisciplina ? 'rgba(255,255,255,0.2)' : 'var(--color-border)'};padding:0 7px;border-radius:8px;font-size:10px;line-height:18px;">${d.itens.length}</span>
         </button>
     `).join('<div style="margin:2px 0;"></div>') +
-    '<div style="border-top:1px solid #e2e8f0;margin:6px 0;"></div>' +
+    '<div style="border-top: 1px solid var(--color-border);margin:6px 0;"></div>' +
     `<button type="button" onclick="window.propostaTecnicaModule.switchDisciplina('custos')"
-        style="display:flex;align-items:center;gap:8px;width:100%;padding:10px 14px;border:none;background:transparent;color:#374151;font-size:12px;font-weight:400;cursor:pointer;border-radius:6px;transition:all 0.15s;text-align:left;">
+        style="display:flex;align-items:center;gap:8px;width:100%;padding:10px 14px;border:none;background:transparent;color: var(--color-text-secondary);font-size:12px;font-weight:400;cursor:pointer;border-radius:6px;transition:all 0.15s;text-align:left;">
         <i class="ph ph-currency-circle-dollar" style="font-size:16px;"></i>
         <span>Custos Unit\u00e1rios</span>
     </button>`;
 
     let tableRows = '';
     if (disc.itens.length === 0) {
-        tableRows = `<tr><td colspan="13" style="padding:40px;text-align:center;color:#94a3b8;font-size:13px;">
+        tableRows = `<tr><td colspan="13" style="padding:40px;text-align:center;color: var(--color-text-muted);font-size:13px;">
             <i class="ph ph-package" style="font-size:32px;display:block;margin-bottom:8px;"></i>
             Nenhum item cadastrado. Use "Cat\u00e1logo" para buscar do banco ou "Adicionar Item" para incluir manualmente.
         </td></tr>`;
     } else {
         disc.itens.forEach((item, i) => {
             const bgCor = item.materialId ? '#f0fdf4' : '#e0f2fe';
-            tableRows += `<tr style="border-bottom:1px solid #f1f5f9;" data-infra-index="${i}">
+            tableRows += `<tr style="border-bottom: 1px solid var(--color-border);" data-infra-index="${i}">
                 <td style="padding:4px;"><input type="text" name="infra_codigo_${i}" class="form-control" value="${PropostaTecnicaModule._escapeHtml(item.codigo || '')}" style="width:80px;font-size:11px;padding:6px 4px;background:${bgCor};border-left:3px solid ${item.materialId ? '#16a34a' : '#2563eb'};"></td>
                 <td style="padding:4px;">${PropostaTecnicaModule._infraDescricaoInput(i, item, disc)}</td>
                 <td style="padding:4px;"><input type="text" name="infra_qtd_${i}" class="form-control" value="${item.qtd || 0}" style="width:60px;font-size:11px;padding:6px 4px;text-align:right;" oninput="window.propostaTecnicaModule._recalcInfraFooter()"></td>
@@ -351,7 +351,7 @@ PropostaTecnicaModule.renderTabInfraestrutura = function(data) {
                 </td>
                 <td style="padding:4px;"><input type="text" name="infra_desconto_${i}" class="form-control" value="${item.desconto || 0}" style="width:50px;font-size:11px;padding:6px 4px;text-align:right;" oninput="window.propostaTecnicaModule._recalcInfraFooter()"></td>
                 <td style="padding:4px;"><input type="text" name="infra_markup_${i}" class="form-control" value="${item.markup || 0}" style="width:50px;font-size:11px;padding:6px 4px;text-align:right;" oninput="window.propostaTecnicaModule._recalcInfraFooter()"></td>
-                <td style="padding:4px;text-align:right;font-size:12px;font-weight:600;color:#1e293b;">${app.formatCurrency(PropostaTecnicaModule._infraSubtotal(item, disc.perda))}</td>
+                <td style="padding:4px;text-align:right;font-size:12px;font-weight:600;color: var(--color-text-main);">${app.formatCurrency(PropostaTecnicaModule._infraSubtotal(item, disc.perda))}</td>
                 <td style="padding:4px;text-align:right;font-size:12px;font-weight:700;color:#4d7c0f;">${app.formatCurrency(PropostaTecnicaModule._infraPrecoFinal(item, disc.perda))}</td>
                 <td style="padding:4px;text-align:center;white-space:nowrap;">
                     <button type="button" onclick="window.propostaTecnicaModule.deleteInfraItem(${i})" class="btn-icon" style="color:#ef4444;border:none;background:none;cursor:pointer;padding:4px;" title="Excluir"><i class="ph ph-trash"></i></button>
@@ -374,12 +374,12 @@ PropostaTecnicaModule.renderTabInfraestrutura = function(data) {
         </div>
         <div style="flex:1;display:flex;flex-direction:column;overflow:hidden;">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-shrink:0;">
-                <h3 style="margin:0;font-size:15px;font-weight:700;color:#1e293b;">
+                <h3 style="margin:0;font-size:15px;font-weight:700;color: var(--color-text-main);">
                     <i class="ph ${disc.icone}" style="margin-right:6px;"></i>
                     ${PropostaTecnicaModule._escapeHtml(disc.nome)}
                 </h3>
                 <div style="display:flex;align-items:center;gap:10px;">
-                    <label style="font-size:11px;color:#475569;display:flex;align-items:center;gap:4px;">
+                    <label style="font-size:11px;color: var(--color-text-secondary);display:flex;align-items:center;gap:4px;">
                         Perda:
                         <input type="text" name="infra_perda" class="form-control" value="${disc.perda ?? 10}" style="width:55px;font-size:11px;padding:4px;text-align:right;" oninput="window.propostaTecnicaModule._recalcInfraFooter()">
                         <span style="font-size:10px;">%</span>
@@ -392,7 +392,7 @@ PropostaTecnicaModule.renderTabInfraestrutura = function(data) {
                     </button>
                 </div>
             </div>
-            <div style="display:flex;gap:16px;margin-bottom:8px;flex-shrink:0;font-size:11px;color:#475569;">
+            <div style="display:flex;gap:16px;margin-bottom:8px;flex-shrink:0;font-size:11px;color: var(--color-text-secondary);">
                 <span style="display:flex;align-items:center;gap:4px;">
                     <span style="display:inline-block;width:12px;height:12px;background:#e0f2fe;border-left:3px solid #2563eb;border-radius:2px;"></span>
                     Servi\u00e7o
@@ -402,23 +402,23 @@ PropostaTecnicaModule.renderTabInfraestrutura = function(data) {
                     Material (Cat\u00e1logo)
                 </span>
             </div>
-            <div style="overflow:auto;border:1px solid #e2e8f0;border-radius:8px;background:white;flex:1;">
+            <div style="overflow:auto;border: 1px solid var(--color-border);border-radius:8px;background: var(--color-bg-panel);flex:1;">
                 <table style="width:100%;border-collapse:collapse;font-size:11px;">
                     <thead>
-                        <tr style="background:#f8fafc;border-bottom:2px solid #e2e8f0;position:sticky;top:0;z-index:1;">
-                            <th style="padding:8px 4px;text-align:left;font-weight:600;color:#475569;white-space:nowrap;">Código</th>
-                            <th style="padding:8px 4px;text-align:left;font-weight:600;color:#475569;white-space:nowrap;">Descrição</th>
-                            <th style="padding:8px 4px;text-align:right;font-weight:600;color:#475569;white-space:nowrap;">Qtd</th>
-                            <th style="padding:8px 4px;text-align:left;font-weight:600;color:#475569;white-space:nowrap;">UN</th>
-                            <th style="padding:8px 4px;text-align:right;font-weight:600;color:#475569;white-space:nowrap;">Custo Unit.</th>
-                            <th style="padding:8px 4px;text-align:right;font-weight:600;color:#475569;white-space:nowrap;">H Inst</th>
-                            <th style="padding:8px 4px;text-align:right;font-weight:600;color:#475569;white-space:nowrap;">Valor Hora</th>
-                            <th style="padding:8px 4px;text-align:center;font-weight:600;color:#475569;white-space:nowrap;">Dificuldade</th>
-                            <th style="padding:8px 4px;text-align:right;font-weight:600;color:#475569;white-space:nowrap;">Desc %</th>
-                            <th style="padding:8px 4px;text-align:right;font-weight:600;color:#475569;white-space:nowrap;">Markup %</th>
-                            <th style="padding:8px 4px;text-align:right;font-weight:600;color:#475569;white-space:nowrap;">Subtotal</th>
+                        <tr style="background: var(--color-bg-app);border-bottom: 2px solid var(--color-border);position:sticky;top:0;z-index:1;">
+                            <th style="padding:8px 4px;text-align:left;font-weight:600;color: var(--color-text-secondary);white-space:nowrap;">Código</th>
+                            <th style="padding:8px 4px;text-align:left;font-weight:600;color: var(--color-text-secondary);white-space:nowrap;">Descrição</th>
+                            <th style="padding:8px 4px;text-align:right;font-weight:600;color: var(--color-text-secondary);white-space:nowrap;">Qtd</th>
+                            <th style="padding:8px 4px;text-align:left;font-weight:600;color: var(--color-text-secondary);white-space:nowrap;">UN</th>
+                            <th style="padding:8px 4px;text-align:right;font-weight:600;color: var(--color-text-secondary);white-space:nowrap;">Custo Unit.</th>
+                            <th style="padding:8px 4px;text-align:right;font-weight:600;color: var(--color-text-secondary);white-space:nowrap;">H Inst</th>
+                            <th style="padding:8px 4px;text-align:right;font-weight:600;color: var(--color-text-secondary);white-space:nowrap;">Valor Hora</th>
+                            <th style="padding:8px 4px;text-align:center;font-weight:600;color: var(--color-text-secondary);white-space:nowrap;">Dificuldade</th>
+                            <th style="padding:8px 4px;text-align:right;font-weight:600;color: var(--color-text-secondary);white-space:nowrap;">Desc %</th>
+                            <th style="padding:8px 4px;text-align:right;font-weight:600;color: var(--color-text-secondary);white-space:nowrap;">Markup %</th>
+                            <th style="padding:8px 4px;text-align:right;font-weight:600;color: var(--color-text-secondary);white-space:nowrap;">Subtotal</th>
                             <th style="padding:8px 4px;text-align:right;font-weight:600;color:#4d7c0f;white-space:nowrap;">Preço Final</th>
-                            <th style="padding:8px 4px;text-align:center;font-weight:600;color:#475569;white-space:nowrap;width:50px;">Ações</th>
+                            <th style="padding:8px 4px;text-align:center;font-weight:600;color: var(--color-text-secondary);white-space:nowrap;width:50px;">Ações</th>
                         </tr>
                     </thead>
                     <tbody id="infra-table-body">
@@ -426,11 +426,11 @@ PropostaTecnicaModule.renderTabInfraestrutura = function(data) {
                     </tbody>
                 </table>
             </div>
-            <div style="display:flex;justify-content:flex-end;margin-top:8px;padding:10px 16px;background:white;border:1px solid #e2e8f0;border-radius:8px;flex-shrink:0;">
+            <div style="display:flex;justify-content:flex-end;margin-top:8px;padding:10px 16px;background: var(--color-bg-panel);border: 1px solid var(--color-border);border-radius:8px;flex-shrink:0;">
                 <div id="infra-footer-stats" style="text-align:right;font-size:12px;">
-                    <span style="color:#64748b;">Itens: <strong>${disc.itens.length}</strong></span>
+                    <span style="color: var(--color-text-muted);">Itens: <strong>${disc.itens.length}</strong></span>
                     <span style="margin:0 10px;color:#d1d5db;">|</span>
-                    <span style="color:#64748b;">Custo Direto: <strong>${app.formatCurrency(totalGeral)}</strong></span>
+                    <span style="color: var(--color-text-muted);">Custo Direto: <strong>${app.formatCurrency(totalGeral)}</strong></span>
                     <span style="margin:0 10px;color:#d1d5db;">|</span>
                     <span style="font-size:14px;font-weight:700;color:#4d7c0f;">Preço Final: ${app.formatCurrency(totalPrecoFinal)}</span>
                 </div>
@@ -468,40 +468,40 @@ PropostaTecnicaModule.renderResumoInfraestrutura = function(data) {
 
     const sidebar = infra.disciplinas.map(d => `
         <button type="button" onclick="window.propostaTecnicaModule.switchDisciplina('${d.id}')"
-            style="display:flex;align-items:center;gap:8px;width:100%;padding:10px 14px;border:none;background:transparent;color:#374151;font-size:12px;font-weight:400;cursor:pointer;border-radius:6px;transition:all 0.15s;text-align:left;">
+            style="display:flex;align-items:center;gap:8px;width:100%;padding:10px 14px;border:none;background:transparent;color: var(--color-text-secondary);font-size:12px;font-weight:400;cursor:pointer;border-radius:6px;transition:all 0.15s;text-align:left;">
             <i class="ph ${d.icone}" style="font-size:16px;"></i>
             <span>${PropostaTecnicaModule._escapeHtml(d.nome)}</span>
-            <span style="margin-left:auto;background:#e5e7eb;padding:0 7px;border-radius:8px;font-size:10px;line-height:18px;">${d.itens.length}</span>
+            <span style="margin-left:auto;background: var(--color-border);padding:0 7px;border-radius:8px;font-size:10px;line-height:18px;">${d.itens.length}</span>
         </button>
     `).join('<div style="margin:2px 0;"></div>') +
-    '<div style="border-top:1px solid #e2e8f0;margin:6px 0;"></div>' +
+    '<div style="border-top: 1px solid var(--color-border);margin:6px 0;"></div>' +
     `<button type="button" onclick="window.propostaTecnicaModule.switchDisciplina('resumo')"
-        style="display:flex;align-items:center;gap:8px;width:100%;padding:10px 14px;border:none;background:var(--color-accent);color:#fff;font-size:12px;font-weight:600;cursor:pointer;border-radius:6px;transition:all 0.15s;text-align:left;">
+        style="display:flex;align-items:center;gap:8px;width:100%;padding:10px 14px;border:none;background:var(--color-accent);color: var(--color-text-inverse);font-size:12px;font-weight:600;cursor:pointer;border-radius:6px;transition:all 0.15s;text-align:left;">
         <i class="ph ph-chart-bar" style="font-size:16px;"></i>
         <span>Resumo</span>
         <span style="margin-left:auto;background:rgba(255,255,255,0.2);padding:0 7px;border-radius:8px;font-size:10px;line-height:18px;">${totalItens}</span>
     </button>
     <button type="button" onclick="window.propostaTecnicaModule.switchDisciplina('custos')"
-        style="display:flex;align-items:center;gap:8px;width:100%;padding:10px 14px;border:none;background:transparent;color:#374151;font-size:12px;font-weight:400;cursor:pointer;border-radius:6px;transition:all 0.15s;text-align:left;">
+        style="display:flex;align-items:center;gap:8px;width:100%;padding:10px 14px;border:none;background:transparent;color: var(--color-text-secondary);font-size:12px;font-weight:400;cursor:pointer;border-radius:6px;transition:all 0.15s;text-align:left;">
         <i class="ph ph-currency-circle-dollar" style="font-size:16px;"></i>
         <span>Custos Unit\u00e1rios</span>
     </button>`;
 
     const cardsHtml = discData.filter(dd => dd.qtdItens > 0).map(dd => `
-        <div style="background:white;border:1px solid #e2e8f0;border-radius:8px;padding:16px;">
+        <div style="background: var(--color-bg-panel);border: 1px solid var(--color-border);border-radius:8px;padding:16px;">
             <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
                 <i class="ph ${dd.icone}" style="font-size:20px;color:var(--color-accent);"></i>
-                <h4 style="margin:0;font-size:13px;font-weight:600;color:#1e293b;">${PropostaTecnicaModule._escapeHtml(dd.nome)}</h4>
+                <h4 style="margin:0;font-size:13px;font-weight:600;color: var(--color-text-main);">${PropostaTecnicaModule._escapeHtml(dd.nome)}</h4>
             </div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:11px;">
-                <div style="color:#64748b;">Itens:</div>
-                <div style="text-align:right;font-weight:600;color:#1e293b;">${dd.qtdItens}</div>
-                <div style="color:#64748b;">Custo Material:</div>
-                <div style="text-align:right;font-weight:600;color:#1e293b;">${app.formatCurrency(dd.custoMaterial)}</div>
-                <div style="color:#64748b;">M\u00e3o de Obra:</div>
-                <div style="text-align:right;font-weight:600;color:#1e293b;">${app.formatCurrency(dd.custoMO)}</div>
-                <div style="border-top:1px solid #e2e8f0;padding-top:6px;color:#1e293b;font-weight:700;">Custo Direto:</div>
-                <div style="border-top:1px solid #e2e8f0;padding-top:6px;text-align:right;font-weight:700;color:#1e293b;font-size:13px;">${app.formatCurrency(dd.subtotal)}</div>
+                <div style="color: var(--color-text-muted);">Itens:</div>
+                <div style="text-align:right;font-weight:600;color: var(--color-text-main);">${dd.qtdItens}</div>
+                <div style="color: var(--color-text-muted);">Custo Material:</div>
+                <div style="text-align:right;font-weight:600;color: var(--color-text-main);">${app.formatCurrency(dd.custoMaterial)}</div>
+                <div style="color: var(--color-text-muted);">M\u00e3o de Obra:</div>
+                <div style="text-align:right;font-weight:600;color: var(--color-text-main);">${app.formatCurrency(dd.custoMO)}</div>
+                <div style="border-top: 1px solid var(--color-border);padding-top:6px;color: var(--color-text-main);font-weight:700;">Custo Direto:</div>
+                <div style="border-top: 1px solid var(--color-border);padding-top:6px;text-align:right;font-weight:700;color: var(--color-text-main);font-size:13px;">${app.formatCurrency(dd.subtotal)}</div>
                 <div style="color:#4d7c0f;font-weight:700;">Pre\u00e7o Final:</div>
                 <div style="text-align:right;font-weight:700;color:#4d7c0f;font-size:13px;">${app.formatCurrency(dd.precoFinal)}</div>
             </div>
@@ -516,7 +516,7 @@ PropostaTecnicaModule.renderResumoInfraestrutura = function(data) {
         </div>
         <div style="flex:1;display:flex;flex-direction:column;overflow:hidden;">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-shrink:0;">
-                <h3 style="margin:0;font-size:15px;font-weight:700;color:#1e293b;">
+                <h3 style="margin:0;font-size:15px;font-weight:700;color: var(--color-text-main);">
                     <i class="ph ph-chart-bar" style="margin-right:6px;"></i>
                     Resumo da Infraestrutura
                 </h3>
@@ -537,8 +537,8 @@ PropostaTecnicaModule.renderResumoInfraestrutura = function(data) {
                 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;margin-bottom:16px;">
                     ${cardsHtml}
                 </div>
-                <div style="background:white;border:2px solid var(--color-accent);border-radius:8px;padding:16px;display:flex;align-items:center;justify-content:space-between;">
-                    <div style="font-size:12px;color:#64748b;">
+                <div style="background: var(--color-bg-panel);border:2px solid var(--color-accent);border-radius:8px;padding:16px;display:flex;align-items:center;justify-content:space-between;">
+                    <div style="font-size:12px;color: var(--color-text-muted);">
                         Itens: <strong>${totalItens}</strong>
                         <span style="margin:0 10px;color:#d1d5db;">|</span>
                         Custo Material: <strong>${app.formatCurrency(totalMaterial)}</strong>
@@ -546,11 +546,11 @@ PropostaTecnicaModule.renderResumoInfraestrutura = function(data) {
                         M\u00e3o de Obra: <strong>${app.formatCurrency(totalMO)}</strong>
                     </div>
                     <div style="text-align:right;">
-                        <div style="font-size:12px;color:#475569;">Custo Direto Total: <strong>${app.formatCurrency(totalGeral)}</strong></div>
+                        <div style="font-size:12px;color: var(--color-text-secondary);">Custo Direto Total: <strong>${app.formatCurrency(totalGeral)}</strong></div>
                         <div style="font-size:18px;font-weight:700;color:var(--color-accent);">Pre\u00e7o Final Total: ${app.formatCurrency(totalPrecoFinal)}</div>
                     </div>
                 </div>
-                ` : '<div style="padding:60px;text-align:center;color:#94a3b8;font-size:13px;"><i class="ph ph-package" style="font-size:32px;display:block;margin-bottom:8px;"></i>Nenhum item cadastrado na Infraestrutura.</div>'}
+                ` : '<div style="padding:60px;text-align:center;color: var(--color-text-muted);font-size:13px;"><i class="ph ph-package" style="font-size:32px;display:block;margin-bottom:8px;"></i>Nenhum item cadastrado na Infraestrutura.</div>'}
             </div>
         </div>
     </div>`;
@@ -578,12 +578,12 @@ PropostaTecnicaModule.printInfraResumo = function() {
     const totalMO = discData.reduce((s, d) => s + d.custoMO, 0);
     const rows = discData.filter(d => d.qtdItens > 0).map(d => `
         <tr>
-            <td style="padding:6px;border:1px solid #ccc;">${PropostaTecnicaModule._escapeHtml(d.nome)}</td>
-            <td style="padding:6px;border:1px solid #ccc;text-align:center;">${d.qtdItens}</td>
-            <td style="padding:6px;border:1px solid #ccc;text-align:right;">${app.formatCurrency(d.custoMaterial)}</td>
-            <td style="padding:6px;border:1px solid #ccc;text-align:right;">${app.formatCurrency(d.custoMO)}</td>
-            <td style="padding:6px;border:1px solid #ccc;text-align:right;">${app.formatCurrency(d.subtotal)}</td>
-            <td style="padding:6px;border:1px solid #ccc;text-align:right;font-weight:700;color:#4d7c0f;">${app.formatCurrency(d.precoFinal)}</td>
+            <td style="padding:6px;border: 1px solid var(--color-border-strong);">${PropostaTecnicaModule._escapeHtml(d.nome)}</td>
+            <td style="padding:6px;border: 1px solid var(--color-border-strong);text-align:center;">${d.qtdItens}</td>
+            <td style="padding:6px;border: 1px solid var(--color-border-strong);text-align:right;">${app.formatCurrency(d.custoMaterial)}</td>
+            <td style="padding:6px;border: 1px solid var(--color-border-strong);text-align:right;">${app.formatCurrency(d.custoMO)}</td>
+            <td style="padding:6px;border: 1px solid var(--color-border-strong);text-align:right;">${app.formatCurrency(d.subtotal)}</td>
+            <td style="padding:6px;border: 1px solid var(--color-border-strong);text-align:right;font-weight:700;color:#4d7c0f;">${app.formatCurrency(d.precoFinal)}</td>
         </tr>
     `).join('');
 
@@ -610,7 +610,7 @@ PropostaTecnicaModule.printInfraResumo = function() {
         </head>
         <body>
             <h1>Resumo da Infraestrutura</h1>
-            <p style="color:#64748b;font-size:10pt;">Projeto: ${PropostaTecnicaModule._escapeHtml(projeto)}</p>
+            <p style="color: var(--color-text-muted);font-size:10pt;">Projeto: ${PropostaTecnicaModule._escapeHtml(projeto)}</p>
             <table>
                 <thead>
                     <tr>
@@ -719,15 +719,15 @@ PropostaTecnicaModule.renderTabelaCustosUnitarios = function(data) {
 
     const sidebar = infra.disciplinas.map(d => `
         <button type="button" onclick="window.propostaTecnicaModule.switchDisciplina('${d.id}')"
-            style="display:flex;align-items:center;gap:8px;width:100%;padding:10px 14px;border:none;background:transparent;color:#374151;font-size:12px;font-weight:400;cursor:pointer;border-radius:6px;transition:all 0.15s;text-align:left;">
+            style="display:flex;align-items:center;gap:8px;width:100%;padding:10px 14px;border:none;background:transparent;color: var(--color-text-secondary);font-size:12px;font-weight:400;cursor:pointer;border-radius:6px;transition:all 0.15s;text-align:left;">
             <i class="ph ${d.icone}" style="font-size:16px;"></i>
             <span>${PropostaTecnicaModule._escapeHtml(d.nome)}</span>
-            <span style="margin-left:auto;background:#e5e7eb;padding:0 7px;border-radius:8px;font-size:10px;line-height:18px;">${d.itens.length}</span>
+            <span style="margin-left:auto;background: var(--color-border);padding:0 7px;border-radius:8px;font-size:10px;line-height:18px;">${d.itens.length}</span>
         </button>
     `).join('<div style="margin:2px 0;"></div>') +
-    '<div style="border-top:1px solid #e2e8f0;margin:6px 0;"></div>' +
+    '<div style="border-top: 1px solid var(--color-border);margin:6px 0;"></div>' +
     `<button type="button" onclick="window.propostaTecnicaModule.switchDisciplina('custos')"
-        style="display:flex;align-items:center;gap:8px;width:100%;padding:10px 14px;border:none;background:var(--color-accent);color:#fff;font-size:12px;font-weight:600;cursor:pointer;border-radius:6px;transition:all 0.15s;text-align:left;">
+        style="display:flex;align-items:center;gap:8px;width:100%;padding:10px 14px;border:none;background:var(--color-accent);color: var(--color-text-inverse);font-size:12px;font-weight:600;cursor:pointer;border-radius:6px;transition:all 0.15s;text-align:left;">
         <i class="ph ph-currency-circle-dollar" style="font-size:16px;"></i>
         <span>Custos Unit\u00e1rios</span>
     </button>`;
@@ -742,8 +742,8 @@ PropostaTecnicaModule.renderTabelaCustosUnitarios = function(data) {
     const temItens = allItems.length > 0;
 
     const tableRows = temItens ? allItems.map(r => `
-        <tr style="border-bottom:1px solid #f1f5f9;">
-            <td style="padding:6px;font-size:11px;color:#475569;">${PropostaTecnicaModule._escapeHtml(r.disciplina)}</td>
+        <tr style="border-bottom: 1px solid var(--color-border);">
+            <td style="padding:6px;font-size:11px;color: var(--color-text-secondary);">${PropostaTecnicaModule._escapeHtml(r.disciplina)}</td>
             <td style="padding:6px;font-size:11px;font-family:monospace;">${PropostaTecnicaModule._escapeHtml(r.item.codigo || '')}</td>
             <td style="padding:6px;font-size:11px;">${PropostaTecnicaModule._escapeHtml(r.item.descricao || '')}</td>
             <td style="padding:6px;font-size:11px;text-align:right;font-weight:600;">${app.formatCurrency(r.item.custoUnitario || 0)}</td>
@@ -756,12 +756,12 @@ PropostaTecnicaModule.renderTabelaCustosUnitarios = function(data) {
         </div>
         <div style="flex:1;display:flex;flex-direction:column;overflow:hidden;">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-shrink:0;">
-                <h3 style="margin:0;font-size:15px;font-weight:700;color:#1e293b;">
+                <h3 style="margin:0;font-size:15px;font-weight:700;color: var(--color-text-main);">
                     <i class="ph ph-currency-circle-dollar" style="margin-right:6px;"></i>
                     Custos Unit\u00e1rios
                 </h3>
                 <div style="display:flex;align-items:center;gap:8px;">
-                    <label style="font-size:11px;color:#475569;display:flex;align-items:center;gap:4px;">
+                    <label style="font-size:11px;color: var(--color-text-secondary);display:flex;align-items:center;gap:4px;">
                         \u00cdndice de Reajuste:
                         <input type="text" id="infra-indice-reajuste" class="form-control" value="0" style="width:70px;font-size:11px;padding:4px;text-align:right;">
                         <span style="font-size:10px;">%</span>
@@ -771,23 +771,23 @@ PropostaTecnicaModule.renderTabelaCustosUnitarios = function(data) {
                     </button>
                 </div>
             </div>
-            <div style="overflow:auto;border:1px solid #e2e8f0;border-radius:8px;background:white;flex:1;">
+            <div style="overflow:auto;border: 1px solid var(--color-border);border-radius:8px;background: var(--color-bg-panel);flex:1;">
                 ${temItens ? `
                 <table style="width:100%;border-collapse:collapse;font-size:11px;">
                     <thead>
-                        <tr style="background:#f8fafc;border-bottom:2px solid #e2e8f0;position:sticky;top:0;z-index:1;">
-                            <th style="padding:8px 6px;text-align:left;font-weight:600;color:#475569;white-space:nowrap;">Disciplina</th>
-                            <th style="padding:8px 6px;text-align:left;font-weight:600;color:#475569;white-space:nowrap;">C\u00f3digo</th>
-                            <th style="padding:8px 6px;text-align:left;font-weight:600;color:#475569;white-space:nowrap;">Descri\u00e7\u00e3o</th>
-                            <th style="padding:8px 6px;text-align:right;font-weight:600;color:#475569;white-space:nowrap;">Custo Unit\u00e1rio</th>
+                        <tr style="background: var(--color-bg-app);border-bottom: 2px solid var(--color-border);position:sticky;top:0;z-index:1;">
+                            <th style="padding:8px 6px;text-align:left;font-weight:600;color: var(--color-text-secondary);white-space:nowrap;">Disciplina</th>
+                            <th style="padding:8px 6px;text-align:left;font-weight:600;color: var(--color-text-secondary);white-space:nowrap;">C\u00f3digo</th>
+                            <th style="padding:8px 6px;text-align:left;font-weight:600;color: var(--color-text-secondary);white-space:nowrap;">Descri\u00e7\u00e3o</th>
+                            <th style="padding:8px 6px;text-align:right;font-weight:600;color: var(--color-text-secondary);white-space:nowrap;">Custo Unit\u00e1rio</th>
                         </tr>
                     </thead>
                     <tbody>${tableRows}</tbody>
                 </table>
-                ` : '<div style="padding:60px;text-align:center;color:#94a3b8;font-size:13px;"><i class="ph ph-package" style="font-size:32px;display:block;margin-bottom:8px;"></i>Nenhum item cadastrado.</div>'}
+                ` : '<div style="padding:60px;text-align:center;color: var(--color-text-muted);font-size:13px;"><i class="ph ph-package" style="font-size:32px;display:block;margin-bottom:8px;"></i>Nenhum item cadastrado.</div>'}
             </div>
-            <div style="display:flex;justify-content:flex-end;margin-top:8px;padding:8px 16px;background:white;border:1px solid #e2e8f0;border-radius:8px;flex-shrink:0;">
-                <span style="font-size:11px;color:#64748b;">Total de itens: <strong>${allItems.length}</strong></span>
+            <div style="display:flex;justify-content:flex-end;margin-top:8px;padding:8px 16px;background: var(--color-bg-panel);border: 1px solid var(--color-border);border-radius:8px;flex-shrink:0;">
+                <span style="font-size:11px;color: var(--color-text-muted);">Total de itens: <strong>${allItems.length}</strong></span>
             </div>
         </div>
     </div>`;
@@ -884,9 +884,9 @@ PropostaTecnicaModule.openAddInfraMaterialModal = function() {
     modal.id = 'modal-add-infra-material';
     modal.innerHTML = `
         <div class="modal" style="width:1152px;max-width:90vw;">
-            <div class="modal-header" style="background:var(--color-accent);color:white;">
+            <div class="modal-header" style="background:var(--color-accent);color: var(--color-text-inverse);">
                 <h3>Adicionar Material — ${PropostaTecnicaModule._escapeHtml(disc.nome)}</h3>
-                <button class="btn btn-ghost" style="color:white" onclick="this.closest('.modal-overlay').remove()"><i class="ph ph-x"></i></button>
+                <button class="btn btn-ghost" style="color: var(--color-text-inverse)" onclick="this.closest('.modal-overlay').remove()"><i class="ph ph-x"></i></button>
             </div>
             <div class="modal-body">
                 <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;">
@@ -901,7 +901,7 @@ PropostaTecnicaModule.openAddInfraMaterialModal = function() {
                 </div>
                 <div style="max-height:400px;overflow-y:auto;border:1px solid var(--color-border);border-radius:4px;">
                     <table class="w-full" style="font-size:13px;">
-                        <thead><tr style="background:#f1f5f9;">
+                        <thead><tr style="background: var(--color-bg-hover);">
                             <th style="padding:10px;">DESCRI\u00c7\u00c3O</th>
                             <th style="padding:10px;width:120px;">MODELO</th>
                             <th style="padding:10px;width:130px;">C\u00d3D. FAB.</th>
@@ -957,7 +957,7 @@ PropostaTecnicaModule._renderAddInfraMaterialList = function() {
     const hasActiveFilter = manufacturer || favoritosOnly || filterModel.length >= 3 || filterCode.length >= 3;
 
     if (!hasActiveFilter) {
-        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:30px;color:#94a3b8;font-size:13px;">' +
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:30px;color: var(--color-text-muted);font-size:13px;">' +
             '<i class="ph ph-magnifying-glass" style="font-size:28px;display:block;margin-bottom:8px;"></i>' +
             'Digite ao menos 3 caracteres para buscar, selecione um fabricante ou marque "Favoritos".' +
             '</td></tr>';
@@ -978,7 +978,7 @@ PropostaTecnicaModule._renderAddInfraMaterialList = function() {
     const total = filtered.length;
 
     if (showItems.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:30px;color:#94a3b8;">Nenhum material encontrado.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:30px;color: var(--color-text-muted);">Nenhum material encontrado.</td></tr>';
         return;
     }
 
@@ -1015,7 +1015,7 @@ PropostaTecnicaModule._renderAddInfraMaterialList = function() {
     }).join('');
 
     if (total > MAX) {
-        tbody.innerHTML += '<tr><td colspan="7" style="text-align:center;padding:10px;color:#64748b;font-size:12px;">' +
+        tbody.innerHTML += '<tr><td colspan="7" style="text-align:center;padding:10px;color: var(--color-text-muted);font-size:12px;">' +
             'Mostrando ' + MAX + ' de ' + total + ' resultados. Refine a busca para maior precis\u00e3o.' +
             '</td></tr>';
     }

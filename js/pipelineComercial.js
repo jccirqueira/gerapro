@@ -48,7 +48,7 @@ const PipelineComercialModule = {
 
         if (!container.querySelector('.module-header-sticky')) {
             container.innerHTML = `
-                <div style="height:calc(100vh - 120px);display:flex;flex-direction:column;background:rgb(250,250,250);margin:calc(-1 * var(--spacing-md));position:relative;">
+                <div style="height:calc(100vh - 120px);display:flex;flex-direction:column;background: var(--color-bg-app);margin:calc(-1 * var(--spacing-md));position:relative;">
                     <div class="module-header-sticky">
                         <div>
                             <h2>
@@ -197,19 +197,19 @@ const PipelineComercialModule = {
             <div style="display:flex;gap:16px;margin-bottom:20px;flex-shrink:0;">
                 <div class="card" style="flex:1;padding:16px;text-align:center;">
                     <div style="font-size:24px;font-weight:800;color:#6366f1;">${ativos.length}</div>
-                    <div style="font-size:12px;color:#64748b;">Itens Ativos</div>
+                    <div style="font-size:12px;color: var(--color-text-muted);">Itens Ativos</div>
                 </div>
                 <div class="card" style="flex:1;padding:16px;text-align:center;">
                     <div style="font-size:24px;font-weight:800;color:#22c55e;">R$ ${valorPipeline.toLocaleString()}</div>
-                    <div style="font-size:12px;color:#64748b;">Valor em Pipeline</div>
+                    <div style="font-size:12px;color: var(--color-text-muted);">Valor em Pipeline</div>
                 </div>
                 <div class="card" style="flex:1;padding:16px;text-align:center;">
                     <div style="font-size:24px;font-weight:800;color:#3b82f6;">${taxaConv}%</div>
-                    <div style="font-size:12px;color:#64748b;">Taxa de Conversão</div>
+                    <div style="font-size:12px;color: var(--color-text-muted);">Taxa de Conversão</div>
                 </div>
                 <div class="card" style="flex:1;padding:16px;text-align:center;">
                     <div style="font-size:24px;font-weight:800;color:#8b5cf6;">R$ ${ticketMedio.toLocaleString()}</div>
-                    <div style="font-size:12px;color:#64748b;">Ticket Médio</div>
+                    <div style="font-size:12px;color: var(--color-text-muted);">Ticket Médio</div>
                 </div>
             </div>
             <div style="display:flex;gap:16px;overflow-x:auto;padding-bottom:20px;height:calc(100% - 120px);">
@@ -221,25 +221,25 @@ const PipelineComercialModule = {
             const collapsed = this._columnsCollapsed[stage.id];
 
             html += `
-                <div class="pipeline-column" data-stage="${stage.id}" style="flex:0 0 ${collapsed ? '50' : '280'}px;min-width:${collapsed ? '50' : '280'}px;background:#f1f5f9;border-radius:8px;display:flex;flex-direction:column;max-height:100%;${collapsed ? 'overflow:hidden;' : ''}">
-                    <div style="padding:12px 16px;border-bottom:3px solid ${stage.color};display:flex;justify-content:space-between;align-items:center;background:white;border-radius:8px 8px 0 0;flex-shrink:0;${collapsed ? 'writing-mode:vertical-rl;text-orientation:mixed;justify-content:center;gap:8px;padding:12px 8px;' : ''}">
+                <div class="pipeline-column" data-stage="${stage.id}" style="flex:0 0 ${collapsed ? '50' : '280'}px;min-width:${collapsed ? '50' : '280'}px;background: var(--color-bg-hover);border-radius:8px;display:flex;flex-direction:column;max-height:100%;${collapsed ? 'overflow:hidden;' : ''}">
+                    <div style="padding:12px 16px;border-bottom:3px solid ${stage.color};display:flex;justify-content:space-between;align-items:center;background: var(--color-bg-panel);border-radius:8px 8px 0 0;flex-shrink:0;${collapsed ? 'writing-mode:vertical-rl;text-orientation:mixed;justify-content:center;gap:8px;padding:12px 8px;' : ''}">
                         <div style="display:flex;align-items:center;gap:8px;${collapsed ? 'flex-direction:column;' : ''}">
                             <i class="ph ${stage.icon}" style="color:${stage.color};font-size:18px;cursor:pointer;" onclick="app.pipelineComercial.toggleColumn('${stage.id}')" title="${collapsed ? 'Expandir' : 'Recolher'}"></i>
                             ${collapsed ? '' : `<span style="font-weight:700;font-size:14px;">${stage.label}</span>`}
                         </div>
                         ${collapsed ? '' : `
                             <div style="display:flex;align-items:center;gap:8px;">
-                                <span style="font-size:11px;color:#64748b;">R$ ${stageTotal.toLocaleString()}</span>
+                                <span style="font-size:11px;color: var(--color-text-muted);">R$ ${stageTotal.toLocaleString()}</span>
                                 <span style="background:${stage.color}20;color:${stage.color};padding:2px 10px;border-radius:12px;font-size:12px;font-weight:700;">${stageItens.length}</span>
                             </div>
                         `}
                     </div>
                     ${collapsed ? '' : `
                         <div class="pipeline-dropzone" style="flex:1;overflow-y:auto;padding:8px;min-height:100px;">
-                            ${stageItens.length === 0 ? '<div style="text-align:center;padding:20px;color:#94a3b8;font-size:12px;">Arraste itens para cá</div>' : ''}
+                            ${stageItens.length === 0 ? '<div style="text-align:center;padding:20px;color: var(--color-text-muted);font-size:12px;">Arraste itens para cá</div>' : ''}
                             ${stageItens.map(item => this._renderCard(item)).join('')}
                         </div>
-                        <div style="padding:8px 16px;font-size:11px;color:#94a3b8;border-top:1px solid #e2e8f0;background:#f8fafc;border-radius:0 0 8px 8px;flex-shrink:0;">
+                        <div style="padding:8px 16px;font-size:11px;color: var(--color-text-muted);border-top: 1px solid var(--color-border);background: var(--color-bg-app);border-radius:0 0 8px 8px;flex-shrink:0;">
                             Total: R$ ${stageTotal.toLocaleString()}
                         </div>
                     `}
@@ -278,9 +278,9 @@ const PipelineComercialModule = {
 
         return `
             <div class="pipeline-card" draggable="true" data-id="${item.id}" onclick="app.pipelineComercial.openItemModal('${item.id}')"
-                 style="background:white;border-radius:6px;padding:12px;margin-bottom:8px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,0.08);border-left:4px solid ${color};transition:box-shadow 0.2s;">
+                 style="background: var(--color-bg-panel);border-radius:6px;padding:12px;margin-bottom:8px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,0.08);border-left:4px solid ${color};transition:box-shadow 0.2s;">
                 <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;">
-                    ${codigo ? `<span style="font-size:11px;font-weight:700;color:#1e293b;">${codigo}</span>` : ''}
+                    ${codigo ? `<span style="font-size:11px;font-weight:700;color: var(--color-text-main);">${codigo}</span>` : ''}
                     ${tipoBadge}
                     ${item.consolidada ? `<span style="background:#facc1515;color:#b45309;padding:1px 6px;border-radius:4px;font-size:9px;font-weight:700;"><i class="ph ph-check"></i> Consolidada</span>` : ''}
                 </div>
@@ -288,22 +288,22 @@ const PipelineComercialModule = {
                     <span>${item.cliente}</span>
                     <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${heatColor};flex-shrink:0;" title="${daysInactive !== null ? `${daysInactive} dias sem contato` : 'Sem contato registrado'}"></span>
                 </div>
-                <div style="font-size:12px;color:#64748b;margin-bottom:6px;">${item.projeto || '—'}</div>
+                <div style="font-size:12px;color: var(--color-text-muted);margin-bottom:6px;">${item.projeto || '—'}</div>
                 <div style="font-size:11px;color:#b45309;margin-bottom:4px;"><i class="ph ph-user-circle"></i> <strong>Vend.:</strong> ${item.vendedor || '—'}</div>
                 <div style="font-size:11px;color:#6366f1;margin-bottom:4px;"><i class="ph ph-user-gear"></i> <strong>Eng. Resp.:</strong> ${item.engenheiro_responsavel || '—'}</div>
-                <div style="font-size:11px;color:#475569;margin-bottom:2px;"><strong>Data Abertura:</strong> ${date}</div>
-                <div style="font-size:11px;color:#475569;margin-bottom:4px;"><strong>Data Entrega:</strong> ${item.data_entrega ? item.data_entrega.split('-').reverse().join('/') : '—'}</div>
+                <div style="font-size:11px;color: var(--color-text-secondary);margin-bottom:2px;"><strong>Data Abertura:</strong> ${date}</div>
+                <div style="font-size:11px;color: var(--color-text-secondary);margin-bottom:4px;"><strong>Data Entrega:</strong> ${item.data_entrega ? item.data_entrega.split('-').reverse().join('/') : '—'}</div>
                 <div style="display:flex;justify-content:space-between;align-items:center;font-size:10px;margin-top:6px;gap:4px;flex-wrap:wrap;">
                     <div style="display:flex;gap:4px;flex-wrap:wrap;">
                         ${podeSubirRev ? (item.status === 'prospect'
-                            ? `<button class="btn btn-sm" onclick="event.stopPropagation();app.pipelineComercial.openEngenheiroSelector('${item.id}')" style="padding:2px 8px;font-size:10px;background:${item.engenheiro_responsavel ? '#6366f1' : '#ef4444'};color:white;border:none;border-radius:4px;cursor:pointer;"><i class="ph ph-user-gear"></i> ${item.engenheiro_responsavel ? 'Eng. Resp. OK' : 'Eng. Resp.??'}</button>`
-                            : `<button class="btn btn-sm" onclick="event.stopPropagation();app.pipelineComercial.openRevisionModal('${item.id}')" style="padding:2px 8px;font-size:10px;background:#6366f1;color:white;border:none;border-radius:4px;cursor:pointer;"><i class="ph ph-arrow-up"></i> Subir Revisão</button>`
+                            ? `<button class="btn btn-sm" onclick="event.stopPropagation();app.pipelineComercial.openEngenheiroSelector('${item.id}')" style="padding:2px 8px;font-size:10px;background:${item.engenheiro_responsavel ? '#6366f1' : '#ef4444'};color: var(--color-text-inverse);border:none;border-radius:4px;cursor:pointer;"><i class="ph ph-user-gear"></i> ${item.engenheiro_responsavel ? 'Eng. Resp. OK' : 'Eng. Resp.??'}</button>`
+                            : `<button class="btn btn-sm" onclick="event.stopPropagation();app.pipelineComercial.openRevisionModal('${item.id}')" style="padding:2px 8px;font-size:10px;background:#6366f1;color: var(--color-text-inverse);border:none;border-radius:4px;cursor:pointer;"><i class="ph ph-arrow-up"></i> Subir Revisão</button>`
                         ) : ''}
-                        ${item.origemId ? `<button class="btn btn-sm" onclick="event.stopPropagation();app.pipelineComercial.openRevisionLogModal('${item.id}')" style="padding:2px 8px;font-size:10px;background:#78716c;color:white;border:none;border-radius:4px;cursor:pointer;"><i class="ph ph-notebook"></i> Ver Log</button>` : ''}
-                        ${showIniciarPco ? `<button class="btn btn-sm" onclick="event.stopPropagation();app.pipelineComercial.iniciarPropostaComercial('${item.id}')" style="padding:2px 8px;font-size:10px;background:#22c55e;color:white;border:none;border-radius:4px;cursor:pointer;"><i class="ph ph-plus"></i> Iniciar PCO</button>` : ''}
+                        ${item.origemId ? `<button class="btn btn-sm" onclick="event.stopPropagation();app.pipelineComercial.openRevisionLogModal('${item.id}')" style="padding:2px 8px;font-size:10px;background:#78716c;color: var(--color-text-inverse);border:none;border-radius:4px;cursor:pointer;"><i class="ph ph-notebook"></i> Ver Log</button>` : ''}
+                        ${showIniciarPco ? `<button class="btn btn-sm" onclick="event.stopPropagation();app.pipelineComercial.iniciarPropostaComercial('${item.id}')" style="padding:2px 8px;font-size:10px;background:#22c55e;color: var(--color-text-inverse);border:none;border-radius:4px;cursor:pointer;"><i class="ph ph-plus"></i> Iniciar PCO</button>` : ''}
                     </div>
                     <div style="display:flex;align-items:center;gap:8px;">
-                        ${tipo !== 'tecnica' ? `<span style="font-weight:700;color:#1e293b;font-size:12px;">R$ ${(item.valor || 0).toLocaleString()}</span>` : ''}
+                        ${tipo !== 'tecnica' ? `<span style="font-weight:700;color: var(--color-text-main);font-size:12px;">R$ ${(item.valor || 0).toLocaleString()}</span>` : ''}
                         ${isOverdue ? `<span style="color:#ef4444;font-weight:700;"><i class="ph ph-warning-circle"></i> Vencido</span>` : hasFollowup ? `<span style="color:#6366f1;"><i class="ph ph-bell"></i> ${new Date(item.proximoFollowup).toLocaleDateString()}</span>` : ''}
                     </div>
                 </div>
@@ -458,30 +458,30 @@ const PipelineComercialModule = {
         overlay.onclick = (e) => { if (e.target === overlay) overlay.remove(); };
 
         overlay.innerHTML = `
-            <div style="background:white;border-radius:8px;width:520px;max-width:90vw;box-shadow:0 20px 60px rgba(0,0,0,0.3);">
+            <div style="background: var(--color-bg-panel);border-radius:8px;width:520px;max-width:90vw;box-shadow:0 20px 60px rgba(0,0,0,0.3);">
                 <div style="padding:20px;border-bottom:1px solid var(--color-border);display:flex;justify-content:space-between;align-items:center;">
                     <h3 style="margin:0;font-size:16px;font-weight:700;"><i class="ph ph-arrow-up"></i> Subir Revisão</h3>
                     <button type="button" class="btn btn-ghost" onclick="this.closest('.pipeline-modal-overlay').remove()" style="padding:4px 8px;"><i class="ph ph-x"></i></button>
                 </div>
                 <form id="form-revisao" onsubmit="event.preventDefault();app.pipelineComercial.subirRevisao('${item.id}')" style="padding:20px;">
                     <div style="margin-bottom:16px;">
-                        <label style="font-size:11px;color:#64748b;display:block;margin-bottom:4px;">${tipoLabel}</label>
+                        <label style="font-size:11px;color: var(--color-text-muted);display:block;margin-bottom:4px;">${tipoLabel}</label>
                         <div style="font-size:16px;font-weight:700;">${codigo}</div>
                     </div>
                     <div style="margin-bottom:16px;">
-                        <label style="font-size:11px;color:#64748b;display:block;margin-bottom:4px;">Nova Revisão</label>
+                        <label style="font-size:11px;color: var(--color-text-muted);display:block;margin-bottom:4px;">Nova Revisão</label>
                         <div style="font-size:24px;font-weight:800;color:#6366f1;">Rev${String(novaRev).padStart(2, '0')}</div>
                     </div>
                     <div style="margin-bottom:16px;">
                         <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Descrição da Revisão</label>
                         <textarea id="descricao-revisao" class="form-control" rows="4" maxlength="1000" placeholder="Descreva os detalhes esperados nesta revisão..." style="resize:vertical;width:100%;">${(item.descricao_revisao || '').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</textarea>
                     </div>
-                    <div style="margin-bottom:16px;padding:12px;background:#f8fafc;border-radius:6px;">
+                    <div style="margin-bottom:16px;padding:12px;background: var(--color-bg-app);border-radius:6px;">
                         <label style="display:flex;align-items:center;gap:10px;cursor:pointer;">
                             <input type="checkbox" id="chk-consolidada" ${jaConsolidada ? 'checked' : ''}>
                             <div>
                                 <div style="font-weight:600;font-size:13px;">Consolidada</div>
-                                <div style="font-size:11px;color:#64748b;">${jaConsolidada ? 'Já consolidada — permanecerá em Negociação.' : 'Ao marcar, o cartão irá para Negociação.'}</div>
+                                <div style="font-size:11px;color: var(--color-text-muted);">${jaConsolidada ? 'Já consolidada — permanecerá em Negociação.' : 'Ao marcar, o cartão irá para Negociação.'}</div>
                             </div>
                         </label>
                     </div>
@@ -643,7 +643,7 @@ const PipelineComercialModule = {
         const showValor = item.tipo !== 'tecnica';
 
         overlay.innerHTML = `
-            <div style="background:white;border-radius:8px;width:1000px;max-width:95vw;max-height:85vh;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,0.3);">
+            <div style="background: var(--color-bg-panel);border-radius:8px;width:1000px;max-width:95vw;max-height:85vh;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,0.3);">
                 <div style="padding:20px;border-bottom:1px solid var(--color-border);display:flex;justify-content:space-between;align-items:center;flex-shrink:0;">
                     <h3 style="margin:0;font-size:16px;font-weight:700;"><i class="ph ph-notebook"></i> Log das Revisões — ${item.cliente}</h3>
                     <div style="display:flex;gap:6px;">
@@ -654,7 +654,7 @@ const PipelineComercialModule = {
                 </div>
                 <div style="flex:1;overflow-y:auto;padding:20px;">
                     ${logs.length === 0 ? `
-                        <div style="padding:40px;text-align:center;color:#94a3b8;">
+                        <div style="padding:40px;text-align:center;color: var(--color-text-muted);">
                             <i class="ph ph-notebook" style="font-size:48px;opacity:0.2;margin-bottom:10px;"></i>
                             <br>Nenhum log encontrado.
                             <br>Os logs são gerados automaticamente ao mover, editar ou interagir com os cartões.
@@ -662,16 +662,16 @@ const PipelineComercialModule = {
                     ` : `
                         <table style="width:100%;border-collapse:collapse;font-size:12px;">
                             <thead>
-                                <tr style="background:#f8fafc;">
-                                    <th style="padding:10px 12px;text-align:left;border-bottom:2px solid #e2e8f0;font-weight:700;color:#475569;">PTC</th>
-                                    <th style="padding:10px 12px;text-align:left;border-bottom:2px solid #e2e8f0;font-weight:700;color:#475569;">Rev</th>
-                                    <th style="padding:10px 12px;text-align:left;border-bottom:2px solid #e2e8f0;font-weight:700;color:#475569;">Data/Hora</th>
-                                    <th style="padding:10px 12px;text-align:left;border-bottom:2px solid #e2e8f0;font-weight:700;color:#475569;">Ação feita na Proposta</th>
-                                    <th style="padding:10px 12px;text-align:left;border-bottom:2px solid #e2e8f0;font-weight:700;color:#475569;">Eng. Resp.</th>
-                                    <th style="padding:10px 12px;text-align:left;border-bottom:2px solid #e2e8f0;font-weight:700;color:#475569;">Status</th>
-                                    ${showValor ? '<th style="padding:10px 12px;text-align:right;border-bottom:2px solid #e2e8f0;font-weight:700;color:#475569;">Valor</th>' : ''}
-                                    <th style="padding:10px 12px;text-align:center;border-bottom:2px solid #e2e8f0;font-weight:700;color:#475569;">Consolidada</th>
-                                    <th style="padding:10px 12px;text-align:center;border-bottom:2px solid #e2e8f0;font-weight:700;color:#475569;">Prazo</th>
+                                <tr style="background: var(--color-bg-app);">
+                                    <th style="padding:10px 12px;text-align:left;border-bottom: 2px solid var(--color-border);font-weight:700;color: var(--color-text-secondary);">PTC</th>
+                                    <th style="padding:10px 12px;text-align:left;border-bottom: 2px solid var(--color-border);font-weight:700;color: var(--color-text-secondary);">Rev</th>
+                                    <th style="padding:10px 12px;text-align:left;border-bottom: 2px solid var(--color-border);font-weight:700;color: var(--color-text-secondary);">Data/Hora</th>
+                                    <th style="padding:10px 12px;text-align:left;border-bottom: 2px solid var(--color-border);font-weight:700;color: var(--color-text-secondary);">Ação feita na Proposta</th>
+                                    <th style="padding:10px 12px;text-align:left;border-bottom: 2px solid var(--color-border);font-weight:700;color: var(--color-text-secondary);">Eng. Resp.</th>
+                                    <th style="padding:10px 12px;text-align:left;border-bottom: 2px solid var(--color-border);font-weight:700;color: var(--color-text-secondary);">Status</th>
+                                    ${showValor ? '<th style="padding:10px 12px;text-align:right;border-bottom: 2px solid var(--color-border);font-weight:700;color: var(--color-text-secondary);">Valor</th>' : ''}
+                                    <th style="padding:10px 12px;text-align:center;border-bottom: 2px solid var(--color-border);font-weight:700;color: var(--color-text-secondary);">Consolidada</th>
+                                    <th style="padding:10px 12px;text-align:center;border-bottom: 2px solid var(--color-border);font-weight:700;color: var(--color-text-secondary);">Prazo</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -683,15 +683,15 @@ const PipelineComercialModule = {
                                     const statusBg = log.consolidada ? '#fef3c7' : '#e2e8f0';
                                     const statusColor = log.consolidada ? '#92400e' : '#475569';
                                     return `
-                                    <tr style="border-bottom:1px solid #f1f5f9;">
-                                        <td style="padding:10px 12px;color:#475569;font-weight:600;font-size:11px;">${ptcDisplay}</td>
+                                    <tr style="border-bottom: 1px solid var(--color-border);">
+                                        <td style="padding:10px 12px;color: var(--color-text-secondary);font-weight:600;font-size:11px;">${ptcDisplay}</td>
                                         <td style="padding:10px 12px;">${revDisplay}</td>
-                                        <td style="padding:10px 12px;color:#64748b;white-space:nowrap;">${log.timestamp ? new Date(log.timestamp).toLocaleString('pt-BR') : '—'}</td>
-                                        <td style="padding:10px 12px;color:#334155;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${(descDisplay).replace(/"/g, '&quot;')}">${descDisplay}</td>
-                                        <td style="padding:10px 12px;color:#64748b;">${engDisplay}</td>
+                                        <td style="padding:10px 12px;color: var(--color-text-muted);white-space:nowrap;">${log.timestamp ? new Date(log.timestamp).toLocaleString('pt-BR') : '—'}</td>
+                                        <td style="padding:10px 12px;color: var(--color-text-secondary);max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${(descDisplay).replace(/"/g, '&quot;')}">${descDisplay}</td>
+                                        <td style="padding:10px 12px;color: var(--color-text-muted);">${engDisplay}</td>
                                         <td style="padding:10px 12px;"><span style="background:${statusBg};color:${statusColor};padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;white-space:nowrap;">${statusDisplay}</span></td>
                                         ${showValor ? '<td style="padding:10px 12px;text-align:right;font-weight:600;">R$ ' + (log.valor || 0).toLocaleString() + '</td>' : ''}
-                                        <td style="padding:10px 12px;text-align:center;">${log.consolidada ? '<span style="color:#16a34a;"><i class="ph ph-check-circle" style="font-size:16px;"></i></span>' : '<span style="color:#94a3b8;">—</span>'}</td>
+                                        <td style="padding:10px 12px;text-align:center;">${log.consolidada ? '<span style="color:#16a34a;"><i class="ph ph-check-circle" style="font-size:16px;"></i></span>' : '<span style="color: var(--color-text-muted);">—</span>'}</td>
                                         <td style="padding:10px 12px;text-align:center;font-size:11px;">${(function(p){try{return PipelineComercialModule._calcularPrazo(p).html}catch(e){return '—'}})(log.data_entrega)}</td>
                                     </tr>
                                 `}).join('')}
@@ -839,20 +839,20 @@ const PipelineComercialModule = {
         overlay.onclick = (e) => { if (e.target === overlay) overlay.remove(); };
 
         overlay.innerHTML = `
-            <div style="background:white;border-radius:8px;width:380px;max-width:90vw;box-shadow:0 20px 60px rgba(0,0,0,0.3);">
+            <div style="background: var(--color-bg-panel);border-radius:8px;width:380px;max-width:90vw;box-shadow:0 20px 60px rgba(0,0,0,0.3);">
                 <div style="padding:20px;border-bottom:1px solid var(--color-border);display:flex;justify-content:space-between;align-items:center;">
                     <h3 style="margin:0;font-size:16px;font-weight:700;"><i class="ph ph-user-gear"></i> Engenheiro Responsável</h3>
                     <button type="button" class="btn btn-ghost" onclick="this.closest('.pipeline-modal-overlay').remove()" style="padding:4px 8px;"><i class="ph ph-x"></i></button>
                 </div>
                 <div style="padding:12px;">
-                    ${engenheiros.length === 0 ? '<p style="color:#64748b;text-align:center;">Nenhum engenheiro cadastrado.</p>' : ''}
+                    ${engenheiros.length === 0 ? '<p style="color: var(--color-text-muted);text-align:center;">Nenhum engenheiro cadastrado.</p>' : ''}
                     ${engenheiros.map(e => `
-                        <button type="button" class="btn" style="display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;margin-bottom:4px;border:1px solid var(--color-border);border-radius:6px;background:${item.engenheiro_responsavel === e.name ? '#eef2ff' : '#fff'};cursor:pointer;text-align:left;font-size:13px;"
+                        <button type="button" class="btn" style="display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;margin-bottom:4px;border:1px solid var(--color-border);border-radius:6px;background: ${item.engenheiro_responsavel === e.name ? '#eef2ff' : 'var(--color-bg-panel)'};cursor:pointer;text-align:left;font-size:13px;"
                                 onclick="app.pipelineComercial.assignEngineer('${id}','${e.name.replace(/'/g, "\\'")}')">
                             <i class="ph ph-user-circle" style="font-size:20px;color:#6366f1;"></i>
                             <div>
                                 <div style="font-weight:600;">${e.name}</div>
-                                <div style="font-size:11px;color:#64748b;">${e.email}</div>
+                                <div style="font-size:11px;color: var(--color-text-muted);">${e.email}</div>
                             </div>
                             ${item.engenheiro_responsavel === e.name ? '<i class="ph ph-check" style="margin-left:auto;color:#6366f1;"></i>' : ''}
                         </button>
@@ -899,46 +899,46 @@ const PipelineComercialModule = {
         overlay.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:9999;display:flex;align-items:center;justify-content:center;';
         overlay.onclick = (e) => { if (e.target === overlay) overlay.remove(); };
         overlay.innerHTML = `
-            <div style="background:white;border-radius:8px;width:460px;max-width:90vw;box-shadow:0 20px 60px rgba(0,0,0,0.3);">
+            <div style="background: var(--color-bg-panel);border-radius:8px;width:460px;max-width:90vw;box-shadow:0 20px 60px rgba(0,0,0,0.3);">
                 <div style="padding:20px;border-bottom:1px solid var(--color-border);display:flex;justify-content:space-between;align-items:center;">
                     <h3 style="margin:0;font-size:16px;font-weight:700;"><i class="ph ph-trash" style="color:#ef4444;"></i> Limpar Cartões Antigos</h3>
                     <button type="button" class="btn btn-ghost" onclick="this.closest('.pipeline-modal-overlay').remove()" style="padding:4px 8px;"><i class="ph ph-x"></i></button>
                 </div>
                 <form id="form-bulk-cleanup" onsubmit="event.preventDefault();app.pipelineComercial._executeBulkCleanup()" style="padding:20px;">
-                    <p style="font-size:13px;color:#64748b;margin:0 0 16px 0;">Selecione os critérios para remover cartões em lote. Cartões vindos de orçamentos não serão removidos.</p>
+                    <p style="font-size:13px;color: var(--color-text-muted);margin:0 0 16px 0;">Selecione os critérios para remover cartões em lote. Cartões vindos de orçamentos não serão removidos.</p>
                     <div style="display:flex;flex-direction:column;gap:12px;">
                         <label style="display:flex;align-items:center;gap:10px;padding:10px;background:#fef2f2;border-radius:6px;cursor:pointer;">
                             <input type="checkbox" name="criteria" value="perdido" checked>
                             <div>
                                 <div style="font-weight:600;font-size:13px;">Status "Perdido"</div>
-                                <div style="font-size:11px;color:#64748b;">Remove todos os cartões com status "Perdido"</div>
+                                <div style="font-size:11px;color: var(--color-text-muted);">Remove todos os cartões com status "Perdido"</div>
                             </div>
                         </label>
                         <label style="display:flex;align-items:center;gap:10px;padding:10px;background:#fffbeb;border-radius:6px;cursor:pointer;">
                             <input type="checkbox" name="criteria" value="inactive">
                             <div>
                                 <div style="font-weight:600;font-size:13px;">Sem contato há mais de</div>
-                                <div style="font-size:11px;color:#64748b;">Cartões sem interação recente</div>
+                                <div style="font-size:11px;color: var(--color-text-muted);">Cartões sem interação recente</div>
                             </div>
                             <input type="number" name="inactiveDays" class="form-control" value="90" min="1" style="width:80px;margin-left:auto;" onclick="event.stopPropagation()">
-                            <span style="font-size:12px;color:#64748b;">dias</span>
+                            <span style="font-size:12px;color: var(--color-text-muted);">dias</span>
                         </label>
                         <label style="display:flex;align-items:center;gap:10px;padding:10px;background:#f0fdf4;border-radius:6px;cursor:pointer;">
                             <input type="checkbox" name="criteria" value="old">
                             <div>
                                 <div style="font-weight:600;font-size:13px;">Criado há mais de</div>
-                                <div style="font-size:11px;color:#64748b;">Cartões antigos sem atualização</div>
+                                <div style="font-size:11px;color: var(--color-text-muted);">Cartões antigos sem atualização</div>
                             </div>
                             <input type="number" name="oldDays" class="form-control" value="180" min="1" style="width:80px;margin-left:auto;" onclick="event.stopPropagation()">
-                            <span style="font-size:12px;color:#64748b;">dias</span>
+                            <span style="font-size:12px;color: var(--color-text-muted);">dias</span>
                         </label>
                     </div>
-                    <div style="margin-top:16px;padding:12px;background:#f8fafc;border-radius:6px;font-size:12px;color:#64748b;">
+                    <div style="margin-top:16px;padding:12px;background: var(--color-bg-app);border-radius:6px;font-size:12px;color: var(--color-text-muted);">
                         <span id="cleanup-preview">0 cartão(ões) serão removidos.</span>
                     </div>
                     <div style="display:flex;gap:12px;justify-content:flex-end;margin-top:20px;padding-top:16px;border-top:1px solid var(--color-border);">
                         <button type="button" class="btn btn-cancel" onclick="this.closest('.pipeline-modal-overlay').remove()">Cancelar</button>
-                        <button type="submit" class="btn btn-danger" style="background:#ef4444;border-color:#ef4444;color:white;"><i class="ph ph-trash"></i> Limpar</button>
+                        <button type="submit" class="btn btn-danger" style="background:#ef4444;border-color:#ef4444;color: var(--color-text-inverse);"><i class="ph ph-trash"></i> Limpar</button>
                     </div>
                 </form>
             </div>
@@ -1060,7 +1060,7 @@ const PipelineComercialModule = {
         const daysInactive = item.ultimoContato ? this._daysSince(item.ultimoContato) : this._daysSince(item.createdAt);
 
         overlay.innerHTML = `
-            <div style="background:white;border-radius:8px;width:560px;max-width:90vw;max-height:85vh;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,0.3);">
+            <div style="background: var(--color-bg-panel);border-radius:8px;width:560px;max-width:90vw;max-height:85vh;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,0.3);">
                 <div style="padding:20px;border-bottom:1px solid var(--color-border);display:flex;justify-content:space-between;align-items:center;flex-shrink:0;">
                     <h3 style="margin:0;font-size:16px;font-weight:700;">${item.cliente}</h3>
                     <div style="display:flex;gap:6px;">
@@ -1070,28 +1070,28 @@ const PipelineComercialModule = {
                     </div>
                 </div>
                 <div style="flex:1;overflow-y:auto;padding:20px;">
-                    ${item.origemId ? `<div style="margin-bottom:12px;"><label style="font-size:11px;color:#64748b;display:block;">Código da Proposta</label><span style="font-weight:600;font-size:14px;">${codigoProposta}</span></div>` : ''}
+                    ${item.origemId ? `<div style="margin-bottom:12px;"><label style="font-size:11px;color: var(--color-text-muted);display:block;">Código da Proposta</label><span style="font-weight:600;font-size:14px;">${codigoProposta}</span></div>` : ''}
                     <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
-                        <div><label style="font-size:11px;color:#64748b;display:block;">Projeto</label><span style="font-weight:600;">${item.projeto || '—'}</span></div>
-                        <div><label style="font-size:11px;color:#64748b;display:block;">Valor</label><span style="font-weight:600;">R$ ${(item.valor || 0).toLocaleString()}</span></div>
-                        <div><label style="font-size:11px;color:#64748b;display:block;">Status</label><span style="font-weight:600;">${stageLabels[item.status] || item.status}</span></div>
-                        <div><label style="font-size:11px;color:#64748b;display:block;">Origem</label><span style="font-weight:600;">${item.origem === 'orcamento' ? 'Orçamento' : 'PTC'}</span></div>
-                        <div><label style="font-size:11px;color:#64748b;display:block;">Criado em</label><span style="font-weight:600;">${item.createdAt ? new Date(item.createdAt).toLocaleDateString() : '—'}</span></div>
-                        <div><label style="font-size:11px;color:#64748b;display:block;">Revisão</label><span style="font-weight:600;">Rev ${String(item.revisao ?? 0).padStart(2, '0')}</span></div>
-                        <div><label style="font-size:11px;color:#64748b;display:block;">Vendedor</label><span style="font-weight:600;">${item.vendedor || '—'}</span></div>
-                        <div><label style="font-size:11px;color:#64748b;display:block;">Engenheiro Responsável</label><span style="font-weight:600;">${item.engenheiro_responsavel || '—'}</span></div>
-                        <div><label style="font-size:11px;color:#64748b;display:block;">Data Entrega</label><span style="font-weight:600;">${item.data_entrega ? item.data_entrega.split('-').reverse().join('/') : '—'}</span></div>
-                        <div><label style="font-size:11px;color:#64748b;display:block;">Último Contato</label><span style="font-weight:600;">${item.ultimoContato ? new Date(item.ultimoContato).toLocaleDateString() : '—'}</span></div>
-                        <div><label style="font-size:11px;color:#64748b;display:block;">Status</label><span style="font-weight:600;"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${this._heatColor(daysInactive)};margin-right:4px;"></span>${daysInactive !== null ? `${daysInactive}d sem contato` : 'Sem contato'}</span></div>
-                        <div><label style="font-size:11px;color:#64748b;display:block;">Próx. Follow-up</label><span style="font-weight:600;">${item.proximoFollowup ? new Date(item.proximoFollowup).toLocaleDateString() : '—'}</span></div>
+                        <div><label style="font-size:11px;color: var(--color-text-muted);display:block;">Projeto</label><span style="font-weight:600;">${item.projeto || '—'}</span></div>
+                        <div><label style="font-size:11px;color: var(--color-text-muted);display:block;">Valor</label><span style="font-weight:600;">R$ ${(item.valor || 0).toLocaleString()}</span></div>
+                        <div><label style="font-size:11px;color: var(--color-text-muted);display:block;">Status</label><span style="font-weight:600;">${stageLabels[item.status] || item.status}</span></div>
+                        <div><label style="font-size:11px;color: var(--color-text-muted);display:block;">Origem</label><span style="font-weight:600;">${item.origem === 'orcamento' ? 'Orçamento' : 'PTC'}</span></div>
+                        <div><label style="font-size:11px;color: var(--color-text-muted);display:block;">Criado em</label><span style="font-weight:600;">${item.createdAt ? new Date(item.createdAt).toLocaleDateString() : '—'}</span></div>
+                        <div><label style="font-size:11px;color: var(--color-text-muted);display:block;">Revisão</label><span style="font-weight:600;">Rev ${String(item.revisao ?? 0).padStart(2, '0')}</span></div>
+                        <div><label style="font-size:11px;color: var(--color-text-muted);display:block;">Vendedor</label><span style="font-weight:600;">${item.vendedor || '—'}</span></div>
+                        <div><label style="font-size:11px;color: var(--color-text-muted);display:block;">Engenheiro Responsável</label><span style="font-weight:600;">${item.engenheiro_responsavel || '—'}</span></div>
+                        <div><label style="font-size:11px;color: var(--color-text-muted);display:block;">Data Entrega</label><span style="font-weight:600;">${item.data_entrega ? item.data_entrega.split('-').reverse().join('/') : '—'}</span></div>
+                        <div><label style="font-size:11px;color: var(--color-text-muted);display:block;">Último Contato</label><span style="font-weight:600;">${item.ultimoContato ? new Date(item.ultimoContato).toLocaleDateString() : '—'}</span></div>
+                        <div><label style="font-size:11px;color: var(--color-text-muted);display:block;">Status</label><span style="font-weight:600;"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${this._heatColor(daysInactive)};margin-right:4px;"></span>${daysInactive !== null ? `${daysInactive}d sem contato` : 'Sem contato'}</span></div>
+                        <div><label style="font-size:11px;color: var(--color-text-muted);display:block;">Próx. Follow-up</label><span style="font-weight:600;">${item.proximoFollowup ? new Date(item.proximoFollowup).toLocaleDateString() : '—'}</span></div>
                     </div>
-                    ${item.observacoes ? `<div style="margin-top:12px;"><label style="font-size:11px;color:#64748b;display:block;">Observações</label><p style="font-size:13px;margin:4px 0 0;color:#334155;">${item.observacoes}</p></div>` : ''}
-                    ${item.descricao_revisao ? `<div style="margin-top:12px;"><label style="font-size:11px;color:#64748b;display:block;">Descrição da Revisão</label><p style="font-size:13px;margin:4px 0 0;color:#334155;">${item.descricao_revisao}</p></div>` : ''}
+                    ${item.observacoes ? `<div style="margin-top:12px;"><label style="font-size:11px;color: var(--color-text-muted);display:block;">Observações</label><p style="font-size:13px;margin:4px 0 0;color: var(--color-text-secondary);">${item.observacoes}</p></div>` : ''}
+                    ${item.descricao_revisao ? `<div style="margin-top:12px;"><label style="font-size:11px;color: var(--color-text-muted);display:block;">Descrição da Revisão</label><p style="font-size:13px;margin:4px 0 0;color: var(--color-text-secondary);">${item.descricao_revisao}</p></div>` : ''}
                     ${clientObj ? `
                         <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--color-border);">
                             <h4 style="font-size:13px;font-weight:600;margin:0 0 8px 0;">Contato</h4>
-                            <p style="font-size:12px;color:#64748b;margin:2px 0;">${clientObj.email || ''}${clientObj.telefone ? ' | ' + clientObj.telefone : ''}</p>
-                            ${clientObj.contatoNome ? `<p style="font-size:12px;color:#64748b;margin:2px 0;">Contato: ${clientObj.contatoNome}${clientObj.contatoCargo ? ' — ' + clientObj.contatoCargo : ''}</p>` : ''}
+                            <p style="font-size:12px;color: var(--color-text-muted);margin:2px 0;">${clientObj.email || ''}${clientObj.telefone ? ' | ' + clientObj.telefone : ''}</p>
+                            ${clientObj.contatoNome ? `<p style="font-size:12px;color: var(--color-text-muted);margin:2px 0;">Contato: ${clientObj.contatoNome}${clientObj.contatoCargo ? ' — ' + clientObj.contatoCargo : ''}</p>` : ''}
                         </div>
                     ` : ''}
                     ${item.origem === 'orcamento' ? `
@@ -1130,16 +1130,16 @@ const PipelineComercialModule = {
                                     const tipoIcon = { ligacao: 'ph-phone', email: 'ph-envelope', reuniao: 'ph-users', whatsapp: 'ph-chat', outro: 'ph-note' };
                                     const tipoLabel = { ligacao: 'Ligação', email: 'E-mail', reuniao: 'Reunião', whatsapp: 'WhatsApp', outro: 'Outro' };
                                     return `
-                                        <div style="display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #f1f5f9;">
-                                            <div style="width:32px;height:32px;border-radius:50%;background:#f1f5f9;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                                        <div style="display:flex;gap:10px;padding:10px 0;border-bottom: 1px solid var(--color-border);">
+                                            <div style="width:32px;height:32px;border-radius:50%;background: var(--color-bg-hover);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
                                                 <i class="ph ${tipoIcon[int.tipo] || 'ph-note'}" style="color:#6366f1;font-size:16px;"></i>
                                             </div>
                                             <div style="flex:1;">
                                                 <div style="display:flex;justify-content:space-between;font-size:12px;">
                                                     <span style="font-weight:600;">${tipoLabel[int.tipo] || int.tipo}</span>
-                                                    <span style="color:#94a3b8;">${int.data ? new Date(int.data).toLocaleDateString() : ''}</span>
+                                                    <span style="color: var(--color-text-muted);">${int.data ? new Date(int.data).toLocaleDateString() : ''}</span>
                                                 </div>
-                                                <p style="font-size:12px;color:#475569;margin:4px 0 0;">${int.descricao}</p>
+                                                <p style="font-size:12px;color: var(--color-text-secondary);margin:4px 0 0;">${int.descricao}</p>
                                             </div>
                                         </div>
                                     `;
@@ -1164,7 +1164,7 @@ const PipelineComercialModule = {
         overlay.onclick = (e) => { if (e.target === overlay) overlay.remove(); };
 
         overlay.innerHTML = `
-            <div style="background:white;border-radius:8px;width:480px;max-width:90vw;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.3);">
+            <div style="background: var(--color-bg-panel);border-radius:8px;width:480px;max-width:90vw;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.3);">
                 <div style="padding:20px;border-bottom:1px solid var(--color-border);display:flex;justify-content:space-between;align-items:center;">
                     <h3 style="margin:0;font-size:16px;font-weight:700;">Editar Item do Pipeline</h3>
                     <button type="button" class="btn btn-ghost" onclick="this.closest('.pipeline-modal-overlay').remove()" style="padding:4px 8px;"><i class="ph ph-x"></i></button>
@@ -1413,7 +1413,7 @@ const PipelineComercialModule = {
         overlay.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:9999;display:flex;align-items:center;justify-content:center;';
         overlay.onclick = (e) => { if (e.target === overlay) overlay.remove(); };
         overlay.innerHTML = `
-            <div style="background:white;border-radius:8px;width:440px;max-width:90vw;box-shadow:0 20px 60px rgba(0,0,0,0.3);">
+            <div style="background: var(--color-bg-panel);border-radius:8px;width:440px;max-width:90vw;box-shadow:0 20px 60px rgba(0,0,0,0.3);">
                 <div style="padding:20px;border-bottom:1px solid var(--color-border);display:flex;justify-content:space-between;align-items:center;">
                     <h3 style="margin:0;font-size:16px;font-weight:700;"><i class="ph ph-printer"></i> Imprimir</h3>
                     <button type="button" class="btn btn-ghost" onclick="this.closest('.pipeline-modal-overlay').remove()" style="padding:4px 8px;"><i class="ph ph-x"></i></button>
@@ -1509,7 +1509,7 @@ const PipelineComercialModule = {
             stageTablesHtml += `
                 <h3 style="color:${stage.color};border-left:6px solid ${stage.color};padding-left:10px;margin:24px 0 8px 0;font-size:15px;">
                     ${stage.label}
-                    <span style="font-weight:400;font-size:12px;color:#666;"> — ${stageItens.length} item(ns) · R$ ${stageTotal.toLocaleString()}</span>
+                    <span style="font-weight:400;font-size:12px;color: var(--color-text-secondary);"> — ${stageItens.length} item(ns) · R$ ${stageTotal.toLocaleString()}</span>
                 </h3>
                 <table>
                     <thead>
@@ -1671,7 +1671,7 @@ const PipelineComercialModule = {
                 <th>PRAZO</th>
             </tr>
         </thead>
-        <tbody>${rowsHtml || '<tr><td colspan="9" style="text-align:center;color:#999;">Nenhum registro encontrado.</td></tr>'}</tbody>
+        <tbody>${rowsHtml || '<tr><td colspan="9" style="text-align:center;color: var(--color-text-muted);">Nenhum registro encontrado.</td></tr>'}</tbody>
     </table>
 
     <div class="footer">
@@ -1689,7 +1689,7 @@ const PipelineComercialModule = {
     },
 
     _calcularPrazo(dataEntrega) {
-        if (!dataEntrega) return { text: '—', html: '<span style="color:#94a3b8;">—</span>' };
+        if (!dataEntrega) return { text: '—', html: '<span style="color: var(--color-text-muted);">—</span>' };
         const hoje = new Date();
         hoje.setHours(0, 0, 0, 0);
         const entrega = new Date(dataEntrega + 'T00:00:00');

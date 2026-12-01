@@ -15,6 +15,9 @@
     justify-content: center;
     height: 32px;
     padding: 0 14px;
+    /* Sem variante: tema em vez do default do UA (branco/preto quebrava no dark) */
+    background-color: var(--color-bg-panel);
+    color: var(--color-text-primary);
     font-size: var(--font-size-sm);
     font-weight: var(--font-weight-semibold);
     line-height: 1;

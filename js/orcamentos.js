@@ -91,7 +91,7 @@ const OrcamentosModule = {
         if (!tbody) return;
 
         if (!orcamentos || orcamentos.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: 20px; color: #64748b;">Nenhuma proposta encontrada. Clique em "Nova Proposta".</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: 20px;color: var(--color-text-muted);">Nenhuma proposta encontrada. Clique em "Nova Proposta".</td></tr>`;
             return;
         }
 
@@ -160,8 +160,8 @@ const OrcamentosModule = {
 
         const html = `
             <div id="modal-orcamento" class="modal-overlay">
-                <div class="modal" style="width: 95vw; height: 95vh; max-width: 1400px; background: #f8fafc;">
-                    <div class="modal-header" style="background: white;">
+                <div class="modal" style="width: 95vw; height: 95vh; max-width: 1400px;background: var(--color-bg-app);">
+                    <div class="modal-header" style="background: var(--color-bg-panel);">
                         <div>
                             <h3 class="card-title">Orçamento: ${state.numero}</h3>
                             <div class="text-xs text-muted">Status: ${state.status}</div>
@@ -175,7 +175,7 @@ const OrcamentosModule = {
                     <div class="modal-body" style="padding: 0; display: flex; height: 100%; overflow: hidden;">
                         
                         <!-- LEFT PANEL: DETAILS & CONFIG -->
-                        <div style="width: 350px; padding: 20px; border-right: 1px solid var(--color-border); background: white; overflow-y: auto;">
+                        <div style="width: 350px; padding: 20px; border-right: 1px solid var(--color-border);background: var(--color-bg-panel); overflow-y: auto;">
                             <div class="form-group">
                                 <label class="form-label">Cliente *</label>
                                 <select id="orc-cliente" class="form-control" onchange="app.orcamentos.updateCalculations()">
@@ -188,10 +188,10 @@ const OrcamentosModule = {
                                 <input type="text" id="orc-obra" class="form-control" value="${state.obra || ''}">
                             </div>
                             
-                            <hr style="margin: 20px 0; border: 0; border-top: 1px solid #e2e8f0;">
+                            <hr style="margin: 20px 0; border: 0;border-top: 1px solid var(--color-border);">
 
                             <h4 class="text-sm font-bold">Resumo Comercial</h4>
-                            <div class="card" style="padding: 15px; background: #f1f5f9; border: none;">
+                            <div class="card" style="padding: 15px;background: var(--color-bg-hover); border: none;">
                                 <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
                                     <span class="text-sm">Subtotal (Custo):</span>
                                     <span class="font-bold" id="orc-subtotal">R$ 0,00</span>
@@ -210,7 +210,7 @@ const OrcamentosModule = {
                                 </div>
                             </div>
 
-                            <hr style="margin: 20px 0; border: 0; border-top: 1px solid #e2e8f0;">
+                            <hr style="margin: 20px 0; border: 0;border-top: 1px solid var(--color-border);">
 
                             <h4 class="text-sm font-bold">Condições Comerciais</h4>
                             <div class="form-group">
@@ -243,7 +243,7 @@ const OrcamentosModule = {
                             </div>
                         </div>
 
-                        <div style="flex: 1; padding: 20px; overflow-y: auto; background: #f8fafc;">
+                        <div style="flex: 1; padding: 20px; overflow-y: auto;background: var(--color-bg-app);">
                             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; flex-wrap: wrap; gap: 10px;">
                                 <h4 class="text-sm font-bold">Itens do Painel / Materiais</h4>
                                 <div style="display: flex; gap: 10px;">
@@ -271,7 +271,7 @@ const OrcamentosModule = {
                                             <th style="width: 50px;"></th>
                                         </tr>
                                     </thead>
-                                    <tbody id="orc-items-body" style="background: white;">
+                                    <tbody id="orc-items-body" style="background: var(--color-bg-panel);">
                                         <!-- Items -->
                                     </tbody>
                                 </table>
@@ -340,7 +340,7 @@ const OrcamentosModule = {
                 <tr>
                     <td style="padding-left: 20px;">
                         <div style="font-weight: 600;">${item.name}</div>
-                        <div style="font-size: 11px; color: #64748b;">${item.description || 'Típico de Partida'}</div>
+                        <div style="font-size: 11px;color: var(--color-text-muted);">${item.description || 'Típico de Partida'}</div>
                     </td>
                     <td><input type="number" class="form-control" style="padding: 4px;" value="${item.qty}" onchange="app.orcamentos.updateQty(${index}, this.value)"></td>
                     <td>${app.formatCurrency(item.unitCost)}</td>
@@ -554,8 +554,8 @@ const OrcamentosModule = {
                         </div>
                     </header>
 
-                    <div style="margin-bottom: 20px; border-bottom: 1px dashed #ccc; padding-bottom: 10px;">
-                        <h2 style="margin: 0; font-size: 14pt; color: #1e293b;">Proposta Comercial #${p.numero}</h2>
+                    <div style="margin-bottom: 20px;border-bottom: 1px dashed var(--color-border-strong); padding-bottom: 10px;">
+                        <h2 style="margin: 0; font-size: 14pt;color: var(--color-text-main);">Proposta Comercial #${p.numero}</h2>
                         <div style="font-size: 10pt; margin-top: 5px;">
                             <strong>Cliente:</strong> ${p.clienteName} | 
                             <strong>Obra/Ref:</strong> ${p.obra || 'N/A'}
@@ -635,7 +635,7 @@ const OrcamentosModule = {
                     </p>
 
                     <!-- Resumo Financeiro (Extra Section for context) -->
-                    <div class="section-title" style="margin-top: 30px; border-top: 2px solid #ddd; padding-top: 10px;">RESUMO FINANCEIRO</div>
+                    <div class="section-title" style="margin-top: 30px;border-top: 2px solid var(--color-border-strong); padding-top: 10px;">RESUMO FINANCEIRO</div>
                     <table class="items-table">
                         <thead>
                             <tr>
@@ -657,12 +657,12 @@ const OrcamentosModule = {
                     </div>
 
                     <div class="footer-bar"></div>
-                    <div style="text-align: right; font-size: 8pt; color: #aaa; margin-top: 5px;">
+                    <div style="text-align: right; font-size: 8pt;color: var(--color-text-muted); margin-top: 5px;">
                         Página 6 de 8 <!-- Mocked page number from image -->
                     </div>
 
                     <div class="no-print" style="margin-top: 20px; text-align: center;">
-                        <button onclick="window.print()" style="padding: 10px 20px; background: #0f172a; color: white; border: none; cursor: pointer; border-radius: 4px;">Imprimir / Salvar PDF</button>
+                        <button onclick="window.print()" style="padding: 10px 20px; background: #0f172a;color: var(--color-text-inverse); border: none; cursor: pointer; border-radius: 4px;">Imprimir / Salvar PDF</button>
                     </div>
                 </div>
             </body>

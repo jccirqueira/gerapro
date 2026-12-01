@@ -175,7 +175,7 @@ const MateriaisModule = {
 
     getBaseHTML() {
         return `
-            <div style="height: calc(100vh - 120px); display: flex; flex-direction: column; background: rgb(250, 250, 250); margin: calc(-1 * var(--spacing-md)); position: relative;">
+            <div style="height: calc(100vh - 120px); display: flex; flex-direction: column;background: var(--color-bg-app); margin: calc(-1 * var(--spacing-md)); position: relative;">
                 <!-- Header -->
                 <div class="module-header-sticky">
                     <div>
@@ -193,7 +193,7 @@ const MateriaisModule = {
                 <div style="padding: 24px; overflow-y: auto; flex: 1;">
                     <div id="mat-search-controls" style="display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;">
                         <div style="position: relative; flex: 1; min-width: 300px;">
-                            <i class="ph ph-magnifying-glass" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #94a3b8;"></i>
+                            <i class="ph ph-magnifying-glass" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%);color: var(--color-text-muted);"></i>
                             <input type="text" class="form-control" placeholder="Buscar por descrição, código ou fabricante..." style="padding-left: 38px;" oninput="app.materiais.filterMaterials()">
                         </div>
                         <select class="form-control" style="width: 200px;" onchange="app.materiais.filterMaterials()" id="mat-filter-category">
@@ -253,7 +253,7 @@ ${store.canDelete() ? `                            <button class="btn btn-ghost 
                                 </tbody>
                             </table>
                         </div>
-                        <div id="mat-pagination" style="border-top: 1px solid #e2e8f0; background: #f8fafc;"></div>
+                        <div id="mat-pagination" style="border-top: 1px solid var(--color-border);background: var(--color-bg-app);"></div>
                     </div>
                 </div>
             </div>
@@ -338,7 +338,7 @@ ${store.canDelete() ? `                            <button class="btn btn-ghost 
         const materiaisList = this.searchResults;
 
         if (!materiaisList || materiaisList.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: 20px; color: #64748b;">Nenhum material encontrado com os filtros atuais.</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: 20px;color: var(--color-text-muted);">Nenhum material encontrado com os filtros atuais.</td></tr>`;
             if (paginationEl) paginationEl.innerHTML = '';
             return;
         }
@@ -451,9 +451,9 @@ ${store.canDelete() ? `                            <button class="btn btn-ghost 
         const categories = ['Disjuntor', 'Contator', 'Relé', 'Inversor', 'Soft-Starter', 'PLC', 'Fonte', 'Borne', 'Cabo', 'Outros'];
 
         const html = `
-            <div id="form-material-container" class="fade-in" style="background: white; min-height: 100%; display: flex; flex-direction: column;">
+            <div id="form-material-container" class="fade-in" style="background: var(--color-bg-panel); min-height: 100%; display: flex; flex-direction: column;">
                 <div style="flex: 1; display: flex; flex-direction: column;">
-                    <div style="padding: 20px; border-bottom: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: center; background: #f8fafc;">
+                    <div style="padding: 20px; border-bottom: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: center;background: var(--color-bg-app);">
                         <div>
                             <button class="btn btn-ghost" onclick="app.materiais.closeModal()" style="margin-right: 10px; padding: 4px 8px;">
                                 <i class="ph ph-arrow-left"></i> Voltar
@@ -467,7 +467,7 @@ ${store.canDelete() ? `                            <button class="btn btn-ghost 
                         </div>
                     </div>
                     
-                    <div style="padding: 0 var(--spacing-md); border-bottom: 1px solid var(--color-border); background: #f8fafc;">
+                    <div style="padding: 0 var(--spacing-md); border-bottom: 1px solid var(--color-border);background: var(--color-bg-app);">
                         <button id="btn-tab-mat-tecnico" class="tab-btn active" onclick="app.materiais.switchTab('tecnico')">Técnico</button>
                         <button id="btn-tab-mat-comercial" class="tab-btn" onclick="app.materiais.switchTab('comercial')">Comercial</button>
                         <button id="btn-tab-mat-fiscal" class="tab-btn" onclick="app.materiais.switchTab('fiscal')">Fiscal (Impostos)</button>
@@ -542,9 +542,9 @@ ${store.canDelete() ? `                            <button class="btn btn-ghost 
                                  </div>
 
                                 <!-- DXF Block Upload -->
-                                <div style="margin-top:16px;padding:16px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;">
+                                <div style="margin-top:16px;padding:16px;background: var(--color-bg-app);border: 1px solid var(--color-border);border-radius:8px;">
                                     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-                                        <label style="font-weight:600;font-size:13px;color:#1e293b;">Desenho DXF da Peça</label>
+                                        <label style="font-weight:600;font-size:13px;color: var(--color-text-main);">Desenho DXF da Peça</label>
                                         <div style="display:flex;gap:8px;">
                                             <button type="button" class="btn btn-sm btn-secondary" onclick="app.materiais.uploadDxf()" style="gap:4px;">
                                                 <i class="ph ph-upload"></i> Importar DXF
@@ -554,15 +554,15 @@ ${store.canDelete() ? `                            <button class="btn btn-ghost 
                                             </button>
                                         </div>
                                     </div>
-                                    <div id="dxf-preview-area" style="display:${data.dxf_block ? 'flex' : 'none'};align-items:center;gap:12px;padding:12px;background:white;border:1px dashed #cbd5e1;border-radius:6px;min-height:60px;">
+                                    <div id="dxf-preview-area" style="display:${data.dxf_block ? 'flex' : 'none'};align-items:center;gap:12px;padding:12px;background: var(--color-bg-panel);border: 1px dashed var(--color-border-strong);border-radius:6px;min-height:60px;">
                                         <i class="ph ph-file-dxf" style="font-size:24px;color:#3b82f6;"></i>
                                         <div style="flex:1;">
-                                            <div style="font-size:13px;font-weight:600;color:#1e293b;" id="dxf-file-name">${data.dxf_block ? 'Desenho DXF associado' : ''}</div>
-                                            <div style="font-size:11px;color:#64748b;" id="dxf-entity-count"></div>
+                                            <div style="font-size:13px;font-weight:600;color: var(--color-text-main);" id="dxf-file-name">${data.dxf_block ? 'Desenho DXF associado' : ''}</div>
+                                            <div style="font-size:11px;color: var(--color-text-muted);" id="dxf-entity-count"></div>
                                         </div>
-                                        <canvas id="dxf-preview-canvas" style="width:80px;height:60px;border:1px solid #e2e8f0;border-radius:4px;display:none;"></canvas>
+                                        <canvas id="dxf-preview-canvas" style="width:80px;height:60px;border: 1px solid var(--color-border);border-radius:4px;display:none;"></canvas>
                                     </div>
-                                    <div id="dxf-empty-state" style="display:${data.dxf_block ? 'none' : 'block'};padding:12px;text-align:center;color:#94a3b8;font-size:12px;border:1px dashed #e2e8f0;border-radius:6px;">
+                                    <div id="dxf-empty-state" style="display:${data.dxf_block ? 'none' : 'block'};padding:12px;text-align:center;color: var(--color-text-muted);font-size:12px;border: 1px dashed var(--color-border);border-radius:6px;">
                                         <i class="ph ph-frame-corners" style="font-size:20px;display:block;margin-bottom:4px;opacity:0.4;"></i>
                                         Nenhum desenho DXF associado. Os componentes aparecerão como retângulos no layout.
                                     </div>
@@ -604,7 +604,7 @@ ${store.canDelete() ? `                            <button class="btn btn-ghost 
                                 </div>
                                 <div class="form-group">
                                     <label class="form-label">Preço Sugerido (R$)</label>
-                                    <input type="text" id="input-preco" class="form-control" readonly value="${data.precoSugerido || ''}" style="background-color: #f1f5f9; font-weight: bold;">
+                                    <input type="text" id="input-preco" class="form-control" readonly value="${data.precoSugerido || ''}" style="background-color: var(--color-bg-hover); font-weight: bold;">
                                 </div>
                                 <div class="form-group">
                                     <label class="form-label">Lead Time (dias)</label>
@@ -656,11 +656,11 @@ ${store.canDelete() ? `                            <button class="btn btn-ghost 
                                 </div>
                                 <div class="row" style="display: flex; gap: 16px;">
                                     <div class="form-group" style="flex: 1;">
-                                        <label class="form-label">CBS (%) <span style="color:#94a3b8;font-size:10px;" title="LC 214/2025 — substitui o PIS/COFINS a partir de 2027. Preencha com a alíquota destacada na NF do fornecedor; vazio = usa a alíquota global (Configurações da Empresa).">2027</span></label>
+                                        <label class="form-label">CBS (%) <span style="color: var(--color-text-muted);font-size:10px;" title="LC 214/2025 — substitui o PIS/COFINS a partir de 2027. Preencha com a alíquota destacada na NF do fornecedor; vazio = usa a alíquota global (Configurações da Empresa).">2027</span></label>
                                         <input type="number" step="0.01" name="cbs" class="form-control" value="${data.cbs != null && data.cbs !== '' ? data.cbs : ''}" placeholder="${(store.getState().settings?.aliqCbs ?? 11.2)}">
                                     </div>
                                     <div class="form-group" style="flex: 1; display: flex; align-items: center;">
-                                        <span style="font-size:10.5px;color:#94a3b8;"><i class="ph ph-info"></i> No modelo 2027 este é o percentual creditável da entrada. PIS/COFINS e IPI valem só no modelo 2026.</span>
+                                        <span style="font-size:10.5px;color: var(--color-text-muted);"><i class="ph ph-info"></i> No modelo 2027 este é o percentual creditável da entrada. PIS/COFINS e IPI valem só no modelo 2026.</span>
                                     </div>
                                 </div>
                                 <div class="form-group">
@@ -726,7 +726,7 @@ ${store.canDelete() ? `                            <button class="btn btn-ghost 
                 <td style="padding: 6px 10px; font-weight: 600; font-size: 12px;">${app.formatCurrency(entry.custo)}</td>
                 <td style="padding: 6px 10px; font-size: 12px;">${entry.markup || 0}%</td>
                 <td style="padding: 6px 10px; font-size: 12px;"><span style="display:inline-block;padding:2px 6px;border-radius:99px;font-size:10px;font-weight:600;${entry.origin === 'bulk' ? 'background:#fef3c7;color:#92400e;' : entry.origin === 'import' ? 'background:#e0f2fe;color:#0369a1;' : entry.origin === 'restore' ? 'background:#f3e8ff;color:#6b21a8;' : entry.origin === 'compra' ? 'background:#dcfce7;color:#15803d;' : 'background:#dcfce7;color:#15803d;'}">${entry.origin === 'bulk' ? 'Massa' : entry.origin === 'import' ? 'Planilha' : entry.origin === 'restore' ? 'Restaurado' : entry.origin === 'compra' ? 'Compra' : 'Manual'}</span></td>
-                <td style="padding: 6px 10px; font-size: 12px; color: #64748b;">${entry.title || '-'}</td>
+                <td style="padding: 6px 10px; font-size: 12px;color: var(--color-text-muted);">${entry.title || '-'}</td>
             </tr>
         `).join('');
 
@@ -1108,8 +1108,8 @@ ${store.canDelete() ? `                            <button class="btn btn-ghost 
                                 <select id="import-sheet-select" class="form-control" onchange="app.materiais.onSheetChange()"></select>
                             </div>
 
-                            <div style="position: relative; background: #f8fafc; border: 2px dashed #cbd5e1; border-radius: 8px; padding: 30px; text-align: center; margin-bottom: 20px;">
-                                <i class="ph ph-cloud-arrow-up" style="font-size: 40px; color: #94a3b8; margin-bottom: 12px;"></i>
+                            <div style="position: relative;background: var(--color-bg-app);border: 2px dashed var(--color-border-strong); border-radius: 8px; padding: 30px; text-align: center; margin-bottom: 20px;">
+                                <i class="ph ph-cloud-arrow-up" style="font-size: 40px;color: var(--color-text-muted); margin-bottom: 12px;"></i>
                                 <h4 style="margin: 0; font-size: 14px; color: var(--color-primary);">Clique para selecionar ou arraste o arquivo</h4>
                                 <input type="file" id="price-import-input" accept=".xlsx, .xls, .csv" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; opacity: 0; cursor: pointer;" onchange="app.materiais.handlePriceImportFile(this)">
                             </div>
@@ -1154,7 +1154,7 @@ ${store.canDelete() ? `                            <button class="btn btn-ghost 
                                 </div>
                             </div>
 
-                            <hr style="margin: 15px 0; border: none; border-top: 1px dashed #e2e8f0;">
+                            <hr style="margin: 15px 0; border: none;border-top: 1px dashed var(--color-border);">
 
                             <div class="form-group">
                                 <label class="form-label">Título do Reajuste/Lote</label>
@@ -1540,37 +1540,37 @@ ${store.canDelete() ? `                            <button class="btn btn-ghost 
 
         const reajusteHtml = stats.matched > 0 && stats.maxReajuste > -Infinity ? `
             <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;">
-                <span style="color:#64748b;font-size:13px;">Menor reajuste:</span>
-                <span><span style="font-weight:700;font-size:15px;color:${stats.minReajuste < 0 ? '#16a34a' : '#ef4444'};">${stats.minReajuste >= 0 ? '+' : ''}${stats.minReajuste.toFixed(1)}%</span> <span style="font-size:11px;color:#94a3b8;">(${stats.minReajusteCode})</span></span>
+                <span style="color: var(--color-text-muted);font-size:13px;">Menor reajuste:</span>
+                <span><span style="font-weight:700;font-size:15px;color:${stats.minReajuste < 0 ? '#16a34a' : '#ef4444'};">${stats.minReajuste >= 0 ? '+' : ''}${stats.minReajuste.toFixed(1)}%</span> <span style="font-size:11px;color: var(--color-text-muted);">(${stats.minReajusteCode})</span></span>
             </div>
             <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;">
-                <span style="color:#64748b;font-size:13px;">Maior reajuste:</span>
-                <span><span style="font-weight:700;font-size:15px;color:${stats.maxReajuste >= 0 ? '#ef4444' : '#16a34a'};">${stats.maxReajuste >= 0 ? '+' : ''}${stats.maxReajuste.toFixed(1)}%</span> <span style="font-size:11px;color:#94a3b8;">(${stats.maxReajusteCode})</span></span>
+                <span style="color: var(--color-text-muted);font-size:13px;">Maior reajuste:</span>
+                <span><span style="font-weight:700;font-size:15px;color:${stats.maxReajuste >= 0 ? '#ef4444' : '#16a34a'};">${stats.maxReajuste >= 0 ? '+' : ''}${stats.maxReajuste.toFixed(1)}%</span> <span style="font-size:11px;color: var(--color-text-muted);">(${stats.maxReajusteCode})</span></span>
             </div>
         ` : '';
 
         container.innerHTML = `
-            <div style="background:#f8fafc;border-radius:8px;padding:16px;border:1px solid #e2e8f0;">
+            <div style="background: var(--color-bg-app);border-radius:8px;padding:16px;border: 1px solid var(--color-border);">
                 <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;">
-                    <span style="color:#64748b;font-size:13px;">Total de linhas válidas:</span>
+                    <span style="color: var(--color-text-muted);font-size:13px;">Total de linhas válidas:</span>
                     <span style="font-weight:700;font-size:15px;">${stats.total}</span>
                 </div>
                 <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;">
-                    <span style="color:#64748b;font-size:13px;">Correspondências encontradas:</span>
-                    <span style="color:#16a34a;font-weight:700;font-size:15px;">${stats.matched} <span style="font-weight:400;font-size:12px;color:#64748b;">(${matchPct}%)</span></span>
+                    <span style="color: var(--color-text-muted);font-size:13px;">Correspondências encontradas:</span>
+                    <span style="color:#16a34a;font-weight:700;font-size:15px;">${stats.matched} <span style="font-weight:400;font-size:12px;color: var(--color-text-muted);">(${matchPct}%)</span></span>
                 </div>
                 <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;">
-                    <span style="color:#64748b;font-size:13px;">Sem correspondência:</span>
+                    <span style="color: var(--color-text-muted);font-size:13px;">Sem correspondência:</span>
                     <span style="color:${hasUnmatched ? '#dc2626' : '#16a34a'};font-weight:700;font-size:15px;">${stats.unmatched.length}${hasUnmatched ? ` <button class="btn btn-ghost btn-sm" style="font-size:11px;color:#3b82f6;padding:0 4px;vertical-align:middle;" onclick="app.materiais.downloadUnmatched()"><i class="ph ph-download-simple"></i> Baixar lista</button>` : ''}</span>
                 </div>
-                <hr style="margin:12px 0;border:none;border-top:1px dashed #e2e8f0;">
+                <hr style="margin:12px 0;border:none;border-top: 1px dashed var(--color-border);">
                 <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;">
-                    <span style="color:#64748b;font-size:13px;">Faixa de preços:</span>
+                    <span style="color: var(--color-text-muted);font-size:13px;">Faixa de preços:</span>
                     <span style="font-weight:700;font-size:15px;">${priceRange}</span>
                 </div>
                 ${reajusteHtml}
             </div>
-            <p style="margin-top:12px;text-align:center;font-size:12px;color:#94a3b8;">
+            <p style="margin-top:12px;text-align:center;font-size:12px;color: var(--color-text-muted);">
                 <i class="ph ph-info"></i> Revise as informações acima antes de confirmar a importação.
             </p>
         `;
@@ -1677,7 +1677,7 @@ ${store.canDelete() ? `                            <button class="btn btn-ghost 
                     <td style="padding: 8px; font-weight: 600;">${app.formatCurrency(entry.custo)}</td>
                     <td style="padding: 8px;">${entry.markup || 0}%</td>
                     <td style="padding: 8px;"><span style="display:inline-block;padding:2px 6px;border-radius:99px;font-size:10px;font-weight:600;${entry.origin === 'bulk' ? 'background:#fef3c7;color:#92400e;' : entry.origin === 'import' ? 'background:#e0f2fe;color:#0369a1;' : entry.origin === 'restore' ? 'background:#f3e8ff;color:#6b21a8;' : 'background:#dcfce7;color:#15803d;'}">${entry.origin === 'bulk' ? 'Massa' : entry.origin === 'import' ? 'Planilha' : entry.origin === 'restore' ? 'Restaurado' : 'Manual'}</span></td>
-                    <td style="padding: 8px; font-size: 12px; color: #64748b;">${entry.title}</td>
+                    <td style="padding: 8px; font-size: 12px;color: var(--color-text-muted);">${entry.title}</td>
                     <td style="padding: 8px;">${i > 0 ? `<button class="btn btn-ghost btn-sm" style="padding: 2px 6px; font-size: 11px; color: #3b82f6;" onclick="app.materiais.restorePrice('${id}', ${actualIndex})" title="Restaurar este valor"><i class="ph ph-arrow-counter-clockwise"></i></button>` : '<span class="text-xs text-muted">Atual</span>'}</td>
                 </tr>
             `;

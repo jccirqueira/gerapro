@@ -77,7 +77,8 @@
 .login-card .form-group input {
     width: 100%;
     padding: 12px 14px;
-    background: var(--color-primary);
+    /* Escuro nos2 temas: --color-primary fica CLARO no dark e quebrava com o texto claro */
+    background: var(--color-bg-sidebar);
     border: 1px solid var(--neutral-300);
     border-radius: 8px;
     color: var(--neutral-200);

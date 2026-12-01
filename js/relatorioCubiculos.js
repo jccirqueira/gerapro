@@ -13,7 +13,7 @@ const RelatorioCubiculos = {
         if (!container) return;
 
         container.innerHTML = `
-            <div style="height: calc(100vh - 120px); display: flex; flex-direction: column; background: rgb(250, 250, 250); margin: calc(-1 * var(--spacing-md)); position: relative;">
+            <div style="height: calc(100vh - 120px); display: flex; flex-direction: column;background: var(--color-bg-app); margin: calc(-1 * var(--spacing-md)); position: relative;">
                 <div class="module-header-sticky">
                     <div>
                         <h2>
@@ -26,15 +26,15 @@ const RelatorioCubiculos = {
                 <div class="card" style="padding: 20px; margin-bottom: 20px;">
                     <div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap;">
                         <div style="flex: 1; min-width: 200px;">
-                            <input type="text" id="rel-cub-filtro-texto" placeholder="Buscar..." style="width: 100%; padding: 8px 12px; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 13px;">
+                            <input type="text" id="rel-cub-filtro-texto" placeholder="Buscar..." style="width: 100%; padding: 8px 12px;border: 1px solid var(--color-border); border-radius: 6px; font-size: 13px;">
                         </div>
                         <div>
-                            <select id="rel-cub-filtro-extra1" style="padding: 8px 12px; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 13px; background: white; min-width: 180px;">
+                            <select id="rel-cub-filtro-extra1" style="padding: 8px 12px;border: 1px solid var(--color-border); border-radius: 6px; font-size: 13px;background: var(--color-bg-panel); min-width: 180px;">
                                 <option value="">Todos</option>
                             </select>
                         </div>
                         <div>
-                            <select id="rel-cub-filtro-extra2" style="padding: 8px 12px; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 13px; background: white; min-width: 180px;">
+                            <select id="rel-cub-filtro-extra2" style="padding: 8px 12px;border: 1px solid var(--color-border); border-radius: 6px; font-size: 13px;background: var(--color-bg-panel); min-width: 180px;">
                                 <option value="">Todos</option>
                             </select>
                         </div>
@@ -45,27 +45,27 @@ const RelatorioCubiculos = {
                             <button id="rel-cub-btn-exportar" class="btn btn-outline" style="display: flex; align-items: center; gap: 6px; padding: 8px 14px;">
                                 <i class="ph ph-download"></i> Exportar <span style="font-size: 10px; margin-left: 2px;">▾</span>
                             </button>
-                            <div id="rel-cub-export-dropdown" style="display: none; position: absolute; top: 100%; right: 0; margin-top: 4px; background: white; border: 1px solid #e2e8f0; border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,0.12); z-index: 100; min-width: 140px; overflow: hidden;">
-                                <button id="rel-cub-export-csv" style="display: flex; align-items: center; gap: 8px; width: 100%; padding: 10px 14px; border: none; background: none; cursor: pointer; font-size: 13px; text-align: left; color: #1e293b;">
+                            <div id="rel-cub-export-dropdown" style="display: none; position: absolute; top: 100%; right: 0; margin-top: 4px;background: var(--color-bg-panel);border: 1px solid var(--color-border); border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,0.12); z-index: 100; min-width: 140px; overflow: hidden;">
+                                <button id="rel-cub-export-csv" style="display: flex; align-items: center; gap: 8px; width: 100%; padding: 10px 14px; border: none; background: none; cursor: pointer; font-size: 13px; text-align: left;color: var(--color-text-main);">
                                     <i class="ph ph-file-csv" style="color: #2563eb;"></i> CSV
                                 </button>
-                                <button id="rel-cub-export-xls" style="display: flex; align-items: center; gap: 8px; width: 100%; padding: 10px 14px; border: none; background: none; cursor: pointer; font-size: 13px; text-align: left; color: #1e293b;">
+                                <button id="rel-cub-export-xls" style="display: flex; align-items: center; gap: 8px; width: 100%; padding: 10px 14px; border: none; background: none; cursor: pointer; font-size: 13px; text-align: left;color: var(--color-text-main);">
                                     <i class="ph ph-file-xls" style="color: var(--color-accent);"></i> XLS (Excel)
                                 </button>
                             </div>
                         </div>
                     </div>
-                    <div style="margin-top: 12px; font-size: 12px; color: #64748b;" id="rel-cub-count"></div>
+                    <div style="margin-top: 12px; font-size: 12px;color: var(--color-text-muted);" id="rel-cub-count"></div>
                 </div>
                 <div class="card" style="padding: 0; overflow: hidden;">
                     <div style="overflow-x: auto;">
                         <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
                             <thead>
-                                <tr style="background: #f8fafc; border-bottom: 2px solid #e2e8f0;" id="rel-cub-thead"></tr>
+                                <tr style="background: var(--color-bg-app);border-bottom: 2px solid var(--color-border);" id="rel-cub-thead"></tr>
                             </thead>
                             <tbody id="rel-cub-tbody">
                                 <tr>
-                                    <td colspan="8" style="padding: 40px; text-align: center; color: #94a3b8;">
+                                    <td colspan="8" style="padding: 40px; text-align: center;color: var(--color-text-muted);">
                                         <i class="ph ph-spinner" style="font-size: 24px; animation: spin 1s linear infinite; display: inline-block;"></i>
                                         <br><br>Carregando...
                                     </td>
@@ -105,9 +105,9 @@ const RelatorioCubiculos = {
         const opts2 = tensoes;
 
         extra1.previousElementSibling?.remove();
-        extra1.insertAdjacentHTML('beforebegin', '<label style="font-size:12px;color:#64748b;margin-right:4px;">Tipo</label> ');
+        extra1.insertAdjacentHTML('beforebegin', '<label style="font-size:12px;color: var(--color-text-muted);margin-right:4px;">Tipo</label> ');
         extra2.previousElementSibling?.remove();
-        extra2.insertAdjacentHTML('beforebegin', '<label style="font-size:12px;color:#64748b;margin-right:4px;">Tensão</label> ');
+        extra2.insertAdjacentHTML('beforebegin', '<label style="font-size:12px;color: var(--color-text-muted);margin-right:4px;">Tensão</label> ');
 
         extra1.innerHTML = '<option value="">Todos</option>' + opts1.map(o => `<option value="${o}">${o}</option>`).join('');
         extra2.innerHTML = '<option value="">Todos</option>' + opts2.map(o => `<option value="${o}">${o}</option>`).join('');
@@ -205,10 +205,10 @@ const RelatorioCubiculos = {
 
         const columns = this.getColumns();
 
-        thead.innerHTML = `<tr>${columns.map(c => `<th style="padding: 12px 16px; text-align: left; font-weight: 600; color: #475569;">${c.label}</th>`).join('')}</tr>`;
+        thead.innerHTML = `<tr>${columns.map(c => `<th style="padding: 12px 16px; text-align: left; font-weight: 600;color: var(--color-text-secondary);">${c.label}</th>`).join('')}</tr>`;
 
         if (data.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="${columns.length}" style="padding: 40px; text-align: center; color: #94a3b8;">
+            tbody.innerHTML = `<tr><td colspan="${columns.length}" style="padding: 40px; text-align: center;color: var(--color-text-muted);">
                 <i class="ph ph-magnifying-glass" style="font-size: 24px;"></i>
                 <br><br>Nenhum registro encontrado.</td></tr>`;
             return;

@@ -501,10 +501,10 @@ const AjudaModule = {
              alt="${screenDesc}"
              loading="lazy">
         <div class="ajuda-screenshot-fallback" style="display:none;">
-          <i class="ph ph-camera" style="font-size:32px;color:#94a3b8;"></i>
-          <p style="font-weight:600;color:#475569;margin:4px 0;">Screenshot indisponível</p>
-          <p style="font-size:11px;color:#94a3b8;margin:0;">Capture a tela de <strong>${this._escapeHtml(mod.titulo)} — ${this._escapeHtml(sec.titulo)}</strong> e salve como:</p>
-          <code style="font-size:11px;background:#f1f5f9;padding:2px 8px;border-radius:4px;margin-top:4px;">${this._escapeHtml(sec.screenshot)}</code>
+          <i class="ph ph-camera" style="font-size:32px;color: var(--color-text-muted);"></i>
+          <p style="font-weight:600;color: var(--color-text-secondary);margin:4px 0;">Screenshot indisponível</p>
+          <p style="font-size:11px;color: var(--color-text-muted);margin:0;">Capture a tela de <strong>${this._escapeHtml(mod.titulo)} — ${this._escapeHtml(sec.titulo)}</strong> e salve como:</p>
+          <code style="font-size:11px;background: var(--color-bg-hover);padding:2px 8px;border-radius:4px;margin-top:4px;">${this._escapeHtml(sec.screenshot)}</code>
         </div>
       </div>`;
     }

@@ -30,7 +30,7 @@ const RelatorioManufatura = {
         if (!container) return;
 
         container.innerHTML = `
-            <div style="height: calc(100vh - 120px); display: flex; flex-direction: column; background: rgb(250, 250, 250); margin: calc(-1 * var(--spacing-md)); position: relative;">
+            <div style="height: calc(100vh - 120px); display: flex; flex-direction: column;background: var(--color-bg-app); margin: calc(-1 * var(--spacing-md)); position: relative;">
                 <div class="module-header-sticky">
                     <div>
                         <h2>
@@ -46,32 +46,32 @@ const RelatorioManufatura = {
 
                     <!-- Filter Card -->
                     <div class="card" style="padding: 20px; margin-bottom: 16px;">
-                        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 14px; color: #475569; font-weight: 600; font-size: 13px;">
+                        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 14px;color: var(--color-text-secondary); font-weight: 600; font-size: 13px;">
                             <i class="ph ph-funnel"></i> Filtros
                         </div>
                         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px;">
                             <div>
-                                <label style="font-size: 11px; color: #64748b; display: block; margin-bottom: 3px;">Data Criação (início)</label>
+                                <label style="font-size: 11px;color: var(--color-text-muted); display: block; margin-bottom: 3px;">Data Criação (início)</label>
                                 <input type="date" id="rel-mf-filtro-data-inicio" class="form-control" style="width: 100%; font-size: 12px;">
                             </div>
                             <div>
-                                <label style="font-size: 11px; color: #64748b; display: block; margin-bottom: 3px;">Data Criação (fim)</label>
+                                <label style="font-size: 11px;color: var(--color-text-muted); display: block; margin-bottom: 3px;">Data Criação (fim)</label>
                                 <input type="date" id="rel-mf-filtro-data-fim" class="form-control" style="width: 100%; font-size: 12px;">
                             </div>
                             <div>
-                                <label style="font-size: 11px; color: #64748b; display: block; margin-bottom: 3px;">Projeto</label>
+                                <label style="font-size: 11px;color: var(--color-text-muted); display: block; margin-bottom: 3px;">Projeto</label>
                                 <select id="rel-mf-filtro-projeto" class="form-control" style="width: 100%; font-size: 12px;">
                                     <option value="">Todos os Projetos</option>
                                 </select>
                             </div>
                             <div>
-                                <label style="font-size: 11px; color: #64748b; display: block; margin-bottom: 3px;">Cliente</label>
+                                <label style="font-size: 11px;color: var(--color-text-muted); display: block; margin-bottom: 3px;">Cliente</label>
                                 <select id="rel-mf-filtro-cliente" class="form-control" style="width: 100%; font-size: 12px;">
                                     <option value="">Todos os Clientes</option>
                                 </select>
                             </div>
                             <div>
-                                <label style="font-size: 11px; color: #64748b; display: block; margin-bottom: 3px;">Status</label>
+                                <label style="font-size: 11px;color: var(--color-text-muted); display: block; margin-bottom: 3px;">Status</label>
                                 <select id="rel-mf-filtro-status" class="form-control" style="width: 100%; font-size: 12px;">
                                     <option value="">Todos</option>
                                     <option value="em_andamento">Em Andamento</option>
@@ -81,7 +81,7 @@ const RelatorioManufatura = {
                                 </select>
                             </div>
                             <div>
-                                <label style="font-size: 11px; color: #64748b; display: block; margin-bottom: 3px;">Etapa</label>
+                                <label style="font-size: 11px;color: var(--color-text-muted); display: block; margin-bottom: 3px;">Etapa</label>
                                 <select id="rel-mf-filtro-etapa" class="form-control" style="width: 100%; font-size: 12px;">
                                     <option value="">Todas</option>
                                     <option value="inicio">Início</option>
@@ -92,7 +92,7 @@ const RelatorioManufatura = {
                                 </select>
                             </div>
                             <div>
-                                <label style="font-size: 11px; color: #64748b; display: block; margin-bottom: 3px;">Tipo Gaveta</label>
+                                <label style="font-size: 11px;color: var(--color-text-muted); display: block; margin-bottom: 3px;">Tipo Gaveta</label>
                                 <select id="rel-mf-filtro-tipo-gaveta" class="form-control" style="width: 100%; font-size: 12px;">
                                     <option value="">Todos</option>
                                     <option value="partida_direta">Partida Direta</option>
@@ -105,7 +105,7 @@ const RelatorioManufatura = {
                                 </select>
                             </div>
                             <div>
-                                <label style="font-size: 11px; color: #64748b; display: block; margin-bottom: 3px;">Resultado Teste</label>
+                                <label style="font-size: 11px;color: var(--color-text-muted); display: block; margin-bottom: 3px;">Resultado Teste</label>
                                 <select id="rel-mf-filtro-teste" class="form-control" style="width: 100%; font-size: 12px;">
                                     <option value="">Todos</option>
                                     <option value="pass">Aprovado</option>
@@ -125,7 +125,7 @@ const RelatorioManufatura = {
                                 <i class="ph ph-x"></i> Limpar
                             </button>
                         </div>
-                        <div style="margin-top: 10px; font-size: 11px; color: #94a3b8;" id="rel-mf-filter-summary"></div>
+                        <div style="margin-top: 10px; font-size: 11px;color: var(--color-text-muted);" id="rel-mf-filter-summary"></div>
                     </div>
 
                     <!-- Report Type Selector -->
@@ -133,17 +133,17 @@ const RelatorioManufatura = {
 
                     <!-- Action Bar -->
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
-                        <div style="font-size: 13px; color: #475569; font-weight: 600;" id="rel-mf-count">Carregando...</div>
+                        <div style="font-size: 13px;color: var(--color-text-secondary); font-weight: 600;" id="rel-mf-count">Carregando...</div>
                         <div style="display: flex; gap: 8px; align-items: center;">
                             <div id="rel-mf-export-wrapper" style="position: relative; display: inline-block;">
                                 <button id="rel-mf-btn-exportar" class="btn btn-outline btn-sm" style="display: flex; align-items: center; gap: 6px;">
                                     <i class="ph ph-download"></i> Exportar <span style="font-size: 10px;">▾</span>
                                 </button>
-                                <div id="rel-mf-export-dropdown" style="display: none; position: absolute; top: 100%; right: 0; margin-top: 4px; background: white; border: 1px solid #e2e8f0; border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,0.12); z-index: 100; min-width: 160px; overflow: hidden;">
-                                    <button id="rel-mf-export-xls" style="display: flex; align-items: center; gap: 8px; width: 100%; padding: 10px 14px; border: none; background: none; cursor: pointer; font-size: 13px; text-align: left; color: #1e293b;">
+                                <div id="rel-mf-export-dropdown" style="display: none; position: absolute; top: 100%; right: 0; margin-top: 4px;background: var(--color-bg-panel);border: 1px solid var(--color-border); border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,0.12); z-index: 100; min-width: 160px; overflow: hidden;">
+                                    <button id="rel-mf-export-xls" style="display: flex; align-items: center; gap: 8px; width: 100%; padding: 10px 14px; border: none; background: none; cursor: pointer; font-size: 13px; text-align: left;color: var(--color-text-main);">
                                         <i class="ph ph-file-xls" style="color: var(--color-accent);"></i> XLSX (Excel)
                                     </button>
-                                    <button id="rel-mf-export-csv" style="display: flex; align-items: center; gap: 8px; width: 100%; padding: 10px 14px; border: none; background: none; cursor: pointer; font-size: 13px; text-align: left; color: #1e293b; border-bottom: 1px solid #f1f5f9;">
+                                    <button id="rel-mf-export-csv" style="display: flex; align-items: center; gap: 8px; width: 100%; padding: 10px 14px; border: none; background: none; cursor: pointer; font-size: 13px; text-align: left;color: var(--color-text-main);border-bottom: 1px solid var(--color-border);">
                                         <i class="ph ph-file-csv" style="color: #2563eb;"></i> CSV
                                     </button>
 
@@ -157,11 +157,11 @@ const RelatorioManufatura = {
                         <div style="overflow-x: auto;">
                             <table style="width: 100%; border-collapse: collapse; font-size: 12px;">
                                 <thead>
-                                    <tr style="background: #f8fafc; border-bottom: 2px solid #e2e8f0;" id="rel-mf-thead"></tr>
+                                    <tr style="background: var(--color-bg-app);border-bottom: 2px solid var(--color-border);" id="rel-mf-thead"></tr>
                                 </thead>
                                 <tbody id="rel-mf-tbody">
                                     <tr>
-                                        <td colspan="10" style="padding: 40px; text-align: center; color: #94a3b8;">
+                                        <td colspan="10" style="padding: 40px; text-align: center;color: var(--color-text-muted);">
                                             <i class="ph ph-spinner" style="font-size: 24px; animation: spin 1s linear infinite; display: inline-block;"></i>
                                             <br><br>Carregando...
                                         </td>
@@ -679,7 +679,7 @@ const RelatorioManufatura = {
         const pageData = data.slice(start, start + this._pageSize);
 
         if (data.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="${columns.length}" style="padding: 40px; text-align: center; color: #94a3b8;">
+            tbody.innerHTML = `<tr><td colspan="${columns.length}" style="padding: 40px; text-align: center;color: var(--color-text-muted);">
                 <i class="ph ph-magnifying-glass" style="font-size: 24px;"></i>
                 <br><br>Nenhum registro encontrado.</td></tr>`;
             return;
@@ -705,7 +705,7 @@ const RelatorioManufatura = {
             if (i === 1 || i === totalPages || Math.abs(i - this._page) <= 2) {
                 html += `<button class="rel-mf-pag-btn ${i === this._page ? 'active' : ''}" data-page="${i}">${i}</button>`;
             } else if (Math.abs(i - this._page) === 3) {
-                html += `<span style="padding: 0 4px; color: #94a3b8;">...</span>`;
+                html += `<span style="padding: 0 4px;color: var(--color-text-muted);">...</span>`;
             }
         }
         html += `<button class="rel-mf-pag-btn" data-page="${this._page + 1}" ${this._page >= totalPages ? 'disabled' : ''}><i class="ph ph-caret-right"></i></button>`;

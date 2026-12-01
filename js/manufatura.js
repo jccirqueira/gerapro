@@ -212,7 +212,7 @@ const ManufaturaModule = {
         }
 
         container.innerHTML = `
-            <div style="height: calc(100vh - 120px); display: flex; flex-direction: column; background: rgb(250, 250, 250); margin: calc(-1 * var(--spacing-md)); position: relative;">
+            <div style="height: calc(100vh - 120px); display: flex; flex-direction: column;background: var(--color-bg-app); margin: calc(-1 * var(--spacing-md)); position: relative;">
                 <div class="module-header-sticky">
                     <div>
                         <h2>
@@ -239,7 +239,7 @@ const ManufaturaModule = {
                 <div style="padding: 24px; overflow-y: auto; flex: 1;">
                     <div style="display: flex; gap: 10px; margin-bottom: 20px;">
                         <div style="position: relative; flex: 1; max-width: 400px;">
-                            <i class="ph ph-magnifying-glass" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #94a3b8;"></i>
+                            <i class="ph ph-magnifying-glass" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%);color: var(--color-text-muted);"></i>
                             <input type="text" class="form-control" placeholder="Buscar projeto por nome ou cliente..." style="padding-left: 38px;" oninput="window.app.manufatura.filterProjects(this.value)">
                         </div>
                     </div>
@@ -260,7 +260,7 @@ const ManufaturaModule = {
 
         if (filtered.length === 0) {
             return `
-                <div style="padding: 60px; text-align: center; color: #94a3b8; border: 1px dashed #e2e8f0; border-radius: 12px;">
+                <div style="padding: 60px; text-align: center;color: var(--color-text-muted);border: 1px dashed var(--color-border); border-radius: 12px;">
                     <i class="ph ph-wrench" style="font-size: 48px; opacity: 0.2; margin-bottom: 10px;"></i>
                     <br>${this.searchQuery ? 'Nenhum projeto encontrado.' : 'Nenhum projeto de manufatura cadastrado.'}
                     <br><small style="color: #cbd5e1;">${this.searchQuery ? 'Tente outro termo de busca.' : 'Clique em "Novo Projeto" para começar.'}</small>
@@ -275,15 +275,15 @@ const ManufaturaModule = {
                     const colCount = this.colunas.filter(c => c.projeto_id === p.id).length;
                     const gavCount = this.gavetas.filter(g => this.colunas.some(c => c.id === g.coluna_id && c.projeto_id === p.id)).length;
                     return `
-                        <div style="display: flex; align-items: center; gap: 12px; padding: 14px 18px; background: white; border: 1px solid #e2e8f0; border-radius: 10px; cursor: pointer; transition: all 0.15s; box-shadow: 0 1px 3px rgba(0,0,0,0.04);"
+                        <div style="display: flex; align-items: center; gap: 12px; padding: 14px 18px;background: var(--color-bg-panel);border: 1px solid var(--color-border); border-radius: 10px; cursor: pointer; transition: all 0.15s; box-shadow: 0 1px 3px rgba(0,0,0,0.04);"
                              onmouseover="this.style.boxShadow='0 4px 12px rgba(0,0,0,0.08)'" onmouseout="this.style.boxShadow='0 1px 3px rgba(0,0,0,0.04)'"
                              onclick="window.app.manufatura.openProject('${p.id}')">
                             <div style="width: 42px; height: 42px; border-radius: 10px; background: #eff6ff; display: flex; align-items: center; justify-content: center; color: #3b82f6;">
                                 <i class="ph ph-wrench" style="font-size: 22px;"></i>
                             </div>
                             <div style="flex: 1; min-width: 0;">
-                                <div style="font-weight: 600; font-size: 14px; color: #1e293b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${p.nome || 'Sem nome'}</div>
-                                <div style="font-size: 12px; color: #64748b; display: flex; gap: 16px; margin-top: 2px;">
+                                <div style="font-weight: 600; font-size: 14px;color: var(--color-text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${p.nome || 'Sem nome'}</div>
+                                <div style="font-size: 12px;color: var(--color-text-muted); display: flex; gap: 16px; margin-top: 2px;">
                                     <span><i class="ph ph-buildings" style="font-size: 11px;"></i> ${p.cliente || 'Sem cliente'}</span>
                                     <span><i class="ph ph-calendar" style="font-size: 11px;"></i> ${p.data_criacao ? new Date(p.data_criacao).toLocaleDateString('pt-BR') : '-'}</span>
                                     <span><i class="ph ph-grid-nine" style="font-size: 11px;"></i> ${colCount} coluna(s)</span>
@@ -315,7 +315,7 @@ const ManufaturaModule = {
         const projectColunas = this.colunas.filter(c => c.projeto_id === proj.id);
 
         container.innerHTML = `
-            <div style="height: calc(100vh - 120px); display: flex; flex-direction: column; background: rgb(250, 250, 250); margin: calc(-1 * var(--spacing-md)); position: relative;">
+            <div style="height: calc(100vh - 120px); display: flex; flex-direction: column;background: var(--color-bg-app); margin: calc(-1 * var(--spacing-md)); position: relative;">
                 <div class="module-header-sticky">
                     <div style="display: flex; justify-content: space-between; align-items: center;">
                         <div style="display: flex; align-items: center; gap: 16px;">
@@ -351,19 +351,19 @@ const ManufaturaModule = {
                         </div>
                     </div>
                     <div style="display: flex; gap: 16px; margin-top: 12px; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 8px;">
-                        <button class="btn btn-sm btn-ghost ${this.activeTab === 'colunas' ? 'active' : ''}" onclick="window.app.manufatura.switchTab('colunas')" style="color: white; border: none; opacity: ${this.activeTab === 'colunas' ? 1 : 0.7}; font-size: 12px;">
+                        <button class="btn btn-sm btn-ghost ${this.activeTab === 'colunas' ? 'active' : ''}" onclick="window.app.manufatura.switchTab('colunas')" style="color: var(--color-text-inverse); border: none; opacity: ${this.activeTab === 'colunas' ? 1 : 0.7}; font-size: 12px;">
                             <i class="ph ph-grid-nine"></i> Colunas (${projectColunas.length})
                         </button>
-                        <button class="btn btn-sm btn-ghost ${this.activeTab === 'historico' ? 'active' : ''}" onclick="window.app.manufatura.switchTab('historico')" style="color: white; border: none; opacity: ${this.activeTab === 'historico' ? 1 : 0.7}; font-size: 12px;">
+                        <button class="btn btn-sm btn-ghost ${this.activeTab === 'historico' ? 'active' : ''}" onclick="window.app.manufatura.switchTab('historico')" style="color: var(--color-text-inverse); border: none; opacity: ${this.activeTab === 'historico' ? 1 : 0.7}; font-size: 12px;">
                             <i class="ph ph-clock-counter-clockwise"></i> Histórico
                         </button>
-                        <button class="btn btn-sm btn-ghost ${this.activeTab === 'kanban' ? 'active' : ''}" onclick="window.app.manufatura.switchTab('kanban')" style="color: white; border: none; opacity: ${this.activeTab === 'kanban' ? 1 : 0.7}; font-size: 12px;">
+                        <button class="btn btn-sm btn-ghost ${this.activeTab === 'kanban' ? 'active' : ''}" onclick="window.app.manufatura.switchTab('kanban')" style="color: var(--color-text-inverse); border: none; opacity: ${this.activeTab === 'kanban' ? 1 : 0.7}; font-size: 12px;">
                             <i class="ph ph-columns"></i> Kanban
                         </button>
-                        <button class="btn btn-sm btn-ghost ${this.activeTab === 'testes' ? 'active' : ''}" onclick="window.app.manufatura.switchTab('testes')" style="color: white; border: none; opacity: ${this.activeTab === 'testes' ? 1 : 0.7}; font-size: 12px;">
+                        <button class="btn btn-sm btn-ghost ${this.activeTab === 'testes' ? 'active' : ''}" onclick="window.app.manufatura.switchTab('testes')" style="color: var(--color-text-inverse); border: none; opacity: ${this.activeTab === 'testes' ? 1 : 0.7}; font-size: 12px;">
                             <i class="ph ph-flask"></i> Testes
                         </button>
-                        <button class="btn btn-sm btn-ghost ${this.activeTab === 'databook' ? 'active' : ''}" onclick="window.app.manufatura.switchTab('databook')" style="color: white; border: none; opacity: ${this.activeTab === 'databook' ? 1 : 0.7}; font-size: 12px;">
+                        <button class="btn btn-sm btn-ghost ${this.activeTab === 'databook' ? 'active' : ''}" onclick="window.app.manufatura.switchTab('databook')" style="color: var(--color-text-inverse); border: none; opacity: ${this.activeTab === 'databook' ? 1 : 0.7}; font-size: 12px;">
                             <i class="ph ph-book-open"></i> Data Book
                         </button>
                     </div>
@@ -383,7 +383,7 @@ const ManufaturaModule = {
     renderColunasTab(proj, colunas) {
         if (colunas.length === 0) {
             return `
-                <div style="padding: 60px; text-align: center; color: #94a3b8; border: 1px dashed #e2e8f0; border-radius: 12px;">
+                <div style="padding: 60px; text-align: center;color: var(--color-text-muted);border: 1px dashed var(--color-border); border-radius: 12px;">
                     <i class="ph ph-grid-nine" style="font-size: 48px; opacity: 0.2; margin-bottom: 10px;"></i>
                     <br>Nenhuma coluna cadastrada neste projeto.
                     <br><small style="color: #cbd5e1;">Clique em "Adicionar Coluna" para importar do layout CCM da proposta técnica ou criar manualmente.</small>
@@ -399,16 +399,16 @@ const ManufaturaModule = {
                     const etapaLabel = ETAPA_OPTIONS.find(e => e.value === col.etapa) || { label: col.etapa };
                     return `
                         <div class="card" style="padding: 0; overflow: hidden;">
-                            <div style="padding: 14px 18px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between;">
+                            <div style="padding: 14px 18px;background: var(--color-bg-app);border-bottom: 1px solid var(--color-border); display: flex; align-items: center; justify-content: space-between;">
                                 <div style="display: flex; align-items: center; gap: 10px;">
                                     <i class="ph ph-grid-nine" style="font-size: 18px; color: #3b82f6;"></i>
-                                    <strong style="font-size: 14px; color: #1e293b;">${col.tag || 'Sem TAG'}</strong>
-                                    <span style="font-size: 11px; padding: 2px 8px; border-radius: 6px; background: #e2e8f0; color: #475569;">${col.tipo || 'CCM-BT'}</span>
-                                    <span style="font-size: 11px; color: #64748b;"><i class="ph ph-tray"></i> ${colGavetas.length} gaveta(s)</span>
+                                    <strong style="font-size: 14px;color: var(--color-text-main);">${col.tag || 'Sem TAG'}</strong>
+                                    <span style="font-size: 11px; padding: 2px 8px; border-radius: 6px;background: var(--color-border);color: var(--color-text-secondary);">${col.tipo || 'CCM-BT'}</span>
+                                    <span style="font-size: 11px;color: var(--color-text-muted);"><i class="ph ph-tray"></i> ${colGavetas.length} gaveta(s)</span>
                                 </div>
                                 <div style="display: flex; align-items: center; gap: 8px;">
                                     <span style="font-size: 11px; padding: 2px 8px; border-radius: 10px; background: ${colBadge.bg}; color: ${colBadge.color}; font-weight: 600;">${colBadge.label}</span>
-                                    <span style="font-size: 11px; padding: 2px 8px; border-radius: 10px; background: #f1f5f9; color: #475569;">${etapaLabel.label}</span>
+                                    <span style="font-size: 11px; padding: 2px 8px; border-radius: 10px;background: var(--color-bg-hover);color: var(--color-text-secondary);">${etapaLabel.label}</span>
                                     <select class="form-control" style="width: auto; font-size: 11px; padding: 2px 6px; border-radius: 4px;" onchange="window.app.manufatura.updateColumnStatus('${col.id}', this.value)">
                                         ${ETAPA_OPTIONS.map(e => `<option value="${e.value}" ${col.etapa === e.value ? 'selected' : ''}>${e.label}</option>`).join('')}
                                     </select>
@@ -427,12 +427,12 @@ const ManufaturaModule = {
                                     const gEtapa = ETAPA_OPTIONS.find(e => e.value === g.etapa) || { label: g.etapa, icon: 'ph-circle' };
                                     const gComp = this.componentes.filter(c => c.gaveta_id === g.id);
                                     return `
-                                        <div style="display: flex; align-items: center; gap: 8px; padding: 8px 12px; margin-top: 6px; background: white; border: 1px solid #e2e8f0; border-radius: 8px;">
-                                            <i class="ph ph-tray" style="font-size: 16px; color: #64748b;"></i>
+                                        <div style="display: flex; align-items: center; gap: 8px; padding: 8px 12px; margin-top: 6px;background: var(--color-bg-panel);border: 1px solid var(--color-border); border-radius: 8px;">
+                                            <i class="ph ph-tray" style="font-size: 16px;color: var(--color-text-muted);"></i>
                                             <div style="flex: 1; min-width: 0;">
-                                                <span style="font-weight: 600; font-size: 13px; color: #1e293b;">${g.tag || 'Sem TAG'}</span>
-                                                <span style="font-size: 11px; margin-left: 8px; color: #64748b;">${g.modelo || g.tipo || '-'} ${g.potencia_kw ? `— ${g.potencia_kw}kW` : ''}</span>
-                                                <span style="font-size: 11px; margin-left: 8px; color: #94a3b8;">${gComp.length} componente(s)</span>
+                                                <span style="font-weight: 600; font-size: 13px;color: var(--color-text-main);">${g.tag || 'Sem TAG'}</span>
+                                                <span style="font-size: 11px; margin-left: 8px;color: var(--color-text-muted);">${g.modelo || g.tipo || '-'} ${g.potencia_kw ? `— ${g.potencia_kw}kW` : ''}</span>
+                                                <span style="font-size: 11px; margin-left: 8px;color: var(--color-text-muted);">${gComp.length} componente(s)</span>
                                             </div>
                                             <span style="font-size: 11px; padding: 1px 6px; border-radius: 8px; background: ${gBadge.bg}; color: ${gBadge.color}; font-weight: 600;">${gBadge.label}</span>
                                             <select class="form-control" style="width: auto; font-size: 10px; padding: 1px 4px; border-radius: 3px;" onchange="window.app.manufatura.updateDrawerStatus('${g.id}', this.value)">
@@ -447,13 +447,13 @@ const ManufaturaModule = {
                                                 <button class="btn btn-sm btn-ghost" style="font-size: 10px;" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='block'?'none':'block'">
                                                     <i class="ph ph-list"></i> ${gComp.length}
                                                 </button>
-                                                <div style="display: none; position: absolute; right: 0; top: 100%; z-index: 50; background: white; border: 1px solid #e2e8f0; border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.12); padding: 8px; min-width: 240px; margin-top: 4px;">
-                                                    <div style="font-size: 11px; font-weight: 600; color: #475569; margin-bottom: 6px; padding-bottom: 4px; border-bottom: 1px solid #e2e8f0;">Componentes da ${g.tag}</div>
+                                                <div style="display: none; position: absolute; right: 0; top: 100%; z-index: 50;background: var(--color-bg-panel);border: 1px solid var(--color-border); border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.12); padding: 8px; min-width: 240px; margin-top: 4px;">
+                                                    <div style="font-size: 11px; font-weight: 600;color: var(--color-text-secondary); margin-bottom: 6px; padding-bottom: 4px;border-bottom: 1px solid var(--color-border);">Componentes da ${g.tag}</div>
                                                     ${gComp.map(c => `
-                                                        <div style="display: flex; align-items: center; gap: 6px; padding: 4px 0; font-size: 11px; color: #334155;">
-                                                            <span style="background: #e2e8f0; padding: 1px 6px; border-radius: 4px; font-size: 10px;">${c.tipo || '-'}</span>
+                                                        <div style="display: flex; align-items: center; gap: 6px; padding: 4px 0; font-size: 11px;color: var(--color-text-secondary);">
+                                                            <span style="background: var(--color-border); padding: 1px 6px; border-radius: 4px; font-size: 10px;">${c.tipo || '-'}</span>
                                                             <span style="flex: 1;">${c.codigo || ''}</span>
-                                                            <span style="color: #94a3b8;">x${c.quantidade || 1}</span>
+                                                            <span style="color: var(--color-text-muted);">x${c.quantidade || 1}</span>
                                                             <button class="btn btn-sm btn-ghost" onclick="window.app.manufatura.removeComponent('${c.id}')" style="font-size: 10px; color: #ef4444;"><i class="ph ph-x"></i></button>
                                                         </div>
                                                     `).join('')}
@@ -465,7 +465,7 @@ const ManufaturaModule = {
                                 }).join('')}
                             </div>
                             ` : `
-                            <div style="padding: 12px 18px; text-align: center; color: #94a3b8; font-size: 12px;">
+                            <div style="padding: 12px 18px; text-align: center;color: var(--color-text-muted); font-size: 12px;">
                                 Nenhuma gaveta cadastrada nesta coluna.
                             </div>
                             `}
@@ -480,7 +480,7 @@ const ManufaturaModule = {
         const historico = this._getHistorico(proj.id) || [];
         if (historico.length === 0) {
             return `
-                <div style="padding: 60px; text-align: center; color: #94a3b8; border: 1px dashed #e2e8f0; border-radius: 12px;">
+                <div style="padding: 60px; text-align: center;color: var(--color-text-muted);border: 1px dashed var(--color-border); border-radius: 12px;">
                     <i class="ph ph-clock-counter-clockwise" style="font-size: 48px; opacity: 0.2; margin-bottom: 10px;"></i>
                     <br>Nenhum registro de histórico disponível.
                 </div>
@@ -489,11 +489,11 @@ const ManufaturaModule = {
         return `
             <div style="display: flex; flex-direction: column; gap: 6px;">
                 ${historico.sort((a, b) => (b.created_at || '').localeCompare(a.created_at || '')).map(h => `
-                    <div style="display: flex; align-items: flex-start; gap: 10px; padding: 10px 14px; background: white; border: 1px solid #e2e8f0; border-radius: 8px;">
+                    <div style="display: flex; align-items: flex-start; gap: 10px; padding: 10px 14px;background: var(--color-bg-panel);border: 1px solid var(--color-border); border-radius: 8px;">
                         <i class="ph ph-circle" style="font-size: 8px; color: #3b82f6; margin-top: 6px;"></i>
                         <div style="flex: 1;">
-                            <div style="font-size: 13px; color: #1e293b;">${h.acao || '-'}</div>
-                            <div style="font-size: 11px; color: #94a3b8; margin-top: 2px;">${h.usuario || 'Sistema'} — ${h.created_at ? new Date(h.created_at).toLocaleString('pt-BR') : '-'}</div>
+                            <div style="font-size: 13px;color: var(--color-text-main);">${h.acao || '-'}</div>
+                            <div style="font-size: 11px;color: var(--color-text-muted); margin-top: 2px;">${h.usuario || 'Sistema'} — ${h.created_at ? new Date(h.created_at).toLocaleString('pt-BR') : '-'}</div>
                         </div>
                     </div>
                 `).join('')}
@@ -576,25 +576,25 @@ const ManufaturaModule = {
         modal.id = 'modal-manufatura-projeto';
         modal.style.cssText = 'position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 9999;';
         modal.innerHTML = `
-            <div style="background: white; border-radius: 16px; padding: 32px; width: 520px; max-width: 90vw; box-shadow: 0 20px 60px rgba(0,0,0,0.2); animation: fadeIn 0.2s ease;">
-                <h3 style="margin: 0 0 20px 0; font-size: 18px; color: #1e293b; display: flex; align-items: center; gap: 8px;">
+            <div style="background: var(--color-bg-panel); border-radius: 16px; padding: 32px; width: 520px; max-width: 90vw; box-shadow: 0 20px 60px rgba(0,0,0,0.2); animation: fadeIn 0.2s ease;">
+                <h3 style="margin: 0 0 20px 0; font-size: 18px;color: var(--color-text-main); display: flex; align-items: center; gap: 8px;">
                     <i class="ph ph-wrench" style="color: #3b82f6;"></i> Novo Projeto de Manufatura
                 </h3>
                 <div style="display: flex; flex-direction: column; gap: 14px;">
                     <div>
-                        <label style="font-size: 12px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Nome do Projeto</label>
+                        <label style="font-size: 12px; font-weight: 600;color: var(--color-text-secondary); display: block; margin-bottom: 4px;">Nome do Projeto</label>
                         <input id="mf-proj-nome" class="form-control" value="${data.projeto || ''}" placeholder="Ex: CCM Indústria Química" style="width: 100%;">
                     </div>
                     <div>
-                        <label style="font-size: 12px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Cliente</label>
+                        <label style="font-size: 12px; font-weight: 600;color: var(--color-text-secondary); display: block; margin-bottom: 4px;">Cliente</label>
                         <input id="mf-proj-cliente" class="form-control" value="${data.cliente || ''}" placeholder="Nome do cliente" style="width: 100%;">
                     </div>
                     <div>
-                        <label style="font-size: 12px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Proposta Técnica Vinculada</label>
+                        <label style="font-size: 12px; font-weight: 600;color: var(--color-text-secondary); display: block; margin-bottom: 4px;">Proposta Técnica Vinculada</label>
                         <input class="form-control" value="${data.id ? data.id + ' - ' + (data.projeto || '') : 'Nenhuma proposta ativa'}" disabled style="width: 100%; opacity: 0.7;">
                     </div>
                     <div>
-                        <label style="font-size: 12px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Observações</label>
+                        <label style="font-size: 12px; font-weight: 600;color: var(--color-text-secondary); display: block; margin-bottom: 4px;">Observações</label>
                         <textarea id="mf-proj-obs" class="form-control" rows="3" placeholder="Observações iniciais..." style="width: 100%; resize: vertical;"></textarea>
                     </div>
                 </div>
@@ -721,17 +721,17 @@ const ManufaturaModule = {
         modal.id = 'modal-manufatura-coluna';
         modal.style.cssText = 'position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 9999;';
         modal.innerHTML = `
-            <div style="background: white; border-radius: 16px; padding: 32px; width: 480px; max-width: 90vw; box-shadow: 0 20px 60px rgba(0,0,0,0.2); animation: fadeIn 0.2s ease;">
-                <h3 style="margin: 0 0 20px 0; font-size: 18px; color: #1e293b; display: flex; align-items: center; gap: 8px;">
+            <div style="background: var(--color-bg-panel); border-radius: 16px; padding: 32px; width: 480px; max-width: 90vw; box-shadow: 0 20px 60px rgba(0,0,0,0.2); animation: fadeIn 0.2s ease;">
+                <h3 style="margin: 0 0 20px 0; font-size: 18px;color: var(--color-text-main); display: flex; align-items: center; gap: 8px;">
                     <i class="ph ph-grid-nine" style="color: #3b82f6;"></i> ${isEdit ? 'Editar Coluna' : 'Nova Coluna'}
                 </h3>
                 <div style="display: flex; flex-direction: column; gap: 14px;">
                     <div>
-                        <label style="font-size: 12px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">TAG da Coluna</label>
+                        <label style="font-size: 12px; font-weight: 600;color: var(--color-text-secondary); display: block; margin-bottom: 4px;">TAG da Coluna</label>
                         <input id="mf-col-tag" class="form-control" value="${isEdit ? (col?.tag || '') : 'CCM-01'}" placeholder="Ex: CCM-01" style="width: 100%;">
                     </div>
                     <div>
-                        <label style="font-size: 12px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Tipo de Painel</label>
+                        <label style="font-size: 12px; font-weight: 600;color: var(--color-text-secondary); display: block; margin-bottom: 4px;">Tipo de Painel</label>
                         <select id="mf-col-tipo" class="form-control" style="width: 100%;">
                             ${['CCM-BT', 'QGBT', 'Cubículo MT', 'Painel Geral'].map(t =>
                                 `<option value="${t}" ${isEdit && col?.tipo === t ? 'selected' : ''}>${t}</option>`
@@ -739,7 +739,7 @@ const ManufaturaModule = {
                         </select>
                     </div>
                     <div>
-                        <label style="font-size: 12px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Posição</label>
+                        <label style="font-size: 12px; font-weight: 600;color: var(--color-text-secondary); display: block; margin-bottom: 4px;">Posição</label>
                         <input id="mf-col-pos" type="number" class="form-control" value="${isEdit ? (col?.posicao || 0) : 0}" style="width: 100px;">
                     </div>
                 </div>
@@ -812,23 +812,23 @@ const ManufaturaModule = {
         modal.id = 'modal-manufatura-gaveta';
         modal.style.cssText = 'position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 9999;';
         modal.innerHTML = `
-            <div style="background: white; border-radius: 16px; padding: 32px; width: 520px; max-width: 90vw; box-shadow: 0 20px 60px rgba(0,0,0,0.2); animation: fadeIn 0.2s ease;">
-                <h3 style="margin: 0 0 20px 0; font-size: 18px; color: #1e293b; display: flex; align-items: center; gap: 8px;">
+            <div style="background: var(--color-bg-panel); border-radius: 16px; padding: 32px; width: 520px; max-width: 90vw; box-shadow: 0 20px 60px rgba(0,0,0,0.2); animation: fadeIn 0.2s ease;">
+                <h3 style="margin: 0 0 20px 0; font-size: 18px;color: var(--color-text-main); display: flex; align-items: center; gap: 8px;">
                     <i class="ph ph-tray" style="color: #3b82f6;"></i> ${isEdit ? 'Editar Gaveta' : 'Nova Gaveta'}
                 </h3>
                 <div style="display: flex; flex-direction: column; gap: 14px;">
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
                         <div>
-                            <label style="font-size: 12px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">TAG da Gaveta</label>
+                            <label style="font-size: 12px; font-weight: 600;color: var(--color-text-secondary); display: block; margin-bottom: 4px;">TAG da Gaveta</label>
                             <input id="mf-gav-tag" class="form-control" value="${isEdit ? (gav?.tag || '') : 'GAV-01'}" style="width: 100%;">
                         </div>
                         <div>
-                            <label style="font-size: 12px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Posição</label>
+                            <label style="font-size: 12px; font-weight: 600;color: var(--color-text-secondary); display: block; margin-bottom: 4px;">Posição</label>
                             <input id="mf-gav-pos" type="number" class="form-control" value="${isEdit ? (gav?.posicao || 0) : 0}" style="width: 100%;">
                         </div>
                     </div>
                     <div>
-                        <label style="font-size: 12px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Tipo de Gaveta</label>
+                        <label style="font-size: 12px; font-weight: 600;color: var(--color-text-secondary); display: block; margin-bottom: 4px;">Tipo de Gaveta</label>
                         <select id="mf-gav-tipo" class="form-control" style="width: 100%;">
                             ${['partida_direta', 'soft_starter', 'inversor', 'relé', 'CLP', 'instrumentação', 'reserva'].map(t =>
                                 `<option value="${t}" ${isEdit && gav?.tipo === t ? 'selected' : ''}>${t.replace(/_/g, ' ').toUpperCase()}</option>`
@@ -837,11 +837,11 @@ const ManufaturaModule = {
                     </div>
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
                         <div>
-                            <label style="font-size: 12px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Modelo</label>
+                            <label style="font-size: 12px; font-weight: 600;color: var(--color-text-secondary); display: block; margin-bottom: 4px;">Modelo</label>
                             <input id="mf-gav-modelo" class="form-control" value="${isEdit ? (gav?.modelo || '') : ''}" placeholder="Ex: MMS-32" style="width: 100%;">
                         </div>
                         <div>
-                            <label style="font-size: 12px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Potência (kW)</label>
+                            <label style="font-size: 12px; font-weight: 600;color: var(--color-text-secondary); display: block; margin-bottom: 4px;">Potência (kW)</label>
                             <input id="mf-gav-pot" type="number" step="0.1" class="form-control" value="${isEdit ? (gav?.potencia_kw || '') : ''}" style="width: 100%;">
                         </div>
                     </div>
@@ -912,13 +912,13 @@ const ManufaturaModule = {
         modal.id = 'modal-manufatura-componente';
         modal.style.cssText = 'position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 9999;';
         modal.innerHTML = `
-            <div style="background: white; border-radius: 16px; padding: 32px; width: 520px; max-width: 90vw; box-shadow: 0 20px 60px rgba(0,0,0,0.2); animation: fadeIn 0.2s ease;">
-                <h3 style="margin: 0 0 20px 0; font-size: 18px; color: #1e293b; display: flex; align-items: center; gap: 8px;">
+            <div style="background: var(--color-bg-panel); border-radius: 16px; padding: 32px; width: 520px; max-width: 90vw; box-shadow: 0 20px 60px rgba(0,0,0,0.2); animation: fadeIn 0.2s ease;">
+                <h3 style="margin: 0 0 20px 0; font-size: 18px;color: var(--color-text-main); display: flex; align-items: center; gap: 8px;">
                     <i class="ph ph-cpu" style="color: #3b82f6;"></i> Adicionar Componente
                 </h3>
                 <div style="margin-bottom: 16px;">
                     <div style="position: relative;">
-                        <i class="ph ph-magnifying-glass" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: #94a3b8; font-size: 12px;"></i>
+                        <i class="ph ph-magnifying-glass" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%);color: var(--color-text-muted); font-size: 12px;"></i>
                         <input id="mf-comp-search" type="text" class="form-control" placeholder="Buscar material no catálogo..." style="padding-left: 28px; font-size: 12px;" oninput="window.app.manufatura.searchMaterial(this.value)">
                     </div>
                     <div id="mf-comp-search-results" style="margin-top: 6px; max-height: 120px; overflow-y: auto; display: none;"></div>
@@ -926,7 +926,7 @@ const ManufaturaModule = {
                 <div style="display: flex; flex-direction: column; gap: 14px;">
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
                         <div>
-                            <label style="font-size: 12px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Tipo</label>
+                            <label style="font-size: 12px; font-weight: 600;color: var(--color-text-secondary); display: block; margin-bottom: 4px;">Tipo</label>
                             <select id="mf-comp-tipo" class="form-control" style="width: 100%;">
                                 ${['Disjuntor', 'Contator', 'Relé Térmico', 'Relé Auxiliar', 'Soft-Starter', 'Inversor', 'Fonte', 'CLP', 'Bornes', 'Cabo', 'Fusível', 'Outro'].map(t =>
                                     `<option value="${t}">${t}</option>`
@@ -934,20 +934,20 @@ const ManufaturaModule = {
                             </select>
                         </div>
                         <div>
-                            <label style="font-size: 12px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Quantidade</label>
+                            <label style="font-size: 12px; font-weight: 600;color: var(--color-text-secondary); display: block; margin-bottom: 4px;">Quantidade</label>
                             <input id="mf-comp-qtd" type="number" class="form-control" value="1" min="1" style="width: 100%;">
                         </div>
                     </div>
                     <div>
-                        <label style="font-size: 12px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Código do Componente</label>
+                        <label style="font-size: 12px; font-weight: 600;color: var(--color-text-secondary); display: block; margin-bottom: 4px;">Código do Componente</label>
                         <input id="mf-comp-codigo" class="form-control" placeholder="Ex: 3RT2017-1BB44" style="width: 100%;">
                     </div>
                     <div>
-                        <label style="font-size: 12px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Fabricante</label>
+                        <label style="font-size: 12px; font-weight: 600;color: var(--color-text-secondary); display: block; margin-bottom: 4px;">Fabricante</label>
                         <input id="mf-comp-fab" class="form-control" placeholder="Ex: Siemens" style="width: 100%;">
                     </div>
                     <div>
-                        <label style="font-size: 12px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Observações</label>
+                        <label style="font-size: 12px; font-weight: 600;color: var(--color-text-secondary); display: block; margin-bottom: 4px;">Observações</label>
                         <input id="mf-comp-obs" class="form-control" placeholder="Opcional" style="width: 100%;">
                     </div>
                 </div>
@@ -1020,7 +1020,7 @@ const ManufaturaModule = {
         const todasGavetas = this.gavetas.filter(g => colunas.some(c => c.id === g.coluna_id));
         if (todasGavetas.length === 0) {
             return `
-                <div style="padding: 60px; text-align: center; color: #94a3b8; border: 1px dashed #e2e8f0; border-radius: 12px;">
+                <div style="padding: 60px; text-align: center;color: var(--color-text-muted);border: 1px dashed var(--color-border); border-radius: 12px;">
                     <i class="ph ph-columns" style="font-size: 48px; opacity: 0.2; margin-bottom: 10px;"></i>
                     <br>Nenhuma gaveta cadastrada para exibir no Kanban.
                     <br><small style="color: #cbd5e1;">Adicione gavetas nas colunas do projeto para visualizar o board de produção.</small>
@@ -1030,14 +1030,14 @@ const ManufaturaModule = {
         return `
             <div style="margin-bottom: 16px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
                 <div style="display: flex; align-items: center; gap: 6px;">
-                    <label style="font-size: 12px; font-weight: 600; color: #475569;">Coluna:</label>
+                    <label style="font-size: 12px; font-weight: 600;color: var(--color-text-secondary);">Coluna:</label>
                     <select id="kanban-filter-coluna" class="form-control" style="width: auto; font-size: 12px; padding: 4px 8px; border-radius: 6px;" onchange="window.app.manufatura.filterKanban(this.value, document.getElementById('kanban-search')?.value)">
                         <option value="">Todas as Colunas</option>
                         ${colunas.map(c => `<option value="${c.id}" ${this.kanbanFilterColuna === c.id ? 'selected' : ''}>${c.tag}</option>`).join('')}
                     </select>
                 </div>
                 <div style="position: relative; flex: 1; max-width: 280px;">
-                    <i class="ph ph-magnifying-glass" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: #94a3b8; font-size: 12px;"></i>
+                    <i class="ph ph-magnifying-glass" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%);color: var(--color-text-muted); font-size: 12px;"></i>
                     <input id="kanban-search" type="text" class="form-control" placeholder="Buscar gaveta..." style="padding-left: 28px; font-size: 12px;" value="${this.kanbanSearchTerm}" oninput="window.app.manufatura.filterKanban(document.getElementById('kanban-filter-coluna')?.value || '', this.value)">
                 </div>
             </div>
@@ -1069,14 +1069,14 @@ const ManufaturaModule = {
                     const gavetasNaEtapa = todasGavetas.filter(g => (g.etapa || 'inicio') === etapa.value);
                     return `
                         <div style="flex: 1; min-width: 220px; max-width: 280px; display: flex; flex-direction: column;">
-                            <div style="display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: white; border-radius: 10px 10px 0 0; border: 1px solid #e2e8f0; border-bottom: 2px solid ${this._getEtapaColor(etapa.value)};">
+                            <div style="display: flex; align-items: center; gap: 8px; padding: 10px 14px;background: var(--color-bg-panel); border-radius: 10px 10px 0 0;border: 1px solid var(--color-border); border-bottom: 2px solid ${this._getEtapaColor(etapa.value)};">
                                 <i class="ph ${etapa.icon}" style="color: ${this._getEtapaColor(etapa.value)}; font-size: 16px;"></i>
-                                <strong style="font-size: 13px; color: #1e293b; flex: 1;">${etapa.label}</strong>
-                                <span style="background: ${this._getEtapaColor(etapa.value)}; color: white; font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 8px;">${gavetasNaEtapa.length}</span>
+                                <strong style="font-size: 13px;color: var(--color-text-main); flex: 1;">${etapa.label}</strong>
+                                <span style="background: ${this._getEtapaColor(etapa.value)};color: var(--color-text-inverse); font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 8px;">${gavetasNaEtapa.length}</span>
                             </div>
-                            <div class="kanban-dropzone" data-etapa="${etapa.value}" style="flex: 1; min-height: 120px; padding: 8px; background: #f8fafc; border: 1px solid #e2e8f0; border-top: none; border-radius: 0 0 10px 10px; display: flex; flex-direction: column; gap: 6px;">
+                            <div class="kanban-dropzone" data-etapa="${etapa.value}" style="flex: 1; min-height: 120px; padding: 8px;background: var(--color-bg-app);border: 1px solid var(--color-border); border-top: none; border-radius: 0 0 10px 10px; display: flex; flex-direction: column; gap: 6px;">
                                 ${gavetasNaEtapa.length === 0 ? `
-                                    <div style="padding: 16px; text-align: center; color: #cbd5e1; font-size: 11px; border: 1px dashed #e2e8f0; border-radius: 8px;">
+                                    <div style="padding: 16px; text-align: center; color: #cbd5e1; font-size: 11px;border: 1px dashed var(--color-border); border-radius: 8px;">
                                         <i class="ph ph-arrow-circle-down" style="font-size: 20px; display: block; margin-bottom: 4px;"></i>
                                         Arraste gavetas aqui
                                     </div>
@@ -1085,18 +1085,18 @@ const ManufaturaModule = {
                                     const gComp = this.componentes.filter(c => c.gaveta_id === g.id);
                                     const gBadge = STATUS_BADGE[g.status] || STATUS_BADGE['em_andamento'];
                                     return `
-                                        <div class="kanban-card" data-id="${g.id}" draggable="false" style="padding: 10px 12px; background: white; border: 1px solid #e2e8f0; border-radius: 8px; cursor: grab; box-shadow: 0 1px 3px rgba(0,0,0,0.04); transition: box-shadow 0.15s;"
+                                        <div class="kanban-card" data-id="${g.id}" draggable="false" style="padding: 10px 12px;background: var(--color-bg-panel);border: 1px solid var(--color-border); border-radius: 8px; cursor: grab; box-shadow: 0 1px 3px rgba(0,0,0,0.04); transition: box-shadow 0.15s;"
                                              onmouseover="this.style.boxShadow='0 4px 12px rgba(0,0,0,0.08)'" onmouseout="this.style.boxShadow='0 1px 3px rgba(0,0,0,0.04)'">
                                             <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px;">
-                                                <strong style="font-size: 13px; color: #1e293b;">${g.tag || 'Sem TAG'}</strong>
+                                                <strong style="font-size: 13px;color: var(--color-text-main);">${g.tag || 'Sem TAG'}</strong>
                                                 <span style="font-size: 10px; padding: 1px 6px; border-radius: 6px; background: ${gBadge.bg}; color: ${gBadge.color}; font-weight: 600;">${gBadge.label}</span>
                                             </div>
-                                            <div style="font-size: 11px; color: #64748b; display: flex; flex-wrap: wrap; gap: 8px;">
+                                            <div style="font-size: 11px;color: var(--color-text-muted); display: flex; flex-wrap: wrap; gap: 8px;">
                                                 <span><i class="ph ph-grid-nine" style="font-size: 10px;"></i> ${col.tag || '-'}</span>
                                                 ${g.modelo ? `<span><i class="ph ph-tag" style="font-size: 10px;"></i> ${g.modelo}</span>` : ''}
                                                 ${g.potencia_kw ? `<span><i class="ph ph-lightning" style="font-size: 10px;"></i> ${g.potencia_kw}kW</span>` : ''}
                                             </div>
-                                            <div style="font-size: 11px; color: #94a3b8; margin-top: 4px; display: flex; gap: 12px;">
+                                            <div style="font-size: 11px;color: var(--color-text-muted); margin-top: 4px; display: flex; gap: 12px;">
                                                 <span>${gComp.length} componente(s)</span>
                                                 <span style="text-transform: capitalize; color: ${this._getEtapaColor(etapa.value)};">${(g.tipo || '').replace(/_/g, ' ')}</span>
                                             </div>
@@ -1206,15 +1206,15 @@ const ManufaturaModule = {
         modal.id = 'modal-qrcode';
         modal.style.cssText = 'position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 9999;';
         modal.innerHTML = `
-            <div style="background: white; border-radius: 16px; padding: 32px; width: 400px; max-width: 90vw; box-shadow: 0 20px 60px rgba(0,0,0,0.2); animation: fadeIn 0.2s ease; text-align: center;">
-                <h3 style="margin: 0 0 4px 0; font-size: 16px; color: #1e293b;">
+            <div style="background: var(--color-bg-panel); border-radius: 16px; padding: 32px; width: 400px; max-width: 90vw; box-shadow: 0 20px 60px rgba(0,0,0,0.2); animation: fadeIn 0.2s ease; text-align: center;">
+                <h3 style="margin: 0 0 4px 0; font-size: 16px;color: var(--color-text-main);">
                     <i class="ph ph-qr-code" style="color: #3b82f6;"></i> QR Code - ${label}
                 </h3>
-                <div style="font-size: 13px; color: #64748b; margin-bottom: 20px;">${_safe(name)}</div>
+                <div style="font-size: 13px;color: var(--color-text-muted); margin-bottom: 20px;">${_safe(name)}</div>
                 <div id="qr-code-container" style="display: flex; justify-content: center; margin-bottom: 16px;">
                     <div id="qrcode-canvas"></div>
                 </div>
-                <div style="font-size: 11px; color: #94a3b8; margin-bottom: 16px; word-break: break-all; background: #f8fafc; padding: 8px; border-radius: 6px;">
+                <div style="font-size: 11px;color: var(--color-text-muted); margin-bottom: 16px; word-break: break-all;background: var(--color-bg-app); padding: 8px; border-radius: 6px;">
                     ${_safe(qrContent)}
                 </div>
                 <div style="display: flex; justify-content: center; gap: 8px;">
@@ -1288,9 +1288,9 @@ const ManufaturaModule = {
         modal.id = 'modal-qr-scanner';
         modal.style.cssText = 'position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: flex; align-items: center; justify-content: center; z-index: 9999;';
         modal.innerHTML = `
-            <div style="background: white; border-radius: 16px; width: 520px; max-width: 90vw; box-shadow: 0 20px 60px rgba(0,0,0,0.2); animation: fadeIn 0.2s ease; overflow: hidden;">
-                <div style="padding: 16px 24px; border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between;">
-                    <h3 style="margin: 0; font-size: 16px; color: #1e293b; display: flex; align-items: center; gap: 8px;">
+            <div style="background: var(--color-bg-panel); border-radius: 16px; width: 520px; max-width: 90vw; box-shadow: 0 20px 60px rgba(0,0,0,0.2); animation: fadeIn 0.2s ease; overflow: hidden;">
+                <div style="padding: 16px 24px;border-bottom: 1px solid var(--color-border); display: flex; align-items: center; justify-content: space-between;">
+                    <h3 style="margin: 0; font-size: 16px;color: var(--color-text-main); display: flex; align-items: center; gap: 8px;">
                         <i class="ph ph-camera" style="color: #3b82f6;"></i>
                         ${mode === 'associate' ? (this._associateStep === 'parent' ? 'Escaneie o QR Code do Item Pai' : 'Escaneie o QR Code do Item Filho') : 'Leitor de QR Code'}
                     </h3>
@@ -1299,7 +1299,7 @@ const ManufaturaModule = {
                 <div style="padding: 20px;">
                     <div id="qr-reader" style="width: 100%; max-width: 400px; margin: 0 auto;"></div>
                     <div style="margin-top: 16px; text-align: center;">
-                        <div style="font-size: 12px; color: #64748b; margin-bottom: 8px;">Ou digite o código manualmente:</div>
+                        <div style="font-size: 12px;color: var(--color-text-muted); margin-bottom: 8px;">Ou digite o código manualmente:</div>
                         <div style="display: flex; gap: 8px; justify-content: center;">
                             <input id="qr-manual-input" class="form-control" placeholder="Código QR..." style="width: 280px; font-size: 13px;" onkeydown="if(event.key==='Enter') window.app.manufatura.lookupQRData(this.value)">
                             <button class="btn btn-sm btn-primary" onclick="window.app.manufatura.lookupQRData(document.getElementById('qr-manual-input').value)">Buscar</button>
@@ -1324,13 +1324,13 @@ const ManufaturaModule = {
                     () => {}
                 ).catch(err => {
                     console.warn('[QR] Camera error:', err);
-                    document.getElementById('qr-reader').innerHTML = '<div style="padding: 40px; text-align: center; color: #94a3b8;">Câmera não disponível. Use a entrada manual abaixo.</div>';
+                    document.getElementById('qr-reader').innerHTML = '<div style="padding: 40px; text-align: center;color: var(--color-text-muted);">Câmera não disponível. Use a entrada manual abaixo.</div>';
                 });
             } catch (e) {
                 console.warn('[QR] Scanner init error:', e);
             }
         } else {
-            document.getElementById('qr-reader').innerHTML = '<div style="padding: 40px; text-align: center; color: #94a3b8;">Biblioteca de scanner não carregada. Use a entrada manual abaixo.</div>';
+            document.getElementById('qr-reader').innerHTML = '<div style="padding: 40px; text-align: center;color: var(--color-text-muted);">Biblioteca de scanner não carregada. Use a entrada manual abaixo.</div>';
         }
     },
 
@@ -1402,14 +1402,14 @@ const ManufaturaModule = {
             : `Tipo: ${(entity.data.tipo || '').replace(/_/g, ' ')} | Coluna: ${(this.colunas.find(c => c.id === entity.data.coluna_id)?.tag || '-')}`;
 
         return `
-            <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; text-align: left;">
+            <div style="background: var(--color-bg-app);border: 1px solid var(--color-border); border-radius: 10px; padding: 14px; text-align: left;">
                 <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
                     <i class="ph ${icon}" style="color: #3b82f6; font-size: 18px;"></i>
-                    <strong style="font-size: 14px; color: #1e293b;">${_safe(entity.label)}</strong>
+                    <strong style="font-size: 14px;color: var(--color-text-main);">${_safe(entity.label)}</strong>
                     <span style="font-size: 10px; padding: 2px 8px; border-radius: 8px; background: ${badge.bg}; color: ${badge.color}; font-weight: 600; text-transform: uppercase;">${badge.label}</span>
                 </div>
-                <div style="font-size: 12px; color: #64748b;">${extra}</div>
-                <div style="font-size: 11px; color: #94a3b8; margin-top: 4px;">ID: ${entity.data.id}</div>
+                <div style="font-size: 12px;color: var(--color-text-muted);">${extra}</div>
+                <div style="font-size: 11px;color: var(--color-text-muted); margin-top: 4px;">ID: ${entity.data.id}</div>
             </div>
         `;
     },
@@ -1516,20 +1516,20 @@ const ManufaturaModule = {
 
         return `
             <div style="margin-bottom: 16px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
-                <h3 style="margin: 0; font-size: 16px; color: #1e293b; display: flex; align-items: center; gap: 6px;">
+                <h3 style="margin: 0; font-size: 16px;color: var(--color-text-main); display: flex; align-items: center; gap: 6px;">
                     <i class="ph ph-flask" style="color: #8b5cf6;"></i> Testes de Gavetas
                 </h3>
-                <button class="btn btn-sm btn-ghost" onclick="window.app.manufatura.showTestProfileModal()" style="border: 1px solid #e2e8f0;">
+                <button class="btn btn-sm btn-ghost" onclick="window.app.manufatura.showTestProfileModal()" style="border: 1px solid var(--color-border);">
                     <i class="ph ph-plus"></i> Novo Perfil de Teste
                 </button>
             </div>
             ${this.perfisTeste.length > 0 ? `
             <div style="margin-bottom: 16px; display: flex; gap: 8px; flex-wrap: wrap;">
                 ${this.perfisTeste.map(p => `
-                    <div style="background: white; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 12px; font-size: 12px; display: flex; align-items: center; gap: 8px;">
+                    <div style="background: var(--color-bg-panel);border: 1px solid var(--color-border); border-radius: 8px; padding: 8px 12px; font-size: 12px; display: flex; align-items: center; gap: 8px;">
                         <i class="ph ph-test-tube" style="color: #8b5cf6;"></i>
                         <strong>${_safe(p.nome)}</strong>
-                        <span style="color: #64748b;">${p.tipo_gaveta.replace(/_/g, ' ')}</span>
+                        <span style="color: var(--color-text-muted);">${p.tipo_gaveta.replace(/_/g, ' ')}</span>
                         <button class="btn btn-sm btn-ghost" onclick="window.app.manufatura.showTestProfileModal('${p.id}')" style="font-size: 10px;"><i class="ph ph-pencil"></i></button>
                     </div>
                 `).join('')}
@@ -1537,7 +1537,7 @@ const ManufaturaModule = {
             ` : ''}
             <div style="display: flex; flex-direction: column; gap: 8px;">
                 ${todasGavetas.length === 0 ? `
-                <div style="padding: 40px; text-align: center; color: #94a3b8; border: 1px dashed #e2e8f0; border-radius: 12px;">
+                <div style="padding: 40px; text-align: center;color: var(--color-text-muted);border: 1px dashed var(--color-border); border-radius: 12px;">
                     <i class="ph ph-flask" style="font-size: 40px; opacity: 0.2; margin-bottom: 8px;"></i>
                     <br>Nenhuma gaveta para testar.
                 </div>
@@ -1551,12 +1551,12 @@ const ManufaturaModule = {
                         : statusTeste === 'fail' ? { bg: '#fee2e2', color: '#991b1b', label: 'Reprovado' }
                         : { bg: '#f1f5f9', color: '#64748b', label: 'Pendente' };
                     return `
-                        <div style="display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: white; border: 1px solid #e2e8f0; border-radius: 8px;">
-                            <i class="ph ph-tray" style="font-size: 16px; color: #64748b;"></i>
+                        <div style="display: flex; align-items: center; gap: 10px; padding: 12px 16px;background: var(--color-bg-panel);border: 1px solid var(--color-border); border-radius: 8px;">
+                            <i class="ph ph-tray" style="font-size: 16px;color: var(--color-text-muted);"></i>
                             <div style="flex: 1; min-width: 0;">
-                                <strong style="font-size: 13px; color: #1e293b;">${_safe(g.tag)}</strong>
-                                <span style="font-size: 11px; margin-left: 8px; color: #64748b;">${col.tag || '-'} | ${g.modelo || g.tipo || '-'}</span>
-                                <span style="font-size: 11px; margin-left: 8px; color: #94a3b8;">${testes.length} teste(s)</span>
+                                <strong style="font-size: 13px;color: var(--color-text-main);">${_safe(g.tag)}</strong>
+                                <span style="font-size: 11px; margin-left: 8px;color: var(--color-text-muted);">${col.tag || '-'} | ${g.modelo || g.tipo || '-'}</span>
+                                <span style="font-size: 11px; margin-left: 8px;color: var(--color-text-muted);">${testes.length} teste(s)</span>
                             </div>
                             <span style="font-size: 11px; padding: 2px 8px; border-radius: 8px; background: ${testBadge.bg}; color: ${testBadge.color}; font-weight: 600;">${testBadge.label}</span>
                             <button class="btn btn-sm btn-ghost" onclick="window.app.manufatura.showTestModal('${g.id}')" style="font-size: 11px; border: 1px solid #8b5cf6; color: #8b5cf6; padding: 2px 8px;">
@@ -1584,33 +1584,33 @@ const ManufaturaModule = {
         modal.id = 'modal-manufatura-teste';
         modal.style.cssText = 'position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 9999;';
         modal.innerHTML = `
-            <div style="background: white; border-radius: 16px; padding: 32px; width: 520px; max-width: 90vw; box-shadow: 0 20px 60px rgba(0,0,0,0.2);">
-                <h3 style="margin: 0 0 20px 0; font-size: 18px; color: #1e293b; display: flex; align-items: center; gap: 8px;">
+            <div style="background: var(--color-bg-panel); border-radius: 16px; padding: 32px; width: 520px; max-width: 90vw; box-shadow: 0 20px 60px rgba(0,0,0,0.2);">
+                <h3 style="margin: 0 0 20px 0; font-size: 18px;color: var(--color-text-main); display: flex; align-items: center; gap: 8px;">
                     <i class="ph ph-flask" style="color: #8b5cf6;"></i> Teste - ${_safe(gaveta.tag)}
                 </h3>
-                <div style="font-size: 12px; color: #64748b; margin-bottom: 16px;">
+                <div style="font-size: 12px;color: var(--color-text-muted); margin-bottom: 16px;">
                     ${gaveta.modelo ? `Modelo: ${gaveta.modelo} | ` : ''}Tipo: ${(gaveta.tipo || '').replace(/_/g, ' ')} | Potência: ${gaveta.potencia_kw || 0}kW
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 14px;">
                     <div>
-                        <label style="font-size: 12px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Perfil de Teste</label>
+                        <label style="font-size: 12px; font-weight: 600;color: var(--color-text-secondary); display: block; margin-bottom: 4px;">Perfil de Teste</label>
                         <select id="mf-teste-perfil" class="form-control" style="width: 100%;">
                             ${perfilOpts.map(p => `<option value="${p.id}">${p.nome}</option>`).join('')}
                         </select>
                     </div>
                     <div>
-                        <label style="font-size: 12px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Resultado</label>
+                        <label style="font-size: 12px; font-weight: 600;color: var(--color-text-secondary); display: block; margin-bottom: 4px;">Resultado</label>
                         <select id="mf-teste-status" class="form-control" style="width: 100%;">
                             <option value="pass">Aprovado (PASS)</option>
                             <option value="fail">Reprovado (FAIL)</option>
                         </select>
                     </div>
                     <div>
-                        <label style="font-size: 12px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Operador</label>
+                        <label style="font-size: 12px; font-weight: 600;color: var(--color-text-secondary); display: block; margin-bottom: 4px;">Operador</label>
                         <input id="mf-teste-op" class="form-control" value="${store.getState().auth.user?.name || ''}" style="width: 100%;">
                     </div>
                     <div>
-                        <label style="font-size: 12px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Observações</label>
+                        <label style="font-size: 12px; font-weight: 600;color: var(--color-text-secondary); display: block; margin-bottom: 4px;">Observações</label>
                         <textarea id="mf-teste-obs" class="form-control" rows="3" placeholder="Resultados, valores medidos, observações..." style="width: 100%; resize: vertical;"></textarea>
                     </div>
                 </div>
@@ -1686,17 +1686,17 @@ const ManufaturaModule = {
         modal.id = 'modal-manufatura-perfil-teste';
         modal.style.cssText = 'position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 9999;';
         modal.innerHTML = `
-            <div style="background: white; border-radius: 16px; padding: 32px; width: 500px; max-width: 90vw; box-shadow: 0 20px 60px rgba(0,0,0,0.2);">
-                <h3 style="margin: 0 0 20px 0; font-size: 18px; color: #1e293b; display: flex; align-items: center; gap: 8px;">
+            <div style="background: var(--color-bg-panel); border-radius: 16px; padding: 32px; width: 500px; max-width: 90vw; box-shadow: 0 20px 60px rgba(0,0,0,0.2);">
+                <h3 style="margin: 0 0 20px 0; font-size: 18px;color: var(--color-text-main); display: flex; align-items: center; gap: 8px;">
                     <i class="ph ph-test-tube" style="color: #8b5cf6;"></i> ${isEdit ? 'Editar' : 'Novo'} Perfil de Teste
                 </h3>
                 <div style="display: flex; flex-direction: column; gap: 14px;">
                     <div>
-                        <label style="font-size: 12px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Nome do Perfil</label>
+                        <label style="font-size: 12px; font-weight: 600;color: var(--color-text-secondary); display: block; margin-bottom: 4px;">Nome do Perfil</label>
                         <input id="mf-perfil-nome" class="form-control" value="${isEdit ? (p?.nome || '') : ''}" placeholder="Ex: Teste de Partida Direta" style="width: 100%;">
                     </div>
                     <div>
-                        <label style="font-size: 12px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Tipo de Gaveta</label>
+                        <label style="font-size: 12px; font-weight: 600;color: var(--color-text-secondary); display: block; margin-bottom: 4px;">Tipo de Gaveta</label>
                         <select id="mf-perfil-tipo" class="form-control" style="width: 100%;">
                             ${['partida_direta', 'soft_starter', 'inversor', 'relé', 'CLP', 'instrumentação', 'reserva'].map(t =>
                                 `<option value="${t}" ${isEdit && p?.tipo_gaveta === t ? 'selected' : ''}>${t.replace(/_/g, ' ').toUpperCase()}</option>`
@@ -1704,7 +1704,7 @@ const ManufaturaModule = {
                         </select>
                     </div>
                     <div>
-                        <label style="font-size: 12px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Parâmetros de Teste (JSON)</label>
+                        <label style="font-size: 12px; font-weight: 600;color: var(--color-text-secondary); display: block; margin-bottom: 4px;">Parâmetros de Teste (JSON)</label>
                         <textarea id="mf-perfil-params" class="form-control" rows="6" style="width: 100%; font-family: monospace; font-size: 11px; resize: vertical;">${isEdit ? (p?.parametros || '{}') : JSON.stringify({
                             tensao_nominal: '380V',
                             corrente_nominal: '0A',
@@ -1773,9 +1773,9 @@ const ManufaturaModule = {
         modal.id = 'modal-certificado';
         modal.style.cssText = 'position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 9999;';
         modal.innerHTML = `
-            <div style="background: white; border-radius: 16px; width: 600px; max-width: 95vw; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,0.2);">
-                <div style="padding: 24px 32px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center;">
-                    <h3 style="margin: 0; font-size: 16px; color: #1e293b; display: flex; align-items: center; gap: 8px;">
+            <div style="background: var(--color-bg-panel); border-radius: 16px; width: 600px; max-width: 95vw; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,0.2);">
+                <div style="padding: 24px 32px;border-bottom: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: center;">
+                    <h3 style="margin: 0; font-size: 16px;color: var(--color-text-main); display: flex; align-items: center; gap: 8px;">
                         <i class="ph ph-certificate" style="color: #10b981;"></i> Certidão Digital - ${_safe(gaveta.tag)}
                     </h3>
                     <button class="btn btn-sm btn-ghost" onclick="this.closest('#modal-certificado').remove()"><i class="ph ph-x"></i></button>
@@ -1788,45 +1788,45 @@ const ManufaturaModule = {
                     </div>
 
                     <div style="margin-bottom: 16px;">
-                        <h4 style="font-size: 13px; color: #475569; margin: 0 0 8px 0;">Identificação</h4>
+                        <h4 style="font-size: 13px;color: var(--color-text-secondary); margin: 0 0 8px 0;">Identificação</h4>
                         <table style="width: 100%; font-size: 12px; border-collapse: collapse;">
-                            <tr><td style="padding: 4px 8px; color: #64748b; width: 120px;">Gaveta:</td><td style="padding: 4px 8px; font-weight: 600;">${_safe(gaveta.tag)}</td></tr>
-                            <tr><td style="padding: 4px 8px; color: #64748b;">Coluna:</td><td style="padding: 4px 8px;">${_safe(coluna?.tag || '-')} (${_safe(coluna?.tipo || '-')})</td></tr>
-                            <tr><td style="padding: 4px 8px; color: #64748b;">Projeto:</td><td style="padding: 4px 8px;">${_safe(projeto?.nome || '-')}</td></tr>
-                            <tr><td style="padding: 4px 8px; color: #64748b;">Tipo:</td><td style="padding: 4px 8px;">${(gaveta.tipo || '').replace(/_/g, ' ')}</td></tr>
-                            <tr><td style="padding: 4px 8px; color: #64748b;">Modelo:</td><td style="padding: 4px 8px;">${gaveta.modelo || '-'}</td></tr>
-                            <tr><td style="padding: 4px 8px; color: #64748b;">Potência:</td><td style="padding: 4px 8px;">${gaveta.potencia_kw ? gaveta.potencia_kw + ' kW' : '-'}</td></tr>
+                            <tr><td style="padding: 4px 8px;color: var(--color-text-muted); width: 120px;">Gaveta:</td><td style="padding: 4px 8px; font-weight: 600;">${_safe(gaveta.tag)}</td></tr>
+                            <tr><td style="padding: 4px 8px;color: var(--color-text-muted);">Coluna:</td><td style="padding: 4px 8px;">${_safe(coluna?.tag || '-')} (${_safe(coluna?.tipo || '-')})</td></tr>
+                            <tr><td style="padding: 4px 8px;color: var(--color-text-muted);">Projeto:</td><td style="padding: 4px 8px;">${_safe(projeto?.nome || '-')}</td></tr>
+                            <tr><td style="padding: 4px 8px;color: var(--color-text-muted);">Tipo:</td><td style="padding: 4px 8px;">${(gaveta.tipo || '').replace(/_/g, ' ')}</td></tr>
+                            <tr><td style="padding: 4px 8px;color: var(--color-text-muted);">Modelo:</td><td style="padding: 4px 8px;">${gaveta.modelo || '-'}</td></tr>
+                            <tr><td style="padding: 4px 8px;color: var(--color-text-muted);">Potência:</td><td style="padding: 4px 8px;">${gaveta.potencia_kw ? gaveta.potencia_kw + ' kW' : '-'}</td></tr>
                         </table>
                     </div>
 
                     <div style="margin-bottom: 16px;">
-                        <h4 style="font-size: 13px; color: #475569; margin: 0 0 8px 0;">Componentes Instalados</h4>
-                        ${comps.length === 0 ? '<div style="font-size: 12px; color: #94a3b8;">Nenhum componente registrado.</div>' : `
+                        <h4 style="font-size: 13px;color: var(--color-text-secondary); margin: 0 0 8px 0;">Componentes Instalados</h4>
+                        ${comps.length === 0 ? '<div style="font-size: 12px;color: var(--color-text-muted);">Nenhum componente registrado.</div>' : `
                         <table style="width: 100%; font-size: 11px; border-collapse: collapse;">
-                            <thead><tr style="background: #f8fafc;"><th style="padding: 6px 8px; text-align: left; border-bottom: 1px solid #e2e8f0;">Tipo</th><th style="padding: 6px 8px; text-align: left; border-bottom: 1px solid #e2e8f0;">Código</th><th style="padding: 6px 8px; text-align: left; border-bottom: 1px solid #e2e8f0;">Fabricante</th><th style="padding: 6px 8px; text-align: center; border-bottom: 1px solid #e2e8f0;">Qtd</th></tr></thead>
-                            <tbody>${comps.map(c => `<tr><td style="padding: 4px 8px; border-bottom: 1px solid #f1f5f9;">${c.tipo || '-'}</td><td style="padding: 4px 8px; border-bottom: 1px solid #f1f5f9;">${c.codigo || '-'}</td><td style="padding: 4px 8px; border-bottom: 1px solid #f1f5f9;">${c.fabricante || '-'}</td><td style="padding: 4px 8px; text-align: center; border-bottom: 1px solid #f1f5f9;">${c.quantidade || 1}</td></tr>`).join('')}</tbody>
+                            <thead><tr style="background: var(--color-bg-app);"><th style="padding: 6px 8px; text-align: left;border-bottom: 1px solid var(--color-border);">Tipo</th><th style="padding: 6px 8px; text-align: left;border-bottom: 1px solid var(--color-border);">Código</th><th style="padding: 6px 8px; text-align: left;border-bottom: 1px solid var(--color-border);">Fabricante</th><th style="padding: 6px 8px; text-align: center;border-bottom: 1px solid var(--color-border);">Qtd</th></tr></thead>
+                            <tbody>${comps.map(c => `<tr><td style="padding: 4px 8px;border-bottom: 1px solid var(--color-border);">${c.tipo || '-'}</td><td style="padding: 4px 8px;border-bottom: 1px solid var(--color-border);">${c.codigo || '-'}</td><td style="padding: 4px 8px;border-bottom: 1px solid var(--color-border);">${c.fabricante || '-'}</td><td style="padding: 4px 8px; text-align: center;border-bottom: 1px solid var(--color-border);">${c.quantidade || 1}</td></tr>`).join('')}</tbody>
                         </table>
                         `}
                     </div>
 
                     <div>
-                        <h4 style="font-size: 13px; color: #475569; margin: 0 0 8px 0;">Histórico de Testes</h4>
-                        ${testes.length === 0 ? '<div style="font-size: 12px; color: #94a3b8;">Nenhum teste registrado.</div>' : testes.map(t => {
+                        <h4 style="font-size: 13px;color: var(--color-text-secondary); margin: 0 0 8px 0;">Histórico de Testes</h4>
+                        ${testes.length === 0 ? '<div style="font-size: 12px;color: var(--color-text-muted);">Nenhum teste registrado.</div>' : testes.map(t => {
                             const tBadge = t.status === 'pass' ? { bg: '#dcfce7', color: '#166534', label: 'Aprovado' } : { bg: '#fee2e2', color: '#991b1b', label: 'Reprovado' };
                             return `
-                            <div style="display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; margin-top: 6px;">
+                            <div style="display: flex; align-items: center; gap: 10px; padding: 8px 12px;background: var(--color-bg-app);border: 1px solid var(--color-border); border-radius: 8px; margin-top: 6px;">
                                 <i class="ph ${t.status === 'pass' ? 'ph-check-circle' : 'ph-x-circle'}" style="color: ${t.status === 'pass' ? '#16a34a' : '#dc2626'}; font-size: 16px;"></i>
                                 <div style="flex: 1;">
-                                    <div style="font-size: 12px; color: #1e293b;">${tBadge.label} — ${_safe(t.operador || 'Sistema')}</div>
-                                    <div style="font-size: 11px; color: #94a3b8;">${t.data_teste ? new Date(t.data_teste).toLocaleString('pt-BR') : ''}</div>
+                                    <div style="font-size: 12px;color: var(--color-text-main);">${tBadge.label} — ${_safe(t.operador || 'Sistema')}</div>
+                                    <div style="font-size: 11px;color: var(--color-text-muted);">${t.data_teste ? new Date(t.data_teste).toLocaleString('pt-BR') : ''}</div>
                                 </div>
-                                ${t.observacoes ? `<div style="font-size: 11px; color: #64748b; max-width: 200px; text-align: right;">${_safe(t.observacoes)}</div>` : ''}
+                                ${t.observacoes ? `<div style="font-size: 11px;color: var(--color-text-muted); max-width: 200px; text-align: right;">${_safe(t.observacoes)}</div>` : ''}
                             </div>
                             `;
                         }).join('')}
                     </div>
                 </div>
-                <div style="padding: 16px 32px; border-top: 1px solid #e2e8f0; text-align: center; font-size: 10px; color: #94a3b8;">
+                <div style="padding: 16px 32px;border-top: 1px solid var(--color-border); text-align: center; font-size: 10px;color: var(--color-text-muted);">
                     Documento gerado pelo GeraPro - Sistema de Rastreabilidade de Manufatura
                 </div>
             </div>
@@ -1843,53 +1843,53 @@ const ManufaturaModule = {
 
         return `
             <div style="margin-bottom: 16px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; justify-content: space-between;">
-                <h3 style="margin: 0; font-size: 16px; color: #1e293b; display: flex; align-items: center; gap: 6px;">
+                <h3 style="margin: 0; font-size: 16px;color: var(--color-text-main); display: flex; align-items: center; gap: 6px;">
                     <i class="ph ph-book-open" style="color: #3b82f6;"></i> Data Book — ${_safe(proj.nome)}
                 </h3>
                 <div style="display: flex; gap: 8px;">
-                    <button class="btn btn-sm btn-ghost" onclick="window.app.manufatura.showUploadModal('projeto', '${proj.id}')" style="border: 1px solid #e2e8f0;">
+                    <button class="btn btn-sm btn-ghost" onclick="window.app.manufatura.showUploadModal('projeto', '${proj.id}')" style="border: 1px solid var(--color-border);">
                         <i class="ph ph-upload"></i> Anexar
                     </button>
                     <button class="btn btn-sm btn-primary" onclick="window.app.manufatura.exportDataBook('${proj.id}')">
                         <i class="ph ph-download-simple"></i> Exportar Excel
                     </button>
-                    <button class="btn btn-sm btn-ghost" onclick="window.open('/api/manufatura/certificate/projeto?id=${proj.id}','_blank')" style="border: 1px solid #e2e8f0;">
+                    <button class="btn btn-sm btn-ghost" onclick="window.open('/api/manufatura/certificate/projeto?id=${proj.id}','_blank')" style="border: 1px solid var(--color-border);">
                         <i class="ph ph-globe"></i> Portal
                     </button>
                 </div>
             </div>
 
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 20px;">
-                <div style="background: white; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; text-align: center;">
+                <div style="background: var(--color-bg-panel);border: 1px solid var(--color-border); border-radius: 10px; padding: 16px; text-align: center;">
                     <div style="font-size: 24px; font-weight: 700; color: #3b82f6;">${colunas.length}</div>
-                    <div style="font-size: 11px; color: #64748b; margin-top: 2px;">Colunas</div>
+                    <div style="font-size: 11px;color: var(--color-text-muted); margin-top: 2px;">Colunas</div>
                 </div>
-                <div style="background: white; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; text-align: center;">
+                <div style="background: var(--color-bg-panel);border: 1px solid var(--color-border); border-radius: 10px; padding: 16px; text-align: center;">
                     <div style="font-size: 24px; font-weight: 700; color: #3b82f6;">${todasGavetas.length}</div>
-                    <div style="font-size: 11px; color: #64748b; margin-top: 2px;">Gavetas</div>
+                    <div style="font-size: 11px;color: var(--color-text-muted); margin-top: 2px;">Gavetas</div>
                 </div>
-                <div style="background: white; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; text-align: center;">
+                <div style="background: var(--color-bg-panel);border: 1px solid var(--color-border); border-radius: 10px; padding: 16px; text-align: center;">
                     <div style="font-size: 24px; font-weight: 700; color: #10b981;">${aprovados}</div>
-                    <div style="font-size: 11px; color: #64748b; margin-top: 2px;">Testes Aprovados</div>
+                    <div style="font-size: 11px;color: var(--color-text-muted); margin-top: 2px;">Testes Aprovados</div>
                 </div>
-                <div style="background: white; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; text-align: center;">
+                <div style="background: var(--color-bg-panel);border: 1px solid var(--color-border); border-radius: 10px; padding: 16px; text-align: center;">
                     <div style="font-size: 24px; font-weight: 700; color: #3b82f6;">${projectAnexos.length}</div>
-                    <div style="font-size: 11px; color: #64748b; margin-top: 2px;">Documentos</div>
+                    <div style="font-size: 11px;color: var(--color-text-muted); margin-top: 2px;">Documentos</div>
                 </div>
             </div>
 
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
                 <div class="card" style="padding: 16px;">
-                    <h4 style="margin: 0 0 12px 0; font-size: 14px; color: #475569;">📄 Documentos Anexos</h4>
+                    <h4 style="margin: 0 0 12px 0; font-size: 14px;color: var(--color-text-secondary);">📄 Documentos Anexos</h4>
                     ${projectAnexos.length === 0 ? `
-                    <div style="padding: 20px; text-align: center; color: #94a3b8; font-size: 12px; border: 1px dashed #e2e8f0; border-radius: 8px;">
+                    <div style="padding: 20px; text-align: center;color: var(--color-text-muted); font-size: 12px;border: 1px dashed var(--color-border); border-radius: 8px;">
                         Nenhum documento anexado. Clique em "Anexar" para adicionar.
                     </div>` : projectAnexos.map(a => `
-                    <div style="display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; margin-top: 6px;">
+                    <div style="display: flex; align-items: center; gap: 8px; padding: 8px 10px;background: var(--color-bg-app);border: 1px solid var(--color-border); border-radius: 6px; margin-top: 6px;">
                         <i class="ph ph-file" style="color: #3b82f6; font-size: 16px;"></i>
                         <div style="flex: 1; min-width: 0;">
-                            <div style="font-size: 12px; font-weight: 600; color: #1e293b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${_safe(a.nome_arquivo)}</div>
-                            <div style="font-size: 10px; color: #94a3b8;">${a.tamanho_bytes || 0}KB — ${a.usuario || ''}</div>
+                            <div style="font-size: 12px; font-weight: 600;color: var(--color-text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${_safe(a.nome_arquivo)}</div>
+                            <div style="font-size: 10px;color: var(--color-text-muted);">${a.tamanho_bytes || 0}KB — ${a.usuario || ''}</div>
                         </div>
                         <button class="btn btn-sm btn-ghost" onclick="window.app.manufatura.downloadAnexo('${a.id}')" style="font-size: 10px;"><i class="ph ph-download-simple"></i></button>
                         <button class="btn btn-sm btn-ghost" onclick="if(confirm('Excluir ${_safe(a.nome_arquivo)}?')) window.app.manufatura.deleteAnexo('${a.id}')" style="font-size: 10px;"><i class="ph ph-trash" style="color: #ef4444;"></i></button>
@@ -1897,14 +1897,14 @@ const ManufaturaModule = {
                 </div>
 
                 <div class="card" style="padding: 16px;">
-                    <h4 style="margin: 0 0 12px 0; font-size: 14px; color: #475569;">🔧 Substituição em Campo</h4>
-                    <div style="font-size: 12px; color: #64748b; margin-bottom: 12px;">
+                    <h4 style="margin: 0 0 12px 0; font-size: 14px;color: var(--color-text-secondary);">🔧 Substituição em Campo</h4>
+                    <div style="font-size: 12px;color: var(--color-text-muted); margin-bottom: 12px;">
                         Registre a substituição de uma gaveta em campo. A gaveta original é arquivada e uma nova gaveta é vinculada à coluna.
                     </div>
                     <div style="display: flex; flex-direction: column; gap: 6px;">
                         ${todasGavetas.map(g => `
-                        <div style="display: flex; align-items: center; gap: 8px; padding: 6px 10px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 12px;">
-                            <i class="ph ph-tray" style="color: #64748b;"></i>
+                        <div style="display: flex; align-items: center; gap: 8px; padding: 6px 10px;background: var(--color-bg-app);border: 1px solid var(--color-border); border-radius: 6px; font-size: 12px;">
+                            <i class="ph ph-tray" style="color: var(--color-text-muted);"></i>
                             <span style="flex: 1;">${_safe(g.tag)} — ${g.modelo || (g.tipo || '').replace(/_/g, ' ') || '-'}</span>
                             <button class="btn btn-sm btn-ghost" onclick="window.app.manufatura.showReplaceDrawerModal('${g.id}')" style="font-size: 10px; color: #f59e0b; border: 1px solid #f59e0b; padding: 1px 6px;">
                                 <i class="ph ph-arrows-clockwise"></i> Substituir
@@ -1940,17 +1940,17 @@ const ManufaturaModule = {
         modal.id = 'modal-upload-anexo';
         modal.style.cssText = 'position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 9999;';
         modal.innerHTML = `
-            <div style="background: white; border-radius: 16px; padding: 32px; width: 480px; max-width: 90vw; box-shadow: 0 20px 60px rgba(0,0,0,0.2);">
-                <h3 style="margin: 0 0 20px 0; font-size: 18px; color: #1e293b; display: flex; align-items: center; gap: 8px;">
+            <div style="background: var(--color-bg-panel); border-radius: 16px; padding: 32px; width: 480px; max-width: 90vw; box-shadow: 0 20px 60px rgba(0,0,0,0.2);">
+                <h3 style="margin: 0 0 20px 0; font-size: 18px;color: var(--color-text-main); display: flex; align-items: center; gap: 8px;">
                     <i class="ph ph-upload" style="color: #3b82f6;"></i> Anexar Documento
                 </h3>
                 <div style="display: flex; flex-direction: column; gap: 14px;">
                     <div>
-                        <label style="font-size: 12px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Arquivo</label>
+                        <label style="font-size: 12px; font-weight: 600;color: var(--color-text-secondary); display: block; margin-bottom: 4px;">Arquivo</label>
                         <input id="mf-anexo-file" type="file" class="form-control" style="padding: 8px; font-size: 12px; width: 100%;">
                     </div>
                     <div>
-                        <label style="font-size: 12px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Descrição</label>
+                        <label style="font-size: 12px; font-weight: 600;color: var(--color-text-secondary); display: block; margin-bottom: 4px;">Descrição</label>
                         <input id="mf-anexo-desc" class="form-control" placeholder="Ex: Esquema elétrico, Certificado, Foto..." style="width: 100%;">
                     </div>
                 </div>
@@ -2029,8 +2029,8 @@ const ManufaturaModule = {
         modal.id = 'modal-replace-drawer';
         modal.style.cssText = 'position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 9999;';
         modal.innerHTML = `
-            <div style="background: white; border-radius: 16px; padding: 28px; width: 520px; max-width: 90vw; box-shadow: 0 20px 60px rgba(0,0,0,0.2);">
-                <h3 style="margin: 0 0 16px 0; font-size: 18px; color: #1e293b; display: flex; align-items: center; gap: 8px;">
+            <div style="background: var(--color-bg-panel); border-radius: 16px; padding: 28px; width: 520px; max-width: 90vw; box-shadow: 0 20px 60px rgba(0,0,0,0.2);">
+                <h3 style="margin: 0 0 16px 0; font-size: 18px;color: var(--color-text-main); display: flex; align-items: center; gap: 8px;">
                     <i class="ph ph-arrows-clockwise" style="color: #f59e0b;"></i> Substituir Gaveta em Campo
                 </h3>
                 <div style="background: #fef3c7; border: 1px solid #fde68a; border-radius: 8px; padding: 12px; font-size: 12px; color: #92400e; margin-bottom: 16px;">
@@ -2039,7 +2039,7 @@ const ManufaturaModule = {
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 14px;">
                     <div>
-                        <label style="font-size: 12px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Motivo da Substituição</label>
+                        <label style="font-size: 12px; font-weight: 600;color: var(--color-text-secondary); display: block; margin-bottom: 4px;">Motivo da Substituição</label>
                         <select id="mf-replace-motivo" class="form-control" style="width: 100%;">
                             <option value="Falha em campo">Falha em campo</option>
                             <option value="Manutenção programada">Manutenção programada</option>
@@ -2049,9 +2049,9 @@ const ManufaturaModule = {
                         </select>
                     </div>
                     <div>
-                        <label style="font-size: 12px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Gaveta Substituta (opcional)</label>
+                        <label style="font-size: 12px; font-weight: 600;color: var(--color-text-secondary); display: block; margin-bottom: 4px;">Gaveta Substituta (opcional)</label>
                         ${candidatas.length === 0 ? `
-                        <div style="font-size: 12px; color: #94a3b8; padding: 8px; border: 1px dashed #e2e8f0; border-radius: 6px;">
+                        <div style="font-size: 12px;color: var(--color-text-muted); padding: 8px;border: 1px dashed var(--color-border); border-radius: 6px;">
                             Nenhuma gaveta disponível para substituição. Crie uma nova gaveta primeiro.
                         </div>
                         <input id="mf-replace-gaveta-id" type="hidden" value="">
@@ -2134,7 +2134,7 @@ const ManufaturaModule = {
         }));
 
         container.innerHTML = `
-            <div style="height: calc(100vh - 120px); display: flex; flex-direction: column; background: rgb(250, 250, 250); margin: calc(-1 * var(--spacing-md)); position: relative; overflow-y: auto;">
+            <div style="height: calc(100vh - 120px); display: flex; flex-direction: column;background: var(--color-bg-app); margin: calc(-1 * var(--spacing-md)); position: relative; overflow-y: auto;">
                 <div class="module-header-sticky">
                     <div>
                         <h2>
@@ -2149,44 +2149,44 @@ const ManufaturaModule = {
 
                 <div style="padding: 24px;">
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 24px;">
-                        <div style="background: white; border-radius: 12px; padding: 20px; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,0.06);">
+                        <div style="background: var(--color-bg-panel); border-radius: 12px; padding: 20px; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,0.06);">
                             <div style="font-size: 28px; font-weight: 800; color: #3b82f6;">${totalProjetos}</div>
-                            <div style="font-size: 11px; color: #64748b; margin-top: 2px;">Projetos</div>
-                            <div style="font-size: 10px; color: #94a3b8;">${concluidos} concluídos</div>
+                            <div style="font-size: 11px;color: var(--color-text-muted); margin-top: 2px;">Projetos</div>
+                            <div style="font-size: 10px;color: var(--color-text-muted);">${concluidos} concluídos</div>
                         </div>
-                        <div style="background: white; border-radius: 12px; padding: 20px; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,0.06);">
+                        <div style="background: var(--color-bg-panel); border-radius: 12px; padding: 20px; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,0.06);">
                             <div style="font-size: 28px; font-weight: 800; color: #8b5cf6;">${totalColunas}</div>
-                            <div style="font-size: 11px; color: #64748b; margin-top: 2px;">Colunas</div>
+                            <div style="font-size: 11px;color: var(--color-text-muted); margin-top: 2px;">Colunas</div>
                         </div>
-                        <div style="background: white; border-radius: 12px; padding: 20px; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,0.06);">
+                        <div style="background: var(--color-bg-panel); border-radius: 12px; padding: 20px; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,0.06);">
                             <div style="font-size: 28px; font-weight: 800; color: #f59e0b;">${totalGavetas}</div>
-                            <div style="font-size: 11px; color: #64748b; margin-top: 2px;">Gavetas</div>
-                            <div style="font-size: 10px; color: #94a3b8;">${liberadas} liberadas</div>
+                            <div style="font-size: 11px;color: var(--color-text-muted); margin-top: 2px;">Gavetas</div>
+                            <div style="font-size: 10px;color: var(--color-text-muted);">${liberadas} liberadas</div>
                         </div>
-                        <div style="background: white; border-radius: 12px; padding: 20px; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,0.06);">
+                        <div style="background: var(--color-bg-panel); border-radius: 12px; padding: 20px; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,0.06);">
                             <div style="font-size: 28px; font-weight: 800; color: #10b981;">${aprovados}/${totalTestes}</div>
-                            <div style="font-size: 11px; color: #64748b; margin-top: 2px;">Testes Aprovados</div>
-                            <div style="font-size: 10px; color: #94a3b8;">${reprovados} reprovados</div>
+                            <div style="font-size: 11px;color: var(--color-text-muted); margin-top: 2px;">Testes Aprovados</div>
+                            <div style="font-size: 10px;color: var(--color-text-muted);">${reprovados} reprovados</div>
                         </div>
-                        <div style="background: white; border-radius: 12px; padding: 20px; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,0.06);">
+                        <div style="background: var(--color-bg-panel); border-radius: 12px; padding: 20px; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,0.06);">
                             <div style="font-size: 28px; font-weight: 800; color: #06b6d4;">${totalComponentes}</div>
-                            <div style="font-size: 11px; color: #64748b; margin-top: 2px;">Componentes</div>
+                            <div style="font-size: 11px;color: var(--color-text-muted); margin-top: 2px;">Componentes</div>
                         </div>
                     </div>
 
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
                         <div class="card" style="padding: 20px;">
-                            <h4 style="margin: 0 0 12px 0; font-size: 14px; color: #475569;">📊 Gavetas por Etapa</h4>
+                            <h4 style="margin: 0 0 12px 0; font-size: 14px;color: var(--color-text-secondary);">📊 Gavetas por Etapa</h4>
                             <div style="display: flex; flex-direction: column; gap: 8px;">
                                 ${porEtapa.map(e => {
                                     const pct = totalGavetas > 0 ? (e.value / totalGavetas * 100) : 0;
                                     return `
                                     <div>
                                         <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 2px;">
-                                            <span style="color: #475569;"><i class="ph ${e.icon}" style="color: ${e.color};"></i> ${e.label}</span>
+                                            <span style="color: var(--color-text-secondary);"><i class="ph ${e.icon}" style="color: ${e.color};"></i> ${e.label}</span>
                                             <span style="font-weight: 600;">${e.value}</span>
                                         </div>
-                                        <div style="height: 6px; background: #f1f5f9; border-radius: 3px; overflow: hidden;">
+                                        <div style="height: 6px;background: var(--color-bg-hover); border-radius: 3px; overflow: hidden;">
                                             <div style="height: 100%; width: ${pct}%; background: ${e.color}; border-radius: 3px; transition: width 0.3s;"></div>
                                         </div>
                                     </div>`;
@@ -2195,15 +2195,15 @@ const ManufaturaModule = {
                         </div>
 
                         <div class="card" style="padding: 20px;">
-                            <h4 style="margin: 0 0 12px 0; font-size: 14px; color: #475569;">🏭 Projetos Recentes</h4>
-                            ${this.projetos.length === 0 ? '<div style="font-size: 12px; color: #94a3b8;">Nenhum projeto cadastrado.</div>' :
+                            <h4 style="margin: 0 0 12px 0; font-size: 14px;color: var(--color-text-secondary);">🏭 Projetos Recentes</h4>
+                            ${this.projetos.length === 0 ? '<div style="font-size: 12px;color: var(--color-text-muted);">Nenhum projeto cadastrado.</div>' :
                             this.projetos.sort((a, b) => (b.created_at || '').localeCompare(a.created_at || '')).slice(0, 5).map(p => {
                                 const badge = STATUS_BADGE[p.status] || STATUS_BADGE['em_andamento'];
                                 return `
-                                <div style="display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid #f1f5f9; font-size: 12px; cursor: pointer;"
+                                <div style="display: flex; align-items: center; gap: 8px; padding: 6px 0;border-bottom: 1px solid var(--color-border); font-size: 12px; cursor: pointer;"
                                      onclick="window.app.manufatura.openProject('${p.id}')">
                                     <i class="ph ph-wrench" style="color: #3b82f6;"></i>
-                                    <span style="flex: 1; color: #1e293b; font-weight: 500;">${_safe(p.nome || '')}</span>
+                                    <span style="flex: 1;color: var(--color-text-main); font-weight: 500;">${_safe(p.nome || '')}</span>
                                     <span style="font-size: 10px; padding: 1px 6px; border-radius: 6px; background: ${badge.bg}; color: ${badge.color}; font-weight: 600;">${badge.label}</span>
                                 </div>`;
                             }).join('')}
@@ -2256,7 +2256,7 @@ const ManufaturaModule = {
 
         if (materiais.length === 0) {
             container.style.display = 'block';
-            container.innerHTML = '<div style="padding: 8px; font-size: 11px; color: #94a3b8; text-align: center;">Nenhum material encontrado.</div>';
+            container.innerHTML = '<div style="padding: 8px; font-size: 11px;color: var(--color-text-muted); text-align: center;">Nenhum material encontrado.</div>';
             return;
         }
 
@@ -2266,9 +2266,9 @@ const ManufaturaModule = {
                  onmouseover="this.style.background='#eff6ff'" onmouseout="this.style.background=''"
                  onclick="window.app.manufatura.selectMaterialForComponent('${m.id}')">
                 <i class="ph ph-cpu" style="color: #3b82f6; font-size: 12px;"></i>
-                <span style="font-weight: 600; color: #1e293b;">${_safe(m.codigoInterno || m.codigoFabricante || '')}</span>
-                <span style="color: #64748b;">${_safe(m.fabricante || '')}</span>
-                <span style="color: #94a3b8; font-size: 10px; flex: 1; text-align: right;">${_safe((m.descricao || '').substring(0, 40))}</span>
+                <span style="font-weight: 600;color: var(--color-text-main);">${_safe(m.codigoInterno || m.codigoFabricante || '')}</span>
+                <span style="color: var(--color-text-muted);">${_safe(m.fabricante || '')}</span>
+                <span style="color: var(--color-text-muted); font-size: 10px; flex: 1; text-align: right;">${_safe((m.descricao || '').substring(0, 40))}</span>
             </div>
         `).join('');
     },
@@ -2305,25 +2305,25 @@ const ManufaturaModule = {
         modal.id = 'modal-manufatura-labor';
         modal.style.cssText = 'position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 9999;';
         modal.innerHTML = `
-            <div style="background: white; border-radius: 16px; padding: 28px; width: 440px; max-width: 90vw; box-shadow: 0 20px 60px rgba(0,0,0,0.2);">
-                <h3 style="margin: 0 0 16px 0; font-size: 16px; color: #1e293b; display: flex; align-items: center; gap: 8px;">
+            <div style="background: var(--color-bg-panel); border-radius: 16px; padding: 28px; width: 440px; max-width: 90vw; box-shadow: 0 20px 60px rgba(0,0,0,0.2);">
+                <h3 style="margin: 0 0 16px 0; font-size: 16px;color: var(--color-text-main); display: flex; align-items: center; gap: 8px;">
                     <i class="ph ph-clock" style="color: #8b5cf6;"></i> Apontamento de Mão de Obra
                 </h3>
-                <div style="font-size: 12px; color: #64748b; margin-bottom: 16px;">
+                <div style="font-size: 12px;color: var(--color-text-muted); margin-bottom: 16px;">
                     Gaveta: <strong>${_safe(gaveta.tag)}</strong> — ${gaveta.modelo || (gaveta.tipo || '').replace(/_/g, ' ') || ''}
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 14px;">
                     <div>
-                        <label style="font-size: 12px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Atividade</label>
+                        <label style="font-size: 12px; font-weight: 600;color: var(--color-text-secondary); display: block; margin-bottom: 4px;">Atividade</label>
                         <input id="mf-labor-atividade" class="form-control" placeholder="Ex: Montagem mecânica, Fiação, Teste..." style="width: 100%;">
                     </div>
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
                         <div>
-                            <label style="font-size: 12px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Horas</label>
+                            <label style="font-size: 12px; font-weight: 600;color: var(--color-text-secondary); display: block; margin-bottom: 4px;">Horas</label>
                             <input id="mf-labor-horas" type="number" step="0.5" class="form-control" value="1.0" min="0.5" style="width: 100%;">
                         </div>
                         <div>
-                            <label style="font-size: 12px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Funcionário</label>
+                            <label style="font-size: 12px; font-weight: 600;color: var(--color-text-secondary); display: block; margin-bottom: 4px;">Funcionário</label>
                             <input id="mf-labor-func" class="form-control" value="${store.getState().auth.user?.name || ''}" style="width: 100%;">
                         </div>
                     </div>

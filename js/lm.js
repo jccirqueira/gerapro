@@ -38,7 +38,7 @@ const LMModule = {
         // 1. Static Shell
         if (!container.querySelector('.lm-shell-rendered')) {
             container.innerHTML = `
-                <div class="card lm-shell-rendered" style="height: calc(100vh - 100px); display: flex; flex-direction: column; overflow: hidden; padding: 0; background: rgb(250, 250, 250);">
+                <div class="card lm-shell-rendered" style="height: calc(100vh - 100px); display: flex; flex-direction: column; overflow: hidden; padding: 0;background: var(--color-bg-app);">
                     <div class="card-header" style="padding: 16px; border-bottom: 1px solid var(--color-border);">
                         <div>
                             <h3 class="card-title" style="display: flex; align-items: center; gap: 8px;">
@@ -53,7 +53,7 @@ const LMModule = {
                     </div>
 
                     <div style="flex: 1; display: flex; overflow: hidden;">
-                        <div class="table-container" style="flex: 1; border: none; overflow-y: auto; background: white; padding: 20px; padding-bottom: 60px;">
+                        <div class="table-container" style="flex: 1; border: none; overflow-y: auto;background: var(--color-bg-panel); padding: 20px; padding-bottom: 60px;">
                             <div id="lm-list-body">
                                 <!-- Groups injected here -->
                             </div>
@@ -88,7 +88,7 @@ const LMModule = {
 
         if (groupedData.length === 0) {
             container.innerHTML = `
-                <div style="text-align: center; padding: 60px; color: #94a3b8;">
+                <div style="text-align: center; padding: 60px;color: var(--color-text-muted);">
                     <i class="ph ph-lightning" style="font-size: 48px; opacity: 0.2;"></i>
                     <p style="margin-top: 10px;">Nenhuma carga cadastrada para gerar a lista.</p>
                 </div>
@@ -129,14 +129,14 @@ const LMModule = {
 
             return `
                 <div class="lm-group-card" style="margin-bottom: 20px; border: 1px solid var(--color-border); border-radius: 4px; overflow: hidden; box-shadow: var(--shadow-sm);">
-                    <div style="background: #f1f5f9; padding: 10px 15px; border-bottom: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: center;">
+                    <div style="background: var(--color-bg-hover); padding: 10px 15px; border-bottom: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: center;">
                         <div style="display: flex; align-items: center; gap: 10px;">
-                            <span style="font-weight: 700; color: var(--color-primary); font-size: 15px; background: white; padding: 2px 8px; border-radius: 4px; border: 1px solid #e2e8f0;">${carga.tag}</span>
+                            <span style="font-weight: 700; color: var(--color-primary); font-size: 15px;background: var(--color-bg-panel); padding: 2px 8px; border-radius: 4px;border: 1px solid var(--color-border);">${carga.tag}</span>
                             <span style="font-weight: 600; font-size: 14px;">${typical.nome}</span>
-                            ${carga.descricao ? `<span style="font-size: 13px; color: #64748b;">(${carga.descricao})</span>` : ''}
+                            ${carga.descricao ? `<span style="font-size: 13px;color: var(--color-text-muted);">(${carga.descricao})</span>` : ''}
                         </div>
                         <div style="font-size: 13px;">
-                            <span style="color: #64748b;">Total do Conjunto:</span> 
+                            <span style="color: var(--color-text-muted);">Total do Conjunto:</span> 
                             <b style="color: var(--color-accent);">${app.formatCurrency(subtotalGroup)}</b>
                         </div>
                     </div>

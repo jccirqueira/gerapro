@@ -402,7 +402,7 @@ const ProjetosModule = {
         const valorTotal = all.reduce((s, p) => s + (parseFloat(p.valor_contrato) || 0), 0);
 
         container.innerHTML = `
-            <div style="height:calc(100vh - 120px);display:flex;flex-direction:column;background:rgb(250,250,250);margin:calc(-1 * var(--spacing-md));position:relative;">
+            <div style="height:calc(100vh - 120px);display:flex;flex-direction:column;background: var(--color-bg-app);margin:calc(-1 * var(--spacing-md));position:relative;">
                 <div class="module-header-sticky">
                     <div>
                         <h2>
@@ -523,7 +523,7 @@ const ProjetosModule = {
         if (!p) { this.backToList(); return; }
 
         container.innerHTML = `
-            <div style="height:calc(100vh - 120px);display:flex;flex-direction:column;background:rgb(250,250,250);margin:calc(-1 * var(--spacing-md));position:relative;">
+            <div style="height:calc(100vh - 120px);display:flex;flex-direction:column;background: var(--color-bg-app);margin:calc(-1 * var(--spacing-md));position:relative;">
                 <div class="module-header-sticky">
                     <div style="display:flex;align-items:center;gap:14px;">
                         <button class="btn btn-sm btn-ghost" onclick="app.projetos.backToList()">
@@ -555,7 +555,7 @@ const ProjetosModule = {
                         <div class="prj-detail-top">
                             <div>
                                 <div class="prj-info-label">Projeto</div>
-                                <div style="font-size:17px;font-weight:700;color:#1a1d23;margin-top:4px;">${this._esc(p.projeto) || '<span class="prj-info-value prj-empty">Sem título</span>'}</div>
+                                <div style="font-size:17px;font-weight:700;color: var(--color-text-primary);margin-top:4px;">${this._esc(p.projeto) || '<span class="prj-info-value prj-empty">Sem título</span>'}</div>
                                 <div class="prj-detail-sub">Código ${this._esc(p.codigo)} · Criado em ${this._fmtDate(p.created_at)}</div>
                             </div>
                             <div style="text-align:right">
@@ -2450,7 +2450,7 @@ const ProjetosModule = {
             </div>
             ${linhasGantt}
         </div>
-        <div class="legenda">${legenda}<span class="leg"><i style="background:#fff;border:1px solid #999"></i>Preenchimento da barra = progresso concluído</span><span class="leg"><i style="background:#fff;border:2px dashed #dc2626"></i>Linha tracejada = hoje (${this._fmtDate(this._iso(hoje))})</span></div>
+        <div class="legenda">${legenda}<span class="leg"><i style="background: var(--color-bg-panel);border: 1px solid var(--color-border-strong)"></i>Preenchimento da barra = progresso concluído</span><span class="leg"><i style="background: var(--color-bg-panel);border:2px dashed #dc2626"></i>Linha tracejada = hoje (${this._fmtDate(this._iso(hoje))})</span></div>
         <h2>Detalhamento das Fases e Tarefas</h2>
         <table>
             <thead><tr>
@@ -2896,7 +2896,7 @@ const ProjetosModule = {
                     <button class="btn btn-ghost btn-sm" onclick="this.closest('.prj-modal-overlay').remove()"><i class="ph ph-x"></i></button>
                 </div>
                 <div class="prj-modal-body">
-                    <p style="font-size:12.5px;color:#6b7280;margin:0 0 12px;line-height:1.5;">
+                    <p style="font-size:12.5px;color: var(--color-text-muted);margin:0 0 12px;line-height:1.5;">
                         Usado pelo botão <b>Gerar Fases Padrão</b>. A duração em dias é distribuída proporcionalmente quando o projeto tem início e entrega prevista definidos.
                     </p>
                     <div class="prj-tpl-head"><span>#</span><span>Nome da Fase</span><span>Dias</span><span>Cor</span><span></span></div>

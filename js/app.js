@@ -353,7 +353,7 @@ const App = {
                     const cor = STATUS_COLORS[statusBase] || { bg: '#3b82f6', text: '#fff' };
                     const label = p.status === 'Negociação' && p.consolidada ? 'Negociação (CONSOLIDADA)' : p.status;
                     return `
-                    <div style="padding: 10px; border-bottom: 1px solid #f1f5f9;">
+                    <div style="padding: 10px;border-bottom: 1px solid var(--color-border);">
                         <div>
                             <div style="font-weight: 600; color: var(--color-primary);">${p.numero}</div>
                             <div class="text-xs text-muted">${p.cliente}</div>
@@ -1252,10 +1252,10 @@ const App = {
                                 ${users.map(u => `
                                     <tr>
                                         <td><strong>${u.name}</strong></td>
-                                        <td style="color:#64748b;">${u.email}</td>
-                                        <td style="color:#64748b;font-size:12px;">${empresaMap[u.empresa_id] || u.empresa_id || '—'}</td>
+                                        <td style="color: var(--color-text-muted);">${u.email}</td>
+                                        <td style="color: var(--color-text-muted);font-size:12px;">${empresaMap[u.empresa_id] || u.empresa_id || '—'}</td>
                                         <td>${levelBadge(u.nivel)}</td>
-                                        <td>${u.ativo ? '<span style="color:#16a34a;">Ativo</span>' : '<span style="color:#94a3b8;">Inativo</span>'}</td>
+                                        <td>${u.ativo ? '<span style="color:#16a34a;">Ativo</span>' : '<span style="color: var(--color-text-muted);">Inativo</span>'}</td>
                                         <td>
                                             <button class="btn btn-sm btn-ghost" onclick="app.editUser('${u.id}')" title="Editar" style="padding:2px 6px;">
                                                 <i class="ph ph-pencil-simple"></i>
@@ -1524,9 +1524,9 @@ const App = {
             tbody.innerHTML = empresas.map(e => `
                 <tr>
                     <td style="padding:8px 12px;">${e.nome}</td>
-                    <td style="padding:8px 12px; color:#64748b;">${e.cnpj || '—'}</td>
+                    <td style="padding:8px 12px;color: var(--color-text-muted);">${e.cnpj || '—'}</td>
                     <td style="padding:8px 12px;"><span class="user-level-badge admin">${e.sigla || '—'}</span></td>
-                    <td style="padding:8px 12px; color:#64748b;">${e.plano || 'trial'}</td>
+                    <td style="padding:8px 12px;color: var(--color-text-muted);">${e.plano || 'trial'}</td>
                     <td style="padding:8px 12px; white-space:nowrap;">
                         <button class="btn btn-ghost" style="padding:4px;" onclick="app.editEmpresa('${e.id}','${e.nome.replace(/'/g, "\\'")}','${e.cnpj || ''}','${e.sigla || ''}')" title="Editar"><i class="ph ph-pencil-simple"></i></button>
                         <button class="btn btn-ghost" style="padding:4px;color:var(--color-danger);" onclick="app.deleteEmpresa('${e.id}','${e.nome.replace(/'/g, "\\'")}')" title="Excluir"><i class="ph ph-trash"></i></button>
@@ -1564,7 +1564,7 @@ const App = {
         overlay.className = 'empresa-overlay';
         overlay.onclick = (e) => { if (e.target === overlay) overlay.remove(); };
         overlay.innerHTML = `
-            <div style="background:white;border-radius:8px;width:400px;max-width:90vw;box-shadow:0 20px 60px rgba(0,0,0,0.3);">
+            <div style="background: var(--color-bg-panel);border-radius:8px;width:400px;max-width:90vw;box-shadow:0 20px 60px rgba(0,0,0,0.3);">
                 <div style="padding:20px;border-bottom:1px solid var(--color-border);display:flex;justify-content:space-between;align-items:center;">
                     <h3 style="margin:0;font-size:16px;font-weight:700;">Editar Empresa</h3>
                     <button type="button" class="btn btn-ghost" onclick="this.closest('.empresa-overlay').remove()" style="padding:4px 8px;"><i class="ph ph-x"></i></button>
@@ -1678,8 +1678,8 @@ const App = {
         tbody.innerHTML = allRoles.map((item, i) => {
             const rate = savedRates[`${item.group}|${item.role}`] || savedRates[item.role] || 0;
             return `
-                <tr style="border-bottom: 1px solid #f1f5f9;">
-                    <td style="padding: 8px 12px; font-size: 12px; color: #475569;">${this._escapeHtml(item.group)}</td>
+                <tr style="border-bottom: 1px solid var(--color-border);">
+                    <td style="padding: 8px 12px; font-size: 12px;color: var(--color-text-secondary);">${this._escapeHtml(item.group)}</td>
                     <td style="padding: 8px 12px; font-size: 12px; font-weight: 600;">${this._escapeHtml(item.role)}</td>
                     <td style="padding: 8px 12px; text-align: right;">
                         <input type="text" id="conf-labor-rate-${i}" class="form-control" value="${app.formatCurrency(rate).replace('R$', '').trim()}" style="text-align: right; font-size: 12px; width: 120px; display: inline-block;" onblur="this.value=app.formatCurrencyRaw(app.parseCurrency(this.value))">
@@ -1696,7 +1696,7 @@ const App = {
         tbody.innerHTML = vendedores.map(v => {
             const meta = parseFloat(v.meta_mensal) || 0;
             return `
-            <tr style="border-bottom:1px solid #f1f5f9;">
+            <tr style="border-bottom: 1px solid var(--color-border);">
                 <td style="padding:8px 12px;">${this._escapeHtml(v.nome || '')}</td>
                 <td style="padding:8px 12px;">${this._escapeHtml(v.email || '')}</td>
                 <td style="padding:8px 12px;">${this._escapeHtml(v.telefone || '')}</td>
@@ -2200,7 +2200,7 @@ const App = {
             if (!container) return;
             this._stages = (store.getState().crmStages || []).map(s => ({ ...s }));
             if (this._stages.length === 0) {
-                container.innerHTML = '<div style="text-align:center;padding:20px;color:#94a3b8"><p style="font-size:12px">Nenhum estágio configurado. Clique em "Adicionar Estágio" para começar.</p></div>';
+                container.innerHTML = '<div style="text-align:center;padding:20px;color: var(--color-text-muted)"><p style="font-size:12px">Nenhum estágio configurado. Clique em "Adicionar Estágio" para começar.</p></div>';
                 return;
             }
             this.render(container);
@@ -2210,15 +2210,15 @@ const App = {
             if (!container) container = document.getElementById('crm-stages-manager');
             if (!container) return;
             const items = this._stages.map((s, i) => `
-                <div class="crm-stage-item" data-stage-id="${s.id}" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #e2e8f0;border-radius:6px;margin-bottom:6px;background:#fff">
-                    <div style="cursor:grab;color:#94a3b8;font-size:16px" title="Arrastar para reordenar"><i class="ph ph-grip-vertical"></i></div>
+                <div class="crm-stage-item" data-stage-id="${s.id}" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border: 1px solid var(--color-border);border-radius:6px;margin-bottom:6px;background: var(--color-bg-panel)">
+                    <div style="cursor:grab;color: var(--color-text-muted);font-size:16px" title="Arrastar para reordenar"><i class="ph ph-grip-vertical"></i></div>
                     <div style="width:16px;height:16px;border-radius:50%;background:${s.color || '#6b7280'};flex-shrink:0"></div>
                     <div style="flex:1;min-width:0">
                         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
                             <span class="stage-label" style="font-weight:600;font-size:13px">${this._esc(s.label)}</span>
-                            <span class="stage-id-label" style="font-size:10px;color:#94a3b8;font-family:monospace">(${this._esc(s.stage_id || s.id)})</span>
+                            <span class="stage-id-label" style="font-size:10px;color: var(--color-text-muted);font-family:monospace">(${this._esc(s.stage_id || s.id)})</span>
                         </div>
-                        <div style="display:flex;gap:8px;margin-top:4px;font-size:11px;color:#64748b;flex-wrap:wrap">
+                        <div style="display:flex;gap:8px;margin-top:4px;font-size:11px;color: var(--color-text-muted);flex-wrap:wrap">
                             ${s.is_default ? '<span style="background:#e0f2fe;color:#0369a1;padding:1px 6px;border-radius:4px">Padrão</span>' : ''}
                             ${s.is_terminal ? '<span style="background:#fef2f2;color:#dc2626;padding:1px 6px;border-radius:4px">Terminal</span>' : ''}
                             ${s.allows_proposal ? '<span style="background:#f0fdf4;color:#16a34a;padding:1px 6px;border-radius:4px">Permite Proposta</span>' : ''}
@@ -2338,49 +2338,49 @@ const App = {
                     <div class="crm-modal-body">
                         <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">
                             <div>
-                                <label style="font-size:11px;font-weight:600;color:#374151">Label</label>
+                                <label style="font-size:11px;font-weight:600;color: var(--color-text-secondary)">Label</label>
                                 <input type="text" id="stage-edit-label" class="form-control" value="${this._esc(stage.label)}" style="font-size:12px">
                             </div>
                             <div>
-                                <label style="font-size:11px;font-weight:600;color:#374151">ID técnico</label>
+                                <label style="font-size:11px;font-weight:600;color: var(--color-text-secondary)">ID técnico</label>
                                 <input type="text" id="stage-edit-stage-id" class="form-control" value="${this._esc(stage.stage_id || stage.id)}" style="font-size:12px;font-family:monospace">
                             </div>
                             <div>
-                                <label style="font-size:11px;font-weight:600;color:#374151">Cor</label>
+                                <label style="font-size:11px;font-weight:600;color: var(--color-text-secondary)">Cor</label>
                                 <input type="color" id="stage-edit-color" class="form-control" value="${stage.color || '#6b7280'}" style="height:36px;padding:2px">
                             </div>
                             <div>
-                                <label style="font-size:11px;font-weight:600;color:#374151">Ícone (Phosphor)</label>
+                                <label style="font-size:11px;font-weight:600;color: var(--color-text-secondary)">Ícone (Phosphor)</label>
                                 <input type="text" id="stage-edit-icon" class="form-control" value="${this._esc(stage.icon || 'ph-dot-outline')}" style="font-size:12px;font-family:monospace">
-                                <span style="font-size:10px;color:#94a3b8">Ex: ph-dot-outline, ph-star, ph-check-circle</span>
+                                <span style="font-size:10px;color: var(--color-text-muted)">Ex: ph-dot-outline, ph-star, ph-check-circle</span>
                             </div>
                             <div>
-                                <label style="font-size:11px;font-weight:600;color:#374151">Probabilidade (%)</label>
+                                <label style="font-size:11px;font-weight:600;color: var(--color-text-secondary)">Probabilidade (%)</label>
                                 <input type="number" id="stage-edit-probability" class="form-control" value="${stage.probability ?? 0}" min="0" max="100" style="font-size:12px">
-                                <span style="font-size:10px;color:#94a3b8">Usado no cálculo de forecast ponderado</span>
+                                <span style="font-size:10px;color: var(--color-text-muted)">Usado no cálculo de forecast ponderado</span>
                             </div>
                             <div>
-                                <label style="font-size:11px;font-weight:600;color:#374151">Dias para Rotting (0 = desativado)</label>
+                                <label style="font-size:11px;font-weight:600;color: var(--color-text-secondary)">Dias para Rotting (0 = desativado)</label>
                                 <input type="number" id="stage-edit-dias-rotting" class="form-control" value="${stage.dias_rotting ?? 7}" min="0" style="font-size:12px">
-                                <span style="font-size:10px;color:#94a3b8">Lead fica marcado no Kanban após X dias sem contato</span>
+                                <span style="font-size:10px;color: var(--color-text-muted)">Lead fica marcado no Kanban após X dias sem contato</span>
                             </div>
                         </div>
                         <div style="margin-bottom:16px">
-                            <label style="font-size:11px;font-weight:600;color:#374151;display:block;margin-bottom:8px">Flags de Negócio</label>
+                            <label style="font-size:11px;font-weight:600;color: var(--color-text-secondary);display:block;margin-bottom:8px">Flags de Negócio</label>
                             <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
                                 ${flags.map(f => `
-                                    <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;padding:8px;border:1px solid #e2e8f0;border-radius:6px;font-size:12px">
+                                    <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;padding:8px;border: 1px solid var(--color-border);border-radius:6px;font-size:12px">
                                         <input type="checkbox" data-flag="${f.key}" ${stage[f.key] ? 'checked' : ''} style="width:16px;height:16px;margin-top:1px">
                                         <div>
                                             <div style="font-weight:500">${f.label}</div>
-                                            <div style="font-size:10px;color:#94a3b8">${f.desc}</div>
+                                            <div style="font-size:10px;color: var(--color-text-muted)">${f.desc}</div>
                                         </div>
                                     </label>
                                 `).join('')}
                             </div>
                         </div>
                         <div id="stage-edit-loss-section" style="margin-bottom:16px;${stage.is_loss ? '' : 'display:none'}">
-                            <label style="font-size:11px;font-weight:600;color:#374151">Motivos de Perda (separados por vírgula)</label>
+                            <label style="font-size:11px;font-weight:600;color: var(--color-text-secondary)">Motivos de Perda (separados por vírgula)</label>
                             <input type="text" id="stage-edit-loss-reasons" class="form-control" value="${this._esc(lossReasonsStr)}" style="font-size:12px">
                         </div>
                         <div style="display:flex;gap:8px;justify-content:flex-end">
@@ -2827,7 +2827,7 @@ const App = {
         `;
         let html = `<span style="flex:1;text-align:left">${message}</span>`;
         if (action && action.label) {
-            html += `<button class="toast-action" style="background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.4);color:#fff;border-radius:4px;padding:4px 12px;cursor:pointer;font-size:12px;font-weight:600;white-space:nowrap">${action.label}</button>`;
+            html += `<button class="toast-action" style="background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.4);color: var(--color-text-inverse);border-radius:4px;padding:4px 12px;cursor:pointer;font-size:12px;font-weight:600;white-space:nowrap">${action.label}</button>`;
         }
         html += `<button class="toast-close" onclick="this.parentElement.remove()" style="background:none;border:none;color:rgba(255,255,255,0.8);cursor:pointer;font-size:18px;padding:0;line-height:1;flex-shrink:0"><i class="ph ph-x"></i></button>`;
         toast.innerHTML = html;
@@ -2948,8 +2948,8 @@ const App = {
                     <div class="modal-body">
                         <div class="form-group">
                             <label class="form-label">Número da PTC</label>
-                            <input type="text" id="ptc-number" class="form-control" value="${ptcNum || (isAUTPRO ? 'Selecione cliente e unidade...' : '')}" readonly style="background: #e2e8f0; font-weight: bold;">
-                            <small id="ptc-number-hint" style="color: #64748b; ${isAUTPRO ? '' : 'display:none;'}">AUTPRO: Cliente + Unidade + Sequencial</small>
+                            <input type="text" id="ptc-number" class="form-control" value="${ptcNum || (isAUTPRO ? 'Selecione cliente e unidade...' : '')}" readonly style="background: var(--color-border); font-weight: bold;">
+                            <small id="ptc-number-hint" style="color: var(--color-text-muted); ${isAUTPRO ? '' : 'display:none;'}">AUTPRO: Cliente + Unidade + Sequencial</small>
                         </div>
                         <div class="form-group">
                             <label class="form-label">Título da PTC (Projeto)</label>
@@ -3043,13 +3043,13 @@ const App = {
                         </div>
                         <div class="form-group">
                             <label class="form-label">Documentos do Cliente (opcional)</label>
-                            <div style="border:2px dashed #cbd5e1;border-radius:8px;padding:20px;text-align:center;cursor:pointer;background:#f8fafc;transition:all 0.2s;"
+                            <div style="border: 2px dashed var(--color-border-strong);border-radius:8px;padding:20px;text-align:center;cursor:pointer;background: var(--color-bg-app);transition:all 0.2s;"
                                  onclick="document.getElementById('ptc-files-input').click()"
                                  onmouseover="this.style.borderColor='#3b82f6';this.style.background='#eff6ff'"
                                  onmouseout="this.style.borderColor='#cbd5e1';this.style.background='#f8fafc'">
-                                <i class="ph ph-upload" style="font-size:28px;color:#94a3b8;"></i>
-                                <p style="color:#475569;margin:8px 0 4px;font-weight:500;">Clique para selecionar arquivos do cliente</p>
-                                <p style="color:#94a3b8;font-size:12px;margin:0;">PDF, DOCX, XLSX, DWG, imagens...</p>
+                                <i class="ph ph-upload" style="font-size:28px;color: var(--color-text-muted);"></i>
+                                <p style="color: var(--color-text-secondary);margin:8px 0 4px;font-weight:500;">Clique para selecionar arquivos do cliente</p>
+                                <p style="color: var(--color-text-muted);font-size:12px;margin:0;">PDF, DOCX, XLSX, DWG, imagens...</p>
                                 <input type="file" id="ptc-files-input" multiple hidden
                                        onchange="app.onPtcFilesSelected(event)">
                             </div>
@@ -3228,7 +3228,7 @@ const App = {
         const listEl = document.getElementById('ptc-files-list');
         if (!listEl) return;
         listEl.innerHTML = this._ptcFiles.map((f, i) =>
-            `<span style="display:inline-flex;align-items:center;gap:4px;background:#e2e8f0;padding:4px 10px;border-radius:20px;font-size:12px;">
+            `<span style="display:inline-flex;align-items:center;gap:4px;background: var(--color-border);padding:4px 10px;border-radius:20px;font-size:12px;">
                 <i class="ph ph-file"></i> ${f.name}
                 <i class="ph ph-x" style="cursor:pointer;color:#ef4444;font-size:14px;"
                    onclick="app._ptcFiles.splice(${i},1);this.closest('span').remove()"></i>
@@ -3549,7 +3549,7 @@ const App = {
                             <div class="form-group">
                                 <label class="form-label">Filtrar PTC</label>
                                 <input type="text" id="search-ptc-filter" class="form-control" placeholder="Digite o número ex: 5331 ou PTC-2026-5331" oninput="app.filterPtcList(this.value)">
-                                <div id="search-ptc-feedback" style="font-size:12px;margin-top:4px;color:#64748b;min-height:16px;"></div>
+                                <div id="search-ptc-feedback" style="font-size:12px;margin-top:4px;color: var(--color-text-muted);min-height:16px;"></div>
                             </div>
                             <div class="form-group">
                                 <label class="form-label">Selecione a PTC</label>
@@ -3581,17 +3581,17 @@ const App = {
                                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
                                     <h4 style="font-size: 14px; font-weight: 700; color: var(--color-primary);">Documentos do Cliente</h4>
                                 </div>
-                                <div style="border:2px dashed #cbd5e1;border-radius:8px;padding:16px;text-align:center;cursor:pointer;background:#f8fafc;transition:all 0.2s;"
+                                <div style="border: 2px dashed var(--color-border-strong);border-radius:8px;padding:16px;text-align:center;cursor:pointer;background: var(--color-bg-app);transition:all 0.2s;"
                                      onclick="document.getElementById('search-ptc-files-input').click()"
                                      onmouseover="this.style.borderColor='#3b82f6';this.style.background='#eff6ff'"
                                      onmouseout="this.style.borderColor='#cbd5e1';this.style.background='#f8fafc'">
-                                    <i class="ph ph-upload" style="font-size:22px;color:#94a3b8;"></i>
-                                    <p style="color:#475569;margin:6px 0 2px;font-weight:500;">Adicionar arquivos enviados pelo cliente</p>
-                                    <p style="color:#94a3b8;font-size:11px;margin:0;">PDF, DOCX, XLSX, DWG, imagens...</p>
+                                    <i class="ph ph-upload" style="font-size:22px;color: var(--color-text-muted);"></i>
+                                    <p style="color: var(--color-text-secondary);margin:6px 0 2px;font-weight:500;">Adicionar arquivos enviados pelo cliente</p>
+                                    <p style="color: var(--color-text-muted);font-size:11px;margin:0;">PDF, DOCX, XLSX, DWG, imagens...</p>
                                     <input type="file" id="search-ptc-files-input" multiple hidden
                                            onchange="app.uploadClientDocs(event)">
                                 </div>
-                                <div id="search-ptc-upload-status" style="margin-top:8px;font-size:13px;color:#64748b;"></div>
+                                <div id="search-ptc-upload-status" style="margin-top:8px;font-size:13px;color: var(--color-text-muted);"></div>
                             </div>
                         </div>
                     </div>

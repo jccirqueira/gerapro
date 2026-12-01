@@ -59,7 +59,7 @@ const PaineisModule = {
         }
 
         container.innerHTML = `
-            <div style="height: calc(100vh - 120px); display: flex; flex-direction: column; background: rgb(250, 250, 250); margin: calc(-1 * var(--spacing-md)); position: relative;">
+            <div style="height: calc(100vh - 120px); display: flex; flex-direction: column;background: var(--color-bg-app); margin: calc(-1 * var(--spacing-md)); position: relative;">
                 <!-- Header -->
                 <div class="module-header-sticky">
                     <div>
@@ -110,7 +110,7 @@ const PaineisModule = {
 
         if (!items || items.length === 0) {
             console.log("[Paineis] No items to display.");
-            tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; padding: 20px; color: #64748b;">Nenhum tipo de painel cadastrado.</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; padding: 20px;color: var(--color-text-muted);">Nenhum tipo de painel cadastrado.</td></tr>`;
             return;
         }
 
@@ -178,9 +178,9 @@ const PaineisModule = {
         state.custoTotal = totalCost; // Update state ref
 
         const html = `
-            <div id="form-painel-container" class="fade-in" style="background: white; min-height: 100%; display: flex; flex-direction: column;">
+            <div id="form-painel-container" class="fade-in" style="background: var(--color-bg-panel); min-height: 100%; display: flex; flex-direction: column;">
                 <div style="flex: 1; display: flex; flex-direction: column;">
-                    <div style="padding: 20px; border-bottom: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: center; background: #f8fafc; flex-shrink: 0;">
+                    <div style="padding: 20px; border-bottom: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: center;background: var(--color-bg-app); flex-shrink: 0;">
                         <div>
                             <button class="btn btn-ghost" onclick="app.paineis.closeModal()" style="margin-right: 10px; padding: 4px 8px;">
                                 <i class="ph ph-arrow-left"></i> Voltar
@@ -196,13 +196,13 @@ const PaineisModule = {
 
                     <div style="flex: 1; padding: 0; display: flex; overflow: hidden;">
                         <!-- Left Pane: Properties -->
-                        <div style="width: 350px; padding: 20px; border-right: 1px solid var(--color-border); background: #f8fafc; overflow-y: auto;">
-                            <h4 class="text-sm font-bold" style="margin-bottom: 16px; color: #64748b; text-transform: uppercase;">Propriedades Gerais</h4>
+                        <div style="width: 350px; padding: 20px; border-right: 1px solid var(--color-border);background: var(--color-bg-app); overflow-y: auto;">
+                            <h4 class="text-sm font-bold" style="margin-bottom: 16px;color: var(--color-text-muted); text-transform: uppercase;">Propriedades Gerais</h4>
                             
                             <form id="form-painel-props">
                                 <div class="form-group">
                                     <label class="form-label">Tipo (Sigla) *</label>
-                                    <input type="text" id="p-tipo" class="form-control" value="${state.tipo || ''}" placeholder="Gerado automaticamente..." readonly style="background: #f1f5f9; font-weight: bold;">
+                                    <input type="text" id="p-tipo" class="form-control" value="${state.tipo || ''}" placeholder="Gerado automaticamente..." readonly style="background: var(--color-bg-hover); font-weight: bold;">
                                 </div>
 
                                 <div class="form-group">
@@ -263,7 +263,7 @@ const PaineisModule = {
                                     </select>
                                 </div>
 
-                                <div class="form-group" style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #e2e8f0;">
+                                <div class="form-group" style="margin-top: 20px; padding-top: 20px;border-top: 1px solid var(--color-border);">
                                     <label class="form-label">Descrição Complementar</label>
                                     <input type="text" id="p-descricao" class="form-control" value="${state.descricao || ''}" placeholder="Ex: CCM com Gavetas Fixas">
                                 </div>
@@ -288,20 +288,20 @@ const PaineisModule = {
                         <!-- Right Pane: Bill of Materials -->
                         <div style="flex: 1; padding: 20px; display: flex; flex-direction: column; overflow: hidden; height: 100%;">
                             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-shrink: 0;">
-                                <h4 class="text-sm font-bold" style="color: #64748b; text-transform: uppercase;">Lista de Materiais (Estrutura)</h4>
+                                <h4 class="text-sm font-bold" style="color: var(--color-text-muted); text-transform: uppercase;">Lista de Materiais (Estrutura)</h4>
                                 <button class="btn btn-sm btn-primary" onclick="app.paineis.openMaterialSelector()"><i class="ph ph-plus"></i> Adicionar Material</button>
                             </div>
                             
                             <div class="table-container" style="flex: 1; overflow-y: auto; border: 1px solid var(--color-border); border-radius: 4px;">
                                 <table class="w-full text-left" style="font-size: 13px;">
-                                    <thead style="position: sticky; top: 0; background: #fff; z-index: 1;">
-                                        <tr style="background: #f1f5f9; color: #475569;">
-                                            <th style="padding: 10px; border-bottom: 2px solid #e2e8f0; width: 60px; text-align: center;">Qtd</th>
-                                            <th style="padding: 10px; border-bottom: 2px solid #e2e8f0;">Descrição</th>
-                                            <th style="padding: 10px; border-bottom: 2px solid #e2e8f0;">Fabricante</th>
-                                            <th style="padding: 10px; border-bottom: 2px solid #e2e8f0; width: 100px; text-align: right;">Custo Unit.</th>
-                                            <th style="padding: 10px; border-bottom: 2px solid #e2e8f0; width: 100px; text-align: right;">Subtotal</th>
-                                            <th style="padding: 10px; border-bottom: 2px solid #e2e8f0; width: 50px;"></th>
+                                    <thead style="position: sticky; top: 0;background: var(--color-bg-panel); z-index: 1;">
+                                        <tr style="background: var(--color-bg-hover);color: var(--color-text-secondary);">
+                                            <th style="padding: 10px;border-bottom: 2px solid var(--color-border); width: 60px; text-align: center;">Qtd</th>
+                                            <th style="padding: 10px;border-bottom: 2px solid var(--color-border);">Descrição</th>
+                                            <th style="padding: 10px;border-bottom: 2px solid var(--color-border);">Fabricante</th>
+                                            <th style="padding: 10px;border-bottom: 2px solid var(--color-border); width: 100px; text-align: right;">Custo Unit.</th>
+                                            <th style="padding: 10px;border-bottom: 2px solid var(--color-border); width: 100px; text-align: right;">Subtotal</th>
+                                            <th style="padding: 10px;border-bottom: 2px solid var(--color-border); width: 50px;"></th>
                                         </tr>
                                     </thead>
                                     <tbody id="painel-items-body">
@@ -322,7 +322,7 @@ const PaineisModule = {
 
     renderBuilderItems(items) {
         if (!items || items.length === 0) {
-            return `<tr><td colspan="6" style="text-align: center; padding: 40px; color: #94a3b8;">Nenhum material adicionado.<br>Clique em "Adicionar Material" para compor a estrutura deste painel.</td></tr>`;
+            return `<tr><td colspan="6" style="text-align: center; padding: 40px;color: var(--color-text-muted);">Nenhum material adicionado.<br>Clique em "Adicionar Material" para compor a estrutura deste painel.</td></tr>`;
         }
 
         return items.map((item, index) => `
@@ -332,7 +332,7 @@ const PaineisModule = {
                 </td>
                 <td>
                     <div style="font-weight: 500;">${item.descricao}</div>
-                    <div style="font-size: 11px; color: #64748b;">${item.codigoFabricante || ''}</div>
+                    <div style="font-size: 11px;color: var(--color-text-muted);">${item.codigoFabricante || ''}</div>
                 </td>
                 <td>${item.fabricante || '-'}</td>
                 <td style="text-align: right;">${app.formatCurrency(item.custo)}</td>
@@ -392,8 +392,8 @@ const PaineisModule = {
                     </div>
                     <div class="modal-body" style="padding: 0; overflow-y: auto;">
                         <table class="w-full text-left">
-                            <thead style="position: sticky; top: 0; background: #fff;">
-                                <tr style="background: #f8fafc;">
+                            <thead style="position: sticky; top: 0;background: var(--color-bg-panel);">
+                                <tr style="background: var(--color-bg-app);">
                                     <th style="padding: 8px;">Descrição</th>
                                     <th style="padding: 8px;">Fabricante</th>
                                     <th style="padding: 8px;">Custo</th>
@@ -434,10 +434,10 @@ const PaineisModule = {
         ).slice(0, 50);
 
         tbody.innerHTML = filtered.map(m => `
-            <tr style="border-bottom: 1px solid #f1f5f9;">
+            <tr style="border-bottom: 1px solid var(--color-border);">
                 <td style="padding: 8px;">
                     <div style="font-weight: 500;">${m.descricao}</div>
-                    <div style="font-size: 11px; color: #64748b;">${m.codigoFabricante || ''}</div>
+                    <div style="font-size: 11px;color: var(--color-text-muted);">${m.codigoFabricante || ''}</div>
                 </td>
                 <td style="padding: 8px;">${m.fabricante}</td>
                 <td style="padding: 8px;">${app.formatCurrency(m.custo || 0)}</td>

@@ -41,7 +41,7 @@ const RegrasDerivacaoModule = {
     getBaseHTML() {
         const tiposPainel = ['*', 'CCM-BT', 'QGBT', 'CUB-MT', 'TR-MT', 'SEU', 'ELETROCENTRO', 'QTA', 'PLC', 'BC'];
         return `
-            <div style="height: calc(100vh - 120px); display: flex; flex-direction: column; background: rgb(250, 250, 250); margin: calc(-1 * var(--spacing-md)); position: relative;">
+            <div style="height: calc(100vh - 120px); display: flex; flex-direction: column;background: var(--color-bg-app); margin: calc(-1 * var(--spacing-md)); position: relative;">
                 <div class="module-header-sticky">
                     <div>
                         <h2>
@@ -61,7 +61,7 @@ const RegrasDerivacaoModule = {
                 <div style="padding: 24px; overflow-y: auto; flex: 1;">
                     <div style="display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;">
                         <div style="position: relative; flex: 1; min-width: 250px;">
-                            <i class="ph ph-magnifying-glass" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #94a3b8;"></i>
+                            <i class="ph ph-magnifying-glass" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%);color: var(--color-text-muted);"></i>
                             <input type="text" class="form-control" placeholder="Buscar por nome da regra..." style="padding-left: 38px;" oninput="app.regrasDerivacao.filtrar()">
                         </div>
                         <select class="form-control" style="width: 200px;" onchange="app.regrasDerivacao.filtrar()" id="regra-filtro-tipo">
@@ -107,7 +107,7 @@ const RegrasDerivacaoModule = {
         if (!tbody) return;
 
         if (!regras || regras.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: 20px; color: #64748b;">Nenhuma regra cadastrada. Clique em "Nova Regra" para começar.</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: 20px;color: var(--color-text-muted);">Nenhuma regra cadastrada. Clique em "Nova Regra" para começar.</td></tr>`;
             return;
         }
 
@@ -119,7 +119,7 @@ const RegrasDerivacaoModule = {
         });
 
         if (filtered.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: 20px; color: #64748b;">Nenhuma regra encontrada com os filtros atuais.</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: 20px;color: var(--color-text-muted);">Nenhuma regra encontrada com os filtros atuais.</td></tr>`;
             return;
         }
 
@@ -137,7 +137,7 @@ const RegrasDerivacaoModule = {
 
             return `
                 <tr style="${isAtiva ? '' : 'opacity: 0.5;'}">
-                    <td style="text-align: center; font-weight: 700; color: #94a3b8;">${idx + 1}</td>
+                    <td style="text-align: center; font-weight: 700;color: var(--color-text-muted);">${idx + 1}</td>
                     <td>
                         <div style="font-weight: 600;">${r.nome || 'Sem nome'}</div>
                         <div class="text-xs text-muted">Prioridade: ${r.prioridade || 0}</div>
@@ -149,7 +149,7 @@ const RegrasDerivacaoModule = {
                         <label style="position: relative; display: inline-block; width: 36px; height: 20px; cursor: pointer;" onclick="event.stopPropagation(); app.regrasDerivacao.toggleAtiva('${r.id}')">
                             <input type="checkbox" ${isAtiva ? 'checked' : ''} style="opacity: 0; width: 0; height: 0;">
                             <span style="position: absolute; inset: 0; background: ${isAtiva ? '#7c3aed' : '#cbd5e1'}; border-radius: 10px; transition: 0.3s;">
-                                <span style="position: absolute; top: 2px; left: ${isAtiva ? '18px' : '2px'}; width: 16px; height: 16px; background: white; border-radius: 50%; transition: 0.3s;"></span>
+                                <span style="position: absolute; top: 2px; left: ${isAtiva ? '18px' : '2px'}; width: 16px; height: 16px;background: var(--color-bg-panel); border-radius: 50%; transition: 0.3s;"></span>
                             </span>
                         </label>
                     </td>
@@ -336,9 +336,9 @@ const RegrasDerivacaoModule = {
         ];
 
         const html = `
-            <div id="form-regra-container" class="fade-in" style="background: white; min-height: 100%; display: flex; flex-direction: column;">
+            <div id="form-regra-container" class="fade-in" style="background: var(--color-bg-panel); min-height: 100%; display: flex; flex-direction: column;">
                 <div style="flex: 1; display: flex; flex-direction: column;">
-                    <div style="padding: 20px; border-bottom: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: center; background: #f8fafc;">
+                    <div style="padding: 20px; border-bottom: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: center;background: var(--color-bg-app);">
                         <div>
                             <button class="btn btn-ghost" onclick="app.regrasDerivacao.closeModal()" style="margin-right: 10px; padding: 4px 8px;">
                                 <i class="ph ph-arrow-left"></i> Voltar
@@ -385,7 +385,7 @@ const RegrasDerivacaoModule = {
 
                             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
                                 <!-- COLUNA ESQUERDA: CONDIÇÕES -->
-                                <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; background: #fafafa;">
+                                <div style="border: 1px solid var(--color-border); border-radius: 8px; padding: 16px;background: var(--color-bg-app);">
                                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
                                         <h4 style="margin: 0; font-size: 14px; color: #7c3aed; display: flex; align-items: center; gap: 6px;">
                                             <i class="ph ph-funnel"></i> Condições (SE)
@@ -394,7 +394,7 @@ const RegrasDerivacaoModule = {
                                     </div>
                                     <div id="condicoes-container">
                                         ${condicoes.length === 0 ? `
-                                            <div class="condicao-row" style="display: flex; gap: 8px; align-items: center; margin-bottom: 8px; padding: 8px; background: white; border-radius: 6px; border: 1px solid #e2e8f0;">
+                                            <div class="condicao-row" style="display: flex; gap: 8px; align-items: center; margin-bottom: 8px; padding: 8px;background: var(--color-bg-panel); border-radius: 6px;border: 1px solid var(--color-border);">
                                                 <select class="form-control cond-campo" style="flex: 1; font-size: 12px;" onchange="app.regrasDerivacao.previewCondicoes()">
                                                     <option value="">Selecione campo...</option>
                                                     ${camposDisponiveis.map(c => `<option value="${c.value}">${c.label}</option>`).join('')}
@@ -406,7 +406,7 @@ const RegrasDerivacaoModule = {
                                                 <button type="button" class="btn btn-ghost" style="padding: 4px; color: #ef4444;" onclick="app.regrasDerivacao.removeCondicao(this)"><i class="ph ph-x"></i></button>
                                             </div>
                                         ` : condicoes.map((c, i) => `
-                                            <div class="condicao-row" style="display: flex; gap: 8px; align-items: center; margin-bottom: 8px; padding: 8px; background: white; border-radius: 6px; border: 1px solid #e2e8f0;">
+                                            <div class="condicao-row" style="display: flex; gap: 8px; align-items: center; margin-bottom: 8px; padding: 8px;background: var(--color-bg-panel); border-radius: 6px;border: 1px solid var(--color-border);">
                                                 <select class="form-control cond-campo" style="flex: 1; font-size: 12px;" onchange="app.regrasDerivacao.previewCondicoes()">
                                                     <option value="">Selecione campo...</option>
                                                     ${camposDisponiveis.map(camp => `<option value="${camp.value}" ${c.campo === camp.value ? 'selected' : ''}>${camp.label}</option>`).join('')}
@@ -425,7 +425,7 @@ const RegrasDerivacaoModule = {
                                 </div>
 
                                 <!-- COLUNA DIREITA: AÇÕES -->
-                                <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; background: #fafafa;">
+                                <div style="border: 1px solid var(--color-border); border-radius: 8px; padding: 16px;background: var(--color-bg-app);">
                                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
                                         <h4 style="margin: 0; font-size: 14px; color: #059669; display: flex; align-items: center; gap: 6px;">
                                             <i class="ph ph-list-checks"></i> Ações (ENTÃO)
@@ -434,7 +434,7 @@ const RegrasDerivacaoModule = {
                                     </div>
                                     <div id="acoes-container">
                                         ${acoes.length === 0 ? `
-                                            <div class="acao-row" style="display: flex; gap: 8px; align-items: center; margin-bottom: 8px; padding: 8px; background: white; border-radius: 6px; border: 1px solid #e2e8f0;">
+                                            <div class="acao-row" style="display: flex; gap: 8px; align-items: center; margin-bottom: 8px; padding: 8px;background: var(--color-bg-panel); border-radius: 6px;border: 1px solid var(--color-border);">
                                                 <select class="form-control acao-composicao" style="flex: 1; font-size: 12px;">
                                                     <option value="">Selecione composição...</option>
                                                     ${composicoes.map(comp => `<option value="${comp.id}" data-codigo="${comp.codigo}">[${comp.codigo}] ${comp.atividade}</option>`).join('')}
@@ -445,7 +445,7 @@ const RegrasDerivacaoModule = {
                                         ` : acoes.map((a, i) => {
                                             const comp = this._findComposicao(a.composicao_id);
                                             return `
-                                            <div class="acao-row" style="display: flex; gap: 8px; align-items: center; margin-bottom: 8px; padding: 8px; background: white; border-radius: 6px; border: 1px solid #e2e8f0;">
+                                            <div class="acao-row" style="display: flex; gap: 8px; align-items: center; margin-bottom: 8px; padding: 8px;background: var(--color-bg-panel); border-radius: 6px;border: 1px solid var(--color-border);">
                                                 <select class="form-control acao-composicao" style="flex: 1; font-size: 12px;">
                                                     <option value="">Selecione composição...</option>
                                                     ${composicoes.map(comp => `<option value="${comp.id}" data-codigo="${comp.codigo}" ${a.composicao_id === comp.id ? 'selected' : ''}>[${comp.codigo}] ${comp.atividade}</option>`).join('')}
@@ -745,10 +745,10 @@ const RegrasDerivacaoModule = {
                             <div class="text-xs text-muted">Equipamento simulado: ${eq.tipo} | ${eq.tag} | ${eq.correnteNominal}A | ${eq.tensao}V</div>
                         </div>
 
-                        <div style="border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden;">
+                        <div style="border: 1px solid var(--color-border); border-radius: 8px; overflow: hidden;">
                             <table style="width: 100%; font-size: 13px; border-collapse: collapse;">
                                 <thead>
-                                    <tr style="background: #f1f5f9;">
+                                    <tr style="background: var(--color-bg-hover);">
                                         <th style="padding: 10px; text-align: left;">Composição</th>
                                         <th style="padding: 10px; text-align: center;">Expressão</th>
                                         <th style="padding: 10px; text-align: center;">Qtd</th>
@@ -758,7 +758,7 @@ const RegrasDerivacaoModule = {
                                 </thead>
                                 <tbody>
                                     ${resultados.map(r => `
-                                        <tr style="border-bottom: 1px solid #f1f5f9;">
+                                        <tr style="border-bottom: 1px solid var(--color-border);">
                                             <td style="padding: 8px 10px;">
                                                 <div style="font-weight: 600;">[${r.composicao.codigo}] ${r.composicao.atividade}</div>
                                                 <div class="text-xs text-muted">${r.composicao.categoria_profissional || ''}</div>
@@ -770,7 +770,7 @@ const RegrasDerivacaoModule = {
                                         </tr>
                                     `).join('')}
                                 </tbody>
-                                <tfoot style="background: #f8fafc;">
+                                <tfoot style="background: var(--color-bg-app);">
                                     <tr>
                                         <td colspan="4" style="padding: 10px; text-align: right; font-weight: 700;">Total</td>
                                         <td style="padding: 10px; text-align: right; font-weight: 800; color: #7c3aed; font-size: 16px;">${totalHH.toFixed(2)}h</td>
