@@ -1142,10 +1142,11 @@ const App = {
         if (!grupo) return;
         const visivel = document.querySelector('.module-view:not(.hidden-module)');
         const view = visivel ? visivel.id.replace(/^view-/, '') : (viewName || 'dashboard');
-        // pipeline-comercial incluído: é o hub de propostas (o usuário busca PTCs de lá).
-        // Precificação e projetos (Gestão de Projetos): SEM o grupo PTC — o usuário
-        // pediu para eliminar "Buscar PTC"/"Iniciar Nova PTC" destas duas telas.
-        const viewsComPtc = ['proposta-tecnica', 'proposta-comercial', 'proposta-completa', 'pipeline-comercial'];
+        // Exibir o grupo APENAS nas views de proposta — onde os botões vivem no
+        // header do módulo e o top fica só com o badge da PTC.
+        // Fora: Gestão de Projetos, Precificação e Gestão de Propostas (pipeline)
+        // — o usuário pediu para eliminar "Buscar PTC"/"Iniciar Nova PTC" destas telas.
+        const viewsComPtc = ['proposta-tecnica', 'proposta-comercial', 'proposta-completa'];
         const mostrar = viewsComPtc.includes(view);
         const esperado = mostrar ? 'flex' : 'none';
         // Nessas3 views o "Buscar PTC" e o "Iniciar Nova PTC" vivem no header do
