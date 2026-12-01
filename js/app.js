@@ -967,6 +967,10 @@ const App = {
         if (viewName === 'compras' && window.comprasModule) {
             window.comprasModule.render();
         }
+        if (viewName === 'orcamentos' && window.orcamentosModule) {
+            // injeta a barra de busca/filtros (o render nunca era chamado)
+            window.orcamentosModule.render();
+        }
 
         // DVT visibility / theme
         const company = store.getState().company || {};

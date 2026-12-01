@@ -38,17 +38,18 @@ const LMModule = {
         // 1. Static Shell
         if (!container.querySelector('.lm-shell-rendered')) {
             container.innerHTML = `
-                <div class="card lm-shell-rendered" style="height: calc(100vh - 100px); display: flex; flex-direction: column; overflow: hidden; padding: 0;background: var(--color-bg-app);">
-                    <div class="card-header" style="padding: 16px; border-bottom: 1px solid var(--color-border);">
+                <div class="lm-shell-rendered" style="height: calc(100vh - 120px); display: flex; flex-direction: column; overflow: hidden; background: var(--color-bg-app); margin: calc(-1 * var(--spacing-md)); position: relative;">
+                    <div class="module-header-sticky">
                         <div>
-                            <h3 class="card-title" style="display: flex; align-items: center; gap: 8px;">
+                            <h2>
                                 <i class="ph ph-list-bullets"></i> Lista de Materiais (Detalhada por Carga)
-                            </h3>
-                            <div class="text-xs text-muted">Materiais separados por conjunto/típico.</div>
+                                <span class="help-trigger" data-help="lm/visao-geral">?</span>
+                            </h2>
+                            <div class="module-banner-sub">Materiais separados por conjunto/típico.</div>
                         </div>
-                        <div style="display: flex; gap: 10px;">
-                             <button class="btn btn-secondary" onclick="app.lm.exportXLS()"><i class="ph ph-file-xls"></i> Exportar Excel</button>
-                             <button class="btn btn-primary" onclick="window.print()"><i class="ph ph-printer"></i> Imprimir</button>
+                        <div class="module-banner-actions">
+                             <button class="btn btn-sm btn-ghost" onclick="app.lm.exportXLS()"><i class="ph ph-file-xls"></i> Exportar Excel</button>
+                             <button class="btn btn-sm btn-ghost" onclick="window.print()"><i class="ph ph-printer"></i> Imprimir</button>
                         </div>
                     </div>
 

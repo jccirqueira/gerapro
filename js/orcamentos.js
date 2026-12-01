@@ -35,8 +35,8 @@ const OrcamentosModule = {
         // Search Header Injection
         const container = document.getElementById('view-orcamentos');
         if (container && !document.getElementById('orc-search-controls')) {
-            const header = container.querySelector('.card-header');
-            if (header) {
+            const card = container.querySelector('.card');
+            if (card) {
                 const controls = document.createElement('div');
                 controls.id = 'orc-search-controls';
                 controls.style.display = 'flex';
@@ -53,8 +53,8 @@ const OrcamentosModule = {
                         <option value="Perdido">Perdido</option>
                     </select>
                 `;
-                // Insert after header, before list
-                container.querySelector('.card').insertBefore(controls, container.querySelector('#view-orcamentos table') ? container.querySelector('#view-orcamentos table').parentElement : header.nextSibling);
+                // Insert before the card (inside the body wrapper, after the banner)
+                card.parentElement.insertBefore(controls, card);
             }
         }
 

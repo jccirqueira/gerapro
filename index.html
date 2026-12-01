@@ -453,15 +453,23 @@
 
             <!-- MODULE: ORCAMENTOS -->
             <div id="view-orcamentos" class="module-view hidden-module fade-in">
-                <div class="card">
-                    <div class="card-header">
-                        <h3 class="card-title" style="display: flex; align-items: center; gap: 8px;">
-                            <i class="ph ph-briefcase"></i> Propostas Comerciais
-                        </h3>
-                        <button class="btn btn-primary" onclick="app.orcamentos.create()"><i class="ph ph-plus"></i>
-                            Nova Proposta</button>
+                <div style="height: calc(100vh - 120px); display: flex; flex-direction: column; background: var(--color-bg-app); margin: calc(-1 * var(--spacing-md)); position: relative;">
+                    <div class="module-header-sticky">
+                        <div>
+                            <h2>
+                                <i class="ph ph-briefcase"></i> Propostas Comerciais
+                                <span class="help-trigger" data-help="orcamentos/visao-geral">?</span>
+                            </h2>
+                            <div class="module-banner-sub">Orçamentos e propostas comerciais do cliente</div>
+                        </div>
+                        <div class="module-banner-actions">
+                            <button class="btn btn-sm btn-ghost" onclick="app.orcamentos.create()"><i class="ph ph-plus"></i>
+                                Nova Proposta</button>
+                        </div>
                     </div>
-                    <div class="table-container">
+                    <div style="flex: 1; overflow-y: auto; padding: 24px;">
+                        <div class="card">
+                            <div class="table-container">
                         <table>
                             <thead>
                                 <tr>
@@ -481,8 +489,10 @@
                                 </tr>
                             </tbody>
                         </table>
+                        </div>
                     </div>
                 </div>
+            </div>
             </div>
 
             <!-- MODULE: CUBÍCULOS -->

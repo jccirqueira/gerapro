@@ -36,26 +36,28 @@ const CargasModule = {
         // 1. Static Shell (Header + Table Container)
         if (!container.querySelector('.card')) {
             container.innerHTML = `
-                <div class="card">
-                    <div class="card-header">
+                <div style="height: calc(100vh - 120px); display: flex; flex-direction: column; background: var(--color-bg-app); margin: calc(-1 * var(--spacing-md)); position: relative;">
+                    <div class="module-header-sticky">
                         <div>
                             <h3 class="card-title" style="display: flex; align-items: center; gap: 8px;">
                                 <i class="ph ph-lightning"></i> Lista de Cargas (Motores & Feeder)
                             </h3>
-                            <div class="text-xs text-muted">Gerencie as cargas do projeto e defina os típicos de partida.</div>
+                            <div class="module-banner-sub">Gerencie as cargas do projeto e defina os típicos de partida.</div>
                         </div>
-                        <div style="display: flex; gap: 10px;">
-${store.canEdit() ? `                             <button class="btn btn-ghost text-danger" onclick="app.cargas.clear()"><i class="ph ph-trash"></i> Limpar Tudo</button>` : ''}
-${store.canEdit() ? `                             <button class="btn btn-primary" onclick="app.cargas.openNewModal()">
+                        <div class="module-banner-actions">
+${store.canEdit() ? `                             <button class="btn btn-sm btn-ghost" onclick="app.cargas.clear()"><i class="ph ph-trash"></i> Limpar Tudo</button>` : ''}
+${store.canEdit() ? `                             <button class="btn btn-sm btn-ghost" onclick="app.cargas.openNewModal()">
                                 <i class="ph ph-plus"></i> Nova Carga
                              </button>` : ''}
-                             <button class="btn btn-secondary" onclick="app.cargas.saveTemplate()" title="Salvar como Modelo">
+                             <button class="btn btn-sm btn-ghost" onclick="app.cargas.saveTemplate()" title="Salvar como Modelo">
                                 <i class="ph ph-floppy-disk"></i> Salvar Lista
                              </button>
                         </div>
                     </div>
 
-                    <div class="table-container">
+                    <div style="flex: 1; overflow-y: auto; padding: 24px;">
+                    <div class="card" style="overflow: hidden; padding: 0;">
+                        <div class="table-container">
                         <table id="cargas-table">
                             <thead>
                                 <tr>
@@ -70,6 +72,8 @@ ${store.canEdit() ? `                             <button class="btn btn-primary
                                 <!-- Rows injected here -->
                             </tbody>
                         </table>
+                        </div>
+                    </div>
                     </div>
                 </div>
             `;

@@ -60,17 +60,19 @@ const CalculosMecanicosModule = {
         return `
             <div style="animation: fadeIn 0.3s ease;">
                 <!-- Header -->
-                <div style="background: var(--color-accent);color: var(--color-text-inverse); padding: 20px 30px; display: flex; justify-content: space-between; align-items: center; border-radius: 12px; margin-bottom: 20px;">
+                <div class="module-header-sticky" style="margin: calc(-1 * var(--spacing-md)) calc(-1 * var(--spacing-md)) 20px;">
                     <div>
-                        <h4 style="margin: 0; font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 8px;">
+                        <h2>
                             <i class="ph ph-wrench"></i> Cálculos Mecânicos
                             <span style="font-weight: 300; opacity: 0.8; font-size: 14px;">| ${activeProposal?.projeto || 'Proposta Ativa'}</span>
-                        </h4>
-                        <div style="font-size: 12px; opacity: 0.9; margin-top: 2px;">Dimensionamento de Barramentos e Estrutura · Painel: <b>${activeTag || '—'}</b></div>
+                        </h2>
+                        <div class="module-banner-sub">Dimensionamento de Barramentos e Estrutura · Painel: <b>${activeTag || '—'}</b></div>
                     </div>
-                    <button class="btn btn-sm" onclick="app.calculosMecanicos.render()" style="color: var(--color-text-inverse); border: 1px solid rgba(255,255,255,0.4); background: transparent;">
-                        <i class="ph ph-arrows-clockwise"></i> Atualizar
-                    </button>
+                    <div class="module-banner-actions">
+                        <button class="btn btn-sm btn-ghost" onclick="app.calculosMecanicos.render()">
+                            <i class="ph ph-arrows-clockwise"></i> Atualizar
+                        </button>
+                    </div>
                 </div>
 
                 <!-- Seletor de Painel -->

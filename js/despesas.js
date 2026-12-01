@@ -71,27 +71,30 @@ const DespesasModule = {
         }
 
         container.innerHTML = `
-            <div class="card fade-in">
-                <div class="card-header">
+            <div class="fade-in" style="height: calc(100vh - 120px); display: flex; flex-direction: column; background: var(--color-bg-app); margin: calc(-1 * var(--spacing-md)); position: relative;">
+                <div class="module-header-sticky">
                     <div>
-                        <h3 class="card-title" style="display: flex; align-items: center; gap: 8px;">
+                        <h2>
                             <i class="ph ph-money"></i> Estimativa de Despesas de Projeto / Logística
-                        </h3>
-                        <div class="text-xs text-muted">Preencha as quantidades para cada item de despesa previsto.</div>
+                            <span class="help-trigger" data-help="despesas/visao-geral">?</span>
+                        </h2>
+                        <div class="module-banner-sub">Preencha as quantidades para cada item de despesa previsto.</div>
                     </div>
-                    <div style="display: flex; gap: 10px;">
-                        <button class="btn btn-ghost text-muted" onclick="window.despesasModule.resetToDefaults()">
+                    <div class="module-banner-actions">
+                        <button class="btn btn-sm btn-ghost" onclick="window.despesasModule.resetToDefaults()">
                             <i class="ph ph-arrow-counter-clockwise"></i> Restaurar Padrões
                         </button>
-                        <button class="btn btn-secondary" onclick="window.despesasModule.addNewLine()">
+                        <button class="btn btn-sm btn-ghost" onclick="window.despesasModule.addNewLine()">
                             <i class="ph ph-plus"></i> Nova Linha
                         </button>
-                        <button class="btn btn-primary" onclick="window.despesasModule.save()">
+                        <button class="btn btn-sm btn-ghost" onclick="window.despesasModule.save()">
                             <i class="ph ph-check"></i> Salvar e Aplicar
                         </button>
                     </div>
                 </div>
 
+                <div style="flex: 1; overflow-y: auto; padding: 24px;">
+                <div class="card" style="overflow: hidden; padding: 0;">
                 <div class="table-container">
                     <table class="table" style="width: 100%;">
                         <thead>
@@ -118,6 +121,8 @@ const DespesasModule = {
                             </tr>
                         </tfoot>
                     </table>
+                </div>
+                </div>
                 </div>
             </div>
         `;
