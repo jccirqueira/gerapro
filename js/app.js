@@ -1124,7 +1124,8 @@ const App = {
     _syncHeaderPtcGroup(viewName) {
         const grupo = document.getElementById('ptc-header-group');
         if (!grupo) return;
-        const viewsComPtc = ['proposta-tecnica', 'proposta-comercial', 'proposta-completa', 'precificacao'];
+        // pipeline-comercial incluído: é o hub de propostas (o usuário busca PTCs de lá)
+        const viewsComPtc = ['proposta-tecnica', 'proposta-comercial', 'proposta-completa', 'precificacao', 'pipeline-comercial'];
         grupo.style.display = viewsComPtc.includes(viewName) ? 'flex' : 'none';
     },
 

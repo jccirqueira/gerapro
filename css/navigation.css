@@ -286,11 +286,9 @@
     #btn-iniciar-ptc { display: none; }
 }
 @media (max-width: 1600px) {
-    /* "Iniciar Nova PTC" é duplicado na faixa — some e "Buscar" vira só ícone
-       para as8 categorias do topo caberem */
+    /* "Iniciar Nova PTC" é duplicado na faixa abaixo — some;
+       "Buscar PTC" mantém o RÓTULO (é o acesso que o usuário procura) */
     #btn-iniciar-ptc { display: none; }
-    #btn-buscar-ptc { font-size: 0; padding: 8px 10px; }
-    #btn-buscar-ptc i { font-size: 16px; }
 }
 @media (max-width: 1250px) {
     #user-badge .user-info { display: none; }
