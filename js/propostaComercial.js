@@ -223,6 +223,9 @@ const PropostaComercialModule = {
 ${store.canEdit() ? `<button class="btn btn-sm btn-ghost" onclick="app.propostaComercial.create()" style="color:white;border:1px solid rgba(255,255,255,0.3);">
                                 <i class="ph ph-plus"></i> Nova Proposta
                             </button>` : ''}
+                            <button class="btn btn-sm btn-ghost" onclick="app.openSearchPtcModal()" style="color:white;border:1px solid rgba(255,255,255,0.3);">
+                                <i class="ph ph-magnifying-glass"></i> Buscar PTC
+                            </button>
                         </div>
                     </div>
 
