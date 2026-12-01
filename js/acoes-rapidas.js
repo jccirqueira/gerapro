@@ -23,9 +23,9 @@ app.acoesRapidas = {
           acao: () => { app.navigateTo('clientes'); app.clientes.openNewModal(); } },
         { id: 'fornecedor', grupo: 'cadastro', icone: 'ph-truck',           label: 'Fornecedor', modulo: 'fornecedores',         edicao: true,
           acao: () => { app.navigateTo('fornecedores'); app.fornecedores.openNewModal(); } },
-        { id: 'material',   grupo: 'cadastro', icone: 'ph-cube',            label: 'Material',   modulo: 'materiais',            edicao: true,
+        { id: 'material',   grupo: 'cadastro', icone: 'ph-package',            label: 'Material',   modulo: 'materiais',            edicao: true,
           acao: () => { app.navigateTo('materiais'); app.materiais.openNewModal(); } },
-        { id: 'tipico',     grupo: 'cadastro', icone: 'ph-stack',           label: 'Típico',     modulo: 'tipicos',              edicao: true,
+        { id: 'tipico',     grupo: 'cadastro', icone: 'ph-circuitry',           label: 'Típico',     modulo: 'tipicos',              edicao: true,
           acao: () => { app.navigateTo('tipicos'); app.tipicos.create(); } },
 
         // ── Lançamento ──
@@ -39,13 +39,13 @@ app.acoesRapidas = {
           acao: () => { app.navigateTo('projetos'); app.projetos.openModal(); } },
 
         // ── Relatório ──
-        { id: 'rel-propostas',    grupo: 'relatorio', icone: 'ph-chart-bar',      label: 'Propostas',   modulo: 'relatorio-propostas',    edicao: false,
+        { id: 'rel-propostas',    grupo: 'relatorio', icone: 'ph-article',      label: 'Propostas',   modulo: 'relatorio-propostas',    edicao: false,
           acao: () => app.navigateTo('relatorio-propostas') },
         { id: 'rel-cadastros',    grupo: 'relatorio', icone: 'ph-address-book',   label: 'Cadastros',   modulo: 'relatorio-cadastros',    edicao: false,
           acao: () => app.navigateTo('relatorio-cadastros') },
-        { id: 'rel-tipicos',      grupo: 'relatorio', icone: 'ph-stack',          label: 'Típicos',     modulo: 'relatorio-tipicos',      edicao: false,
+        { id: 'rel-tipicos',      grupo: 'relatorio', icone: 'ph-faders',          label: 'Típicos',     modulo: 'relatorio-tipicos',      edicao: false,
           acao: () => app.navigateTo('relatorio-tipicos') },
-        { id: 'rel-manufatura',   grupo: 'relatorio', icone: 'ph-factory',        label: 'Manufatura',  modulo: 'relatorio-manufatura',   edicao: false,
+        { id: 'rel-manufatura',   grupo: 'relatorio', icone: 'ph-presentation-chart',        label: 'Manufatura',  modulo: 'relatorio-manufatura',   edicao: false,
           acao: () => app.navigateTo('relatorio-manufatura') }
     ],
 

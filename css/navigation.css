@@ -91,3 +91,198 @@
 .page-btn.active { background: var(--color-text-primary); color: var(--color-bg-panel); font-weight: var(--font-weight-semibold); }
 .page-btn[disabled] { opacity: .4; cursor: default; pointer-events: none; }
 .page-ellipsis { display: inline-flex; align-items: center; padding: 0 4px; font-size: 12px; color: var(--neutral-400); }
+
+/* =====================================================================
+   PEÇA 1 — Rail colapsado + Topo de categorias
+   ===================================================================== */
+
+/* Hambúrguer: visível também no desktop (alterna o rail) */
+#toggle-sidebar { display: inline-flex; }
+
+@media (min-width: 769px) {
+    /* Container acompanha a largura do rail */
+    .app-container {
+        transition: grid-template-columns var(--transition-base);
+    }
+    .app-container:has(.app-sidebar.collapsed) {
+        grid-template-columns: 56px minmax(0, 1fr);
+    }
+
+    .app-sidebar {
+        overflow: hidden;
+    }
+
+    /* ── Rail (recolhido): só ícones ── */
+    .app-sidebar.collapsed .sidebar-brand {
+        font-size: 0;
+        justify-content: center;
+        padding: 0;
+    }
+    .app-sidebar.collapsed .sidebar-brand i {
+        font-size: 20px;
+        margin: 0 !important;
+    }
+    .app-sidebar.collapsed .sidebar-brand span { display: none; }
+
+    /* Seção vira separador fino (mantém o agrupamento visual) */
+    .app-sidebar.collapsed .sidebar-section-label {
+        height: 1px;
+        padding: 0;
+        margin: 7px 10px;
+        font-size: 0;
+        overflow: hidden;
+        background: rgba(255, 255, 255, 0.18);
+    }
+
+    .app-sidebar.collapsed .nav-item {
+        font-size: 0;
+        gap: 0;
+        padding: 11px 0;
+        justify-content: center;
+        position: relative;
+        border-left-width: 2px;
+    }
+    .app-sidebar.collapsed .nav-item i {
+        font-size: 17px;
+    }
+    .app-sidebar.collapsed .nav-badge { display: none !important; }
+    .app-sidebar.collapsed .nav-lock {
+        position: absolute;
+        top: 6px;
+        right: 7px;
+        margin: 0;
+        font-size: 10px;
+    }
+
+    /* Tooltip com o rótulo (data-label preenchido por js/top-nav.js) */
+    .app-sidebar.collapsed .nav-item::after {
+        content: attr(data-label);
+        position: absolute;
+        left: calc(100% + 8px);
+        top: 50%;
+        transform: translateY(-50%);
+        background: var(--color-bg-panel);
+        color: var(--color-text-primary);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-sm);
+        box-shadow: var(--shadow-md);
+        padding: 4px 10px;
+        font-size: 12px;
+        font-weight: 500;
+        white-space: nowrap;
+        opacity: 0;
+        pointer-events: none;
+        z-index: var(--z-dropdown);
+        transition: opacity var(--transition-fast);
+    }
+    .app-sidebar.collapsed .nav-item:hover::after { opacity: 1; }
+
+    .app-sidebar.collapsed .sidebar-footer { display: none; }
+}
+
+/* ── Topo de categorias ── */
+.top-nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; /* sempre à esquerda: com rolagem, o 1º item é alcançável */
+    gap: 2px;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+.top-nav::-webkit-scrollbar { height: 0; }
+
+.top-nav-wrap { position: relative; }
+
+.top-nav-cat {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    padding: 6px 7px;
+    font-family: var(--font-family);
+    font-size: 11px;
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: .4px;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background var(--transition-fast), color var(--transition-fast);
+}
+.top-nav-cat i { font-size: 11px; opacity: .7; }
+.top-nav-cat:hover {
+    background: var(--color-bg-hover);
+    color: var(--color-text-main);
+}
+.top-nav-cat.active {
+    color: var(--color-accent);
+    background: var(--color-bg-hover);
+    border-color: var(--color-divider);
+}
+
+.top-nav-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    min-width: 240px;
+    background: var(--color-bg-panel);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    padding: 6px;
+    z-index: var(--z-dropdown);
+}
+/* Menus dos últimos itens abrem alinhados à direita (evita estourar a tela) */
+.top-nav-wrap:nth-last-child(-n+2) .top-nav-menu { left: auto; right: 0; }
+
+.top-nav-wrap.open .top-nav-menu { display: block; }
+
+.top-nav-menu-title {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: var(--color-text-muted);
+    font-weight: 700;
+    padding: 4px 10px 6px;
+    border-bottom: 1px solid var(--color-divider);
+    margin-bottom: 4px;
+}
+
+.top-nav-opt {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 10px;
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-main);
+    text-decoration: none;
+    cursor: pointer;
+}
+.top-nav-opt:hover { background: var(--color-bg-hover); }
+.top-nav-opt i { color: var(--color-accent); font-size: 15px; width: 18px; text-align: center; }
+.top-nav-opt.active { color: var(--color-accent); font-weight: 600; }
+.top-nav-opt.locked { opacity: .55; }
+.top-nav-opt.locked:hover { background: transparent; }
+
+/* No mobile o topo some — a sidebar vira gaveta (como antes) */
+@media (max-width: 768px) {
+    .top-nav { display: none; }
+}
+
+/* Larguras apertadas: o header perde os itens menos essenciais
+   (a faixa de ações rápidas cobre "Nova PTC"; o dólar é informativo) */
+@media (max-width: 1400px) {
+    #header-dolar { display: none; }
+    #btn-iniciar-ptc { display: none; }
+}
+@media (max-width: 1250px) {
+    #user-badge .user-info { display: none; }
+}

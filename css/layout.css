@@ -19,8 +19,10 @@
 /* App Layout */
 .app-container {
     display: grid;
-    grid-template-columns: var(--sidebar-width) 1fr;
-    /* 3 linhas: header + faixa de ações rápidas (auto) + conteúdo (1fr) —
+    /* minmax(0,1fr): a coluna do conteúdo NUNCA excede a viewport
+       (header com muitos itens não empurra a página para fora) */
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+    /* 3 linhas: header + faixa de ações rápidas (auto) + conteúdo (1fr) -
        a sidebar usa grid-row: 1/-1 e precisa cobrir todas */
     grid-template-rows: var(--header-height) auto 1fr;
     height: 100vh;
