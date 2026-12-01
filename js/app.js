@@ -1133,8 +1133,10 @@ const App = {
     _syncHeaderPtcGroup(viewName) {
         const grupo = document.getElementById('ptc-header-group');
         if (!grupo) return;
-        // pipeline-comercial incluído: é o hub de propostas (o usuário busca PTCs de lá)
-        const viewsComPtc = ['proposta-tecnica', 'proposta-comercial', 'proposta-completa', 'precificacao', 'pipeline-comercial'];
+        // pipeline-comercial incluído: é o hub de propostas (o usuário busca PTCs de lá).
+        // Precificação e projetos (Gestão de Projetos): SEM o grupo PTC — o usuário
+        // pediu para eliminar "Buscar PTC"/"Iniciar Nova PTC" destas duas telas.
+        const viewsComPtc = ['proposta-tecnica', 'proposta-comercial', 'proposta-completa', 'pipeline-comercial'];
         grupo.style.display = viewsComPtc.includes(viewName) ? 'flex' : 'none';
         // Nessas3 views o "Buscar PTC" e o "Iniciar Nova PTC" vivem no header do
         // módulo (ao lado de + Nova Proposta) — o top fica só com o badge da PTC
