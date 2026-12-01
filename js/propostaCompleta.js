@@ -162,28 +162,28 @@ const PropostaCompletaModule = {
 
         container.innerHTML = `
             <div id="form-proposta-completa-container" class="fade-in" style="height:calc(100vh - 120px);display:flex;flex-direction:column;background:rgb(250,250,250);margin:-20px;position:relative;">
-                <div class="module-header-sticky" style="color:white;padding:20px 30px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 12px rgba(0,0,0,0.1);z-index:10;">
+                <div class="module-header-sticky">
                     <div>
-                        <h2 style="margin:0;font-size:20px;font-weight:800;letter-spacing:-0.5px;display:flex;align-items:center;gap:8px;">
+                        <h2>
                             <i class="ph ph-file"></i>
                             ${isEdit ? 'Editar Proposta Completa' : 'Nova Proposta Completa'}
                             <span style="font-weight:300;opacity:0.8;">${data.projeto ? '| ' + data.projeto : ''}</span>
                         </h2>
-                        <div style="font-size:12px;opacity:0.9;margin-top:2px;">
+                        <div class="module-banner-sub">
                             Combine proposta técnica e comercial em um único documento.
                         </div>
                     </div>
-                    <div style="display:flex;gap:10px;">
-                        <button class="btn btn-sm btn-ghost" onclick="app.openSearchPtcModal()" style="color:white;border:1px solid rgba(255,255,255,0.3);">
+                    <div class="module-banner-actions">
+                        <button class="btn btn-sm btn-ghost" onclick="app.openSearchPtcModal()">
                             <i class="ph ph-magnifying-glass"></i> Buscar PTC
                         </button>
-                        <button class="btn btn-sm btn-ghost" onclick="app.openPtcModal()" style="color:white;border:1px solid rgba(255,255,255,0.3);">
+                        <button class="btn btn-sm btn-ghost" onclick="app.openPtcModal()">
                             <i class="ph ph-plus"></i> Iniciar Nova PTC
                         </button>
-                        <button class="btn btn-sm btn-ghost" onclick="app.propostaCompleta.showListModal()" style="color:white;border:1px solid rgba(255,255,255,0.3);">
+                        <button class="btn btn-sm btn-ghost" onclick="app.propostaCompleta.showListModal()">
                             <i class="ph ph-list"></i> Lista
                         </button>
-                        <button class="btn btn-sm btn-ghost" onclick="app.propostaCompleta.closeModal()" style="color:white;border:1px solid rgba(255,255,255,0.3);">
+                        <button class="btn btn-sm btn-ghost" onclick="app.propostaCompleta.closeModal()">
                             <i class="ph ph-arrow-left"></i> Voltar
                         </button>
                     </div>
@@ -245,7 +245,7 @@ const PropostaCompletaModule = {
                     </div>
                     <div style="display:flex;gap:12px;">
                         <button type="button" class="btn btn-cancel" onclick="app.propostaCompleta.closeModal()">Cancelar</button>
-                        <button type="button" class="btn btn-primary" onclick="app.propostaCompleta.save()" style="">Salvar</button>
+                        <button type="button" class="btn btn-primary" onclick="app.propostaCompleta.save()">Salvar</button>
                     </div>
                 </div>
             </div>

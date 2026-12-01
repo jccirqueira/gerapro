@@ -1899,11 +1899,11 @@ export const core = {
 
                 <!-- Header -->
 
-                <div class="module-header-sticky" style="color: white; padding: 20px 30px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 12px rgba(0,0,0,0.1); z-index: 10;">
+                <div class="module-header-sticky">
 
                     <div>
 
-                        <h2 style="margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.5px; display: flex; align-items: center; gap: 8px;">
+                        <h2>
 
                             <i class="ph ph-file-text"></i> Proposta Técnica <span style="font-weight: 300; opacity: 0.8;">| ${data.projeto || 'Novo Projeto'}</span>
 
@@ -1915,10 +1915,10 @@ export const core = {
 
                     <div style="display: flex; gap: 10px;">
 
-                        <button class="btn btn-sm btn-ghost" onclick="window.importacaoETModule.open()" style="color: white; border: 1px solid rgba(255,255,255,0.3);" title="Extrair dados de documento técnico com IA"><i class="ph ph-robot"></i> Importar de Documento</button>
-                        <button class="btn btn-sm btn-ghost" onclick="window.comparacaoDocumentosModule.openFromToolbar(); return false;" style="color: white; border: 1px solid rgba(255,255,255,0.3);" title="Comparar documentos e quantitativos"><i class="ph ph-git-diff"></i> Comparar Documentos</button>
+                        <button class="btn btn-sm btn-ghost" onclick="window.importacaoETModule.open()" title="Extrair dados de documento técnico com IA"><i class="ph ph-robot"></i> Importar de Documento</button>
+                        <button class="btn btn-sm btn-ghost" onclick="window.comparacaoDocumentosModule.openFromToolbar(); return false;" title="Comparar documentos e quantitativos"><i class="ph ph-git-diff"></i> Comparar Documentos</button>
 
-                        <button class="btn btn-sm btn-ghost" onclick="window.propostaTecnicaModule.closeModal()" style="color: white; border: 1px solid rgba(255,255,255,0.3);"><i class="ph ph-arrow-left"></i> Voltar</button>
+                        <button class="btn btn-sm btn-ghost" onclick="window.propostaTecnicaModule.closeModal()"><i class="ph ph-arrow-left"></i> Voltar</button>
 
                     </div>
 
@@ -2000,7 +2000,7 @@ export const core = {
 
                         <button type="button" class="btn btn-cancel" onclick="window.propostaTecnicaModule.closeModal()">Cancelar</button>
 
-                        <button type="button" class="btn btn-primary btn-save" onclick="window.propostaTecnicaModule.save()" style="">Salvar</button>
+                        <button type="button" class="btn btn-primary btn-save" onclick="window.propostaTecnicaModule.save()">Salvar</button>
 
                         <button type="button" class="btn btn-outline btn-save-as-new" onclick="window.propostaTecnicaModule.saveAsNew()" style="background: var(--color-accent); color: white; display: flex; align-items: center; gap: 6px;"><i class="ph ph-copy"></i> Salvar como Nova</button>
 

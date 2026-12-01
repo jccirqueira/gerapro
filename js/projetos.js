@@ -403,18 +403,18 @@ const ProjetosModule = {
 
         container.innerHTML = `
             <div style="height:calc(100vh - 120px);display:flex;flex-direction:column;background:rgb(250,250,250);margin:-20px;position:relative;">
-                <div class="module-header-sticky" style="color:white;padding:20px 30px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 12px rgba(0,0,0,0.1);z-index:10;">
+                <div class="module-header-sticky">
                     <div>
-                        <h2 style="margin:0;font-size:20px;font-weight:800;letter-spacing:-0.5px;display:flex;align-items:center;gap:8px;">
+                        <h2>
                             <i class="ph ph-folder"></i> Cronograma / DRE
                         </h2>
-                        <div style="font-size:12px;opacity:0.9;margin-top:2px;">Projetos originados em propostas ganhas (Fechado).</div>
+                        <div class="module-banner-sub">Projetos originados em propostas ganhas (Fechado).</div>
                     </div>
-                    <div style="display:flex;gap:10px;">
-                        <button class="btn btn-sm btn-ghost" onclick="app.projetos.importFromPipeline()" style="color:white;border:1px solid rgba(255,255,255,0.3);" title="Criar projetos para propostas já fechadas">
+                    <div class="module-banner-actions">
+                        <button class="btn btn-sm btn-ghost" onclick="app.projetos.importFromPipeline()" title="Criar projetos para propostas já fechadas">
                             <i class="ph ph-arrows-clockwise"></i> Importar Fechadas
                         </button>
-                        <button class="btn btn-sm btn-ghost" onclick="app.projetos.openModal()" style="color:white;border:1px solid rgba(255,255,255,0.3);">
+                        <button class="btn btn-sm btn-ghost" onclick="app.projetos.openModal()">
                             <i class="ph ph-plus"></i> Novo Projeto
                         </button>
                     </div>
@@ -524,27 +524,27 @@ const ProjetosModule = {
 
         container.innerHTML = `
             <div style="height:calc(100vh - 120px);display:flex;flex-direction:column;background:rgb(250,250,250);margin:-20px;position:relative;">
-                <div class="module-header-sticky" style="color:white;padding:20px 30px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 12px rgba(0,0,0,0.1);z-index:10;">
+                <div class="module-header-sticky">
                     <div style="display:flex;align-items:center;gap:14px;">
-                        <button class="btn btn-sm btn-ghost" onclick="app.projetos.backToList()" style="color:white;border:1px solid rgba(255,255,255,0.3);">
+                        <button class="btn btn-sm btn-ghost" onclick="app.projetos.backToList()">
                             <i class="ph ph-arrow-left"></i> Voltar
                         </button>
                         <div>
-                            <h2 style="margin:0;font-size:18px;font-weight:800;letter-spacing:-0.5px;display:flex;align-items:center;gap:8px;">
+                            <h2>
                                 <i class="ph ph-folder"></i> ${this._esc(p.codigo)}
                                 <span class="prj-badge ${this._esc(p.status)}">${STATUS[p.status] || this._esc(p.status)}</span>
                             </h2>
-                            <div style="font-size:12px;opacity:0.9;margin-top:2px;">${this._esc(p.cliente)}${p.projeto ? ' — ' + this._esc(p.projeto) : ''}</div>
+                            <div class="module-banner-sub">${this._esc(p.cliente)}${p.projeto ? ' — ' + this._esc(p.projeto) : ''}</div>
                         </div>
                     </div>
                     <div class="prj-detail-actions">
                         <select class="prj-filter" onchange="app.projetos.changeStatus('${p.id}', this.value)" title="Alterar status">
                             ${Object.entries(STATUS).map(([k, v]) => `<option value="${k}" ${p.status === k ? 'selected' : ''}>${v}</option>`).join('')}
                         </select>
-                        <button class="btn btn-sm btn-ghost" onclick="app.projetos.openModal('${p.id}')" style="color:white;border:1px solid rgba(255,255,255,0.3);">
+                        <button class="btn btn-sm btn-ghost" onclick="app.projetos.openModal('${p.id}')">
                             <i class="ph ph-pencil-simple"></i> Editar
                         </button>
-                        <button class="btn btn-sm btn-ghost" onclick="app.projetos.remove('${p.id}')" style="color:white;border:1px solid rgba(255,255,255,0.3);">
+                        <button class="btn btn-sm btn-ghost" onclick="app.projetos.remove('${p.id}')">
                             <i class="ph ph-trash"></i> Excluir
                         </button>
                     </div>

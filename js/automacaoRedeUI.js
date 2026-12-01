@@ -51,15 +51,15 @@ const ArquiteturaRedeUI = {
 
     container.innerHTML = `
       <div style="height: 100%; display: flex; flex-direction: column; background: rgb(250, 250, 250); border-radius: 8px; overflow: hidden;">
-        <div class="module-header-sticky" style="color: white; padding: 20px 30px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 12px rgba(0,0,0,0.1); z-index: 10; border-radius: 8px 8px 0 0;">
+        <div class="module-header-sticky">
           <div>
-            <h2 style="margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.5px; display: flex; align-items: center; gap: 8px;">
+            <h2>
               <i class="ph ph-network"></i> Arquitetura de Rede Industrial
             </h2>
             <div style="font-size: 12px; opacity: 0.9; margin-top: 2px;">Geração automática de topologia, BOM e memorial descritivo</div>
           </div>
           <div style="display: flex; gap: 10px;">
-            ${hasControllers ? `<button class="btn btn-sm btn-ghost" onclick="app.automacaoRede.gerar()" style="color: white; border: 1px solid rgba(255,255,255,0.3);"><i class="ph ph-gear"></i> Gerar Arquitetura</button>` : ''}
+            ${hasControllers ? `<button class="btn btn-sm btn-ghost" onclick="app.automacaoRede.gerar()"><i class="ph ph-gear"></i> Gerar Arquitetura</button>` : ''}
           </div>
         </div>
         <div style="padding: 24px; overflow-y: auto; flex: 1;">
@@ -378,9 +378,9 @@ const ArquiteturaRedeUI = {
     try {
       container.innerHTML = `
       <div style="height: 100%; display: flex; flex-direction: column; background: rgb(250, 250, 250); border-radius: 8px; overflow: hidden;">
-        <div class="module-header-sticky" style="color: white; padding: 20px 30px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 12px rgba(0,0,0,0.1); z-index: 10; flex-shrink: 0; border-radius: 8px 8px 0 0;">
+        <div class="module-header-sticky">
           <div>
-            <h2 style="margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.5px; display: flex; align-items: center; gap: 8px;">
+            <h2>
               <i class="ph ph-network"></i> Arquitetura de Rede Industrial
             </h2>
             <div style="font-size: 12px; opacity: 0.9; margin-top: 2px;">
@@ -391,19 +391,19 @@ const ArquiteturaRedeUI = {
             </div>
           </div>
           <div style="display: flex; gap: 8px;">
-            <button class="btn btn-sm btn-ghost" onclick="app.automacaoRede.gerar()" style="color: white; border: 1px solid rgba(255,255,255,0.3);">
+            <button class="btn btn-sm btn-ghost" onclick="app.automacaoRede.gerar()">
               <i class="ph ph-arrows-clockwise"></i> Regenerar
             </button>
-            <button class="btn btn-sm btn-ghost" onclick="app.automacaoRede.exportJson()" style="color: white; border: 1px solid rgba(255,255,255,0.3);">
+            <button class="btn btn-sm btn-ghost" onclick="app.automacaoRede.exportJson()">
               <i class="ph ph-download"></i> Exportar JSON
             </button>
-            <button class="btn btn-sm btn-ghost" onclick="app.automacaoRede.exportBomCsv()" style="color: white; border: 1px solid rgba(255,255,255,0.3);">
+            <button class="btn btn-sm btn-ghost" onclick="app.automacaoRede.exportBomCsv()">
               <i class="ph ph-table"></i> BOM CSV
             </button>
             <button class="btn btn-sm btn-primary" onclick="app.automacaoRede.exportMemorialPDF()" style="background: #22c55e; border-color: #22c55e;">
               <i class="ph ph-file-pdf"></i> Exportar PDF
             </button>
-            <button class="btn btn-sm btn-ghost" onclick="app.automacaoRede.copyMemorial()" style="color: white; border: 1px solid rgba(255,255,255,0.3);">
+            <button class="btn btn-sm btn-ghost" onclick="app.automacaoRede.copyMemorial()">
               <i class="ph ph-copy"></i> Copiar Memorial
             </button>
           </div>

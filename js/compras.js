@@ -433,18 +433,18 @@ const ComprasModule = {
 
         container.innerHTML = `
             <div style="height:calc(100vh - 120px);display:flex;flex-direction:column;background:rgb(250,250,250);margin:-20px;position:relative;">
-                <div class="module-header-sticky" style="color:white;padding:20px 30px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 12px rgba(0,0,0,0.1);z-index:10;">
+                <div class="module-header-sticky">
                     <div>
-                        <h2 style="margin:0;font-size:20px;font-weight:800;letter-spacing:-0.5px;display:flex;align-items:center;gap:8px;">
+                        <h2>
                             <i class="ph ph-shopping-cart"></i> Compras
                         </h2>
-                        <div style="font-size:12px;opacity:0.9;margin-top:2px;">Requisição (LM da Engenharia) → Cotação → Pedido de Compras → Nota Fiscal.</div>
+                        <div class="module-banner-sub">Requisição (LM da Engenharia) → Cotação → Pedido de Compras → Nota Fiscal.</div>
                     </div>
-                    <div style="display:flex;gap:10px;">
-                        <button class="btn btn-sm btn-ghost" onclick="app.compras.openPainel()" style="color:white;border:1px solid rgba(255,255,255,0.3);">
+                    <div class="module-banner-actions">
+                        <button class="btn btn-sm btn-ghost" onclick="app.compras.openPainel()">
                             <i class="ph ph-chart-line-up"></i> Indicadores
                         </button>
-                        <button class="btn btn-sm btn-ghost" onclick="app.compras.openNova()" style="color:white;border:1px solid rgba(255,255,255,0.3);">
+                        <button class="btn btn-sm btn-ghost" onclick="app.compras.openNova()">
                             <i class="ph ph-plus"></i> Nova Requisição
                         </button>
                     </div>
@@ -613,20 +613,20 @@ const ComprasModule = {
 
         container.innerHTML = `
             <div style="height:calc(100vh - 120px);display:flex;flex-direction:column;background:rgb(250,250,250);margin:-20px;position:relative;">
-                <div class="module-header-sticky" style="color:white;padding:20px 30px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 12px rgba(0,0,0,0.1);z-index:10;">
+                <div class="module-header-sticky">
                     <div style="display:flex;align-items:center;gap:14px;">
-                        <button class="btn btn-sm btn-ghost" onclick="app.compras.cancelarNova()" style="color:white;border:1px solid rgba(255,255,255,0.3);">
+                        <button class="btn btn-sm btn-ghost" onclick="app.compras.cancelarNova()">
                             <i class="ph ph-arrow-left"></i> Voltar
                         </button>
                         <div>
-                            <h2 style="margin:0;font-size:20px;font-weight:800;letter-spacing:-0.5px;display:flex;align-items:center;gap:8px;">
+                            <h2>
                                 <i class="ph ph-file-arrow-up"></i> Nova Requisição de Compras
                             </h2>
-                            <div style="font-size:12px;opacity:0.9;margin-top:2px;">Envie a LM recebida da Engenharia e confira os itens contra o Banco de Materiais.</div>
+                            <div class="module-banner-sub">Envie a LM recebida da Engenharia e confira os itens contra o Banco de Materiais.</div>
                         </div>
                     </div>
-                    <div style="display:flex;gap:10px;">
-                        <button class="btn btn-sm btn-ghost" onclick="app.compras.baixarTemplateLM()" style="color:white;border:1px solid rgba(255,255,255,0.3);" title="Modelo de planilha aceito pelo sistema">
+                    <div class="module-banner-actions">
+                        <button class="btn btn-sm btn-ghost" onclick="app.compras.baixarTemplateLM()" title="Modelo de planilha aceito pelo sistema">
                             <i class="ph ph-file-xls"></i> Template LM
                         </button>
                     </div>
@@ -1871,31 +1871,31 @@ const ComprasModule = {
 
         container.innerHTML = `
             <div style="height:calc(100vh - 120px);display:flex;flex-direction:column;background:rgb(250,250,250);margin:-20px;position:relative;">
-                <div class="module-header-sticky" style="color:white;padding:20px 30px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 12px rgba(0,0,0,0.1);z-index:10;">
+                <div class="module-header-sticky">
                     <div style="display:flex;align-items:center;gap:14px;">
-                        <button class="btn btn-sm btn-ghost" onclick="app.compras.backToList()" style="color:white;border:1px solid rgba(255,255,255,0.3);">
+                        <button class="btn btn-sm btn-ghost" onclick="app.compras.backToList()">
                             <i class="ph ph-arrow-left"></i> Voltar
                         </button>
                         <div>
-                            <h2 style="margin:0;font-size:20px;font-weight:800;letter-spacing:-0.5px;display:flex;align-items:center;gap:8px;">
+                            <h2>
                                 <i class="ph ph-clipboard-text"></i> ${this._esc(r.codigo)}
                                 <span class="cp-badge ${this._esc(r.status)}" style="background:rgba(255,255,255,.16);color:#fff;">${CP_STATUS[r.status] || this._esc(r.status)}</span>
                             </h2>
-                            <div style="font-size:12px;opacity:0.9;margin-top:2px;">${this._esc(r.titulo) || 'Sem título'}${proj ? ' · ' + this._esc(proj.codigo || proj.projeto) : ''}</div>
+                            <div class="module-banner-sub">${this._esc(r.titulo) || 'Sem título'}${proj ? ' · ' + this._esc(proj.codigo || proj.projeto) : ''}</div>
                         </div>
                     </div>
                     <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                        ${r.arquivo_nome ? `<button class="btn btn-sm btn-ghost" onclick="app.compras.abrirArquivo('${r.id}')" style="color:white;border:1px solid rgba(255,255,255,0.3);" title="Baixar o arquivo da LM"><i class="ph ph-download-simple"></i> Baixar LM</button>` : ''}
-                        <button class="btn btn-sm btn-ghost" onclick="app.compras.exportXLSX('${r.id}')" style="color:white;border:1px solid rgba(255,255,255,0.3);">
+                        ${r.arquivo_nome ? `<button class="btn btn-sm btn-ghost" onclick="app.compras.abrirArquivo('${r.id}')" title="Baixar o arquivo da LM"><i class="ph ph-download-simple"></i> Baixar LM</button>` : ''}
+                        <button class="btn btn-sm btn-ghost" onclick="app.compras.exportXLSX('${r.id}')">
                             <i class="ph ph-file-xls"></i> Exportar
                         </button>
-                        ${podeLiberar ? `<button class="btn btn-sm btn-ghost" onclick="app.compras.liberarRequisicao('${r.id}')" style="color:white;border:1px solid rgba(255,255,255,0.3);">
+                        ${podeLiberar ? `<button class="btn btn-sm btn-ghost" onclick="app.compras.liberarRequisicao('${r.id}')">
                             <i class="ph ph-check-circle"></i> Liberar para Compras
                         </button>` : ''}
-                        ${podeEditar && r.status !== 'cancelada' && r.status !== 'recebida' ? `<button class="btn btn-sm btn-ghost" onclick="app.compras.cancelarRequisicao('${r.id}')" style="color:white;border:1px solid rgba(255,255,255,0.3);" title="Encerra a requisição sem gerar pedido">
+                        ${podeEditar && r.status !== 'cancelada' && r.status !== 'recebida' ? `<button class="btn btn-sm btn-ghost" onclick="app.compras.cancelarRequisicao('${r.id}')" title="Encerra a requisição sem gerar pedido">
                             <i class="ph ph-prohibit"></i> Cancelar
                         </button>` : ''}
-                        ${podeRemover ? `<button class="btn btn-sm btn-ghost" onclick="app.compras.remove('${r.id}')" style="color:white;border:1px solid rgba(255,255,255,0.3);">
+                        ${podeRemover ? `<button class="btn btn-sm btn-ghost" onclick="app.compras.remove('${r.id}')">
                             <i class="ph ph-trash"></i> Excluir
                         </button>` : ''}
                     </div>
@@ -2973,32 +2973,32 @@ const ComprasModule = {
 
         container.innerHTML = `
             <div style="height:calc(100vh - 120px);display:flex;flex-direction:column;background:rgb(250,250,250);margin:-20px;position:relative;">
-                <div class="module-header-sticky" style="color:white;padding:20px 30px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 12px rgba(0,0,0,0.1);z-index:10;">
+                <div class="module-header-sticky">
                     <div style="display:flex;align-items:center;gap:14px;">
-                        <button class="btn btn-sm btn-ghost" onclick="app.compras.voltarDoPedido()" style="color:white;border:1px solid rgba(255,255,255,0.3);">
+                        <button class="btn btn-sm btn-ghost" onclick="app.compras.voltarDoPedido()">
                             <i class="ph ph-arrow-left"></i> Voltar
                         </button>
                         <div>
-                            <h2 style="margin:0;font-size:20px;font-weight:800;letter-spacing:-0.5px;display:flex;align-items:center;gap:8px;">
+                            <h2>
                                 <i class="ph ph-file-arrow-down"></i> ${this._esc(p.codigo)}
                                 <span class="cp-badge cp-ped-${this._esc(p.status)}" style="background:rgba(255,255,255,.16);color:#fff;">${this._esc(CP_PED_STATUS[p.status] || p.status)}</span>
                             </h2>
-                            <div style="font-size:12px;opacity:0.9;margin-top:2px;">${this._esc(this._nomeFornecedor(f))} · ${this._esc(r ? r.codigo : '')}</div>
+                            <div class="module-banner-sub">${this._esc(this._nomeFornecedor(f))} · ${this._esc(r ? r.codigo : '')}</div>
                         </div>
                     </div>
                     <div style="display:flex;gap:8px;flex-wrap:wrap;">
                         ${podeEditar && p.status !== 'cancelado' ? `
-                        <button class="btn btn-sm btn-ghost" onclick="app.compras.abrirNovaNF('${p.id}')" style="color:white;border:1px solid rgba(255,255,255,0.3);" title="Lançar nota fiscal de recebimento">
+                        <button class="btn btn-sm btn-ghost" onclick="app.compras.abrirNovaNF('${p.id}')" title="Lançar nota fiscal de recebimento">
                             <i class="ph ph-receipt"></i> Lançar NF
                         </button>` : ''}
-                        <button class="btn btn-sm btn-ghost" onclick="app.compras.exportPedidoXLSX('${p.id}')" style="color:white;border:1px solid rgba(255,255,255,0.3);">
+                        <button class="btn btn-sm btn-ghost" onclick="app.compras.exportPedidoXLSX('${p.id}')">
                             <i class="ph ph-file-xls"></i> Exportar
                         </button>
-                        <button class="btn btn-sm btn-ghost" onclick="app.compras.imprimirPedido('${p.id}')" style="color:white;border:1px solid rgba(255,255,255,0.3);">
+                        <button class="btn btn-sm btn-ghost" onclick="app.compras.imprimirPedido('${p.id}')">
                             <i class="ph ph-printer"></i> PDF / Imprimir
                         </button>
                         ${p.status !== 'recebido' && p.status !== 'cancelado' ? `
-                        <button class="btn btn-sm btn-ghost" onclick="app.compras.removerPedido('${p.id}')" style="color:white;border:1px solid rgba(255,255,255,0.3);">
+                        <button class="btn btn-sm btn-ghost" onclick="app.compras.removerPedido('${p.id}')">
                             <i class="ph ph-trash"></i> Excluir
                         </button>` : ''}
                     </div>
@@ -3363,33 +3363,33 @@ const ComprasModule = {
 
         container.innerHTML = `
             <div style="height:calc(100vh - 120px);display:flex;flex-direction:column;background:rgb(250,250,250);margin:-20px;position:relative;">
-                <div class="module-header-sticky" style="color:white;padding:20px 30px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 12px rgba(0,0,0,0.1);z-index:10;">
+                <div class="module-header-sticky">
                     <div style="display:flex;align-items:center;gap:14px;">
-                        <button class="btn btn-sm btn-ghost" onclick="app.compras.voltarDaCotacao()" style="color:white;border:1px solid rgba(255,255,255,0.3);">
+                        <button class="btn btn-sm btn-ghost" onclick="app.compras.voltarDaCotacao()">
                             <i class="ph ph-arrow-left"></i> Voltar
                         </button>
                         <div>
-                            <h2 style="margin:0;font-size:20px;font-weight:800;letter-spacing:-0.5px;display:flex;align-items:center;gap:8px;">
+                            <h2>
                                 <i class="ph ph-tag"></i> ${this._esc(c.numero)}
                                 <span class="cp-badge cp-badge-cot cp-cot-${this._esc(c.status)}" style="background:rgba(255,255,255,.16);color:#fff;">${this._esc(CP_COT_STATUS[c.status] || c.status)}</span>
                             </h2>
-                            <div style="font-size:12px;opacity:0.9;margin-top:2px;">${this._esc(this._nomeFornecedor(f))} · ${this._esc(r ? r.codigo : '')}</div>
+                            <div class="module-banner-sub">${this._esc(this._nomeFornecedor(f))} · ${this._esc(r ? r.codigo : '')}</div>
                         </div>
                     </div>
                     <div style="display:flex;gap:8px;flex-wrap:wrap;">
                         <input type="file" id="cp-cot-input" accept=".xlsx,.xls,.csv" style="display:none" onchange="app.compras.handleCotImportFile(this)">
-                        <button class="btn btn-sm btn-ghost" onclick="app.compras.importarPrecos()" style="color:white;border:1px solid rgba(255,255,255,0.3);" title="Importar a tabela de preços do fornecedor">
+                        <button class="btn btn-sm btn-ghost" onclick="app.compras.importarPrecos()" title="Importar a tabela de preços do fornecedor">
                             <i class="ph ph-upload-simple"></i> Importar preços
                         </button>
-                        <button class="btn btn-sm btn-ghost" onclick="app.compras.baixarModeloPrecos()" style="color:white;border:1px solid rgba(255,255,255,0.3);" title="Planilha modelo já com os itens desta cotação">
+                        <button class="btn btn-sm btn-ghost" onclick="app.compras.baixarModeloPrecos()" title="Planilha modelo já com os itens desta cotação">
                             <i class="ph ph-download-simple"></i> Modelo
                         </button>
                         ${podeEditar ? `
-                        <button class="btn btn-sm btn-ghost" onclick="app.compras.salvarCotacao()" style="color:white;border:1px solid rgba(255,255,255,0.3);">
+                        <button class="btn btn-sm btn-ghost" onclick="app.compras.salvarCotacao()">
                             <i class="ph ph-floppy-disk"></i> Salvar
                         </button>` : ''}
                         ${podeEditar && c.status !== 'cancelada' ? `
-                        <button class="btn btn-sm btn-ghost" onclick="app.compras.removerCotacao('${c.id}')" style="color:white;border:1px solid rgba(255,255,255,0.3);">
+                        <button class="btn btn-sm btn-ghost" onclick="app.compras.removerCotacao('${c.id}')">
                             <i class="ph ph-trash"></i> Excluir
                         </button>` : ''}
                     </div>
@@ -5400,26 +5400,26 @@ const ComprasModule = {
 
         container.innerHTML = `
             <div style="height:calc(100vh - 120px);display:flex;flex-direction:column;background:rgb(250,250,250);margin:-20px;position:relative;">
-                <div class="module-header-sticky" style="color:white;padding:20px 30px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 12px rgba(0,0,0,0.1);z-index:10;">
+                <div class="module-header-sticky">
                     <div style="display:flex;align-items:center;gap:14px;">
-                        <button class="btn btn-sm btn-ghost" onclick="app.compras.voltarDaNF()" style="color:white;border:1px solid rgba(255,255,255,0.3);">
+                        <button class="btn btn-sm btn-ghost" onclick="app.compras.voltarDaNF()">
                             <i class="ph ph-arrow-left"></i> Voltar
                         </button>
                         <div>
-                            <h2 style="margin:0;font-size:20px;font-weight:800;letter-spacing:-0.5px;display:flex;align-items:center;gap:8px;">
+                            <h2>
                                 <i class="ph ph-receipt"></i> ${this._esc(n.numero)}
                                 <span class="cp-badge">${this._esc(CP_NF_STATUS[n.status || 'recebida'] || n.status || 'Recebida')}</span>
                             </h2>
-                            <div style="font-size:12px;opacity:0.9;margin-top:2px;">${this._esc(this._nomeFornecedor(f))} · ${this._esc(p ? p.codigo : '')}${r ? ' · ' + this._esc(r.codigo) : ''}</div>
+                            <div class="module-banner-sub">${this._esc(this._nomeFornecedor(f))} · ${this._esc(p ? p.codigo : '')}${r ? ' · ' + this._esc(r.codigo) : ''}</div>
                         </div>
                     </div>
                     <div style="display:flex;gap:8px;flex-wrap:wrap;">
                         ${podeEditar ? `
                         <input type="file" id="cp-nf-xml-input" accept=".xml" style="display:none" onchange="app.compras.handleXmlNota(this)">
-                        <button class="btn btn-sm btn-ghost" onclick="app.compras.pickXmlNota()" style="color:white;border:1px solid rgba(255,255,255,0.3);" title="Importar o XML da NF-e (preenche os dados e casa os itens com o pedido)">
+                        <button class="btn btn-sm btn-ghost" onclick="app.compras.pickXmlNota()" title="Importar o XML da NF-e (preenche os dados e casa os itens com o pedido)">
                             <i class="ph ph-file-xml"></i> Importar XML
                         </button>
-                        <button class="btn btn-sm btn-ghost" onclick="app.compras.salvarNota()" style="color:white;border:1px solid rgba(255,255,255,0.3);">
+                        <button class="btn btn-sm btn-ghost" onclick="app.compras.salvarNota()">
                             <i class="ph ph-floppy-disk"></i> Salvar NF
                         </button>` : ''}
                     </div>
@@ -5798,20 +5798,20 @@ const ComprasModule = {
 
         container.innerHTML = `
             <div style="height:calc(100vh - 120px);display:flex;flex-direction:column;background:rgb(250,250,250);margin:-20px;position:relative;">
-                <div class="module-header-sticky" style="color:white;padding:20px 30px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 12px rgba(0,0,0,0.1);z-index:10;">
+                <div class="module-header-sticky">
                     <div style="display:flex;align-items:center;gap:14px;">
-                        <button class="btn btn-sm btn-ghost" onclick="app.compras.fecharPainel()" style="color:white;border:1px solid rgba(255,255,255,0.3);">
+                        <button class="btn btn-sm btn-ghost" onclick="app.compras.fecharPainel()">
                             <i class="ph ph-arrow-left"></i> Requisições
                         </button>
                         <div>
-                            <h2 style="margin:0;font-size:20px;font-weight:800;letter-spacing:-0.5px;display:flex;align-items:center;gap:8px;">
+                            <h2>
                                 <i class="ph ph-chart-line-up"></i> Indicadores de Compras
                             </h2>
-                            <div style="font-size:12px;opacity:0.9;margin-top:2px;">Pipeline financeiro, lead time de entrega, desempenho de fornecedores e duplicidade.</div>
+                            <div class="module-banner-sub">Pipeline financeiro, lead time de entrega, desempenho de fornecedores e duplicidade.</div>
                         </div>
                     </div>
-                    <div style="display:flex;gap:10px;">
-                        <button class="btn btn-sm btn-ghost" onclick="app.compras.exportPainelXLSX()" style="color:white;border:1px solid rgba(255,255,255,0.3);">
+                    <div class="module-banner-actions">
+                        <button class="btn btn-sm btn-ghost" onclick="app.compras.exportPainelXLSX()">
                             <i class="ph ph-file-xls"></i> Exportar XLSX
                         </button>
                     </div>

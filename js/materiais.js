@@ -177,16 +177,16 @@ const MateriaisModule = {
         return `
             <div style="height: calc(100vh - 120px); display: flex; flex-direction: column; background: rgb(250, 250, 250); margin: -20px; position: relative;">
                 <!-- Header -->
-                <div class="module-header-sticky" style="color: white; padding: 20px 30px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 12px rgba(0,0,0,0.1); z-index: 10;">
+                <div class="module-header-sticky">
                     <div>
-                        <h2 style="margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.5px; display: flex; align-items: center; gap: 8px;">
+                        <h2>
                             <i class="ph ph-package"></i> Catálogo de Materiais
                             <span class="help-trigger" data-help="materiais/visao-geral">?</span>
                         </h2>
                         <div style="font-size: 12px; opacity: 0.9; margin-top: 2px;">Banco de Dados Global de Componentes e Insumos</div>
                     </div>
                     <div style="display: flex; gap: 10px;">
-                        ${store.canEdit() ? `<button class="btn btn-sm btn-ghost" onclick="app.materiais.openNewModal()" style="color: white; border: 1px solid rgba(255,255,255,0.3);"><i class="ph ph-plus"></i> Novo Material</button>` : ''}
+                        ${store.canEdit() ? `<button class="btn btn-sm btn-ghost" onclick="app.materiais.openNewModal()"><i class="ph ph-plus"></i> Novo Material</button>` : ''}
                     </div>
                 </div>
 

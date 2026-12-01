@@ -49,24 +49,24 @@ const PipelineComercialModule = {
         if (!container.querySelector('.module-header-sticky')) {
             container.innerHTML = `
                 <div style="height:calc(100vh - 120px);display:flex;flex-direction:column;background:rgb(250,250,250);margin:-20px;position:relative;">
-                    <div class="module-header-sticky" style="color:white;padding:20px 30px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 12px rgba(0,0,0,0.1);z-index:10;">
+                    <div class="module-header-sticky">
                         <div>
-                            <h2 style="margin:0;font-size:20px;font-weight:800;letter-spacing:-0.5px;display:flex;align-items:center;gap:8px;">
+                            <h2>
                                 <i class="ph ph-stack"></i> Gestão de Propostas
                             </h2>
-                            <div style="font-size:12px;opacity:0.9;margin-top:2px;">Acompanhe o ciclo de vida completo das suas propostas.</div>
+                            <div class="module-banner-sub">Acompanhe o ciclo de vida completo das suas propostas.</div>
                         </div>
-                        <div style="display:flex;gap:10px;">
-                            ${store.getUserLevel() !== 'vendedor' ? `<button class="btn btn-sm btn-ghost" onclick="app.pipelineComercial.bulkCleanup()" style="color:white;border:1px solid rgba(255,255,255,0.3);" title="Limpar cartões antigos">
+                        <div class="module-banner-actions">
+                            ${store.getUserLevel() !== 'vendedor' ? `<button class="btn btn-sm btn-ghost" onclick="app.pipelineComercial.bulkCleanup()" title="Limpar cartões antigos">
                                 <i class="ph ph-trash"></i> Limpar Antigos
                             </button>` : ''}
-                            <button class="btn btn-sm btn-ghost" onclick="app.pipelineComercial.syncOrphans()" style="color:white;border:1px solid rgba(255,255,255,0.3);" title="Remover cartões cujas pastas foram deletadas do servidor">
+                            <button class="btn btn-sm btn-ghost" onclick="app.pipelineComercial.syncOrphans()" title="Remover cartões cujas pastas foram deletadas do servidor">
                                 <i class="ph ph-arrows-clockwise"></i> Sincronizar
                             </button>
-                            <button class="btn btn-sm btn-ghost" onclick="app.pipelineComercial.showPrintOptions()" style="color:white;border:1px solid rgba(255,255,255,0.3);" title="Imprimir Pipeline">
+                            <button class="btn btn-sm btn-ghost" onclick="app.pipelineComercial.showPrintOptions()" title="Imprimir Pipeline">
                                 <i class="ph ph-printer"></i> Imprimir
                             </button>
-                            <button class="btn btn-sm btn-ghost" onclick="app.pipelineComercial.exportPipeline()" style="color:white;border:1px solid rgba(255,255,255,0.3);" title="Exportar Pipeline">
+                            <button class="btn btn-sm btn-ghost" onclick="app.pipelineComercial.exportPipeline()" title="Exportar Pipeline">
                                 <i class="ph ph-download"></i> Exportar
                             </button>
                         </div>

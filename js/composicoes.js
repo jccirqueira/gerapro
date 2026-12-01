@@ -37,19 +37,19 @@ const ComposicoesModule = {
         const grupos = ['Estrutura', 'Elétrica', 'Montagem', 'Testes', 'Projeto', 'Automação', 'Pintura', 'Expedição'];
         return `
             <div style="height: calc(100vh - 120px); display: flex; flex-direction: column; background: rgb(250, 250, 250); margin: -20px; position: relative;">
-                <div class="module-header-sticky" style="color: white; padding: 20px 30px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 12px rgba(0,0,0,0.1); z-index: 10;">
+                <div class="module-header-sticky">
                     <div>
-                        <h2 style="margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.5px; display: flex; align-items: center; gap: 8px;">
+                        <h2>
                             <i class="ph ph-wrench"></i> Composições de Mão de Obra
                         </h2>
                         <div style="font-size: 12px; opacity: 0.9; margin-top: 2px;">Catálogo de atividades com coeficientes de horas-homem</div>
                     </div>
                     <div style="display: flex; gap: 10px;">
                         ${store.canEdit() ? `
-                            <button class="btn btn-sm btn-ghost" onclick="app.composicoes.importarCSV()" style="color: white; border: 1px solid rgba(255,255,255,0.3);">
+                            <button class="btn btn-sm btn-ghost" onclick="app.composicoes.importarCSV()">
                                 <i class="ph ph-file-csv"></i> Importar
                             </button>
-                            <button class="btn btn-sm btn-ghost" onclick="app.composicoes.openNewModal()" style="color: white; border: 1px solid rgba(255,255,255,0.3);">
+                            <button class="btn btn-sm btn-ghost" onclick="app.composicoes.openNewModal()">
                                 <i class="ph ph-plus"></i> Nova Composição
                             </button>
                         ` : ''}
@@ -354,7 +354,7 @@ const ComposicoesModule = {
 
         container.innerHTML = `
             <div style="height: calc(100vh - 120px); display: flex; flex-direction: column; background: rgb(250, 250, 250); margin: -20px;">
-                <div class="module-header-sticky" style="color: white; padding: 20px 30px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 12px rgba(0,0,0,0.1); z-index: 10;">
+                <div class="module-header-sticky">
                     <div>
                         <button class="btn btn-ghost" onclick="app.composicoes.render()" style="margin-right: 10px; color: white; border: 1px solid rgba(255,255,255,0.3); padding: 4px 12px;">
                             <i class="ph ph-arrow-left"></i> Voltar

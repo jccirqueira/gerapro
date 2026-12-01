@@ -919,7 +919,7 @@ PropostaTecnicaModule.openAddInfraMaterialModal = function() {
                     Materiais adicionados ser\u00e3o vinculados \u00e0 disciplina <b>${PropostaTecnicaModule._escapeHtml(disc.nome)}</b>
                 </span>
                 <button class="btn btn-cancel" onclick="this.closest('.modal-overlay').remove()">Cancelar</button>
-                <button class="btn btn-primary" onclick="app.propostaTecnica._confirmAddInfraMaterial()" style="">
+                <button class="btn btn-primary" onclick="app.propostaTecnica._confirmAddInfraMaterial()">
                     <i class="ph ph-check"></i> Conclu\u00eddo
                 </button>
             </div>

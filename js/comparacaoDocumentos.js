@@ -125,7 +125,7 @@ const ComparacaoDocumentosModule = {
     _getContainerHtml(bodyContent) {
         return `
             <div style="height: calc(100vh - 120px); display: flex; flex-direction: column; background: white; margin: -20px; position: relative;">
-                <div class="module-header-sticky" style="color: white; padding: 16px 28px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 12px rgba(0,0,0,0.1); z-index: 10; flex-shrink: 0;">
+                <div class="module-header-sticky">
                     <div>
                         <h3 style="margin:0;font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px;">
                             <i class="ph ph-git-diff"></i> Comparar Documentos

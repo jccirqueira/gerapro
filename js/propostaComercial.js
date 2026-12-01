@@ -212,21 +212,21 @@ const PropostaComercialModule = {
         if (!container.querySelector('.module-header-sticky')) {
             container.innerHTML = `
                 <div style="height:calc(100vh - 120px);display:flex;flex-direction:column;background:rgb(250,250,250);margin:-20px;position:relative;">
-                    <div class="module-header-sticky" style="color:white;padding:20px 30px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 12px rgba(0,0,0,0.1);z-index:10;">
+                    <div class="module-header-sticky">
                         <div>
-                            <h2 style="margin:0;font-size:20px;font-weight:800;letter-spacing:-0.5px;display:flex;align-items:center;gap:8px;">
+                            <h2>
                                 <i class="ph ph-briefcase"></i> Propostas Comerciais
                             </h2>
-                            <div style="font-size:12px;opacity:0.9;margin-top:2px;">Gerencie suas propostas comerciais aqui.</div>
+                            <div class="module-banner-sub">Gerencie suas propostas comerciais aqui.</div>
                         </div>
-                        <div style="display:flex;gap:10px;">
-${store.canEdit() ? `<button class="btn btn-sm btn-ghost" onclick="app.propostaComercial.create()" style="color:white;border:1px solid rgba(255,255,255,0.3);">
+                        <div class="module-banner-actions">
+${store.canEdit() ? `<button class="btn btn-sm btn-ghost" onclick="app.propostaComercial.create()">
                                 <i class="ph ph-plus"></i> Nova Proposta
                             </button>` : ''}
-                            <button class="btn btn-sm btn-ghost" onclick="app.openSearchPtcModal()" style="color:white;border:1px solid rgba(255,255,255,0.3);">
+                            <button class="btn btn-sm btn-ghost" onclick="app.openSearchPtcModal()">
                                 <i class="ph ph-magnifying-glass"></i> Buscar PTC
                             </button>
-                            <button class="btn btn-sm btn-ghost" onclick="app.openPtcModal()" style="color:white;border:1px solid rgba(255,255,255,0.3);">
+                            <button class="btn btn-sm btn-ghost" onclick="app.openPtcModal()">
                                 <i class="ph ph-plus"></i> Iniciar Nova PTC
                             </button>
                         </div>
@@ -419,15 +419,15 @@ ${store.canEdit() ? `                        <button class="btn-icon" onclick="a
                 <div id="form-proposta-comercial-container" class="fade-in"
                      style="height:calc(100vh - 120px);display:flex;flex-direction:column;background:rgb(250,250,250);margin:-20px;position:relative;">
                     <!-- Header -->
-                    <div class="module-header-sticky" style="color:white;padding:20px 30px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 12px rgba(0,0,0,0.1);z-index:10;">
+                    <div class="module-header-sticky">
                         <div>
-                            <h2 style="margin:0;font-size:20px;font-weight:800;letter-spacing:-0.5px;display:flex;align-items:center;gap:8px;">
+                            <h2>
                                 <i class="ph ph-briefcase"></i> Proposta Comercial <span style="font-weight:300;opacity:0.8;">| ${data.projeto || 'Novo Projeto'}</span>
                             </h2>
-                            <div style="font-size:12px;opacity:0.9;margin-top:2px;">Gestão Comercial e Financeira</div>
+                            <div class="module-banner-sub">Gestão Comercial e Financeira</div>
                         </div>
-                        <div style="display:flex;gap:10px;">
-                            <button class="btn btn-sm btn-ghost" onclick="app.propostaComercial.closeModal()" style="color:white;border:1px solid rgba(255,255,255,0.3);"><i class="ph ph-arrow-left"></i> Voltar</button>
+                        <div class="module-banner-actions">
+                            <button class="btn btn-sm btn-ghost" onclick="app.propostaComercial.closeModal()"><i class="ph ph-arrow-left"></i> Voltar</button>
                         </div>
                     </div>
 
@@ -457,7 +457,7 @@ ${store.canEdit() ? `                        <button class="btn-icon" onclick="a
                         </div>
                         <div style="display:flex;gap:12px;">
                             <button type="button" class="btn btn-cancel" onclick="app.propostaComercial.closeModal()">Cancelar</button>
-                            <button type="button" class="btn btn-primary btn-save" onclick="app.propostaComercial.save()" style="">Salvar</button>
+                            <button type="button" class="btn btn-primary btn-save" onclick="app.propostaComercial.save()">Salvar</button>
                             <button type="button" class="btn btn-outline btn-save-as-new" onclick="app.propostaComercial.saveAsNew()" style="background:var(--color-accent);color:white;display:flex;align-items:center;gap:6px;"><i class="ph ph-copy"></i> Salvar como Nova</button>
                         </div>
                     </div>

@@ -43,19 +43,19 @@ const ClientesModule = {
         container.innerHTML = `
             <div style="height: calc(100vh - 120px); display: flex; flex-direction: column; background: rgb(250, 250, 250); margin: -20px; position: relative;">
                 <!-- Header -->
-                <div class="module-header-sticky" style="color: white; padding: 20px 30px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 12px rgba(0,0,0,0.1); z-index: 10;">
+                <div class="module-header-sticky">
                     <div>
-                        <h2 style="margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.5px; display: flex; align-items: center; gap: 8px;">
+                        <h2>
                             <i class="ph ph-users"></i> Gerenciamento de Clientes
                             <span class="help-trigger" data-help="clientes/visao-geral">?</span>
                         </h2>
                         <div style="font-size: 12px; opacity: 0.9; margin-top: 2px;">Cadastro Central de Empresas, Contatos e Localizações</div>
                     </div>
                     <div style="display: flex; gap: 10px;">
-                        <button class="btn btn-sm btn-ghost" onclick="window.importacaoCadastros.downloadModelo('clientes')" style="color: white; border: 1px solid rgba(255,255,255,0.3); display: flex; align-items: center; gap: 4px;"><i class="ph ph-download-simple"></i> Modelo</button>
-                        <button class="btn btn-sm btn-ghost" onclick="window.importacaoCadastros.exportarCSV('clientes')" style="color: white; border: 1px solid rgba(255,255,255,0.3); display: flex; align-items: center; gap: 4px;"><i class="ph ph-upload"></i> Exportar</button>
-                        <button class="btn btn-sm btn-ghost" onclick="window.importacaoCadastros.abrirImportacaoModal('clientes')" style="color: white; border: 1px solid rgba(255,255,255,0.3); display: flex; align-items: center; gap: 4px;"><i class="ph ph-file-arrow-up"></i> Importar</button>
-                        ${store.canEdit() ? `<button class="btn btn-sm btn-ghost" onclick="app.clientes.openNewModal()" style="color: white; border: 1px solid rgba(255,255,255,0.3);"><i class="ph ph-plus"></i> Novo Cliente</button>` : ''}
+                        <button class="btn btn-sm btn-ghost" onclick="window.importacaoCadastros.downloadModelo('clientes')" style="display: flex; align-items: center; gap: 4px;"><i class="ph ph-download-simple"></i> Modelo</button>
+                        <button class="btn btn-sm btn-ghost" onclick="window.importacaoCadastros.exportarCSV('clientes')" style="display: flex; align-items: center; gap: 4px;"><i class="ph ph-upload"></i> Exportar</button>
+                        <button class="btn btn-sm btn-ghost" onclick="window.importacaoCadastros.abrirImportacaoModal('clientes')" style="display: flex; align-items: center; gap: 4px;"><i class="ph ph-file-arrow-up"></i> Importar</button>
+                        ${store.canEdit() ? `<button class="btn btn-sm btn-ghost" onclick="app.clientes.openNewModal()"><i class="ph ph-plus"></i> Novo Cliente</button>` : ''}
                     </div>
                 </div>
 
@@ -201,7 +201,7 @@ const ClientesModule = {
                         <div style="display: flex; gap: 10px;">
                             <button class="btn btn-cancel" onclick="app.clientes.closeModal()">Cancelar</button>
                             ${!isEdit ? `<button class="btn btn-primary" onclick="app.clientes.save(true)"><i class="ph ph-plus"></i> Salvar e Novo</button>` : ''}
-                            <button class="btn btn-primary" onclick="app.clientes.save()" style=""><i class="ph ph-check"></i> Salvar Cliente</button>
+                            <button class="btn btn-primary" onclick="app.clientes.save()"><i class="ph ph-check"></i> Salvar Cliente</button>
                         </div>
                     </div>
                     

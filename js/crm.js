@@ -221,15 +221,15 @@ const CRM = {
     _renderLayout() {
         return `
             <div class="crm-layout">
-                <div class="module-header-sticky" style="color:white;padding:20px 30px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 12px rgba(0,0,0,0.1);z-index:10;margin:0;flex-shrink:0;">
+                <div class="module-header-sticky">
                     <div>
-                        <h2 style="margin:0;font-size:20px;font-weight:800;letter-spacing:-0.5px;display:flex;align-items:center;gap:8px;">
+                        <h2>
                             <i class="ph ph-funnel"></i> CRM
                             <span class="help-trigger" data-help="crm/visao-geral">?</span>
                         </h2>
-                        <div style="font-size:12px;opacity:0.9;margin-top:2px;">Gerencie seus leads e oportunidades aqui.</div>
+                        <div class="module-banner-sub">Gerencie seus leads e oportunidades aqui.</div>
                     </div>
-                    <div style="display:flex;gap:10px;">
+                    <div class="module-banner-actions">
                         <button class="btn btn-sm" onclick="window.crm.abrirModalMerge()" title="Encontrar e mesclar leads duplicados"><i class="ph ph-merge"></i> Duplicados</button>
                         <button class="btn btn-sm btn-add" onclick="window.crm.abrirModalNovoLead()">
                             <i class="ph ph-plus"></i> Novo Lead

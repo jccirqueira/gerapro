@@ -213,24 +213,24 @@ const ManufaturaModule = {
 
         container.innerHTML = `
             <div style="height: calc(100vh - 120px); display: flex; flex-direction: column; background: rgb(250, 250, 250); margin: -20px; position: relative;">
-                <div class="module-header-sticky" style="color: white; padding: 20px 30px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 12px rgba(0,0,0,0.1); z-index: 10;">
+                <div class="module-header-sticky">
                     <div>
-                        <h2 style="margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.5px; display: flex; align-items: center; gap: 8px;">
+                        <h2>
                             <i class="ph ph-wrench"></i> Manufatura
                         </h2>
                         <div style="font-size: 12px; opacity: 0.9; margin-top: 2px;">Gerenciamento de manufatura de painéis elétricos — Rastreabilidade via QR Code</div>
                     </div>
                     <div style="display: flex; gap: 10px;">
-                        <button class="btn btn-sm btn-ghost" onclick="window.app.manufatura.showDashboard()" style="color: white; border: 1px solid rgba(255,255,255,0.3); display: flex; align-items: center; gap: 4px;">
+                        <button class="btn btn-sm btn-ghost" onclick="window.app.manufatura.showDashboard()" style="display: flex; align-items: center; gap: 4px;">
                             <i class="ph ph-chart-bar"></i> Dashboard
                         </button>
-                        <button class="btn btn-sm btn-ghost" onclick="window.app.manufatura.openQRScanner('view')" style="color: white; border: 1px solid rgba(255,255,255,0.3); display: flex; align-items: center; gap: 4px;">
+                        <button class="btn btn-sm btn-ghost" onclick="window.app.manufatura.openQRScanner('view')" style="display: flex; align-items: center; gap: 4px;">
                             <i class="ph ph-camera"></i> Scan QR
                         </button>
-                        <button class="btn btn-sm btn-ghost" onclick="window.app.manufatura.importFromProposta()" style="color: white; border: 1px solid rgba(255,255,255,0.3); display: flex; align-items: center; gap: 4px;">
+                        <button class="btn btn-sm btn-ghost" onclick="window.app.manufatura.importFromProposta()" style="display: flex; align-items: center; gap: 4px;">
                             <i class="ph ph-file-arrow-down"></i> Importar da Proposta
                         </button>
-                        <button class="btn btn-sm btn-ghost" onclick="window.app.manufatura.showCreateProjectModal()" style="color: white; border: 1px solid rgba(255,255,255,0.3); display: flex; align-items: center; gap: 4px;">
+                        <button class="btn btn-sm btn-ghost" onclick="window.app.manufatura.showCreateProjectModal()" style="display: flex; align-items: center; gap: 4px;">
                             <i class="ph ph-plus"></i> Novo Projeto
                         </button>
                     </div>
@@ -316,14 +316,14 @@ const ManufaturaModule = {
 
         container.innerHTML = `
             <div style="height: calc(100vh - 120px); display: flex; flex-direction: column; background: rgb(250, 250, 250); margin: -20px; position: relative;">
-                <div class="module-header-sticky" style="color: white; padding: 16px 30px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); z-index: 10;">
+                <div class="module-header-sticky">
                     <div style="display: flex; justify-content: space-between; align-items: center;">
                         <div style="display: flex; align-items: center; gap: 16px;">
-                            <button class="btn btn-sm btn-ghost" onclick="window.app.manufatura.backToList()" style="color: white; border: 1px solid rgba(255,255,255,0.3); padding: 6px 12px;">
+                            <button class="btn btn-sm btn-ghost" onclick="window.app.manufatura.backToList()" style="padding: 6px 12px;">
                                 <i class="ph ph-arrow-left"></i> Voltar
                             </button>
                             <div>
-                                <h2 style="margin: 0; font-size: 18px; font-weight: 700; display: flex; align-items: center; gap: 10px;">
+                                <h2>
                                     <i class="ph ph-wrench"></i> ${proj.nome || 'Sem nome'}
                                     <span style="font-size: 10px; padding: 2px 10px; border-radius: 10px; background: ${badge.bg}; color: ${badge.color}; text-transform: uppercase; font-weight: 700;">${badge.label}</span>
                                 </h2>
@@ -339,13 +339,13 @@ const ManufaturaModule = {
                                     `<option value="${k}" ${proj.status === k ? 'selected' : ''}>${v.label}</option>`
                                 ).join('')}
                             </select>
-                            <button class="btn btn-sm btn-ghost" onclick="window.app.manufatura.showQRCode('projeto', '${proj.id}', '${_safe(proj.nome)}')" style="color: white; border: 1px solid rgba(255,255,255,0.3); display: flex; align-items: center; gap: 4px;">
+                            <button class="btn btn-sm btn-ghost" onclick="window.app.manufatura.showQRCode('projeto', '${proj.id}', '${_safe(proj.nome)}')" style="display: flex; align-items: center; gap: 4px;">
                                 <i class="ph ph-qr-code"></i> QR
                             </button>
-                            <button class="btn btn-sm btn-ghost" onclick="window.app.manufatura.openQRScanner('associate')" style="color: white; border: 1px solid rgba(255,255,255,0.3); display: flex; align-items: center; gap: 4px;">
+                            <button class="btn btn-sm btn-ghost" onclick="window.app.manufatura.openQRScanner('associate')" style="display: flex; align-items: center; gap: 4px;">
                                 <i class="ph ph-camera"></i> Scan
                             </button>
-                            <button class="btn btn-sm btn-ghost" onclick="window.app.manufatura.showColumnModal('${proj.id}')" style="color: white; border: 1px solid rgba(255,255,255,0.3); display: flex; align-items: center; gap: 4px;">
+                            <button class="btn btn-sm btn-ghost" onclick="window.app.manufatura.showColumnModal('${proj.id}')" style="display: flex; align-items: center; gap: 4px;">
                                 <i class="ph ph-plus"></i> Coluna
                             </button>
                         </div>
@@ -2135,14 +2135,14 @@ const ManufaturaModule = {
 
         container.innerHTML = `
             <div style="height: calc(100vh - 120px); display: flex; flex-direction: column; background: rgb(250, 250, 250); margin: -20px; position: relative; overflow-y: auto;">
-                <div class="module-header-sticky" style="color: white; padding: 16px 30px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 12px rgba(0,0,0,0.1); z-index: 10;">
+                <div class="module-header-sticky">
                     <div>
-                        <h2 style="margin: 0; font-size: 18px; font-weight: 700; display: flex; align-items: center; gap: 8px;">
+                        <h2>
                             <i class="ph ph-chart-bar"></i> Dashboard de Manufatura
                         </h2>
                         <div style="font-size: 12px; opacity: 0.85; margin-top: 2px;">Indicadores de produção e performance</div>
                     </div>
-                    <button class="btn btn-sm btn-ghost" onclick="window.app.manufatura.backToList()" style="color: white; border: 1px solid rgba(255,255,255,0.3);">
+                    <button class="btn btn-sm btn-ghost" onclick="window.app.manufatura.backToList()">
                         <i class="ph ph-arrow-left"></i> Projetos
                     </button>
                 </div>
