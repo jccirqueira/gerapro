@@ -226,6 +226,9 @@ ${store.canEdit() ? `<button class="btn btn-sm btn-ghost" onclick="app.propostaC
                             <button class="btn btn-sm btn-ghost" onclick="app.openSearchPtcModal()" style="color:white;border:1px solid rgba(255,255,255,0.3);">
                                 <i class="ph ph-magnifying-glass"></i> Buscar PTC
                             </button>
+                            <button class="btn btn-sm btn-ghost" onclick="app.openPtcModal()" style="color:white;border:1px solid rgba(255,255,255,0.3);">
+                                <i class="ph ph-plus"></i> Iniciar Nova PTC
+                            </button>
                         </div>
                     </div>
 

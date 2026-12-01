@@ -1127,10 +1127,13 @@ const App = {
         // pipeline-comercial incluído: é o hub de propostas (o usuário busca PTCs de lá)
         const viewsComPtc = ['proposta-tecnica', 'proposta-comercial', 'proposta-completa', 'precificacao', 'pipeline-comercial'];
         grupo.style.display = viewsComPtc.includes(viewName) ? 'flex' : 'none';
-        // Nessas3 views o "Buscar PTC" vive no header do módulo (ao lado de + Nova Proposta)
+        // Nessas3 views o "Buscar PTC" e o "Iniciar Nova PTC" vivem no header do
+        // módulo (ao lado de + Nova Proposta) — o top fica só com o badge da PTC
         const viewsBuscaNoModulo = ['proposta-tecnica', 'proposta-comercial', 'proposta-completa'];
         const buscar = document.getElementById('btn-buscar-ptc');
         if (buscar) buscar.style.display = viewsBuscaNoModulo.includes(viewName) ? 'none' : '';
+        const iniciar = document.getElementById('btn-iniciar-ptc');
+        if (iniciar) iniciar.style.display = viewsBuscaNoModulo.includes(viewName) ? 'none' : '';
     },
 
     _filterSidebarForVendedor() {
