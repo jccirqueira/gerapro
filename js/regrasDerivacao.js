@@ -41,7 +41,7 @@ const RegrasDerivacaoModule = {
     getBaseHTML() {
         const tiposPainel = ['*', 'CCM-BT', 'QGBT', 'CUB-MT', 'TR-MT', 'SEU', 'ELETROCENTRO', 'QTA', 'PLC', 'BC'];
         return `
-            <div style="height: calc(100vh - 120px); display: flex; flex-direction: column; background: rgb(250, 250, 250); margin: -20px; position: relative;">
+            <div style="height: calc(100vh - 120px); display: flex; flex-direction: column; background: rgb(250, 250, 250); margin: calc(-1 * var(--spacing-md)); position: relative;">
                 <div class="module-header-sticky">
                     <div>
                         <h2>

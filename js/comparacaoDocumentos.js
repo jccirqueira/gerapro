@@ -124,7 +124,7 @@ const ComparacaoDocumentosModule = {
 
     _getContainerHtml(bodyContent) {
         return `
-            <div style="height: calc(100vh - 120px); display: flex; flex-direction: column; background: white; margin: -20px; position: relative;">
+            <div style="height: calc(100vh - 120px); display: flex; flex-direction: column; background: white; margin: calc(-1 * var(--spacing-md)); position: relative;">
                 <div class="module-header-sticky">
                     <div>
                         <h3 style="margin:0;font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px;">

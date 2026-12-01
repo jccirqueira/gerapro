@@ -107,7 +107,7 @@ const MaoDeObraModule = {
             const fmt = (v) => (window.app?.formatCurrency || ((x) => `R$ ${x.toFixed(2)}`))(v);
 
             container.innerHTML = `
-                <div style="height: calc(100vh - 120px); display: flex; flex-direction: column; background: rgb(250, 250, 250); margin: -20px; position: relative;">
+                <div style="height: calc(100vh - 120px); display: flex; flex-direction: column; background: rgb(250, 250, 250); margin: calc(-1 * var(--spacing-md)); position: relative;">
                     <div class="module-header-sticky">
                         <div>
                             <h2>
