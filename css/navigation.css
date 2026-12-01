@@ -190,9 +190,11 @@
     min-width: 0;
     overflow: hidden;
     overflow-x: auto;
-    scrollbar-width: none;
+    scrollbar-width: thin; /* rolagem das categorias visível em larguras apertadas */
 }
-.top-nav::-webkit-scrollbar { height: 0; }
+.top-nav::-webkit-scrollbar { height: 5px; }
+.top-nav::-webkit-scrollbar-thumb { background: var(--neutral-300); border-radius: 3px; }
+.top-nav::-webkit-scrollbar-track { background: transparent; }
 
 .top-nav-wrap { position: relative; }
 
@@ -282,6 +284,13 @@
 @media (max-width: 1400px) {
     #header-dolar { display: none; }
     #btn-iniciar-ptc { display: none; }
+}
+@media (max-width: 1600px) {
+    /* "Iniciar Nova PTC" é duplicado na faixa — some e "Buscar" vira só ícone
+       para as8 categorias do topo caberem */
+    #btn-iniciar-ptc { display: none; }
+    #btn-buscar-ptc { font-size: 0; padding: 8px 10px; }
+    #btn-buscar-ptc i { font-size: 16px; }
 }
 @media (max-width: 1250px) {
     #user-badge .user-info { display: none; }

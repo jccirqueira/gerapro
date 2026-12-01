@@ -139,7 +139,24 @@ app.topNav = {
             w.classList.remove('open');
             const b = w.querySelector('.top-nav-cat');
             if (b) b.setAttribute('aria-expanded', 'false');
+            const m = w.querySelector('.top-nav-menu');
+            if (m) { m.style.position = ''; m.style.top = ''; m.style.left = ''; m.style.right = ''; }
         });
+    },
+
+    // position:fixed escapa do clip do overflow-x (rolagem das categorias)
+    _posicionarMenu(wrap) {
+        const menu = wrap.querySelector('.top-nav-menu');
+        const btn = wrap.querySelector('.top-nav-cat');
+        if (!menu || !btn) return;
+        const r = btn.getBoundingClientRect();
+        menu.style.position = 'fixed';
+        menu.style.top = (r.bottom + 6) + 'px';
+        menu.style.right = 'auto';
+        const largura = menu.offsetWidth || 240;
+        let left = r.left;
+        if (left + largura > window.innerWidth - 8) left = window.innerWidth - largura - 8;
+        menu.style.left = Math.max(8, left) + 'px';
     },
 
     _ligarEventos() {
@@ -159,6 +176,7 @@ app.topNav = {
                     if (!jaAberto) {
                         wrap.classList.add('open');
                         catBtn.setAttribute('aria-expanded', 'true');
+                        this._posicionarMenu(wrap);
                     }
                     return;
                 }
@@ -178,6 +196,9 @@ app.topNav = {
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') this._fecharMenus();
         });
+        // Rolagem (qualquer scroll, captura) ou redimensionamento fecha o menu
+        window.addEventListener('scroll', () => this._fecharMenus(), true);
+        window.addEventListener('resize', () => this._fecharMenus());
     }
 };
 
