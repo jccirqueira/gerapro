@@ -220,6 +220,9 @@ const App = {
         store.subscribe((state) => {
             this.updateActivePtcBadge();
             this.updateSyncIndicator();
+            // Auto-correção: mantém o grupo PTC do header coerente com a view
+            // visível mesmo se alguma navegação falhar no meio do caminho
+            this._syncHeaderPtcGroup();
             if (state.ui.currentView === 'dashboard' || !state.ui.currentView) {
                 this.renderDashboard(state);
             }
@@ -1129,22 +1132,36 @@ const App = {
 
     // Mostra o grupo do header (badge PTC ativa + Buscar PTC + Iniciar Nova PTC)
     // apenas nos módulos onde ele faz sentido — fora do contexto de propostas
-    // o cabeçalho fica limpo. Chamado no navigateTo, no init e no filtro de vendedor.
+    // o cabeçalho fica limpo. Chamado no navigateTo, no init, no filtro de vendedor
+    // e a cada mudança de store.
+    // IMPORTANTE: a decisão sai da view VISÍVEL no DOM (não do parâmetro/estado),
+    // porque store.currentView pode estar defasado (navegação interrompida/erro) —
+    // usá-lo fazia os botões PTC aparecerem em telas erradas (ex.: Gestão de Projetos).
     _syncHeaderPtcGroup(viewName) {
         const grupo = document.getElementById('ptc-header-group');
         if (!grupo) return;
+        const visivel = document.querySelector('.module-view:not(.hidden-module)');
+        const view = visivel ? visivel.id.replace(/^view-/, '') : (viewName || 'dashboard');
         // pipeline-comercial incluído: é o hub de propostas (o usuário busca PTCs de lá).
         // Precificação e projetos (Gestão de Projetos): SEM o grupo PTC — o usuário
         // pediu para eliminar "Buscar PTC"/"Iniciar Nova PTC" destas duas telas.
         const viewsComPtc = ['proposta-tecnica', 'proposta-comercial', 'proposta-completa', 'pipeline-comercial'];
-        grupo.style.display = viewsComPtc.includes(viewName) ? 'flex' : 'none';
+        const mostrar = viewsComPtc.includes(view);
+        const esperado = mostrar ? 'flex' : 'none';
         // Nessas3 views o "Buscar PTC" e o "Iniciar Nova PTC" vivem no header do
         // módulo (ao lado de + Nova Proposta) — o top fica só com o badge da PTC
         const viewsBuscaNoModulo = ['proposta-tecnica', 'proposta-comercial', 'proposta-completa'];
+        const esconderNoModulo = viewsBuscaNoModulo.includes(view);
+        // No-op se já está coerente (evita recálculo a cada store change)
+        if (grupo.style.display === esperado && this._ptcGrupoView === view
+            && this._ptcGrupoEsconder === esconderNoModulo) return;
+        this._ptcGrupoView = view;
+        this._ptcGrupoEsconder = esconderNoModulo;
+        grupo.style.display = esperado;
         const buscar = document.getElementById('btn-buscar-ptc');
-        if (buscar) buscar.style.display = viewsBuscaNoModulo.includes(viewName) ? 'none' : '';
+        if (buscar) buscar.style.display = esconderNoModulo ? 'none' : '';
         const iniciar = document.getElementById('btn-iniciar-ptc');
-        if (iniciar) iniciar.style.display = viewsBuscaNoModulo.includes(viewName) ? 'none' : '';
+        if (iniciar) iniciar.style.display = esconderNoModulo ? 'none' : '';
     },
 
     _filterSidebarForVendedor() {
