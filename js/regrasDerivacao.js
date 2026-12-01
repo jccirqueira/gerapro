@@ -80,7 +80,7 @@ const RegrasDerivacaoModule = {
                                         <th>Nome</th>
                                         <th>Tipo Painel</th>
                                         <th>Condições</th>
-                                        <th>Ações</th>
+                                        <th>Ação (ENTÃO)</th>
                                         <th style="width: 80px;">Ativa</th>
                                         <th style="width: 120px;">Ações</th>
                                     </tr>

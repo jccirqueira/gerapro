@@ -299,7 +299,11 @@
                             <div class="card" style="height: 340px;">
                                 <h3 class="card-title text-sm" style="margin-bottom: 10px;">Evolução das Propostas (Últimos 6 meses)
                                 </h3>
-                                <canvas id="chart-sales" style="height:200px;"></canvas>
+                                <!-- Wrapper com altura fixa: o Chart.js mede este div (não o card)
+                                     e não sobrescreve a altura do canvas, mantendo o filtro DENTRO do card -->
+                                <div style="position: relative; height: 200px; width: 100%;">
+                                    <canvas id="chart-sales" style="height:100%;"></canvas>
+                                </div>
                                 <div class="chart-filter-row">
                                     <label style="font-size:11px;font-weight:600;">Período:</label>
                                     <input type="month" id="filter-sales-start" style="width:150px;font-size:11px;">
