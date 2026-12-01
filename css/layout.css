@@ -49,9 +49,45 @@
 /* Botão de menu (hambúrguer): só no mobile — no desktop o sidebar fica fixo */
 #toggle-sidebar { display: none; }
 
+/* ── Banner de módulo: componentes compartilhados (Etapa 1 da unificação) ──
+   Os templates JS removem os estilos inline e herdam daqui —
+   padding/flex/sombra TÃO IGUAIS em todos os módulos. */
 .module-header-sticky {
     background: var(--color-accent);
     color: white;
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+}
+
+.module-header-sticky h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.module-banner-sub {
+    font-size: 12px;
+    opacity: 0.9;
+    margin-top: 2px;
+}
+
+.module-banner-actions {
+    display: flex;
+    gap: 10px;
+}
+
+/* Botões ghost DENTRO do banner: contorno branco (antes: inline em cada botão) */
+.module-header-sticky .btn-ghost {
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.3);
 }
 
 .app-content {

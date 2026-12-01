@@ -980,8 +980,17 @@ const App = {
         const comp = store.getState().company || {};
         const dvt = comp.folderName?.startsWith('DVT_');
         const root = document.documentElement;
-        root.style.setProperty('--color-accent', dvt ? 'rgb(67, 101, 17)' : 'rgb(3, 92, 169)');
-        root.style.setProperty('--color-accent-hover', dvt ? 'rgb(82, 124, 21)' : 'rgb(56, 86, 14)');
+        if (dvt) {
+            // DVT: verde fixo (inline vence o CSS nos dois temas)
+            root.style.setProperty('--color-accent', 'rgb(67, 101, 17)');
+            root.style.setProperty('--color-accent-hover', 'rgb(82, 124, 21)');
+        } else {
+            // Não-DVT: remove override inline — o tokens.css decide (azul claro no
+            // light, azul vivo no dark). Antes o inline fixava o azul do light e
+            // impedia o [data-theme="dark"] de valer.
+            root.style.removeProperty('--color-accent');
+            root.style.removeProperty('--color-accent-hover');
+        }
     },
 
     closeSidebar() {
