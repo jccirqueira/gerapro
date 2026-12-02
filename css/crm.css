@@ -20,7 +20,7 @@
    ===================================================================== */
 
 /* ── Layout ── */
-.crm-layout { display:flex; flex-direction:column; min-height:calc(100vh - 80px); background: var(--color-bg-app); gap:8px; margin:-16px; }
+.crm-layout { display:flex; flex-direction:column; min-height:calc(100vh - 44px); background: var(--color-bg-app); gap:8px; margin:-16px; }
 .crm-header { display:flex; align-items:center; justify-content:space-between; background: var(--color-bg-panel); border-radius: var(--radius-md); padding:8px 16px; box-shadow:var(--shadow-xs); border: 1px solid var(--color-divider); }
 .crm-tabs { display:flex; gap:0; border-bottom: 1px solid var(--color-divider); }
 .crm-tab { padding:10px 20px; font-size:13px; font-weight:var(--font-weight-medium); border: none; background: transparent; color: var(--color-text-secondary); cursor:pointer; transition:color var(--transition-base), border-color var(--transition-base); display:flex; align-items:center; gap:6px; border-bottom: 2px solid transparent; margin-bottom:-1px; white-space:nowrap; }

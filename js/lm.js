@@ -38,7 +38,7 @@ const LMModule = {
         // 1. Static Shell
         if (!container.querySelector('.lm-shell-rendered')) {
             container.innerHTML = `
-                <div class="lm-shell-rendered" style="height: calc(100vh - 120px); display: flex; flex-direction: column; overflow: hidden; background: var(--color-bg-app); margin: calc(-1 * var(--spacing-md)); position: relative;">
+                <div class="lm-shell-rendered" style="height: calc(100vh - 84px); display: flex; flex-direction: column; overflow: hidden; background: var(--color-bg-app); margin: calc(-1 * var(--spacing-md)); position: relative;">
                     <div class="module-header-sticky">
                         <div>
                             <h2>

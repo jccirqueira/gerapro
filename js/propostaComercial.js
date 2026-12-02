@@ -211,7 +211,7 @@ const PropostaComercialModule = {
         // Static Shell if not exists
         if (!container.querySelector('.module-header-sticky')) {
             container.innerHTML = `
-                <div style="height:calc(100vh - 120px);display:flex;flex-direction:column;background: var(--color-bg-app);margin:calc(-1 * var(--spacing-md));position:relative;">
+                <div style="height:calc(100vh - 84px);display:flex;flex-direction:column;background: var(--color-bg-app);margin:calc(-1 * var(--spacing-md));position:relative;">
                     <div class="module-header-sticky">
                         <div>
                             <h2>
@@ -416,7 +416,7 @@ ${store.canEdit() ? `                        <button class="btn-icon" onclick="a
 
             const html = `
                 <div id="form-proposta-comercial-container" class="fade-in"
-                     style="height:calc(100vh - 120px);display:flex;flex-direction:column;background: var(--color-bg-app);margin:calc(-1 * var(--spacing-md));position:relative;">
+                     style="height:calc(100vh - 84px);display:flex;flex-direction:column;background: var(--color-bg-app);margin:calc(-1 * var(--spacing-md));position:relative;">
                     <!-- Header -->
                     <div class="module-header-sticky">
                         <div>

@@ -2,8 +2,8 @@
    REGISTRO DE MÓDULOS DO TENANT — gate por plano (Peça 3)
    ---------------------------------------------------------------------
    Fonte única de verdade: quais módulos da sidebar o tenant pode usar.
-   Alimenta: sidebar (ocultar/bloquear), navegação (App.navigateTo) e a
-   faixa de ações rápidas (js/acoes-rapidas.js).
+   Alimenta: sidebar (ocultar/bloquear), navegação (App.navigateTo) e o
+   gate do header. Chamado em app.js (init + store.subscribe).
 
    Regras em PLANOS (chave = empresas.plano):
      null                  → todos os módulos (comportamento atual)

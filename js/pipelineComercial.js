@@ -48,7 +48,7 @@ const PipelineComercialModule = {
 
         if (!container.querySelector('.module-header-sticky')) {
             container.innerHTML = `
-                <div style="height:calc(100vh - 120px);display:flex;flex-direction:column;background: var(--color-bg-app);margin:calc(-1 * var(--spacing-md));position:relative;">
+                <div style="height:calc(100vh - 84px);display:flex;flex-direction:column;background: var(--color-bg-app);margin:calc(-1 * var(--spacing-md));position:relative;">
                     <div class="module-header-sticky">
                         <div>
                             <h2>

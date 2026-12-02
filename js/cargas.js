@@ -36,7 +36,7 @@ const CargasModule = {
         // 1. Static Shell (Header + Table Container)
         if (!container.querySelector('.card')) {
             container.innerHTML = `
-                <div style="height: calc(100vh - 120px); display: flex; flex-direction: column; background: var(--color-bg-app); margin: calc(-1 * var(--spacing-md)); position: relative;">
+                <div style="height: calc(100vh - 84px); display: flex; flex-direction: column; background: var(--color-bg-app); margin: calc(-1 * var(--spacing-md)); position: relative;">
                     <div class="module-header-sticky">
                         <div>
                             <h3 class="card-title" style="display: flex; align-items: center; gap: 8px;">

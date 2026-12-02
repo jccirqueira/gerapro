@@ -402,7 +402,7 @@ const ProjetosModule = {
         const valorTotal = all.reduce((s, p) => s + (parseFloat(p.valor_contrato) || 0), 0);
 
         container.innerHTML = `
-            <div style="height:calc(100vh - 120px);display:flex;flex-direction:column;background: var(--color-bg-app);margin:calc(-1 * var(--spacing-md));position:relative;">
+            <div style="height:calc(100vh - 84px);display:flex;flex-direction:column;background: var(--color-bg-app);margin:calc(-1 * var(--spacing-md));position:relative;">
                 <div class="module-header-sticky">
                     <div>
                         <h2>
@@ -523,7 +523,7 @@ const ProjetosModule = {
         if (!p) { this.backToList(); return; }
 
         container.innerHTML = `
-            <div style="height:calc(100vh - 120px);display:flex;flex-direction:column;background: var(--color-bg-app);margin:calc(-1 * var(--spacing-md));position:relative;">
+            <div style="height:calc(100vh - 84px);display:flex;flex-direction:column;background: var(--color-bg-app);margin:calc(-1 * var(--spacing-md));position:relative;">
                 <div class="module-header-sticky">
                     <div style="display:flex;align-items:center;gap:14px;">
                         <button class="btn btn-sm btn-ghost" onclick="app.projetos.backToList()">

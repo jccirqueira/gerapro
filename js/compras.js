@@ -432,7 +432,7 @@ const ComprasModule = {
         const projetos = store.getState().projetos || [];
 
         container.innerHTML = `
-            <div style="height:calc(100vh - 120px);display:flex;flex-direction:column;background: var(--color-bg-app);margin:calc(-1 * var(--spacing-md));position:relative;">
+            <div style="height:calc(100vh - 84px);display:flex;flex-direction:column;background: var(--color-bg-app);margin:calc(-1 * var(--spacing-md));position:relative;">
                 <div class="module-header-sticky">
                     <div>
                         <h2>
@@ -612,7 +612,7 @@ const ComprasModule = {
         const erroLote = this._loteErros;
 
         container.innerHTML = `
-            <div style="height:calc(100vh - 120px);display:flex;flex-direction:column;background: var(--color-bg-app);margin:calc(-1 * var(--spacing-md));position:relative;">
+            <div style="height:calc(100vh - 84px);display:flex;flex-direction:column;background: var(--color-bg-app);margin:calc(-1 * var(--spacing-md));position:relative;">
                 <div class="module-header-sticky">
                     <div style="display:flex;align-items:center;gap:14px;">
                         <button class="btn btn-sm btn-ghost" onclick="app.compras.cancelarNova()">
@@ -1870,7 +1870,7 @@ const ComprasModule = {
         const pedidos = this._pedidosDaRequisicao(r.id);
 
         container.innerHTML = `
-            <div style="height:calc(100vh - 120px);display:flex;flex-direction:column;background: var(--color-bg-app);margin:calc(-1 * var(--spacing-md));position:relative;">
+            <div style="height:calc(100vh - 84px);display:flex;flex-direction:column;background: var(--color-bg-app);margin:calc(-1 * var(--spacing-md));position:relative;">
                 <div class="module-header-sticky">
                     <div style="display:flex;align-items:center;gap:14px;">
                         <button class="btn btn-sm btn-ghost" onclick="app.compras.backToList()">
@@ -2972,7 +2972,7 @@ const ComprasModule = {
         const precisaAprovacao = p.total > CP_APROVACAO_LIMITE && !p.aprovado_por;
 
         container.innerHTML = `
-            <div style="height:calc(100vh - 120px);display:flex;flex-direction:column;background: var(--color-bg-app);margin:calc(-1 * var(--spacing-md));position:relative;">
+            <div style="height:calc(100vh - 84px);display:flex;flex-direction:column;background: var(--color-bg-app);margin:calc(-1 * var(--spacing-md));position:relative;">
                 <div class="module-header-sticky">
                     <div style="display:flex;align-items:center;gap:14px;">
                         <button class="btn btn-sm btn-ghost" onclick="app.compras.voltarDoPedido()">
@@ -3362,7 +3362,7 @@ const ComprasModule = {
         const semPreco = !st.itens.some(ci => this._cotItemTotal(ci) > 0);
 
         container.innerHTML = `
-            <div style="height:calc(100vh - 120px);display:flex;flex-direction:column;background: var(--color-bg-app);margin:calc(-1 * var(--spacing-md));position:relative;">
+            <div style="height:calc(100vh - 84px);display:flex;flex-direction:column;background: var(--color-bg-app);margin:calc(-1 * var(--spacing-md));position:relative;">
                 <div class="module-header-sticky">
                     <div style="display:flex;align-items:center;gap:14px;">
                         <button class="btn btn-sm btn-ghost" onclick="app.compras.voltarDaCotacao()">
@@ -5399,7 +5399,7 @@ const ComprasModule = {
         const ehNova = n._novo || !this._nota(n.id);
 
         container.innerHTML = `
-            <div style="height:calc(100vh - 120px);display:flex;flex-direction:column;background: var(--color-bg-app);margin:calc(-1 * var(--spacing-md));position:relative;">
+            <div style="height:calc(100vh - 84px);display:flex;flex-direction:column;background: var(--color-bg-app);margin:calc(-1 * var(--spacing-md));position:relative;">
                 <div class="module-header-sticky">
                     <div style="display:flex;align-items:center;gap:14px;">
                         <button class="btn btn-sm btn-ghost" onclick="app.compras.voltarDaNF()">
@@ -5797,7 +5797,7 @@ const ComprasModule = {
         const dup = this._painelDuplicidade();
 
         container.innerHTML = `
-            <div style="height:calc(100vh - 120px);display:flex;flex-direction:column;background: var(--color-bg-app);margin:calc(-1 * var(--spacing-md));position:relative;">
+            <div style="height:calc(100vh - 84px);display:flex;flex-direction:column;background: var(--color-bg-app);margin:calc(-1 * var(--spacing-md));position:relative;">
                 <div class="module-header-sticky">
                     <div style="display:flex;align-items:center;gap:14px;">
                         <button class="btn btn-sm btn-ghost" onclick="app.compras.fecharPainel()">

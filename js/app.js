@@ -223,6 +223,9 @@ const App = {
             // Auto-correção: mantém o grupo PTC do header coerente com a view
             // visível mesmo se alguma navegação falhar no meio do caminho
             this._syncHeaderPtcGroup();
+            // Gate por plano (Peça3): reaplica sidebar/botões a cada mudança de
+            // estado — antes vivia no js/acoes-rapidas.js (faixa removida)
+            try { window.app.modulos?.aplicar(); } catch (e) { /* gate é cosmético */ }
             if (state.ui.currentView === 'dashboard' || !state.ui.currentView) {
                 this.renderDashboard(state);
             }
@@ -233,6 +236,9 @@ const App = {
 
         // Estado inicial do grupo PTC do header (view padrão: dashboard → oculto)
         this._syncHeaderPtcGroup((store.getState().ui || {}).currentView || 'dashboard');
+
+        // Gate por plano — aplicação inicial (antes em js/acoes-rapidas.js)
+        try { window.app.modulos?.aplicar(); } catch (e) { /* gate é cosmético */ }
 
         // Init Theme
         const storedTheme = store.getState().settings?.theme || 'light';
